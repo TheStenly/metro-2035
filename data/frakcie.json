@@ -1,0 +1,20 @@
+{
+  "_poznamka": "Frakcie. Mená, ideológie a históriu dodá autor (zatiaľ zástupné Frakcia 1–X).",
+  "frakcie": [
+    {
+      "id": "frakcia1",
+      "nazov": "Frakcia 1",
+      "farba": "#6f8f4f"
+    },
+    {
+      "id": "frakcia2",
+      "nazov": "Frakcia 2",
+      "farba": "#4f6f9f"
+    },
+    {
+      "id": "frakcia3",
+      "nazov": "Frakcia 3",
+      "farba": "#9f5f3f"
+    }
+  ]
+}

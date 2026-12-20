@@ -1,0 +1,92 @@
+{
+  "_poznamka": "Ťahový boj (GAME_DESIGN §5). Pásma vzdialenosti: 0 = blízko, 1 = stredne, 2 = ďaleko. Každý má akcneBody za ťah. Útok: k20 + útok vs obrana (AC) cieľa. Krytie pridá k AC. typyZbrani: modifikátor útoku podľa pásma [blízko, stredne, ďaleko]; null = v tom pásme sa nedá. Tma: postih pre strelcov na ďaleko bez baterky. utek = DC úteku (Prežitie). strataKoristiPriPorazke = koľko % stohovateľných vecí z batohu prepadne. schopnosti = aktívne schopnosti povolaní. opotrebovanieZbrane / opotrebovanieBrnenia = šanca, že zbraň pri použití (brnenie pri zásahu) stratí 1 bod životnosti.",
+  "akcneBody": 2,
+  "maxKolo": 30,
+  "zakladObrana": 10,
+  "krytie": [
+    0,
+    2,
+    5
+  ],
+  "obranaAkcia": 3,
+  "tmaPostih": 2,
+  "bezZbrane": {
+    "poskodenie": [
+      1,
+      3
+    ]
+  },
+  "typyZbrani": {
+    "zblizka": [
+      0,
+      null,
+      null
+    ],
+    "pistol": [
+      1,
+      0,
+      -2
+    ],
+    "brokovnica": [
+      2,
+      0,
+      -4
+    ],
+    "puska": [
+      -2,
+      1,
+      2
+    ]
+  },
+  "akcie": {
+    "strela": 1,
+    "mierena": 2,
+    "zblizka": 1,
+    "priblizit": 1,
+    "ustupit": 1,
+    "kryt": 1,
+    "obrana": 1,
+    "prebit": 1,
+    "liek": 1,
+    "utek": 2
+  },
+  "mieranaBonus": 3,
+  "utek": 12,
+  "strataKoristiPriPorazke": 50,
+  "schopnosti": [
+    {
+      "id": "potlacovacia_palba",
+      "nazov": "Potlačovacia paľba",
+      "ab": 2,
+      "cooldown": 3,
+      "popis": "Výstrel s −2, cieľ má na 1 kolo −4 k útoku.",
+      "typ": "potlacenie"
+    },
+    {
+      "id": "pasca",
+      "nazov": "Improvizovaná pasca",
+      "ab": 1,
+      "cooldown": 4,
+      "popis": "Prvý nepriateľ, ktorý sa priblíži, dostane 2k6 poškodenia.",
+      "typ": "pasca"
+    },
+    {
+      "id": "stabilizacia",
+      "nazov": "Stabilizácia",
+      "ab": 1,
+      "cooldown": 3,
+      "popis": "Vylieči 10 + 2k6 životov a zastaví krvácanie.",
+      "typ": "liecenie"
+    },
+    {
+      "id": "presna_strela",
+      "nazov": "Presná strela z tmy",
+      "ab": 2,
+      "cooldown": 3,
+      "popis": "Výstrel s +4, kritický zásah už od 17.",
+      "typ": "presna"
+    }
+  ],
+  "opotrebovanieZbrane": 0.25,
+  "opotrebovanieBrnenia": 0.3
+}

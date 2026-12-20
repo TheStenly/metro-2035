@@ -1,0 +1,37 @@
+{
+  "_poznamka": "Prieskum okolia stanice (GAME_DESIGN §10.1). dlzky: minuty, kolko hodov koristi, sanca na stretnutie (boj) a udalosť, xp. vycerpanie: každý prieskum zníži výnos zóny o 'zaPrieskum' %, obnovuje sa o 'obnovaZaMinutu' % (min. 'minimum' %). Zóny sú pri staniciach (data/stanice).",
+  "dlzky": [
+    {
+      "id": "kratky",
+      "nazov": "Krátky",
+      "minuty": 3,
+      "hody": 1,
+      "stretnutie": 0.15,
+      "udalost": 0.4,
+      "xp": 6
+    },
+    {
+      "id": "stredny",
+      "nazov": "Stredný",
+      "minuty": 8,
+      "hody": 2,
+      "stretnutie": 0.35,
+      "udalost": 0.6,
+      "xp": 14
+    },
+    {
+      "id": "dlhy",
+      "nazov": "Dlhý",
+      "minuty": 15,
+      "hody": 4,
+      "stretnutie": 0.55,
+      "udalost": 0.85,
+      "xp": 28
+    }
+  ],
+  "vycerpanie": {
+    "zaPrieskum": 12,
+    "obnovaZaMinutu": 1,
+    "minimum": 40
+  }
+}

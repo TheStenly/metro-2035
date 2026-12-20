@@ -1,0 +1,7 @@
+{
+  "_poznamka": "Levelovanie (GAME_DESIGN §2.5). XP na ďalšiu úroveň = zaklad × úroveň^exponent. bodySchopnostiZaUroven = body do stromu povolania (aj na úrovni 1 je 1 bod). Body atribútov: každá atributy.atributZaUroven-tá úroveň.",
+  "zaklad": 100,
+  "exponent": 1.5,
+  "maxUroven": 50,
+  "bodySchopnostiZaUroven": 1
+}

@@ -1,0 +1,312 @@
+{
+  "_poznamka": "Stanice (GAME_DESIGN §23). Etapa 1: 4 štartovacie stanice. typ: obytna, obchodna, slum, technicka. obchodnik: meno, ponuka (id predmetov), vykupuje (kategórie), prirazka, vykupnaCena. lekar: cena za 1 život. prieskum: zóna okolia (korist = tabuľka, stretnutia s váhou, prostredie pre udalosti). Fakty o skutočných staniciach overiť pred finálnym textom (zatiaľ len všeobecne známe).",
+  "stanice": [
+    {
+      "id": "andel",
+      "nazov": "Anděl",
+      "linka": "B",
+      "typ": "obytna",
+      "frakcia": "frakcia1",
+      "popis": "Pôvodne Moskevská. Na stenách sa zachovali reliéfy z čias socializmu a ľudia pod nimi pestujú huby. Pokojná obytná komunita, kde sa ešte pozdravíš so susedom.",
+      "obchodnik": {
+        "meno": "Pepa Hrdlička",
+        "popis": "Predáva všetko, čo nesmrdí. A niektoré veci, čo smrdia.",
+        "ponuka": [
+          "obvaz",
+          "hubova_polievka",
+          "konzerva",
+          "strelivo_pistol",
+          "strelivo_broky",
+          "trubka",
+          "maceta",
+          "pistol_stara",
+          "brokovnica_rurkova",
+          "kabat_presivany",
+          "vrece",
+          "batoh_turisticky",
+          "baterka"
+        ],
+        "vykupuje": [
+          "suroviny",
+          "jedlo",
+          "zbrane",
+          "oblecenie",
+          "brnenie",
+          "batohy",
+          "nastroje",
+          "municia"
+        ],
+        "prirazka": 1.2,
+        "vykupnaCena": 0.4
+      },
+      "lekar": {
+        "meno": "Doktorka Šťastná",
+        "cenaZaZivot": 1
+      },
+      "prieskum": {
+        "nazov": "Smíchovské pivnice a bočný tunel",
+        "popis": "Staré pivnice pod Smíchovom a krátky tunel k zavalenej výťahovej šachte.",
+        "korist": "stanica_okolie",
+        "prostredie": "pivnice",
+        "stretnutia": [
+          {
+            "nepriatel": "potkan",
+            "pocet": [
+              1,
+              2
+            ],
+            "vaha": 5
+          },
+          {
+            "nepriatel": "bledak",
+            "pocet": [
+              1,
+              1
+            ],
+            "vaha": 2
+          },
+          {
+            "nepriatel": "bandita_noz",
+            "pocet": [
+              1,
+              1
+            ],
+            "vaha": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "florenc",
+      "nazov": "Florenc",
+      "linka": "B/C",
+      "typ": "obchodna",
+      "frakcia": "frakcia2",
+      "popis": "Prestupný uzol pri starom autobusovom nádraží. Karavány, nosiči, pašeráci a nájomníci. Kto chce niečo kúpiť alebo predať, skôr či neskôr príde sem.",
+      "obchodnik": {
+        "meno": "Fanda Vozík",
+        "popis": "Karavánový obchodník. Má lepší tovar, ale nič nedá zadarmo.",
+        "ponuka": [
+          "obvaz",
+          "lekarnicka",
+          "konzerva",
+          "strelivo_pistol",
+          "strelivo_broky",
+          "strelivo_puska",
+          "maceta",
+          "revolver",
+          "dvojhlavnovka",
+          "lovecka_puska",
+          "bunda_kozena",
+          "helma_hasicska",
+          "maska_stara",
+          "bagandze",
+          "batoh_turisticky",
+          "batoh_vojensky",
+          "pacidlo"
+        ],
+        "vykupuje": [
+          "suroviny",
+          "jedlo",
+          "zbrane",
+          "oblecenie",
+          "brnenie",
+          "ochrana",
+          "batohy",
+          "nastroje",
+          "municia",
+          "lieky"
+        ],
+        "prirazka": 1.3,
+        "vykupnaCena": 0.4
+      },
+      "lekar": {
+        "meno": "Felčiar Kubát",
+        "cenaZaZivot": 2
+      },
+      "prieskum": {
+        "nazov": "Autobusové garáže",
+        "popis": "Polozasypané garáže a sklady starého autobusového nádražia. Veľa šrotu, občas niečo lepšie.",
+        "korist": "stanica_okolie",
+        "prostredie": "garaze",
+        "stretnutia": [
+          {
+            "nepriatel": "bandita_noz",
+            "pocet": [
+              1,
+              2
+            ],
+            "vaha": 4
+          },
+          {
+            "nepriatel": "bandita_pistol",
+            "pocet": [
+              1,
+              1
+            ],
+            "vaha": 2
+          },
+          {
+            "nepriatel": "potkan",
+            "pocet": [
+              1,
+              3
+            ],
+            "vaha": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "hlavni_nadrazi",
+      "nazov": "Hlavní nádraží",
+      "linka": "C",
+      "typ": "slum",
+      "frakcia": "frakcia3",
+      "popis": "Preplnená stanica pri hlavnej železničnej stanici. Čierny trh, lacný tovar, drahé životy. Kto tu nemá oči na chrbte, nemá ani batoh.",
+      "obchodnik": {
+        "meno": "Lišiak",
+        "popis": "Nepýta sa, odkiaľ to máš. Ty sa nepýtaj, odkiaľ to má on.",
+        "ponuka": [
+          "obvaz",
+          "hubova_polievka",
+          "strelivo_pistol",
+          "strelivo_broky",
+          "noz",
+          "trubka",
+          "pistol_stara",
+          "brokovnica_rurkova",
+          "mikina",
+          "kabat_presivany",
+          "vrece",
+          "maska_stara",
+          "pacidlo"
+        ],
+        "vykupuje": [
+          "suroviny",
+          "jedlo",
+          "zbrane",
+          "oblecenie",
+          "brnenie",
+          "ochrana",
+          "batohy",
+          "nastroje",
+          "municia",
+          "lieky"
+        ],
+        "prirazka": 1.0,
+        "vykupnaCena": 0.4
+      },
+      "lekar": {
+        "meno": "Mastičkár",
+        "cenaZaZivot": 1
+      },
+      "prieskum": {
+        "nazov": "Vlakové tunely",
+        "popis": "Tunely k odstaveným vlakom. Vagóny plné vecí, ktoré si ešte nikto nezobral, a ľudí, ktorí si ich chcú zobrať.",
+        "korist": "tunel_bezne",
+        "prostredie": "tunel",
+        "stretnutia": [
+          {
+            "nepriatel": "bandita_noz",
+            "pocet": [
+              1,
+              2
+            ],
+            "vaha": 4
+          },
+          {
+            "nepriatel": "bandita_pistol",
+            "pocet": [
+              1,
+              2
+            ],
+            "vaha": 2
+          },
+          {
+            "nepriatel": "bledak",
+            "pocet": [
+              1,
+              2
+            ],
+            "vaha": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "kacerov",
+      "nazov": "Kačerov",
+      "linka": "C",
+      "typ": "technicka",
+      "frakcia": "frakcia2",
+      "popis": "Pri starom depe metra. Dielne, vozne a mechanici s olejom pod nechtami. Ak sa niečo dá opraviť, opravia to tu.",
+      "obchodnik": {
+        "meno": "Majster Hynek",
+        "popis": "Zbrojár a mechanik. Opravy robí poctivo a lacno.",
+        "ponuka": [
+          "obvaz",
+          "strelivo_pistol",
+          "strelivo_broky",
+          "trubka",
+          "maceta",
+          "pistol_stara",
+          "revolver",
+          "brokovnica_rurkova",
+          "dvojhlavnovka",
+          "vesta_plechova",
+          "helma_hasicska",
+          "rukavice_pracovne",
+          "pacidlo",
+          "baterka"
+        ],
+        "vykupuje": [
+          "suroviny",
+          "zbrane",
+          "brnenie",
+          "nastroje",
+          "municia"
+        ],
+        "prirazka": 1.15,
+        "vykupnaCena": 0.4,
+        "opravaNasobok": 0.7
+      },
+      "lekar": {
+        "meno": "Sanitár Bureš",
+        "cenaZaZivot": 2
+      },
+      "prieskum": {
+        "nazov": "Depo Kačerov",
+        "popis": "Haly depa, odstavné koľaje a staré dielne. Najviac súčiastok široko-ďaleko. Aj hrabákov.",
+        "korist": "depo",
+        "prostredie": "depo",
+        "stretnutia": [
+          {
+            "nepriatel": "potkan",
+            "pocet": [
+              2,
+              3
+            ],
+            "vaha": 3
+          },
+          {
+            "nepriatel": "hrabak",
+            "pocet": [
+              1,
+              1
+            ],
+            "vaha": 1
+          },
+          {
+            "nepriatel": "bledak",
+            "pocet": [
+              1,
+              2
+            ],
+            "vaha": 2
+          }
+        ]
+      }
+    }
+  ]
+}

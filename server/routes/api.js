@@ -1,0 +1,116 @@
+// API hry. Každá akcia: načítaj postavu -> logika vráti { ok } alebo { chyba } -> pošli nový stav.
+// Server je sudca: prehliadač posiela len "čo chcem urobiť", všetko ostatné počíta server.
+
+const express = require('express');
+const db = require('../db');
+const data = require('../data');
+const { novyToken, vyzadujPrihlasenie, bcrypt } = require('../auth');
+const postava = require('../logika/postava');
+const inventar = require('../logika/inventar');
+const obchod = require('../logika/obchod');
+const prieskum = require('../logika/prieskum');
+const boj = require('../logika/boj');
+const cas = require('../logika/cas');
+
+const r = express.Router();
+
+// ---------- Účet ----------
+r.post('/registracia', (req, res) => {
+  const { meno, heslo } = req.body || {};
+  if (typeof meno !== 'string' || !/^[\p{L}0-9_]{3,20}$/u.test(meno)) return res.status(400).json({ chyba: 'Meno: 3–20 písmen, číslic alebo _.' });
+  if (typeof heslo !== 'string' || heslo.length < 6) return res.status(400).json({ chyba: 'Heslo musí mať aspoň 6 znakov.' });
+  if (db.prepare('SELECT 1 FROM hraci WHERE meno = ?').get(meno)) return res.status(409).json({ chyba: 'Toto meno už niekto má.' });
+  const id = db.prepare('INSERT INTO hraci (meno, heslo_hash, vytvorene) VALUES (?, ?, ?)').run(meno, bcrypt.hashSync(heslo, 10), Date.now()).lastInsertRowid;
+  res.json({ token: novyToken(Number(id)) });
+});
+r.post('/prihlasenie', (req, res) => {
+  const { meno, heslo } = req.body || {};
+  const h = typeof meno === 'string' && db.prepare('SELECT * FROM hraci WHERE meno = ?').get(meno);
+  if (!h || typeof heslo !== 'string' || !bcrypt.compareSync(heslo, h.heslo_hash)) return res.status(401).json({ chyba: 'Zlé meno alebo heslo.' });
+  res.json({ token: novyToken(h.id) });
+});
+r.post('/odhlasenie', vyzadujPrihlasenie, (req, res) => {
+  db.prepare('DELETE FROM relacie WHERE token = ?').run(req.token);
+  res.json({ ok: true });
+});
+
+// ---------- Dáta pre tvorbu postavy ----------
+r.get('/tvorba', (req, res) => {
+  res.json({
+    atributy: data.atributy, skilly: data.skilly.skilly, tvorba: data.tvorba,
+    povolania: data.povolania.povolania, stanice: data.stanice.map(s => ({ id: s.id, nazov: s.nazov, popis: s.popis })),
+    predmety: Object.fromEntries(data.predmety.map(p => [p.id, { nazov: p.nazov, ikona: p.ikona }])),
+  });
+});
+r.post('/postava', vyzadujPrihlasenie, (req, res) => {
+  const v = postava.vytvor(req.hracId, req.body || {});
+  if (v.chyba) return res.status(400).json(v);
+  res.json(v);
+});
+
+// ---------- Celý stav hráča ----------
+function stav(hracId) {
+  postava.regeneruj(hracId);
+  const p = postava.nacitaj(hracId);
+  if (!p) return { postava: null };
+  const s = data.stanicePodlaId[p.stanica];
+  return {
+    cas: cas.teraz(),
+    postava: postava.prehlad(p),
+    povolanie: data.povolaniaPodlaId[p.povolanie],
+    schopnostiData: data.boj.schopnosti,
+    skilly: data.skilly.skilly, atributy: data.atributy.atributy,
+    stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: data.frakciePodlaId[s.frakcia] },
+    inventar: inventar.prehlad(hracId),
+    obchod: obchod.prehlad(p),
+    prieskum: prieskum.prehlad(p),
+    boj: boj.prehlad(hracId),
+    reputacia: db.prepare('SELECT frakcia, hodnota FROM reputacia WHERE hrac_id = ?').all(hracId).map(x => ({ ...data.frakciePodlaId[x.frakcia], hodnota: x.hodnota })),
+    dennik: db.prepare('SELECT cas, text FROM dennik WHERE hrac_id = ? ORDER BY id DESC LIMIT 30').all(hracId),
+    bestiar: data.nepriatelia.map(n => ({ id: n.id, nazov: n.nazov, ikona: n.ikona, popis: n.popis, uroven: n.uroven })),
+    kvality: data.kvality,
+  };
+}
+r.get('/stav', vyzadujPrihlasenie, (req, res) => res.json(stav(req.hracId)));
+
+// Pomocník: akcia s postavou, potom celý nový stav (aby prehliadač nemusel volať dvakrát).
+const akcia = fn => (req, res) => {
+  const p = postava.nacitaj(req.hracId);
+  if (!p) return res.status(400).json({ chyba: 'Najprv si vytvor postavu.' });
+  const v = fn(p, req.body || {});
+  if (v?.chyba) return res.status(400).json({ chyba: v.chyba });
+  res.json({ ...v, stav: stav(req.hracId) });
+};
+const vBoji = p => !!boj.nacitaj(p.hrac_id);
+const naStanici = fn => (p, b) => (vBoji(p) ? { chyba: 'Práve bojuješ.' } : prieskum.aktivna(p.hrac_id) && prieskum.aktivna(p.hrac_id).stav !== 'prebieha' ? { chyba: 'Najprv dokonči prieskum.' } : fn(p, b));
+
+r.post('/atribut', vyzadujPrihlasenie, akcia((p, b) => postava.zlepsiAtribut(p, b.atribut)));
+r.post('/schopnost', vyzadujPrihlasenie, akcia((p, b) => postava.zlepsiSchopnost(p, b.vetva)));
+r.post('/povolanie', vyzadujPrihlasenie, akcia(naStanici((p, b) => postava.zmenPovolanie(p, b.povolanie))));
+
+r.post('/inventar/nasad', vyzadujPrihlasenie, akcia(naStanici((p, b) => inventar.nasad(p.hrac_id, b.predmet))));
+r.post('/inventar/zloz', vyzadujPrihlasenie, akcia(naStanici((p, b) => inventar.zloz(p.hrac_id, b.slot))));
+r.post('/inventar/presun', vyzadujPrihlasenie, akcia(naStanici((p, b) => inventar.presun(p.hrac_id, b.predmet, b.kam, b.mnozstvo, postava.statistiky(p).nosnost))));
+r.post('/inventar/pouzi', vyzadujPrihlasenie, akcia(naStanici((p, b) => {
+  const row = inventar.kusDb(p.hrac_id, b.predmet);
+  const d = row && inventar.def(row.definicia);
+  if (!d?.pouzitie?.zivoty) return { chyba: 'Tento predmet sa nedá použiť.' };
+  if (!inventar.odoberStack(p.hrac_id, row.definicia, 1, row.miesto)) return { chyba: 'Nemáš ho.' };
+  const kolko = Math.round(d.pouzitie.zivoty * (1 + (postava.bonusy(p).liecenie || 0) / 100));
+  postava.zmenZivoty(p.hrac_id, kolko);
+  if (d.pouzitie.krvacanie) db.prepare('UPDATE postavy SET krvacanie = 0 WHERE hrac_id = ?').run(p.hrac_id);
+  return { ok: true, sprava: `+${kolko} životov` };
+})));
+
+r.post('/obchod/kup', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.kup(p, b.predmet, b.mnozstvo))));
+r.post('/obchod/predaj', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.predaj(p, b.predmet, b.mnozstvo))));
+r.post('/obchod/oprav', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.oprav(p, b.predmet))));
+r.post('/osetrovna', vyzadujPrihlasenie, akcia(naStanici(p => obchod.liecenie(p))));
+
+r.post('/prieskum/zacni', vyzadujPrihlasenie, akcia((p, b) => prieskum.zacni(p, b.dlzka)));
+r.post('/prieskum/vyhodnot', vyzadujPrihlasenie, akcia(p => prieskum.vyhodnot(p)));
+r.post('/prieskum/udalost', vyzadujPrihlasenie, akcia((p, b) => prieskum.udalost(p, b.volba)));
+
+r.post('/boj', vyzadujPrihlasenie, akcia((p, b) => db.transakcia(() => boj.akcia(p.hrac_id, { typ: b.typ, ciel: b.ciel, predmet: b.predmet, schopnost: b.schopnost }))));
+
+module.exports = r;

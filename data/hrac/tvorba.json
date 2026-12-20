@@ -1,0 +1,271 @@
+{
+  "_poznamka": "Tvorba postavy (GAME_DESIGN §2.1). zivoty = predvojnový život (+1 atribút, +skilly, štartový predmet). prveRoky = 3 udalosti z prvých rokov v podzemí; každá možnosť dá body štartovacím staniciam (stanica s najviac bodmi vyhrá, pri remíze prvá v zozname), reputáciu a prípadne rys. rysy = osobné rysy (efekty ako pri povolaniach). startNaboje = štartové náboje.",
+  "startNaboje": 40,
+  "startVybava": {
+    "telo": "mikina",
+    "batoh": "vrece",
+    "chladna": "noz"
+  },
+  "startInventar": {
+    "obvaz": 2,
+    "hubova_polievka": 2
+  },
+  "zivoty": [
+    {
+      "id": "vojak",
+      "nazov": "Vojak",
+      "popis": "Odslúžil si si svoje. Vieš, z ktorej strany sa drží zbraň.",
+      "atribut": "vydrz",
+      "skilly": {
+        "strelba": 10,
+        "boj_zblizka": 5
+      },
+      "predmet": "helma_hasicska"
+    },
+    {
+      "id": "lekar",
+      "nazov": "Lekár",
+      "popis": "Nemocnica, nočné služby, káva z automatu.",
+      "atribut": "inteligencia",
+      "skilly": {
+        "medicina": 15
+      },
+      "predmet": "obvaz"
+    },
+    {
+      "id": "inzinier",
+      "nazov": "Inžinier",
+      "popis": "Mosty, rozvádzače, výpočty. Teraz opravuješ generátory.",
+      "atribut": "inteligencia",
+      "skilly": {
+        "technika": 10,
+        "opravy": 5
+      },
+      "predmet": "pacidlo"
+    },
+    {
+      "id": "robotnik",
+      "nazov": "Robotník",
+      "popis": "Lešenie, cement, ťažké vrecia. Ruky ťa poslúchajú.",
+      "atribut": "sila",
+      "skilly": {
+        "opravy": 5,
+        "zber": 10
+      },
+      "predmet": "rukavice_pracovne"
+    },
+    {
+      "id": "student",
+      "nazov": "Študent",
+      "popis": "Prednášky, knižnice a pivo. Rýchlo sa učíš.",
+      "atribut": "vnimanie",
+      "skilly": {
+        "prieskum": 10,
+        "technika": 5
+      },
+      "predmet": "baterka"
+    },
+    {
+      "id": "obchodnik",
+      "nazov": "Obchodník",
+      "popis": "Kúpiť lacno, predať draho. Toto sa nezmenilo.",
+      "atribut": "charizma",
+      "skilly": {
+        "obchod": 10,
+        "vyjednavanie": 5
+      },
+      "predmet": "konzerva"
+    },
+    {
+      "id": "policajt",
+      "nazov": "Policajt",
+      "popis": "Hliadky, výsluchy, papierovanie. Vieš čítať ľudí.",
+      "atribut": "vola",
+      "skilly": {
+        "strelba": 5,
+        "vyjednavanie": 10
+      },
+      "predmet": "pistol_stara"
+    },
+    {
+      "id": "zlodej",
+      "nazov": "Zlodej",
+      "popis": "Zámky, vrecká, tiene. Nikdy ťa nechytili. Skoro.",
+      "atribut": "obratnost",
+      "skilly": {
+        "plizenie": 10,
+        "technika": 5
+      },
+      "predmet": "pacidlo"
+    }
+  ],
+  "prveRoky": [
+    {
+      "id": "uzavretie",
+      "nazov": "Keď sa zatvorili brány",
+      "text": "Sirény, panika, ľudia na eskalátoroch. Hermetické brány metra sa začínajú zatvárať. Čo robíš?",
+      "moznosti": [
+        {
+          "id": "pomahal",
+          "text": "Pomáhaš ľuďom dostať sa dnu, kým sa brány nezavrú.",
+          "stanice": {
+            "andel": 2,
+            "florenc": 1
+          },
+          "reputacia": {
+            "frakcia1": 5
+          },
+          "skilly": {
+            "medicina": 3
+          }
+        },
+        {
+          "id": "zasoby",
+          "text": "Bežíš do obchodu na stanici a berieš, čo uneseš.",
+          "stanice": {
+            "hlavni_nadrazi": 2
+          },
+          "skilly": {
+            "zber": 5
+          },
+          "naboje": 15
+        },
+        {
+          "id": "technici",
+          "text": "Ideš za technikmi, ktorí spúšťajú vzduchotechniku.",
+          "stanice": {
+            "kacerov": 2
+          },
+          "skilly": {
+            "technika": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "hlad",
+      "nazov": "Prvá zima",
+      "text": "Druhý rok. Zásoby dochádzajú, ľudia sa hádajú o každú konzervu.",
+      "moznosti": [
+        {
+          "id": "karavany",
+          "text": "Pridáš sa ku karavánam, ktoré nosia tovar medzi stanicami.",
+          "stanice": {
+            "florenc": 2
+          },
+          "skilly": {
+            "obchod": 5,
+            "prezitie": 3
+          }
+        },
+        {
+          "id": "huby",
+          "text": "Pomáhaš zakladať hubové farmy na nástupišti.",
+          "stanice": {
+            "andel": 2
+          },
+          "skilly": {
+            "vyroba": 5,
+            "prezitie": 3
+          }
+        },
+        {
+          "id": "cierny_trh",
+          "text": "Vymieňaš, prepašuješ, sľubuješ. Prežiješ lepšie ako ostatní.",
+          "stanice": {
+            "hlavni_nadrazi": 2
+          },
+          "skilly": {
+            "vyjednavanie": 5,
+            "plizenie": 3
+          },
+          "rys": "prefikany"
+        }
+      ]
+    },
+    {
+      "id": "tunel",
+      "nazov": "Tunel",
+      "text": "Piaty rok. Z tunela sa vráti len polovica hliadky. Ty si medzi nimi.",
+      "moznosti": [
+        {
+          "id": "bojoval",
+          "text": "Kryl si ostatným chrbát, kým utekali.",
+          "stanice": {
+            "florenc": 1,
+            "kacerov": 1
+          },
+          "skilly": {
+            "strelba": 5
+          },
+          "rys": "pevna_ruka"
+        },
+        {
+          "id": "ukryl",
+          "text": "Schoval si sa v technickej šachte a počkal, kým to prejde.",
+          "stanice": {
+            "kacerov": 2
+          },
+          "skilly": {
+            "plizenie": 5
+          },
+          "rys": "nocna_mora"
+        },
+        {
+          "id": "zachranil",
+          "text": "Vláčil si zraneného veliteľa dva kilometre.",
+          "stanice": {
+            "andel": 2
+          },
+          "skilly": {
+            "prezitie": 5
+          },
+          "reputacia": {
+            "frakcia1": 10
+          },
+          "rys": "tvrdohlavy"
+        }
+      ]
+    }
+  ],
+  "rysy": [
+    {
+      "id": "prefikany",
+      "nazov": "Prefíkaný",
+      "popis": "+2 k vyjednávaniu a obchodu.",
+      "efekt": {
+        "kocka": {
+          "vyjednavanie": 2,
+          "obchod": 2
+        }
+      }
+    },
+    {
+      "id": "pevna_ruka",
+      "nazov": "Pevná ruka",
+      "popis": "+1 k útoku strelnými zbraňami.",
+      "efekt": {
+        "utokStrelny": 1
+      }
+    },
+    {
+      "id": "nocna_mora",
+      "nazov": "Nočná mora",
+      "popis": "Spíš zle, ale počuješ všetko: +2 k prieskumu, +1 iniciatíva.",
+      "efekt": {
+        "kocka": {
+          "prieskum": 2
+        },
+        "iniciativa": 1
+      }
+    },
+    {
+      "id": "tvrdohlavy",
+      "nazov": "Tvrdohlavý",
+      "popis": "Len tak sa nevzdáš: +8 max. životov.",
+      "efekt": {
+        "zivoty": 8
+      }
+    }
+  ]
+}

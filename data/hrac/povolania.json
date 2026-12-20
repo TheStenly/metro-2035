@@ -1,0 +1,374 @@
+{
+  "_poznamka": "Povolania (GAME_DESIGN §3). Etapa 1: Vojak, Technik, Medik, Stalker. Pasívny bonus platí hneď. Body schopností: 1 za každú úroveň. Stupne vo vetve sa kupujú po poradí. EFEKTY: utok (+k hodu na zásah), utokZblizka, utokStrelny, poskodenie (+%), krit (kritický zásah už od 20 − krit), zivoty (+max HP), obrana (+AC), iniciativa, liecenie (+% z liekov a stabilizácie), kocka {skill: +n} k hodom k20, korist (+% šanca na dvojitú korisť), nosnost (+kg), cenaNakup (−%), cenaPredaj (+%), oprava (−% ceny opráv), schopnost (id aktívnej schopnosti v boji, pozri pravidla/boj.json schopnosti). Zmena povolania stojí zmenaCena nábojov a vráti body.",
+  "zmenaCena": 150,
+  "povolania": [
+    {
+      "id": "vojak",
+      "ikona": "🪖",
+      "nazov": "Vojak",
+      "popis": "Špecialista na boj a ochranu skupiny. Trafí častejšie a viac vydrží.",
+      "pasivne": {
+        "utok": 1,
+        "zivoty": 10
+      },
+      "pasivnePopis": "+1 k útoku, +10 max. životov",
+      "vetvy": [
+        {
+          "id": "utok",
+          "nazov": "Útok",
+          "stupne": [
+            {
+              "efekt": {
+                "utokStrelny": 1
+              },
+              "popis": "+1 k útoku strelnými zbraňami"
+            },
+            {
+              "efekt": {
+                "schopnost": "potlacovacia_palba"
+              },
+              "popis": "Schopnosť: Potlačovacia paľba"
+            },
+            {
+              "efekt": {
+                "poskodenie": 15
+              },
+              "popis": "+15 % poškodenie"
+            }
+          ]
+        },
+        {
+          "id": "obrana",
+          "nazov": "Obrana",
+          "stupne": [
+            {
+              "efekt": {
+                "zivoty": 12
+              },
+              "popis": "+12 max. životov"
+            },
+            {
+              "efekt": {
+                "obrana": 1
+              },
+              "popis": "+1 obrana"
+            },
+            {
+              "efekt": {
+                "zivoty": 20,
+                "obrana": 1
+              },
+              "popis": "+20 max. životov, +1 obrana"
+            }
+          ]
+        },
+        {
+          "id": "velenie",
+          "nazov": "Velenie",
+          "stupne": [
+            {
+              "efekt": {
+                "iniciativa": 2
+              },
+              "popis": "+2 iniciatíva"
+            },
+            {
+              "efekt": {
+                "kocka": {
+                  "vyjednavanie": 2
+                }
+              },
+              "popis": "+2 k vyjednávaniu"
+            },
+            {
+              "efekt": {
+                "krit": 1
+              },
+              "popis": "Kritický zásah už od 19"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technik",
+      "ikona": "🔧",
+      "nazov": "Technik",
+      "popis": "Opraví, čo je pokazené, otvorí, čo je zamknuté. Lacnejšie opravy, lepšie ceny.",
+      "pasivne": {
+        "kocka": {
+          "technika": 2,
+          "opravy": 2
+        },
+        "oprava": 20
+      },
+      "pasivnePopis": "+2 k technike a opravám, opravy o 20 % lacnejšie",
+      "vetvy": [
+        {
+          "id": "opravy",
+          "nazov": "Opravy",
+          "stupne": [
+            {
+              "efekt": {
+                "oprava": 20
+              },
+              "popis": "Opravy o ďalších 20 % lacnejšie"
+            },
+            {
+              "efekt": {
+                "kocka": {
+                  "opravy": 2
+                }
+              },
+              "popis": "+2 k opravám"
+            },
+            {
+              "efekt": {
+                "cenaPredaj": 15
+              },
+              "popis": "Obchodníci ti zaplatia o 15 % viac"
+            }
+          ]
+        },
+        {
+          "id": "vyroba",
+          "nazov": "Výroba",
+          "stupne": [
+            {
+              "efekt": {
+                "kocka": {
+                  "vyroba": 2
+                }
+              },
+              "popis": "+2 k výrobe"
+            },
+            {
+              "efekt": {
+                "schopnost": "pasca"
+              },
+              "popis": "Schopnosť: Improvizovaná pasca"
+            },
+            {
+              "efekt": {
+                "korist": 15
+              },
+              "popis": "+15 % šanca na dvojitú korisť"
+            }
+          ]
+        },
+        {
+          "id": "elektronika",
+          "nazov": "Elektronika",
+          "stupne": [
+            {
+              "efekt": {
+                "kocka": {
+                  "technika": 2
+                }
+              },
+              "popis": "+2 k technike"
+            },
+            {
+              "efekt": {
+                "utokStrelny": 1
+              },
+              "popis": "+1 k útoku strelnými zbraňami (vyladené mieridlá)"
+            },
+            {
+              "efekt": {
+                "obrana": 1
+              },
+              "popis": "+1 obrana (vlastné pláty)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medik",
+      "ikona": "🩺",
+      "nazov": "Medik",
+      "popis": "Z každého obväzu vytiahne viac. Vydrží, keď ostatní padajú.",
+      "pasivne": {
+        "liecenie": 30,
+        "kocka": {
+          "medicina": 2
+        }
+      },
+      "pasivnePopis": "Lieky liečia o 30 % viac, +2 k medicíne",
+      "vetvy": [
+        {
+          "id": "prva_pomoc",
+          "nazov": "Prvá pomoc",
+          "stupne": [
+            {
+              "efekt": {
+                "liecenie": 20
+              },
+              "popis": "Lieky liečia o ďalších 20 % viac"
+            },
+            {
+              "efekt": {
+                "schopnost": "stabilizacia"
+              },
+              "popis": "Schopnosť: Stabilizácia"
+            },
+            {
+              "efekt": {
+                "liecenie": 30
+              },
+              "popis": "Lieky liečia o ďalších 30 % viac"
+            }
+          ]
+        },
+        {
+          "id": "pokrocila",
+          "nazov": "Pokročilá medicína",
+          "stupne": [
+            {
+              "efekt": {
+                "zivoty": 12
+              },
+              "popis": "+12 max. životov"
+            },
+            {
+              "efekt": {
+                "kocka": {
+                  "medicina": 2,
+                  "prezitie": 2
+                }
+              },
+              "popis": "+2 k medicíne a prežitiu"
+            },
+            {
+              "efekt": {
+                "zivoty": 18
+              },
+              "popis": "+18 max. životov"
+            }
+          ]
+        },
+        {
+          "id": "podpora",
+          "nazov": "Skupinová podpora",
+          "stupne": [
+            {
+              "efekt": {
+                "cenaNakup": 10
+              },
+              "popis": "Lieky a tovar o 10 % lacnejšie"
+            },
+            {
+              "efekt": {
+                "kocka": {
+                  "vyjednavanie": 2
+                }
+              },
+              "popis": "+2 k vyjednávaniu"
+            },
+            {
+              "efekt": {
+                "obrana": 1
+              },
+              "popis": "+1 obrana"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stalker",
+      "ikona": "🔦",
+      "nazov": "Stalker",
+      "popis": "Vidí, čo ostatní prejdú. Nájde skrytú korisť a vyhne sa prepadnutiu.",
+      "pasivne": {
+        "kocka": {
+          "prieskum": 2,
+          "plizenie": 1
+        },
+        "korist": 10
+      },
+      "pasivnePopis": "+2 k prieskumu, +1 k plíženiu, +10 % šanca na dvojitú korisť",
+      "vetvy": [
+        {
+          "id": "prieskum",
+          "nazov": "Prieskum",
+          "stupne": [
+            {
+              "efekt": {
+                "kocka": {
+                  "prieskum": 2
+                }
+              },
+              "popis": "+2 k prieskumu"
+            },
+            {
+              "efekt": {
+                "korist": 15
+              },
+              "popis": "+15 % šanca na dvojitú korisť"
+            },
+            {
+              "efekt": {
+                "nosnost": 6
+              },
+              "popis": "+6 kg nosnosť"
+            }
+          ]
+        },
+        {
+          "id": "prezitie",
+          "nazov": "Prežitie",
+          "stupne": [
+            {
+              "efekt": {
+                "kocka": {
+                  "prezitie": 2
+                }
+              },
+              "popis": "+2 k prežitiu"
+            },
+            {
+              "efekt": {
+                "zivoty": 12
+              },
+              "popis": "+12 max. životov"
+            },
+            {
+              "efekt": {
+                "iniciativa": 2
+              },
+              "popis": "+2 iniciatíva"
+            }
+          ]
+        },
+        {
+          "id": "tichy_pohyb",
+          "nazov": "Tichý pohyb",
+          "stupne": [
+            {
+              "efekt": {
+                "kocka": {
+                  "plizenie": 2
+                }
+              },
+              "popis": "+2 k plíženiu"
+            },
+            {
+              "efekt": {
+                "schopnost": "presna_strela"
+              },
+              "popis": "Schopnosť: Presná strela z tmy"
+            },
+            {
+              "efekt": {
+                "krit": 1
+              },
+              "popis": "Kritický zásah už od 19"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

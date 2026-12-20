@@ -1,0 +1,14 @@
+// Spustenie servera: npm start, potom http://localhost:3000 (na mobile v tej istej Wi-Fi: http://IP-počítača:3000).
+const path = require('path');
+const express = require('express');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+app.use(express.json({ limit: '50kb' }));
+app.use(express.static(path.join(__dirname, '..', 'public')));
+app.use('/api', require('./routes/api'));
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ chyba: 'Chyba servera. Skús to znova.' });
+});
+app.listen(PORT, '0.0.0.0', () => console.log(`Server beží na http://localhost:${PORT}`));

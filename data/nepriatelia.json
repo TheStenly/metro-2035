@@ -1,0 +1,106 @@
+{
+  "_poznamka": "Nepriatelia (GAME_DESIGN §17, vlastný bestiár). typ: zblizka (priblíži sa a útočí na blízko) alebo strelec (strieľa zo stredu/diaľky). utok = bonus k hodu k20, obrana = AC, poskodenie [min,max], rychlost = o koľko pásiem sa priblíži za ťah, start = štartové pásmo. korist = id tabuľky v korist.json. krvacanie = šanca (%), že zásah spôsobí krvácanie.",
+  "nepriatelia": [
+    {
+      "id": "potkan",
+      "nazov": "Tunelový potkan",
+      "ikona": "🐀",
+      "uroven": 1,
+      "zivoty": 10,
+      "obrana": 11,
+      "utok": 3,
+      "poskodenie": [
+        2,
+        5
+      ],
+      "iniciativa": 3,
+      "typ": "zblizka",
+      "rychlost": 1,
+      "start": 1,
+      "xp": 8,
+      "korist": "korist_potkan",
+      "popis": "Veľký ako mačka a dvakrát drzejší."
+    },
+    {
+      "id": "bledak",
+      "nazov": "Bledák",
+      "ikona": "🧟",
+      "uroven": 2,
+      "zivoty": 26,
+      "obrana": 12,
+      "utok": 5,
+      "poskodenie": [
+        4,
+        9
+      ],
+      "iniciativa": 2,
+      "typ": "zblizka",
+      "rychlost": 1,
+      "start": 2,
+      "xp": 18,
+      "korist": "korist_mutant",
+      "krvacanie": 30,
+      "popis": "Bezsrstý plazivý predátor z tunelov. Loví v tme, bojí sa svetla."
+    },
+    {
+      "id": "bandita_noz",
+      "nazov": "Bandita s nožom",
+      "ikona": "🔪",
+      "uroven": 2,
+      "zivoty": 22,
+      "obrana": 12,
+      "utok": 4,
+      "poskodenie": [
+        3,
+        8
+      ],
+      "iniciativa": 2,
+      "typ": "zblizka",
+      "rychlost": 1,
+      "start": 1,
+      "xp": 15,
+      "korist": "korist_bandita",
+      "popis": "Chce tvoj batoh. A možno aj topánky."
+    },
+    {
+      "id": "bandita_pistol",
+      "nazov": "Bandita s pištoľou",
+      "ikona": "🔫",
+      "uroven": 3,
+      "zivoty": 24,
+      "obrana": 13,
+      "utok": 5,
+      "poskodenie": [
+        4,
+        9
+      ],
+      "iniciativa": 3,
+      "typ": "strelec",
+      "rychlost": 0,
+      "start": 2,
+      "xp": 24,
+      "korist": "korist_bandita_lepsi",
+      "popis": "Strieľa z tmy a uteká, keď to nevyjde."
+    },
+    {
+      "id": "hrabak",
+      "nazov": "Hrabák",
+      "ikona": "🦡",
+      "uroven": 4,
+      "zivoty": 40,
+      "obrana": 14,
+      "utok": 6,
+      "poskodenie": [
+        6,
+        13
+      ],
+      "iniciativa": 1,
+      "typ": "zblizka",
+      "rychlost": 1,
+      "start": 0,
+      "xp": 40,
+      "korist": "korist_mutant_velky",
+      "popis": "Prerazí zo zeme priamo pred tebou. Pancier na chrbte, mäkké brucho."
+    }
+  ]
+}

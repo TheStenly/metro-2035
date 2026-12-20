@@ -1,0 +1,68 @@
+{
+  "_poznamka": "Skilly 0–100, rastú používaním (uspech/neuspech = prírastok). K hodu k20 sa pripočíta skill / 10 (zaokrúhlené nadol). atribut = ktorý atribút sa pri hode použije.",
+  "prirastokUspech": 2,
+  "prirastokNeuspech": 1,
+  "max": 100,
+  "skilly": [
+    {
+      "id": "boj_zblizka",
+      "nazov": "Boj zblízka",
+      "atribut": "sila"
+    },
+    {
+      "id": "strelba",
+      "nazov": "Streľba",
+      "atribut": "obratnost"
+    },
+    {
+      "id": "opravy",
+      "nazov": "Opravy",
+      "atribut": "inteligencia"
+    },
+    {
+      "id": "vyroba",
+      "nazov": "Výroba",
+      "atribut": "inteligencia"
+    },
+    {
+      "id": "obchod",
+      "nazov": "Obchod",
+      "atribut": "charizma"
+    },
+    {
+      "id": "zber",
+      "nazov": "Zber surovín",
+      "atribut": "vnimanie"
+    },
+    {
+      "id": "medicina",
+      "nazov": "Medicína",
+      "atribut": "inteligencia"
+    },
+    {
+      "id": "prieskum",
+      "nazov": "Prieskum",
+      "atribut": "vnimanie"
+    },
+    {
+      "id": "prezitie",
+      "nazov": "Prežitie",
+      "atribut": "vydrz"
+    },
+    {
+      "id": "vyjednavanie",
+      "nazov": "Vyjednávanie",
+      "atribut": "charizma"
+    },
+    {
+      "id": "plizenie",
+      "nazov": "Plíženie",
+      "atribut": "obratnost"
+    },
+    {
+      "id": "technika",
+      "nazov": "Technika",
+      "atribut": "inteligencia"
+    }
+  ]
+}

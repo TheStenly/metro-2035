@@ -1,0 +1,754 @@
+{
+  "_poznamka": "Udalosti s voľbami na prieskume (GAME_DESIGN §4, §10). prostredie: tunel, pivnice, garaze, depo, vsade (zhoduje sa so stanice.json prieskum.prostredie). Voľba: hod {skill, dc} alebo null (vždy uspech). uspech/neuspech: text, odmena {predmety {id: počet}, naboje, xp}, nasledky {zranenie [min,max], boj {nepriatel, pocet}}. Čiastočný úspech = uspech + menšie zranenie (pravidla/kocky.json). Kritický úspech = dvojnásobné xp.",
+  "udalosti": [
+    {
+      "id": "zraneny_putnik",
+      "nazov": "Zranený pútnik",
+      "prostredie": [
+        "vsade"
+      ],
+      "vaha": 1,
+      "text": "Pri stene sedí muž a tlačí si handru na stehno. Handra už dávno nie je biela. „Prosím,“ povie. „Len mi to pomôž zastaviť.“",
+      "volby": [
+        {
+          "text": "Ošetriť ranu",
+          "hod": {
+            "skill": "medicina",
+            "dc": 11
+          },
+          "uspech": {
+            "text": "Poriadne mu ranu zaviažeš. Strčí ti do ruky pár nábojov a odkríva k stanici.",
+            "odmena": {
+              "naboje": 14,
+              "xp": 12
+            }
+          },
+          "neuspech": {
+            "text": "Trasú sa ti ruky. Najprv to zhoršíš, potom zlepšíš. Nadá ti, poďakuje a odíde.",
+            "odmena": {
+              "xp": 4
+            }
+          }
+        },
+        {
+          "text": "Zobrať mu tašku, kým je slabý",
+          "hod": {
+            "skill": "plizenie",
+            "dc": 13
+          },
+          "uspech": {
+            "text": "Ani si to nevšimne. Batoh máš ťažší, svedomie tiež.",
+            "odmena": {
+              "predmety": {
+                "konzerva": 1,
+                "strelivo_pistol": 5
+              },
+              "xp": 5
+            }
+          },
+          "neuspech": {
+            "text": "„Vedel som to,“ zasyčí. Z tmy vyjde jeho kumpán.",
+            "odmena": {},
+            "nasledky": {
+              "zranenie": [
+                2,
+                5
+              ],
+              "boj": {
+                "nepriatel": "bandita_noz",
+                "pocet": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Prejsť okolo",
+          "hod": null,
+          "uspech": {
+            "text": "Necháš ho tunelu. Tunel rozhodne.",
+            "odmena": {}
+          },
+          "neuspech": null
+        }
+      ]
+    },
+    {
+      "id": "stary_generator",
+      "nazov": "Bzučiaci generátor",
+      "prostredie": [
+        "tunel",
+        "depo",
+        "garaze"
+      ],
+      "vaha": 1,
+      "text": "Vo výklenku kašle a bzučí predvojnový generátor. Niekto ho nechal bežať. Vedľa leží debnička s náradím.",
+      "volby": [
+        {
+          "text": "Rozobrať ho na súčiastky",
+          "hod": {
+            "skill": "technika",
+            "dc": 12
+          },
+          "uspech": {
+            "text": "Drôty, súčiastky, kus rúrky. Generátor zhasne s úľavným povzdychom.",
+            "odmena": {
+              "predmety": {
+                "drot": 3,
+                "sucastky": 2
+              },
+              "xp": 10
+            }
+          },
+          "neuspech": {
+            "text": "Iskra ti skočí do prstov. Cítiť spálené chlpy, niektoré tvoje.",
+            "odmena": {},
+            "nasledky": {
+              "zranenie": [
+                3,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "text": "Zobrať len debničku",
+          "hod": null,
+          "uspech": {
+            "text": "Hrdzavé skrutky a pár súčiastok.",
+            "odmena": {
+              "predmety": {
+                "srot": 3,
+                "sucastky": 1
+              }
+            }
+          },
+          "neuspech": null
+        }
+      ]
+    },
+    {
+      "id": "odkaz_na_stene",
+      "nazov": "Nápis na stene",
+      "prostredie": [
+        "vsade"
+      ],
+      "vaha": 1,
+      "text": "Kriedové šípky a odkaz: „SKRÝŠA – 3 KROKY VĽAVO OD ČERVENEJ RÚRY. NEHOVOR VLADOVI.“ Červená rúra tu naozaj je.",
+      "volby": [
+        {
+          "text": "Pozorne hľadať",
+          "hod": {
+            "skill": "prieskum",
+            "dc": 12
+          },
+          "uspech": {
+            "text": "Uvoľnená tehla, plechová krabička a Vladove úspory. Prepáč, Vlado.",
+            "odmena": {
+              "predmety": {
+                "cokolada": 1
+              },
+              "naboje": 20,
+              "xp": 10
+            }
+          },
+          "neuspech": {
+            "text": "Odpočítaš kroky od každej rúry. Nič. Možno to Vlado našiel skôr.",
+            "odmena": {
+              "xp": 2
+            }
+          }
+        },
+        {
+          "text": "Ignorovať – je to pasca",
+          "hod": null,
+          "uspech": {
+            "text": "Možno áno, možno nie. Nikdy sa to nedozvieš.",
+            "odmena": {}
+          },
+          "neuspech": null
+        }
+      ]
+    },
+    {
+      "id": "hniezdo",
+      "nazov": "Hniezdo",
+      "prostredie": [
+        "tunel",
+        "pivnice",
+        "depo"
+      ],
+      "vaha": 1,
+      "text": "Handry, kosti a kus matraca spletené do teplého smradľavého hniezda. Je prázdne. Zatiaľ.",
+      "volby": [
+        {
+          "text": "Rýchlo sa v ňom prehrabať",
+          "hod": {
+            "skill": "plizenie",
+            "dc": 12
+          },
+          "uspech": {
+            "text": "Medzi kosťami konzerva a niečie stratené náboje. Zmizneš skôr, než sa majiteľ vráti.",
+            "odmena": {
+              "predmety": {
+                "konzerva": 1,
+                "strelivo_pistol": 4
+              },
+              "naboje": 6,
+              "xp": 8
+            }
+          },
+          "neuspech": {
+            "text": "Pod kolenom ti praskne kosť. Z tmy odpovie cvaknutie pazúrov.",
+            "odmena": {},
+            "nasledky": {
+              "boj": {
+                "nepriatel": "bledak",
+                "pocet": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Podpáliť ho",
+          "hod": {
+            "skill": "prezitie",
+            "dc": 10
+          },
+          "uspech": {
+            "text": "Chytí rýchlo. Čokoľvek tu žilo, už sa nevráti.",
+            "odmena": {
+              "xp": 8
+            }
+          },
+          "neuspech": {
+            "text": "Dym zaplní priestor rýchlejšie ako oheň. Vypotácaš sa von a kašleš.",
+            "odmena": {},
+            "nasledky": {
+              "zranenie": [
+                2,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "text": "Pomaly cúvnuť",
+          "hod": null,
+          "uspech": {
+            "text": "Niektoré dvere je lepšie neotvárať, aj keď sú z handier.",
+            "odmena": {}
+          },
+          "neuspech": null
+        }
+      ]
+    },
+    {
+      "id": "obchodnica",
+      "nazov": "Obchodníčka v tme",
+      "prostredie": [
+        "tunel",
+        "garaze",
+        "pivnice"
+      ],
+      "vaha": 1,
+      "text": "Lampáš, vozík a stará pani, ktorá štrikuje ako na lavičke v parku. „Obväzy, niečo sladké,“ povie. „Ceny sú férové. Väčšinou.“",
+      "volby": [
+        {
+          "text": "Zjednávať",
+          "hod": {
+            "skill": "vyjednavanie",
+            "dc": 12
+          },
+          "uspech": {
+            "text": "Zasmeje sa, nazve ťa zlodejom a za historku z povrchu ti dá obväz.",
+            "odmena": {
+              "predmety": {
+                "obvaz": 2
+              },
+              "xp": 8
+            }
+          },
+          "neuspech": {
+            "text": "„Dnes nie, zlatko.“ Štrikuje ďalej. Je ti akosi hanba.",
+            "odmena": {
+              "xp": 2
+            }
+          }
+        },
+        {
+          "text": "Spýtať sa na cestu",
+          "hod": {
+            "skill": "vyjednavanie",
+            "dc": 8
+          },
+          "uspech": {
+            "text": "„Pri závale drž ľavú stranu a neodpovedaj, keď ťa niekto zavolá menom.“",
+            "odmena": {
+              "xp": 6
+            }
+          },
+          "neuspech": {
+            "text": "Dvadsať minút rozpráva o vnukovi. O ceste nič.",
+            "odmena": {
+              "xp": 1
+            }
+          }
+        },
+        {
+          "text": "Kývnuť a ísť ďalej",
+          "hod": null,
+          "uspech": {
+            "text": "„Opatrne, zlatko.“",
+            "odmena": {}
+          },
+          "neuspech": null
+        }
+      ]
+    },
+    {
+      "id": "zaval",
+      "nazov": "Závala",
+      "prostredie": [
+        "tunel",
+        "pivnice",
+        "depo"
+      ],
+      "vaha": 1,
+      "text": "Zo stropu sa sype prach. Za kopou čerstvej sute sa niečo zaleskne.",
+      "volby": [
+        {
+          "text": "Vyhrabať to",
+          "hod": {
+            "skill": "prezitie",
+            "dc": 13
+          },
+          "uspech": {
+            "text": "Taška mŕtveho kuriéra. Vnútri armádna lekárnička, stále zapečatená.",
+            "odmena": {
+              "predmety": {
+                "lekarnicka": 1
+              },
+              "xp": 12
+            }
+          },
+          "neuspech": {
+            "text": "Strop sa rozhodne pridať. Kameň ti dopadne na rameno.",
+            "odmena": {},
+            "nasledky": {
+              "zranenie": [
+                5,
+                10
+              ]
+            }
+          }
+        },
+        {
+          "text": "Nechať tak",
+          "hod": null,
+          "uspech": {
+            "text": "Nie všetko, čo sa leskne, stojí za tvoje kosti.",
+            "odmena": {}
+          },
+          "neuspech": null
+        }
+      ]
+    },
+    {
+      "id": "hlasy_v_potrubi",
+      "nazov": "Hlasy v potrubí",
+      "prostredie": [
+        "tunel",
+        "garaze",
+        "depo"
+      ],
+      "vaha": 1,
+      "text": "Vetracím potrubím počuješ, ako sa ľudia hádajú o debne, ktorú schovali „v druhom výklenku“. Stojíš pri druhom výklenku.",
+      "volby": [
+        {
+          "text": "Potichu otvoriť výklenok",
+          "hod": {
+            "skill": "plizenie",
+            "dc": 14
+          },
+          "uspech": {
+            "text": "Náboje a krabica brokov. Hádka pokračuje, blažene nič netušiac.",
+            "odmena": {
+              "predmety": {
+                "strelivo_broky": 6
+              },
+              "naboje": 22,
+              "xp": 12
+            }
+          },
+          "neuspech": {
+            "text": "Dvierka zaškrípu. Hádka stíchne. Kroky.",
+            "odmena": {},
+            "nasledky": {
+              "boj": {
+                "nepriatel": "bandita_noz",
+                "pocet": 2
+              }
+            }
+          }
+        },
+        {
+          "text": "Zakričať, že si všetko počul",
+          "hod": {
+            "skill": "vyjednavanie",
+            "dc": 15
+          },
+          "uspech": {
+            "text": "Nervózny smiech. „Zober si polovicu a zabudni na nás.“ Platí.",
+            "odmena": {
+              "naboje": 14,
+              "xp": 10
+            }
+          },
+          "neuspech": {
+            "text": "„Tak vieš priveľa,“ povie potrubie.",
+            "odmena": {},
+            "nasledky": {
+              "boj": {
+                "nepriatel": "bandita_pistol",
+                "pocet": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Ísť ďalej",
+          "hod": null,
+          "uspech": {
+            "text": "Cudzie debny, cudzie problémy.",
+            "odmena": {}
+          },
+          "neuspech": null
+        }
+      ]
+    },
+    {
+      "id": "trezor",
+      "nazov": "Malý trezor",
+      "prostredie": [
+        "garaze",
+        "depo",
+        "pivnice"
+      ],
+      "vaha": 1,
+      "text": "K podlahe starej kancelárie je priskrutkovaný malý sivý trezor s číselníkom. Niekto ho už skúšal kladivom.",
+      "volby": [
+        {
+          "text": "Načúvať číselníku",
+          "hod": {
+            "skill": "technika",
+            "dc": 15
+          },
+          "uspech": {
+            "text": "Cvak. Cvak. Klonk. Náboje a predvojnová čokoláda.",
+            "odmena": {
+              "predmety": {
+                "cokolada": 1
+              },
+              "naboje": 30,
+              "xp": 15
+            }
+          },
+          "neuspech": {
+            "text": "Trezor si nechá svoje tajomstvá.",
+            "odmena": {
+              "xp": 2
+            }
+          }
+        },
+        {
+          "text": "Metóda kladiva",
+          "hod": {
+            "skill": "boj_zblizka",
+            "dc": 16
+          },
+          "uspech": {
+            "text": "Pätnásť minút hluku a dvierka to vzdajú.",
+            "odmena": {
+              "naboje": 22,
+              "xp": 8
+            }
+          },
+          "neuspech": {
+            "text": "Hluk sa nesie. Niečo ho počulo.",
+            "odmena": {},
+            "nasledky": {
+              "boj": {
+                "nepriatel": "bledak",
+                "pocet": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Nechať tak",
+          "hod": null,
+          "uspech": {
+            "text": "Problém niekoho iného.",
+            "odmena": {}
+          },
+          "neuspech": null
+        }
+      ]
+    },
+    {
+      "id": "mrtvy_zberac",
+      "nazov": "Mŕtvy zberač",
+      "prostredie": [
+        "vsade"
+      ],
+      "vaha": 1,
+      "text": "Niekto sa nevrátil. Telo je čerstvé, batoh stále zapnutý. Čokoľvek ho zabilo, o korisť sa nezaujímalo.",
+      "volby": [
+        {
+          "text": "Prehľadať batoh",
+          "hod": {
+            "skill": "prieskum",
+            "dc": 11
+          },
+          "uspech": {
+            "text": "Obväz, náboje zašité v podšívke. Bol opatrný. Nie dosť.",
+            "odmena": {
+              "predmety": {
+                "obvaz": 1,
+                "latka": 2
+              },
+              "naboje": 16,
+              "xp": 10
+            }
+          },
+          "neuspech": {
+            "text": "Nájdeš pár drobností a zlý pocit. Ten zlý pocit je hneď za tebou.",
+            "odmena": {
+              "predmety": {
+                "latka": 1
+              }
+            },
+            "nasledky": {
+              "boj": {
+                "nepriatel": "potkan",
+                "pocet": 2
+              }
+            }
+          }
+        },
+        {
+          "text": "Najprv zistiť, čo ho zabilo",
+          "hod": {
+            "skill": "prezitie",
+            "dc": 12
+          },
+          "uspech": {
+            "text": "Stopy pazúrov vedú preč. Prehľadáš ho v pokoji.",
+            "odmena": {
+              "predmety": {
+                "obvaz": 1
+              },
+              "naboje": 12,
+              "xp": 12
+            }
+          },
+          "neuspech": {
+            "text": "Stopy vedú k tebe. Počuješ dych, ktorý nie je tvoj.",
+            "odmena": {},
+            "nasledky": {
+              "boj": {
+                "nepriatel": "bledak",
+                "pocet": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Povedať pár slov a ísť ďalej",
+          "hod": null,
+          "uspech": {
+            "text": "„Odpočívaj, cudzinec.“ Viac, než tu dole dostane väčšina.",
+            "odmena": {
+              "xp": 3
+            }
+          },
+          "neuspech": null
+        }
+      ]
+    },
+    {
+      "id": "pes",
+      "nazov": "Vychudnutý pes",
+      "prostredie": [
+        "tunel",
+        "pivnice",
+        "garaze"
+      ],
+      "vaha": 1,
+      "text": "Z tmy ťa pozoruje pes, samé rebrá a uši. Raz opatrne zavrtí chvostom.",
+      "volby": [
+        {
+          "text": "Podeliť sa o jedlo",
+          "hod": {
+            "skill": "prezitie",
+            "dc": 8
+          },
+          "uspech": {
+            "text": "Zje to, odklusá dopredu a zastane pri uvoľnenej mriežke. Pod ňou zabudnutá skrýša.",
+            "odmena": {
+              "predmety": {
+                "strelivo_pistol": 5,
+                "konzerva": 1
+              },
+              "naboje": 8,
+              "xp": 8
+            }
+          },
+          "neuspech": {
+            "text": "Schmatne jedlo a zmizne. Aj tak si urobil dobrú vec.",
+            "odmena": {
+              "xp": 3
+            }
+          }
+        },
+        {
+          "text": "Odohnať ho",
+          "hod": null,
+          "uspech": {
+            "text": "Odíde. Raz sa obzrie.",
+            "odmena": {}
+          },
+          "neuspech": null
+        }
+      ]
+    },
+    {
+      "id": "vagon",
+      "nazov": "Odstavený vagón",
+      "prostredie": [
+        "tunel"
+      ],
+      "vaha": 1,
+      "text": "V tuneli stojí odstavený vagón s rozbitými oknami. Dvere sú zaseknuté, vnútri vidíš tašky.",
+      "volby": [
+        {
+          "text": "Vypáčiť dvere",
+          "hod": {
+            "skill": "technika",
+            "dc": 13
+          },
+          "uspech": {
+            "text": "Dvere povolia. Tašky sú plné vecí, ktoré už nikto nehľadá.",
+            "odmena": {
+              "predmety": {
+                "latka": 2,
+                "flasa": 2,
+                "sucastky": 1
+              },
+              "naboje": 10,
+              "xp": 10
+            }
+          },
+          "neuspech": {
+            "text": "Páčenie robí hluk ako kostolné zvony.",
+            "odmena": {},
+            "nasledky": {
+              "boj": {
+                "nepriatel": "potkan",
+                "pocet": 3
+              }
+            }
+          }
+        },
+        {
+          "text": "Prelezť cez okno",
+          "hod": {
+            "skill": "plizenie",
+            "dc": 11
+          },
+          "uspech": {
+            "text": "Prekĺzneš dnu a von bez škrabanca.",
+            "odmena": {
+              "predmety": {
+                "konzerva": 1,
+                "latka": 1
+              },
+              "naboje": 6,
+              "xp": 8
+            }
+          },
+          "neuspech": {
+            "text": "Sklo ti rozreže predlaktie.",
+            "odmena": {},
+            "nasledky": {
+              "zranenie": [
+                3,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "text": "Ísť ďalej",
+          "hod": null,
+          "uspech": {
+            "text": "Vagóny tu stoja dvadsať rokov. Postoja aj ďalej.",
+            "odmena": {}
+          },
+          "neuspech": null
+        }
+      ]
+    },
+    {
+      "id": "dielna",
+      "nazov": "Opustená dielňa",
+      "prostredie": [
+        "depo",
+        "garaze"
+      ],
+      "vaha": 1,
+      "text": "Za plechovými dverami stará dielňa. Na stene visí náradie, na ponku leží rozobraná zbraň.",
+      "volby": [
+        {
+          "text": "Poskladať zbraň",
+          "hod": {
+            "skill": "opravy",
+            "dc": 14
+          },
+          "uspech": {
+            "text": "Pár pohybov a mechanizmus zacvakne. Funguje.",
+            "odmena": {
+              "predmety": {
+                "pistol_stara": 1
+              },
+              "xp": 15
+            }
+          },
+          "neuspech": {
+            "text": "Pružina vystrelí a zmizne v tme. Zostanú ti len súčiastky.",
+            "odmena": {
+              "predmety": {
+                "sucastky": 2
+              },
+              "xp": 4
+            }
+          }
+        },
+        {
+          "text": "Zobrať náradie a súčiastky",
+          "hod": null,
+          "uspech": {
+            "text": "Plné vrecká skrutiek a drôtov.",
+            "odmena": {
+              "predmety": {
+                "srot": 3,
+                "drot": 2
+              }
+            }
+          },
+          "neuspech": null
+        }
+      ]
+    }
+  ]
+}

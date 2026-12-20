@@ -1,0 +1,45 @@
+{
+  "_poznamka": "Kvality predmetov (GAME_DESIGN §9.2). nasobokCeny a bonus k poškodeniu/obrane. sanca = váha pri náhodnej koristi (bežné najčastejšie).",
+  "kvality": [
+    {
+      "id": "bezne",
+      "nazov": "Bežné",
+      "farba": "#8a8a8a",
+      "nasobokCeny": 1,
+      "bonus": 0,
+      "sanca": 70
+    },
+    {
+      "id": "kvalitne",
+      "nazov": "Kvalitné",
+      "farba": "#4f9a4f",
+      "nasobokCeny": 1.5,
+      "bonus": 1,
+      "sanca": 22
+    },
+    {
+      "id": "vzacne",
+      "nazov": "Vzácne",
+      "farba": "#4f7fbf",
+      "nasobokCeny": 2.5,
+      "bonus": 2,
+      "sanca": 7
+    },
+    {
+      "id": "spickove",
+      "nazov": "Špičkové",
+      "farba": "#9a4fbf",
+      "nasobokCeny": 4,
+      "bonus": 3,
+      "sanca": 1
+    },
+    {
+      "id": "unikatne",
+      "nazov": "Unikátne",
+      "farba": "#d9822b",
+      "nasobokCeny": 8,
+      "bonus": 4,
+      "sanca": 0
+    }
+  ]
+}

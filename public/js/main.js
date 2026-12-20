@@ -1,0 +1,78 @@
+// Vstupný bod: prihlásenie -> tvorba postavy -> hra. Spodná lišta s 5 sekciami (mobil), na PC bočný panel.
+import { api, token, zmazToken } from './api.js';
+import { obsah, esc, hlaska, pruh } from './ui.js';
+import { zobrazPrihlasenie } from './obrazovky/prihlasenie.js';
+import { zobrazTvorbu } from './obrazovky/tvorba.js';
+import { zobrazStanicu } from './obrazovky/stanica.js';
+import { zobrazPostavu } from './obrazovky/postava.js';
+import { zobrazInventar } from './obrazovky/inventar.js';
+import { zobrazPrieskum } from './obrazovky/prieskum.js';
+import { zobrazBoj } from './obrazovky/boj.js';
+import { zobrazMenu } from './obrazovky/menu.js';
+
+const SEKCIE = [
+  { id: 'stanica', nazov: 'Stanica', ikona: '🚇' },
+  { id: 'postava', nazov: 'Postava', ikona: '🧍' },
+  { id: 'prieskum', nazov: 'Prieskum', ikona: '🔦' },
+  { id: 'inventar', nazov: 'Inventár', ikona: '🎒' },
+  { id: 'menu', nazov: 'Menu', ikona: '☰' },
+];
+let sekcia = sessionStorage.getItem('sekcia') || 'stanica';
+let stav = null;
+
+// Akcia na serveri. Server vráti nový stav, obrazovka sa prekreslí.
+export async function akcia(cesta, telo = {}, sprava) {
+  try {
+    const r = await api('POST', cesta, telo);
+    if (r.stav) stav = r.stav;
+    if (sprava) hlaska(typeof sprava === 'function' ? sprava(r) : sprava);
+    vykresli();
+    return r;
+  } catch (e) { hlaska(e.message, true); return null; }
+}
+export function prepni(id) { sekcia = id; sessionStorage.setItem('sekcia', id); vykresli(); window.scrollTo(0, 0); }
+export async function obnov() {
+  if (!token()) { stav = null; return vykresli(); }
+  try { stav = await api('GET', '/stav'); }
+  catch (e) { if (e.status === 401) { zmazToken(); stav = null; } else hlaska(e.message, true); }
+  vykresli();
+}
+export async function odhlas() {
+  try { await api('POST', '/odhlasenie'); } catch { /* nevadí */ }
+  zmazToken(); stav = null; sessionStorage.clear(); vykresli();
+}
+
+function hud() {
+  const el = document.getElementById('hud');
+  if (!stav?.postava) { el.innerHTML = ''; return; }
+  const p = stav.postava;
+  el.innerHTML = `<span title="Úroveň">⭐ ${p.uroven}</span><span title="Armádne náboje">💰 ${p.naboje}</span>
+    <span class="hud-hp" title="Životy">${pruh(p.zivoty, p.maxZivoty, 'hp')}</span>`;
+}
+
+function lista() {
+  const el = document.getElementById('lista');
+  if (!stav?.postava) { el.hidden = true; return; }
+  const odznak = id => {
+    if (id === 'prieskum' && (stav.prieskum?.udalost || (stav.prieskum?.aktivna && stav.prieskum.aktivna.koniec <= Date.now() + (stav.cas - Date.now()) && stav.prieskum.aktivna.stav === 'prebieha'))) return '<i class="odznak">!</i>';
+    if (id === 'postava' && (stav.postava.bodySchopnosti > 0 || stav.postava.bodyAtributov > 0)) return '<i class="odznak">+</i>';
+    return '';
+  };
+  el.hidden = false;
+  el.innerHTML = SEKCIE.map(s => `<button data-sekcia="${s.id}" class="${sekcia === s.id ? 'aktivna' : ''}"><span>${s.ikona}</span>${esc(s.nazov)}${odznak(s.id)}</button>`).join('');
+  el.querySelectorAll('[data-sekcia]').forEach(b => { b.onclick = () => prepni(b.dataset.sekcia); });
+}
+
+export function vykresli() {
+  hud();
+  document.body.classList.toggle('prihlasenie', !stav?.postava);
+  if (!token()) { lista(); return zobrazPrihlasenie(obnov); }
+  if (!stav) return;
+  if (!stav.postava) { lista(); return zobrazTvorbu(obnov); }
+  lista();
+  if (stav.boj) { document.body.classList.add('v-boji'); return zobrazBoj(stav); }   // boj má prednosť pred všetkým
+  document.body.classList.remove('v-boji');
+  ({ stanica: zobrazStanicu, postava: zobrazPostavu, inventar: zobrazInventar, prieskum: zobrazPrieskum, menu: zobrazMenu }[sekcia] || zobrazStanicu)(stav);
+}
+
+obnov();

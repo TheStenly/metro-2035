@@ -1,0 +1,6 @@
+{
+  "_poznamka": "Herný čas a životy na stanici. rychlost = násobok rýchlosti všetkých časovačov (1 = normálne; na testovanie sa dá nastaviť cez premennú prostredia METRO_RYCHLOST, napr. 60 = minúta trvá sekundu). regeneraciaZaMinutu = koľko % max. životov sa doplní za minútu na stanici. zranenieMinut = ako dlho trvá stav 'ťažko zranený' (postih na hody), ak sa nelieči.",
+  "rychlost": 1,
+  "regeneraciaZaMinutu": 2,
+  "zranenieMinut": 30
+}

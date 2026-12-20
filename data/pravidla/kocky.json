@@ -1,0 +1,13 @@
+{
+  "_poznamka": "Hody k20 (GAME_DESIGN §4). Výsledok = k20 + mod atribútu + skill/10 + bonusy vs obtiažnosť (DC). Kritický úspech: prirodzená 20 alebo aspoň DC + kritickyRozdiel. Čiastočný: chýba najviac ciastocnyRozsah. Prirodzená 1 = kritický neúspech.",
+  "kritickyRozdiel": 10,
+  "ciastocnyRozsah": 4,
+  "zranenyPostih": 2,
+  "obtiaznosti": {
+    "lahka": 8,
+    "bezna": 12,
+    "tazka": 16,
+    "velmi_tazka": 20,
+    "takmer_nemozna": 25
+  }
+}

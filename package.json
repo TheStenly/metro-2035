@@ -1,0 +1,22 @@
+{
+  "name": "prazske-metro-2035",
+  "version": "0.1.0",
+  "description": "Online multiplayerová browserová RPG hra v post-apokalyptickom pražskom metre",
+  "main": "server/index.js",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "rychlo": "node server/rychlo.js",
+    "reset": "node server/reset.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "simulacia": "node nastroje/simulacia.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0"
+  }
+}

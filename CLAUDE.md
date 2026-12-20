@@ -1,0 +1,50 @@
+# Pražské metro 2035 – pokyny pre Claude
+
+Toto je online multiplayerová browserová RPG hra pre PC a mobil. Post-apokalyptické pražské metro, survival, ťahový boj s D20, výpravy v štýle Shakes & Fidget, NPC, skupiny, stanice a frakcie.
+
+Kompletný dizajn hry: `docs/GAME_DESIGN.md`
+Poradie práce a kritériá hotovosti: `docs/ROADMAP.md`
+Ako je projekt postavený (súbory, tabuľky, API): `docs/ARCHITECTURE.md`
+Rozhodnutia, ktoré nie sú v dizajne: zapisuj do `docs/DECISIONS.md` (dátum, rozhodnutie, dôvod).
+
+## Tvoja rola
+
+Si game designer a programátor. Autor má len základy programovania:
+- vysvetľuj jednoducho a po slovensky,
+- píš čistý, čitateľný a okomentovaný kód,
+- pred väčšou zmenou povedz, čo ideš robiť a prečo,
+- keď si nie si istý zámerom, opýtaj sa. Pri drobnostiach vyber rozumné riešenie a zapíš ho do `docs/DECISIONS.md`.
+
+## Zlaté pravidlá
+
+1. **Nikdy nerozbi to, čo funguje.** Pred zmenou existujúceho systému ho najprv analyzuj. Zmenu architektúry najprv vysvetli a navrhni bezpečnú migráciu dát.
+2. **Malé funkčné kroky.** Každý krok musí byť hrateľný a otestovaný skôr, ako ideš ďalej. Po každom kroku navrhni commit s popisom.
+3. **Žiadne atrapy.** Žiadne tlačidlá bez funkcie, žiadne statické obrazovky, ktoré tvária, že niečo robia. Ak systém ešte neexistuje, jeho tlačidlo sa nezobrazuje.
+4. **Žiadne duplicitné mechaniky.** Ak niečo podobné existuje, rozšír to.
+5. **Server rozhoduje.** Hody kockou, boj, loot, obchod, inventár, odmeny a čas počíta server. Klient len zobrazuje a posiela požiadavky.
+6. **Transakcie.** Každá zmena peňazí, predmetov alebo vlastníctva prebieha v databázovej transakcii a je idempotentná (opakované spracovanie nesmie dať odmenu dvakrát).
+7. **Dáta oddelené od logiky.** Predmety, nepriatelia, stanice, recepty, úlohy, udalosti a loot tabuľky sú v dátových súboroch (JSON/YAML alebo tabuľky v DB), nie natvrdo v kóde. Pridanie novej zbrane alebo stanice nesmie vyžadovať zmenu logiky.
+8. **Jeden systém pre hráčov aj NPC.** Atribúty, povolania, schopnosti, inventár, stavy aj boj fungujú rovnako pre hráča aj NPC.
+9. **Testy.** Pre dôležité mechaniky (D20, boj, loot, obchod, výroba, čas, odmeny) píš automatické testy.
+10. **Hrateľnosť pred množstvom.** Radšej menej systémov, ktoré sú zábavné a dokončené, ako veľa nedokončených.
+
+## Svet a autorské práva
+
+- Svet je **vlastný**, inšpirovaný atmosférou kníh a hier Metro. **Nepoužívaj** mená postáv, frakcií, mutantov, miest ani texty z oficiálneho Metra (žiadne Nosalis, Hanza, Spartan, Červená línia a pod.).
+- Skutočné stanice pražského metra **používame** ako predlohu (názvy, architektúra, poloha, história). Logo pražského metra (DPP) **nepoužívame**, máme vlastné symboly.
+- Mená frakcií, ktoré ešte nie sú určené, označuj `Frakcia 1–X`.
+
+## Technické požiadavky
+
+- Beží v prehliadači, responzívne pre PC aj mobil (mobil je prvoradý, ovládanie palcom).
+- Technológie (zvolené 2026-12-21): Node.js 22.13+, Express, SQLite zabudované v Node.js (`node:sqlite`, netreba nič kompilovať), čisté JavaScript moduly v prehliadači bez build kroku. Herný obsah je v `data/*.json`.
+- Texty hry sú zatiaľ len po slovensky (priamo v dátach a v kóde rozhrania).
+- Spúšťanie: `npm start`, rýchly čas na skúšanie `npm run rychlo` (60×), testy `npm test`, nová databáza `npm run reset`.
+- Kód je v súkromnom GitHub repozitári, autor pracuje na dvoch počítačoch.
+- Grafika: ručne kreslené ilustrácie tušom a farbičkami, tlmené zemité tóny, generované AI. Kým nie sú, používaj zástupné obrázky s jednotnými rozmermi a názvami podľa ID (napr. `items/W-001.png`).
+
+## Ako začať novú reláciu
+
+1. `git pull` a `npm install`, potom prečítaj `docs/ROADMAP.md` a zisti, na ktorej etape sme.
+2. Pozri posledné commity a `docs/DECISIONS.md`.
+3. Pokračuj ďalším nesplneným bodom aktuálnej etapy.
