@@ -15,7 +15,8 @@ Stav: ✅ hotové · 🟡 čiastočne · ⏳ čaká
 3. **Spokojnosť** sa počíta z piatich skupín obyvateľov (robotníci, obchodníci, vojaci, lekári a remeselníci, rodiny).
    Každej skupine záleží na iných hodnotách. Pod hranicou skupina protestuje, ešte nižšie štrajkuje (a to má účinok).
 4. **Hráč:** občan stanice → vplyv (dary nábojov a surovín, splnené úlohy obyvateľov, hlasovanie) → vstup do rady
-   (vplyv 40) → môže navrhovať zákony a hlasovať → rada ho môže zvoliť za vodcu → vodca menuje ministrov.
+   (vplyv 40) → môže navrhovať zákony a hlasovať. Vodca sa nevolí: miesto sa uvoľní len smrťou alebo odstúpením
+   (sám, pri 48 h nízkej podpory, po povstaní). Nástupcom je člen rady s najväčšou podporou NPC – aj hráč. Vodca menuje ministrov.
 5. **NPC rada:** na začiatku vedú stanice postavy z `data/npc/postavy.json`. Hlasujú podľa svojich hodnôt, postoja
    k vedeniu a vzťahu k hráčovi a vždy povedia prečo. Udalosť, o ktorej nikto nerozhodne do 12 h, rozhodne rada.
    NPC vodca raz denne investuje.

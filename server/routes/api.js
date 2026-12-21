@@ -17,6 +17,7 @@ const loot = require('../logika/loot');
 const npc = require('../logika/npc');
 const cesta = require('../logika/cesta');
 const sprava = require('../logika/sprava');
+const rekruti = require('../logika/rekruti');
 
 const r = express.Router();
 
@@ -57,6 +58,7 @@ r.post('/postava', vyzadujPrihlasenie, (req, res) => {
 // ---------- Celý stav hráča ----------
 function stav(hracId) {
   postava.regeneruj(hracId);
+  if (postava.nacitaj(hracId)) db.transakcia(() => rekruti.dopocitaj(hracId));   // platy, lojalita, výroba rekrutov
   const p = postava.nacitaj(hracId);
   if (!p) return { postava: null };
   const s = data.stanicePodlaId[p.stanica];
@@ -72,6 +74,7 @@ function stav(hracId) {
     vyroba: vyroba.prehlad(p),
     cesta: cesta.prehlad(p),
     ludia: npc.katalog(p),
+    rekruti: rekruti.prehlad(p),
     obyvatelia: require('../logika/obyvatelia').obyvatelia(p.stanica),
     kronika: loot.posledneNalezy(10).map(n => ({ cas: n.cas, hrac: n.meno, predmet: data.predmetyPodlaId[n.definicia]?.nazov, ikona: data.predmetyPodlaId[n.definicia]?.ikona,
       rarita: data.raritaPodlaId[n.rarita], stanica: n.stanica, miesto: n.miesto })),
@@ -140,6 +143,9 @@ r.get('/sprava', vyzadujPrihlasenie, (req, res) => {
   return v.chyba ? res.status(400).json(v) : res.json(v);
 });
 const spr = fn => akcia((p, b) => db.transakcia(() => fn(p, b)));
+r.post('/rekruti/najmi', vyzadujPrihlasenie, akcia(naStanici((p, b) => rekruti.najmi(p, b.id))));
+r.post('/rekruti/prirad', vyzadujPrihlasenie, akcia(naStanici((p, b) => rekruti.prirad(p, b.id, b.praca))));
+r.post('/sprava/vodca/odstup', vyzadujPrihlasenie, spr(p => sprava.odstupVodcu(p)));
 r.post('/sprava/obcianstvo', vyzadujPrihlasenie, spr(naStanici(p => sprava.zmenObcianstvo(p))));
 r.post('/sprava/rada/vstup', vyzadujPrihlasenie, spr(p => sprava.vstupDoRady(p)));
 r.post('/sprava/rada/odstup', vyzadujPrihlasenie, spr(p => sprava.odstupZRady(p)));

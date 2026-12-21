@@ -92,6 +92,11 @@ function vlada(d) {
   const kandidati = d.rada.filter(r => !r.vodca);
   return `<section class="karta"><h3>👑 ${esc(f.nazov)}</h3><p><small>${esc(f.popis)}</small></p>
       <small class="slabe">Volia: ${f.volici === 'obcania' ? 'všetci občania a rada' : 'členovia rady'} · zákon: väčšina ${Math.round(f.potrebaZakon * 100)} % · ústava ${Math.round(f.potrebaUstava * 100)} % · nový vodca ${Math.round(f.potrebaVodca * 100)} %${f.veto ? ' · vodca má veto' : ''}${f.vodcaRozhoduje ? ' · bez súhlasu vodcu nič neprejde' : ''}</small></section>
+    <section class="karta"><h3>👑 Vodca: ${esc(d.vodca.meno)}</h3>
+      <p><small>Vodca sa nevolí. Miesto sa uvoľní, len keď zomrie alebo odstúpi. Odstúpi sám, ak ho ľudia dlho nepodporujú (nízka dôvera a spokojnosť ${d.vodca.limit} h za sebou) alebo po povstaní.</small></p>
+      ${d.vodca.nizkaPodpora ? `<p class="chyba"><small>Podpora vodcu je nízka už ${d.vodca.nizkaPodpora} h z ${d.vodca.limit}.</small></p>` : ''}
+      ${d.vodca.nastupca ? `<small class="slabe">Keby sa miesto uvoľnilo, nastúpi ${esc(d.vodca.nastupca.meno)} (podpora ${d.vodca.nastupca.podpora} v rade). Podporu NPC v rade získaš dobrým vzťahom s nimi.</small>` : ''}
+      ${j.vodca ? '<button class="maly vedlajsie" data-odstup-vodca>Odstúpiť z čela stanice</button>' : ''}</section>
     <section class="karta"><h3>Rada stanice</h3>${d.rada.map(r => `<div class="clen"><b>${r.vodca ? '👑 ' : ''}${esc(r.meno)}${r.ja ? ' (ty)' : ''}</b>
       <small class="slabe">${r.npc ? 'NPC' : 'hráč'}${r.funkcia ? ` · ${esc(d.funkcie.find(x => x.id === r.funkcia)?.nazov)}` : ''}${r.politika ? ` · ${esc(r.politika)}` : ''}</small></div>`).join('')}
       <h4>Funkcie</h4>${d.funkcie.map(fn => `<div class="clen"><b>${esc(fn.nazov)}</b><small class="slabe">${fn.meno ? esc(fn.meno) : 'neobsadené'}</small>
@@ -99,8 +104,6 @@ function vlada(d) {
       ${kto(d.opravnenia.menovanie)}</section>
     <section class="karta"><h3>🗳️ Hlasovania</h3>${d.navrhy.length ? d.navrhy.map(navrhKarta).join('') : '<p class="slabe"><small>Práve sa o ničom nehlasuje.</small></p>'}
       ${smieNavrh ? `<h4>Navrhnúť</h4>
-        <label><small>Nový vodca (kandidát z rady)</small><select id="kandidat">${kandidati.map(k => `<option value="${esc(k.kto)}">${esc(k.meno)}</option>`).join('')}</select></label>
-        <button class="maly" data-navrh-vodca>Navrhnúť voľbu vodcu</button>
         <label><small>Zmena ústavy (forma vlády)</small><select id="forma">${d.formy.filter(x => x.id !== f.id).map(x => `<option value="${x.id}">${esc(x.nazov)}</option>`).join('')}</select></label>
         <button class="maly" data-navrh-ustava>Navrhnúť zmenu ústavy</button>
         <small class="slabe">Zákony navrhuješ v záložke Zákony.</small>` : `<p class="slabe"><small>Návrhy podávajú: ${esc(d.opravnenia.navrh.join(', '))}.</small></p>`}</section>
@@ -205,7 +208,7 @@ function napoj(el, d, s) {
   q('[data-odstup]').forEach(b => { b.onclick = () => { if (confirm('Naozaj odstúpiť z rady? Prídeš aj o funkciu.')) urob('/sprava/rada/odstup', {}, s); }; });
   q('[data-hlas]').forEach(b => { b.onclick = () => urob('/sprava/hlas', { navrh: Number(b.dataset.hlas), hlas: Number(b.dataset.h) }, s); });
   q('[data-navrh-zakon]').forEach(b => { b.onclick = () => urob('/sprava/navrh', { typ: 'zakon', oblast: b.dataset.navrhZakon, zakon: b.dataset.zakon }, s); });
-  q('[data-navrh-vodca]').forEach(b => { b.onclick = () => urob('/sprava/navrh', { typ: 'vodca', kandidat: document.getElementById('kandidat').value }, s); });
+  q('[data-odstup-vodca]').forEach(b => { b.onclick = () => { if (confirm('Naozaj odstúpiť? Nástupcu vyberie rada.')) urob('/sprava/vodca/odstup', {}, s); }; });
   q('[data-navrh-ustava]').forEach(b => { b.onclick = () => urob('/sprava/navrh', { typ: 'ustava', forma: document.getElementById('forma').value }, s); });
   q('[data-menuj]').forEach(sel => { sel.onchange = () => urob('/sprava/menuj', { funkcia: sel.dataset.menuj, kto: sel.value || null }, s); });
   q('[data-stavba]').forEach(b => { b.onclick = () => urob('/sprava/stavba', { stavba: b.dataset.stavba, dokupit: !!b.dataset.dokupit }, s); });

@@ -120,7 +120,7 @@ function kdeJe(n, hracId) {
 // Bonus spoločníka na prieskume (pridáva sa k bonusom postavy, rovnako ako výbava).
 function bonusSpolocnika(hracId) {
   const s = db.prepare("SELECT * FROM npc_spolocnici WHERE hrac_id = ? AND praca = 'sprievod'").get(hracId);
-  if (!s || stavNpc(s.npc).stav !== 'zivy') return null;
+  if (!s || stavNpc(s.npc).stav !== 'zivy') return s ? null : require('./rekruti').bonusSprievodu(hracId);   // bez unikátneho sprievodu môže ísť rekrut
   const sp = def(s.npc).specializacia;
   return sp ? P().specializacie[sp].efekt : null;
 }
@@ -459,6 +459,7 @@ function prirad(p, id, praca) {
   if (!povolene.includes(praca)) return { chyba: 'Na túto prácu sa nehodí.' };
   if (praca === 'sprievod' && db.prepare("SELECT 1 FROM npc_spolocnici WHERE hrac_id = ? AND praca = 'sprievod' AND npc != ?").get(p.hrac_id, id))
     db.prepare("UPDATE npc_spolocnici SET praca = 'odpocinok' WHERE hrac_id = ? AND praca = 'sprievod'").run(p.hrac_id);
+  if (praca === 'sprievod') db.prepare("UPDATE rekruti SET praca = 'odpocinok' WHERE hrac_id = ? AND praca = 'sprievod' AND stav = 'najaty'").run(p.hrac_id);   // na výpravu ide len jeden
   dopocitajPracu(p.hrac_id);
   db.prepare('UPDATE npc_spolocnici SET praca = ?, produkcia_cas = ? WHERE npc = ?').run(praca, cas.teraz(), id);
   if (praca === 'odpocinok') zmenNaladu(id, { unava: -20, strach: -10 });

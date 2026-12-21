@@ -277,3 +277,8 @@ select { font: inherit; background: #120e0b; color: var(--text); border: 1px sol
 button.mini { min-height: 0; padding: 0.1rem 0.4rem; font-size: 0.7rem; background: transparent; border-color: var(--okraj); }
 .ok { color: #9cc07a; }
 p.chyba { color: #d07a3a; }
+.rekrut { display: grid; grid-template-columns: 44px 1fr auto; gap: 0.6rem; align-items: center; border-top: 1px solid var(--okraj); padding: 0.5rem 0; }
+.rekrut small { display: block; }
+.rekrut select { grid-column: 1 / -1; }
+.rekrut > div select { margin-top: 0.3rem; }
+.rekrut button small { display: block; font-size: 0.65rem; color: var(--slabe); }

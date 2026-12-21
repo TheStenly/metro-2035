@@ -92,15 +92,17 @@ test('hlasovanie čaká na hráčov a skončí časom; kvórum a jeden hlas', ()
   assert.notEqual(posledny('andel').stav, 'hlasuje');
 });
 
-test('voľba vodcu: hráč s podporou rady sa stane vodcom, menuje a stavia', () => {
+test('vodca sa nevolí: po smrti nastúpi ten, koho rada najviac podporuje (aj hráč); potom menuje a stavia', () => {
   const p = obcanom(novaPostava(), 'kacerov');
   vplyvom(p, 'kacerov', 60);
   assert.ok(sprava.vstupDoRady(p).ok);
+  assert.match(sprava.navrhni(postava.nacitaj(p.hrac_id), { typ: 'vodca', kandidat: sprava.ktoHrac(p.hrac_id) }).chyba, /nevolí/);
   for (const n of ['hynek_bartos', 'eva_machova', 'karel_bures', 'stanislav_koubek']) { npc.stretni(p.hrac_id, n); db.prepare('UPDATE npc_vztahy SET hodnota = 80 WHERE hrac_id = ? AND npc = ?').run(p.hrac_id, n); }
-  const r = sprava.navrhni(postava.nacitaj(p.hrac_id), { typ: 'vodca', kandidat: sprava.ktoHrac(p.hrac_id) });
-  assert.ok(r.ok, r.chyba);
-  assert.equal(posledny('kacerov').stav, 'prijaty', JSON.stringify(posledny('kacerov').vysledok));
-  assert.equal(sprava.vodcaStanice('kacerov'), sprava.ktoHrac(p.hrac_id));
+  db.transakcia(() => npc.zabi('dana_vlckova', null, 'test'));
+  posunCas('kacerov', 1);
+  sprava.aktualizuj('kacerov');
+  assert.equal(sprava.vodcaStanice('kacerov'), sprava.ktoHrac(p.hrac_id), 'rada podporila hráča');
+  db.prepare("UPDATE npc_stav SET stav = 'zivy' WHERE npc = 'dana_vlckova'").run();
   const ja = postava.nacitaj(p.hrac_id);
   assert.ok(sprava.menuj(ja, 'hospodarstvo', 'npc:hynek_bartos').ok);
   assert.match(sprava.menuj(ja, 'obrana', 'npc:hynek_bartos').chyba, /inú funkciu/);
@@ -187,4 +189,19 @@ test('stanica žije bez hráčov: NPC vodca investuje a pri nedostatku zásob vz
   try { posunCas('florenc', 25); sprava.aktualizuj('florenc'); } finally { crypto.randomInt = povodne; }
   assert.ok(db.prepare("SELECT 1 FROM sprava_stavby WHERE stanica = 'florenc' AND (stavia_do > 0 OR uroven > 0) AND stavba = 'farmy'").get(), 'pri nedostatku jedla stavia farmy');
   assert.ok(db.prepare("SELECT 1 FROM sprava_udalosti WHERE stanica = 'florenc' AND udalost = 'nedostatok_jedla'").get(), 'vznikla udalosť o hlade');
+});
+
+test('vodca odstúpi sám pri dlhodobo nízkej podpore; hráč môže odstúpiť', () => {
+  const st = sprava.nacitajRiadok('andel');
+  const stary = sprava.vodcaStanice('andel');
+  db.prepare("UPDATE sprava_stanice SET hodnoty = ?, zvysok = ? WHERE stanica = 'andel'")
+    .run(JSON.stringify({ ...st.hodnoty, dovera: 5, spokojnost: 5 }), JSON.stringify({ ...st.zvysok, nizkaPodpora: data.sprava.pravidla.podpora.hodin - 1 }));
+  posunCas('andel', 1);
+  sprava.aktualizuj('andel');
+  assert.notEqual(sprava.vodcaStanice('andel'), stary);
+  assert.ok(db.prepare("SELECT 1 FROM sprava_historia WHERE stanica = 'andel' AND text LIKE '%odstúpil pod tlakom%'").get());
+  const p = vRade('florenc');
+  db.prepare("UPDATE sprava_funkcie SET kto = ? WHERE stanica = 'florenc' AND funkcia = 'vodca'").run(sprava.ktoHrac(p.hrac_id));
+  assert.ok(sprava.odstupVodcu(postava.nacitaj(p.hrac_id)).ok);
+  assert.notEqual(sprava.vodcaStanice('florenc'), sprava.ktoHrac(p.hrac_id));
 });

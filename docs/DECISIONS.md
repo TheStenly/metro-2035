@@ -33,6 +33,9 @@
 | 2026-12-21 | Zákony a ústava sa menia len hlasovaním; NPC hlasujú podľa svojich hodnôt a vysvetlia prečo. Návrh sa po podaní nedá upraviť, jeden hlas na voliča, jeden otvorený návrh na oblasť, história sa nedá meniť. | Ochrana proti zneužitiu moci a manipulácii (zadanie §8). |
 | 2026-12-21 | Stanica sa prepočíta po hodinách, keď sa na ňu niekto pozrie (max. 10 dní dozadu). Udalosti bez rozhodnutia po 12 h rozhodne rada podľa hodnôt vodcu. NPC vodca raz denne investuje (pri nedostatku zásob prednostne zdroje). | Lacné, bez plánovača; stanica žije aj bez hráčov. |
 | 2026-12-21 | Chýbajúce suroviny na stavbu sa dajú dokúpiť od karaván za 2× cenu z pokladnice. | Inak by stanice bez darujúcich hráčov nikdy nestavali. |
+| 2026-12-21 | Smer: RPG postava ostáva, k vedeniu staníc a neskôr ríše sa prepracuje postupne (nie prestavba na Travian). | Rozhodol autor. |
+| 2026-12-21 | Vodca sa nevolí. Miesto sa uvoľní len smrťou alebo odstúpením (sám tlačidlom, pri 48 h nízkej podpory alebo po povstaní). Nástupcu určí podpora NPC v rade (aj hráč). | Rozhodol autor; zadanie „NPC, frakcie a politika“ §3. |
+| 2026-12-21 | Rekruti: ako jednotlivci sa ukladajú len najímateľní ľudia, obyvatelia sú číslo. Výroba rekrutov používa pravidlá prác unikátnych spoločníkov × skill. Na výpravu ide len jeden sprievod. Stráž a práca pre stanicu majú strop. | Šetrí databázu, žiadna duplicitná mechanika, stanica sa nedá „kúpiť“ rekrutmi. |
 
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).

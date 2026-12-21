@@ -258,6 +258,8 @@ function dokonci(hracId, a) {
   // Úlohy NPC („preskúmaj miesto“) a nálada spoločníka.
   const spr = require('./npc').poPrieskume(hracId, a.stanica, v.miesto?.nazov, v.boj?.koniec);
   if (spr) (v.sprava = v.sprava || []).push(spr);
+  const spr2 = require('./rekruti').poPrieskume(hracId, v.boj?.koniec);
+  if (spr2) (v.sprava = v.sprava || []).push(spr2);
   const sp = require('./npc').sprievod(hracId);
   if (sp) v.spolocnik = data.npcPodlaId[sp].meno;
   if (Object.keys(v.ziskane).length) postava.trenujSkill(hracId, 'zber', true);

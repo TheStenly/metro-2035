@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 4;
+const VERZIA = 5;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -331,6 +331,38 @@ db.exec(`
     dnes    REAL NOT NULL DEFAULT 0,
     PRIMARY KEY (hrac_id, stanica)
   );
+`);
+db.exec(`
+  -- ---------- Rekruti (verzia 5) ----------
+  -- Najímateľní ľudia. Ako jednotlivci sa ukladajú len oni; bežní obyvatelia sú číslo v sprava_stanice.
+  CREATE TABLE IF NOT EXISTS rekruti (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    stanica    TEXT NOT NULL,                 -- kde je ponúkaný / kde býva
+    meno       TEXT NOT NULL,
+    prezyvka   TEXT,
+    vek        INTEGER NOT NULL,
+    pohlavie   TEXT NOT NULL,
+    povolanie  TEXT NOT NULL,
+    skilly     TEXT NOT NULL,                 -- JSON { skill: 1–10 }
+    portret    TEXT NOT NULL DEFAULT '{}',
+    lojalita   REAL NOT NULL,
+    zdravie    INTEGER NOT NULL DEFAULT 100,
+    zraneny_do INTEGER NOT NULL DEFAULT 0,
+    cena       INTEGER NOT NULL,
+    plat       INTEGER NOT NULL,
+    stav       TEXT NOT NULL DEFAULT 'ponuka' CHECK (stav IN ('ponuka', 'najaty', 'odisiel', 'prebehol', 'mrtvy')),
+    hrac_id    INTEGER REFERENCES hraci(id) ON DELETE SET NULL,
+    praca      TEXT NOT NULL DEFAULT 'odpocinok',
+    vznik      INTEGER NOT NULL,
+    od         INTEGER,                       -- kedy bol najatý
+    mzda_cas   INTEGER,
+    produkcia_cas INTEGER,
+    zvysok     TEXT NOT NULL DEFAULT '{}',
+    koniec     INTEGER,                       -- kedy odišiel / zomrel
+    poznamka   TEXT
+  );
+  CREATE INDEX IF NOT EXISTS rekruti_stanica ON rekruti (stanica, stav);
+  CREATE INDEX IF NOT EXISTS rekruti_hrac ON rekruti (hrac_id, stav);
 `);
 // Občianstvo: domovská stanica hráča (môže byť iná, než kde práve je). Existujúcim postavám = kde sú.
 if (!stlpce('postavy').includes('obcan')) {

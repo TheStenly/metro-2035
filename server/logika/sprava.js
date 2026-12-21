@@ -99,6 +99,7 @@ function zlozEfekty(st, zakony = zakonyStanice(st.stanica), stavby = stavbyStani
   for (const s of S().stavby) for (let i = 0; i < (stavby[s.id]?.uroven || 0); i++) pridaj(s.urovne[i].efekty, `${s.nazov} ${i + 1}`);
   for (const d of st.docasne) if (d.do > t) pridaj(d.efekty, `Dočasne: ${d.nazov}`);
   for (const d of dohodyStanice(st.stanica)) if (d.typ === 'aliancia') pridaj({ bezpecnost: S().dohodyPodlaId.aliancia.efekty.bezpecnost }, `Aliancia s ${nazovStanice(d.od === st.stanica ? d.pre : d.od)}`);
+  pridaj(require('./rekruti').efektyStanice(st.stanica), 'Najatí ľudia v službách stanice');
   if (e.strajkPovoleny !== false) for (const g of skupiny(st)) if (g.stav === 'strajk') pridaj(g.strajk_efekt, `Štrajk: ${g.nazov}`);
   // Pracovníci na stavbách chýbajú vo výrobe.
   for (const s of S().stavby) {
@@ -221,6 +222,10 @@ function hodinaStanice(st, t) {
     st.obyvatelia += ludia; z.obyvatelia -= ludia;
     if (Math.abs(ludia) >= 3) historia(st.stanica, 'migracia', null, ludia > 0 ? `Na stanicu sa prisťahovalo ${ludia} ľudí.` : `Zo stanice odišlo ${-ludia} ľudí za lepším životom.`, t);
   }
+  // Dlhodobo nízka podpora: vodca po čase odstúpi sám (miesto sa uvoľní len odstúpením alebo smrťou).
+  const PO = P().podpora;
+  z.nizkaPodpora = st.hodnoty.dovera < PO.doveraPod && st.hodnoty.spokojnost < PO.spokojnostPod ? (z.nizkaPodpora || 0) + 1 : 0;
+  if (z.nizkaPodpora >= PO.hodin) { z.nizkaPodpora = 0; zosadVodcu(st.stanica, t); st.hodnoty.dovera = obmedz(st.hodnoty.dovera + 10); }
   // 5) Stavby, hlasovania, udalosti.
   terminy(st, t);
   if (!db.prepare("SELECT 1 FROM sprava_udalosti WHERE stanica = ? AND stav = 'otvorena'").get(st.stanica)) mozno_udalost(st, e, t);
@@ -301,9 +306,40 @@ function vyries(st, u, volbaId, t = cas.teraz(), kto = null) {
 // ---------- Vodca, rada, funkcie ----------
 const vodcaStanice = stanica => db.prepare("SELECT kto FROM sprava_funkcie WHERE stanica = ? AND funkcia = 'vodca'").get(stanica)?.kto;
 const clenoviaRady = stanica => db.prepare('SELECT kto FROM sprava_rada WHERE stanica = ? ORDER BY od, kto').all(stanica).map(r => r.kto).filter(zije);
+// Nástupca: člen rady s najväčšou podporou ostatných NPC v rade (hráč aj NPC).
+// NPC podporí kandidáta, ktorého pozná alebo s ktorým zdieľa hodnoty; hráča podľa vzťahu s ním.
+function podpora(stanica, kandidat, okrem) {
+  const k = konfig(stanica), pref = id => k.rada.find(r => r.npc === id)?.preferencie || {};
+  let za = 0;
+  for (const m of clenoviaRady(stanica)) {
+    if (!m.startsWith('npc:') || m === okrem) continue;
+    if (m === kandidat) { za++; continue; }
+    const id = m.slice(4);
+    let skore = 0;
+    if (kandidat.startsWith('hrac:')) skore = (db.prepare('SELECT hodnota FROM npc_vztahy WHERE hrac_id = ? AND npc = ?').get(Number(kandidat.slice(5)), id)?.hodnota || 0) / 20;
+    else {
+      const c = kandidat.slice(4), a = pref(id), b = pref(c);
+      skore = Object.keys(a).reduce((x, h) => x + a[h] * (b[h] || 0), 0) / 3 + (data.npcPodlaId[id].vztahy.some(v => v.npc === c) ? 1 : 0);
+    }
+    if (skore >= 1) za++;
+  }
+  return za;
+}
 function nahradnyVodca(stanica, okrem) {
-  const npc = konfig(stanica).rada.map(r => ktoNpc(r.npc)).filter(k => k !== okrem && zije(k) && clenoviaRady(stanica).includes(k));
-  return npc[0] || clenoviaRady(stanica).find(k => k !== okrem);
+  const poradie = konfig(stanica).rada.map(r => ktoNpc(r.npc));
+  const kandidati = clenoviaRady(stanica).filter(k => k !== okrem && zije(k));
+  return kandidati.map(k => ({ k, za: podpora(stanica, k, okrem), i: poradie.includes(k) ? poradie.indexOf(k) : 99 }))
+    .sort((a, b) => b.za - a.za || a.i - b.i)[0]?.k;
+}
+// Vodca odstúpi sám (hráč tlačidlom). Nástupcu vyberie podpora v rade.
+function odstupVodcu(p) {
+  const stanica = p.obcan;
+  if (!stanica || vodcaStanice(stanica) !== ktoHrac(p.hrac_id)) return { chyba: 'Nie si vodca tejto stanice.' };
+  const novy = nahradnyVodca(stanica, ktoHrac(p.hrac_id));
+  if (!novy) return { chyba: 'Nie je nikto, kto by stanicu prevzal.' };
+  nastavVodcu(stanica, novy);
+  historia(stanica, 'vodca', ktoHrac(p.hrac_id), `${p.meno} odstúpil z čela stanice. Vedenie prevzal ${menoKto(novy)}.`);
+  return { ok: true, sprava: `Odstúpil si. Stanicu vedie ${menoKto(novy)}.` };
 }
 function nastavVodcu(stanica, kto, t = cas.teraz()) {
   db.prepare("INSERT INTO sprava_funkcie VALUES (?, 'vodca', ?, ?) ON CONFLICT (stanica, funkcia) DO UPDATE SET kto = excluded.kto, od = excluded.od").run(stanica, kto, t);
@@ -314,7 +350,7 @@ function zosadVodcu(stanica, t = cas.teraz()) {
   const stary = vodcaStanice(stanica), novy = nahradnyVodca(stanica, stary);
   if (!novy) return;
   nastavVodcu(stanica, novy, t);
-  historia(stanica, 'vodca', null, `${menoKto(stary)} bol zosadený. Stanicu dočasne vedie ${menoKto(novy)}.`, t);
+  historia(stanica, 'vodca', null, `${menoKto(stary)} odstúpil pod tlakom. Stanicu vedie ${menoKto(novy)}.`, t);
 }
 // Mŕtvy alebo nezvestný NPC vodca: nastúpi ďalší z rady.
 function skontrolujVodcu(stanica) {
@@ -482,11 +518,8 @@ function navrhni(p, b) {
     if (!f) return { chyba: 'Neznáma forma vlády.' };
     if (st.forma === f.id) return { chyba: 'Stanica už má túto formu vlády.' };
     obsah = { oblast: 'ustava', forma: f.id }; text = `Zmena ústavy: ${f.nazov}`;
-  } else if (typ === 'vodca') {
-    if (!clenoviaRady(stanica).includes(b.kandidat)) return { chyba: 'Kandidát musí byť člen rady.' };
-    if (vodcaStanice(stanica) === b.kandidat) return { chyba: 'To je už vodca.' };
-    obsah = { oblast: 'vodca', kandidat: b.kandidat }; text = `Nový vodca: ${menoKto(b.kandidat)}`;
-  } else return { chyba: 'Neznámy typ návrhu.' };
+  } else if (typ === 'vodca') return { chyba: 'Vodca sa nevolí. Miesto sa uvoľní len jeho smrťou alebo odstúpením.' };
+  else return { chyba: 'Neznámy typ návrhu.' };
   // Ochrana: jeden otvorený návrh v oblasti, strop návrhov na hráča.
   const otvorene = db.prepare("SELECT obsah, navrhol FROM sprava_navrhy WHERE stanica = ? AND stav = 'hlasuje'").all(stanica);
   if (otvorene.some(n => JSON.parse(n.obsah).oblast === obsah.oblast)) return { chyba: 'O tejto oblasti sa už hlasuje.' };
@@ -866,7 +899,8 @@ function prehlad(p, stanica = p.stanica) {
     stanica, nazov: nazovStanice(stanica),
     forma: { ...forma, potrebaZakon: forma.vacsina, potrebaUstava: forma.zmenaUstavy, potrebaVodca: forma.zmenaVodcu },
     formy: S().formy,
-    vodca: { kto: vodca, meno: menoKto(vodca), npc: vodca?.startsWith('npc:') },
+    vodca: { kto: vodca, meno: menoKto(vodca), npc: vodca?.startsWith('npc:'), nizkaPodpora: st.zvysok.nizkaPodpora || 0, limit: P().podpora.hodin,
+      nastupca: (() => { const n = nahradnyVodca(stanica, vodca); return n ? { meno: menoKto(n), podpora: podpora(stanica, n, vodca) } : null; })() },
     funkcie: S().pravidla.funkcie.filter(f => !['vodca', 'rada'].includes(f.id)).map(f => {
       const r = funkcie.find(x => x.funkcia === f.id);
       return { id: f.id, nazov: f.nazov, kto: r?.kto || null, meno: r ? menoKto(r.kto) : null, prava: f.prava };
@@ -930,5 +964,5 @@ function prehlad(p, stanica = p.stanica) {
 module.exports = {
   aktualizuj, prehlad, zmenObcianstvo, vstupDoRady, odstupZRady, menuj, navrhni, hlasuj, uzavri, daruj, darujSuroviny, stavba, rozhodni,
   navrhniDohodu, prijmiDohodu, zrusDohodu, obchodPre, priNakupe, nasobokSluzby, danZKoristi, cestaUprava, poplatokOdchod, vstupne, pripisNaboje,
-  bonusObcana, hodnotyBezPrepoctu, pridajVplyv, vodcaStanice, clenoviaRady, spustUdalost, vztah, zakonyStanice, nacitajRiadok, skupiny, efektyPre, ktoHrac, ktoNpc,
+  bonusObcana, hodnotyBezPrepoctu, pridajVplyv, odstupVodcu, nahradnyVodca, podpora, vodcaStanice, clenoviaRady, spustUdalost, vztah, zakonyStanice, nacitajRiadok, skupiny, efektyPre, ktoHrac, ktoNpc,
 };

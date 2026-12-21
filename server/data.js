@@ -26,6 +26,7 @@ const data = {
   recepty: nacitaj('recepty.json').recepty,
   npc: nacitaj('npc/postavy.json').postavy,
   npcPravidla: nacitaj('npc/pravidla.json'),
+  rekruti: nacitaj('npc/rekruti.json'),
   spojenia: nacitaj('stanice/spojenia.json').spojenia,
   // Správa staníc (politika, zákony, stavby, udalosti, diplomacia).
   sprava: {
@@ -219,6 +220,20 @@ for (const u of data.udalosti) for (const v of u.volby) {
     }
   }
   for (const sp of data.spojenia) for (const s of [sp.z, sp.do]) if (!data.stanicePodlaId[s]) chyby.push(`stanice/spojenia.json: neznáma stanica "${s}"`);
+}
+
+// ---------- Rekruti ----------
+{
+  const R = data.rekruti;
+  for (const pov of R.povolania) {
+    const kde = `npc/rekruti.json ${pov.id}`;
+    if (!data.npcPravidla.specializacie[pov.specializacia]) chyby.push(`${kde}: neznáma špecializácia "${pov.specializacia}"`);
+    const n = Object.keys(pov.skilly).length;
+    if (n < 2 || n > 4) chyby.push(`${kde}: rekrut má mať 2–4 skilly`);
+    for (const [sk, [a, b]] of Object.entries(pov.skilly)) { overSkill(kde, sk); if (!(a >= 1 && b <= 10 && a <= b)) chyby.push(`${kde}: skill ${sk} musí byť v rozsahu 1–10`); }
+    for (const t of Object.keys(pov.vaha)) if (!data.stanice.some(s => s.typ === t)) chyby.push(`${kde}: neznámy typ stanice "${t}"`);
+  }
+  for (const [pr, sk] of Object.entries(R.praceZoSkillu).filter(([k]) => !k.startsWith("_"))) { if (!data.npcPravidla.prace[pr]) chyby.push(`npc/rekruti.json praceZoSkillu: neznáma práca "${pr}"`); overSkill('npc/rekruti.json praceZoSkillu', sk); }
 }
 
 // ---------- Správa staníc ----------

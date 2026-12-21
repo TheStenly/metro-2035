@@ -1,0 +1,316 @@
+{
+  "_poznamka": "Najímateľní rekruti (zadanie NPC/frakcie §1C, §2). Ako jednotlivci sa ukladajú len rekruti; bežní obyvatelia sú číslo v správe stanice. Všetky limity sa dajú ladiť tu, bez zmeny kódu.",
+  "ponuka": {
+    "_poznamka": "Koľko rekrutov stanica ponúka: min + 1 za každých 'naObyvatelov' obyvateľov, najviac max.",
+    "min": 3,
+    "max": 6,
+    "naObyvatelov": 150
+  },
+  "doplnanie": {
+    "_poznamka": "Šanca za hodinu, že pribudne nový rekrut (ak je ponuka pod cieľom). Upravuje sa podľa stavu stanice: spokojnosť a bezpečnosť nad/pod 50, úroveň ubytovania, nedostatok jedla.",
+    "zaklad": 0.25,
+    "zaSpokojnost": 0.004,
+    "zaBezpecnost": 0.003,
+    "zaUbytovanie": 0.08,
+    "nedostatokJedla": -0.15,
+    "min": 0.05,
+    "ponukaVyprsi": 72
+  },
+  "obyvatelia": {
+    "_poznamka": "Ak populácia klesne pod tento podiel počiatočnej (smrť, odchod, vojna), každú hodinu pribudnú prisťahovalci – rýchlejšie, ak je stanica bezpečná a má jedlo.",
+    "minPodiel": 0.6,
+    "zaHodinu": 0.004
+  },
+  "maxNajatych": 5,
+  "lojalita": {
+    "_poznamka": "Lojalita 0–100. Za zaplatený deň stúpa, za nezaplatený prudko klesá. Nespokojná stanica ju pomaly znižuje. Pod hranicami hrozí odchod, krádež a prebehnutie (šanca za deň).",
+    "start": [
+      40,
+      70
+    ],
+    "zaplateny": 3,
+    "nezaplateny": -20,
+    "zlaStanica": -2,
+    "odchodPod": 30,
+    "odchodSanca": 0.35,
+    "kradezPod": 20,
+    "kradezSanca": 0.3,
+    "kradezPodiel": 0.1,
+    "prebehnutiePod": 10
+  },
+  "boj": {
+    "_poznamka": "Rekrut ako sprievod na výprave: pri prehre môže byť zranený alebo zomrieť.",
+    "zranenieSanca": 0.4,
+    "smrtSanca": 0.15,
+    "zranenieHodin": 8
+  },
+  "cena": {
+    "_poznamka": "Najímacia cena = zaklad + zaUroven × súčet skillov; plat za deň = platZaklad + platZaUroven × súčet skillov.",
+    "zaklad": 15,
+    "zaUroven": 3,
+    "platZaklad": 2,
+    "platZaUroven": 0.3
+  },
+  "stanicaPrace": {
+    "_poznamka": "Rekruti pridelení stanici, kde je hráč občanom: stráž zvýši bezpečnosť, práca pre stanicu produkciu. Strop, aby sa stanica nedala „kúpiť“.",
+    "straz": {
+      "nazov": "Stráž stanice",
+      "bezpecnost": 1.5,
+      "max": 8
+    },
+    "stanica": {
+      "nazov": "Práca pre stanicu",
+      "produkcia": 2,
+      "max": 12
+    }
+  },
+  "prezyvky": [
+    "Krtko",
+    "Šedý",
+    "Lampa",
+    "Bager",
+    "Cvrček",
+    "Doktor",
+    "Profesor",
+    "Kocúr",
+    "Žiletka",
+    "Dlhý",
+    "Malý",
+    "Rezeň",
+    "Gumák",
+    "Pancier",
+    "Plecháč",
+    "Iskra",
+    "Mlynár",
+    "Vrabec",
+    "Uhlík",
+    "Tichý",
+    "Fúzač",
+    "Sova",
+    "Kladivo",
+    "Drôt",
+    "Bobor"
+  ],
+  "povolania": [
+    {
+      "id": "farmar",
+      "nazov": "farmár hubiek",
+      "specializacia": "pestovatel",
+      "skilly": {
+        "zber": [
+          3,
+          8
+        ],
+        "vyroba": [
+          1,
+          4
+        ],
+        "prezitie": [
+          1,
+          4
+        ]
+      },
+      "vaha": {
+        "obytna": 4,
+        "obchodna": 2,
+        "slum": 2,
+        "technicka": 2
+      }
+    },
+    {
+      "id": "mechanik",
+      "nazov": "mechanik",
+      "specializacia": "technik",
+      "skilly": {
+        "opravy": [
+          4,
+          9
+        ],
+        "technika": [
+          3,
+          8
+        ],
+        "vyroba": [
+          2,
+          6
+        ]
+      },
+      "vaha": {
+        "obytna": 1,
+        "obchodna": 1,
+        "slum": 1,
+        "technicka": 5
+      }
+    },
+    {
+      "id": "strazca",
+      "nazov": "strážca",
+      "specializacia": "bojovnik",
+      "skilly": {
+        "boj_zblizka": [
+          4,
+          9
+        ],
+        "prezitie": [
+          2,
+          6
+        ],
+        "strelba": [
+          1,
+          5
+        ]
+      },
+      "vaha": {
+        "obytna": 3,
+        "obchodna": 3,
+        "slum": 2,
+        "technicka": 2
+      }
+    },
+    {
+      "id": "lekar",
+      "nazov": "zdravotník",
+      "specializacia": "medik",
+      "skilly": {
+        "medicina": [
+          4,
+          9
+        ],
+        "zber": [
+          1,
+          4
+        ]
+      },
+      "vaha": {
+        "obytna": 2,
+        "obchodna": 1,
+        "slum": 1,
+        "technicka": 2
+      }
+    },
+    {
+      "id": "lovec",
+      "nazov": "lovec",
+      "specializacia": "strelec",
+      "skilly": {
+        "strelba": [
+          4,
+          9
+        ],
+        "plizenie": [
+          2,
+          7
+        ],
+        "prezitie": [
+          3,
+          7
+        ]
+      },
+      "vaha": {
+        "obytna": 1,
+        "obchodna": 2,
+        "slum": 3,
+        "technicka": 1
+      }
+    },
+    {
+      "id": "obchodnik",
+      "nazov": "obchodník",
+      "specializacia": "vyjednavac",
+      "skilly": {
+        "obchod": [
+          4,
+          9
+        ],
+        "vyjednavanie": [
+          3,
+          8
+        ]
+      },
+      "vaha": {
+        "obytna": 1,
+        "obchodna": 5,
+        "slum": 3,
+        "technicka": 1
+      }
+    },
+    {
+      "id": "kopac",
+      "nazov": "kopáč",
+      "specializacia": "nosic",
+      "skilly": {
+        "zber": [
+          2,
+          6
+        ],
+        "prezitie": [
+          3,
+          7
+        ],
+        "boj_zblizka": [
+          1,
+          5
+        ]
+      },
+      "vaha": {
+        "obytna": 2,
+        "obchodna": 2,
+        "slum": 4,
+        "technicka": 3
+      }
+    },
+    {
+      "id": "kuchar",
+      "nazov": "kuchár",
+      "specializacia": "kuchar",
+      "skilly": {
+        "vyroba": [
+          3,
+          8
+        ],
+        "zber": [
+          1,
+          5
+        ]
+      },
+      "vaha": {
+        "obytna": 2,
+        "obchodna": 2,
+        "slum": 1,
+        "technicka": 1
+      }
+    },
+    {
+      "id": "stopar",
+      "nazov": "stopár",
+      "specializacia": "prieskumnik",
+      "skilly": {
+        "prieskum": [
+          4,
+          9
+        ],
+        "plizenie": [
+          3,
+          7
+        ],
+        "prezitie": [
+          2,
+          6
+        ]
+      },
+      "vaha": {
+        "obytna": 1,
+        "obchodna": 1,
+        "slum": 2,
+        "technicka": 2
+      }
+    }
+  ],
+  "praceZoSkillu": {
+    "_poznamka": "Ktorý skill rekruta určuje účinnosť práce (výroba = pravidlá prác z npc/pravidla.json × (0.4 + skill/10)).",
+    "zber": "zber",
+    "dielna": "opravy",
+    "osetrovna": "medicina",
+    "kuchyna": "vyroba"
+  }
+}
