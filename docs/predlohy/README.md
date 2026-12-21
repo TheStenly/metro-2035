@@ -16,3 +16,5 @@ Ten má zatiaľ malé zásoby: 18 mien, 12 pováh, 16 viet. Predloha má asi 60 
 - Frakcie: názvy z predlohy nie sú v hre. Hra zatiaľ používa Frakcia 1–3, kým autor nerozhodne.
   Môžu poslúžiť ako návrhy alebo ako menšie skupiny na staniciach.
 - Stanice a ich typy (napr. Muzeum „zaliaty“) zatiaľ nesedia s hrou. Opustené stanice dopĺňa autor v `data/stanice/kostry.json`.
+
+**Stav (2026-12-21):** použitá. Mená, priezviská (s ženskými tvarmi), povolania, povahy, osudy a tajomstvá sú prepísané a rozšírené v `data/npc/generator.json`. Opravili sa rod aj preklepy. Názvy frakcií a staníc z predlohy sa nepoužili.

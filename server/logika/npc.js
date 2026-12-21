@@ -633,12 +633,20 @@ function klebety(p) {
     const cena = cenaKlebiet(p.stanica);
     if (!db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ? AND naboje >= ?').run(cena, p.hrac_id, cena).changes) return { chyba: `Za pohárik pre klebetníkov treba ${cena} 💰.` };
     db.prepare('INSERT INTO udrzba VALUES (?, ?) ON CONFLICT (kluc) DO UPDATE SET cas = excluded.cas').run(kl, cas.teraz());
+    // Klebety o bežných obyvateľoch stanice: ich tajomstvá (keď o hlavných postavách nie je čo nové, alebo občas).
+    const O = require('./obyvatelia'), obyv = O.obyvatelia(p.stanica);
+    const zname = new Set(db.prepare("SELECT npc FROM npc_poznatky WHERE hrac_id = ? AND npc LIKE 'obyv:%'").all(p.hrac_id).map(r => r.npc));
+    const tajne = obyv.filter(o => !zname.has(O.kluc(o)));
+    const rozpravac = ciel => { const ini = obyv.filter(o => o !== ciel); return ini.length ? ini[kocky.medzi([0, ini.length - 1])].meno : 'Niekto pri ohni'; };
+    if (tajne.length && (!moznosti.length || kocky.sanca(0.3))) {
+      const o = tajne[kocky.medzi([0, tajne.length - 1])];
+      db.prepare('INSERT OR IGNORE INTO npc_poznatky VALUES (?, ?, ?, ?, ?)').run(p.hrac_id, O.kluc(o), 'tajomstvo', 'klebety', cas.teraz());
+      return { ok: true, sprava: `${rozpravac(o)} sa nakloní: „Vidíš tam ${o.meno}? Vraj… ${o.tajomstvo.charAt(0).toLowerCase()}${o.tajomstvo.slice(1)}“`, obyvatel: o.id };
+    }
     if (!moznosti.length) return { ok: true, sprava: 'Ľudia opakujú len to, čo už vieš.' };
     const x = moznosti[kocky.medzi([0, moznosti.length - 1])];
     pridajPoznatok(p.hrac_id, x.n.id, x.k, 'klebety');
-    const obyv = require('./obyvatelia').obyvatelia(p.stanica);
-    const kto = obyv.length ? obyv[kocky.medzi([0, obyv.length - 1])].meno : 'Niekto pri ohni';
-    return { ok: true, sprava: `${kto} sa nakloní: „Poznáš ${x.n.meno}? Vraj… ${x.t}“`, npc: x.n.id };
+    return { ok: true, sprava: `${rozpravac(null)} sa nakloní: „Poznáš ${x.n.meno}? Vraj… ${x.t}“`, npc: x.n.id };
   });
 }
 

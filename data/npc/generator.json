@@ -1,33 +1,1058 @@
 {
-  "_poznamka": "Generátor bežných obyvateľov (procedurálne NPC). Dopĺňajú populáciu staníc, NENAHRÁDZAJÚ unikátne postavy (tie sú ručne v postavy.json). Každá stanica má 'pocet' obyvateľov, ktorí sa vygenerujú vždy rovnako (podľa id stanice). Generátor kontroluje, aby sa neopakovalo meno ani kombinácia povolania a povahy, a nepoužije meno unikátnej postavy.",
-  "pocet": 6,
-  "menaMuzi": ["Jiří", "Petr", "Martin", "Tomáš", "Jan", "Lukáš", "David", "Michal", "Ondřej", "Vojtěch", "Zdeněk", "Miroslav", "Antonín", "Libor", "Bohuslav", "Václav", "Rudolf", "Emil"],
-  "menaZeny": ["Jana", "Eva", "Hana", "Lucie", "Petra", "Kateřina", "Lenka", "Věra", "Alžběta", "Jitka", "Monika", "Simona", "Dagmar", "Irena", "Magda", "Ludmila", "Olga", "Blanka"],
-  "priezviskaM": ["Novák", "Svoboda", "Dvořák", "Černý", "Procházka", "Kučera", "Veselý", "Horák", "Němec", "Pokorný", "Marek", "Pospíchal", "Hájek", "Král", "Jelínek", "Růžička", "Beneš", "Fiala", "Sedláček", "Zeman"],
-  "priezviskaZ": ["Nováková", "Svobodová", "Dvořáková", "Černá", "Procházková", "Kučerová", "Veselá", "Horáková", "Němcová", "Pokorná", "Marková", "Pospíchalová", "Hájková", "Králová", "Jelínková", "Růžičková", "Benešová", "Fialová", "Sedláčková", "Zemanová"],
-  "povolania": {
-    "obytna": ["pestovateľ húb", "práčka", "strážnik", "opravár obuvi", "vodár", "učiteľ", "pekár hubového chleba"],
-    "obchodna": ["nosič", "stánkar", "zmenárnik nábojov", "strážca karavány", "krčmár", "skladník", "kuchár"],
-    "slum": ["zberač šrotu", "nosič", "žobrák", "kartár", "vreckár", "pomocník v kaplnke", "výrobca sviečok"],
-    "technicka": ["zvárač", "elektrikár", "pomocník v dielni", "údržbár koľají", "pecár dreveného uhlia", "mechanik", "skladník súčiastok"]
+ "_poznamka": "Generátor bežných obyvateľov staníc (procedurálne NPC). Dopĺňajú populáciu, NENAHRÁDZAJÚ unikátne postavy (tie sú ručne v postavy.json). Každá obývaná stanica má jedného obyvateľa na 'naObyvatelov' ľudí (najmenej 'min', najviac 'max'). Generujú sa vždy rovnako (semienko z id stanice). Príbeh sa skladá podľa veku: vojna bola v máji 2013 ('rokVojny'), takže mladší ako 22 rokov sa narodili v metre, 22–35 boli deti, 36–41 študenti, starší mali povolanie. Texty: {a} = '' / 'a' (prežil/prežila), {ho} = ho/ju, {mu} = mu/jej, {jeho} = jeho/jej, {on} = on/ona, {y} = ý/á, {sam} = sám/sama, {Sam}/{Jeho} s veľkým písmenom. Časť textov má podmienky: minVek, maxVek, pohlavie (m/z), puvod (metro/dieta/student/dospely). Mená, osud, tajomstvo, veta ani dvojica povolanie+povaha sa na stanici neopakujú, meno sa neopakuje ani v celom metre. Tajomstvo hráč nevidí – dozvie sa ho len z klebiet. menaMuzi/menaZeny a priezviskaM/priezviskaZ (rovnaké poradie, mužský a ženský tvar) používajú aj rekruti.",
+ "rokVojny": 2013,
+ "rokTeraz": 2035,
+ "naObyvatelov": 25,
+ "min": 10,
+ "max": 26,
+ "menaMuzi": [
+  "Jiří",
+  "Petr",
+  "Martin",
+  "Tomáš",
+  "Jan",
+  "Lukáš",
+  "David",
+  "Michal",
+  "Ondřej",
+  "Vojtěch",
+  "Zdeněk",
+  "Miroslav",
+  "Antonín",
+  "Libor",
+  "Bohuslav",
+  "Václav",
+  "Rudolf",
+  "Emil",
+  "Josef",
+  "Karel",
+  "Milan",
+  "Luboš",
+  "Radek",
+  "Bohumil",
+  "Vladimír",
+  "Stanislav",
+  "Otakar",
+  "Marek",
+  "Filip",
+  "Ivan",
+  "Dušan",
+  "Štefan",
+  "Ladislav",
+  "Jaromír",
+  "Kamil",
+  "Roman",
+  "Aleš",
+  "Viktor",
+  "Hugo",
+  "Bedřich",
+  "Radim",
+  "Svatopluk",
+  "Kryštof",
+  "Norbert",
+  "Rostislav",
+  "Čeněk",
+  "Dalibor",
+  "Egon",
+  "František",
+  "Gustav",
+  "Hynek",
+  "Ignác",
+  "Jakub",
+  "Leopold",
+  "Matěj",
+  "Oldřich",
+  "Prokop",
+  "Silvestr",
+  "Tadeáš",
+  "Vratislav",
+  "Zbyšek",
+  "Adam",
+  "Boris",
+  "Ctirad",
+  "Damián"
+ ],
+ "menaZeny": [
+  "Jana",
+  "Eva",
+  "Hana",
+  "Lucie",
+  "Petra",
+  "Kateřina",
+  "Lenka",
+  "Věra",
+  "Alžběta",
+  "Jitka",
+  "Monika",
+  "Simona",
+  "Dagmar",
+  "Irena",
+  "Magda",
+  "Ludmila",
+  "Olga",
+  "Blanka",
+  "Jarmila",
+  "Božena",
+  "Milada",
+  "Zdeňka",
+  "Růžena",
+  "Libuše",
+  "Ivana",
+  "Marie",
+  "Alena",
+  "Vlasta",
+  "Květa",
+  "Anežka",
+  "Radka",
+  "Šárka",
+  "Tereza",
+  "Klára",
+  "Markéta",
+  "Zuzana",
+  "Barbora",
+  "Naděžda",
+  "Xenie",
+  "Yvetta",
+  "Zlata",
+  "Apolena",
+  "Blažena",
+  "Cecílie",
+  "Dorota",
+  "Emílie",
+  "Gabriela",
+  "Helena",
+  "Jolana",
+  "Leona",
+  "Miriam",
+  "Nora",
+  "Otýlie",
+  "Rozálie",
+  "Soňa",
+  "Uršula",
+  "Žofie",
+  "Adéla",
+  "Bohdana",
+  "Cyrila"
+ ],
+ "priezviskaM": [
+  "Novák",
+  "Svoboda",
+  "Dvořák",
+  "Černý",
+  "Procházka",
+  "Kučera",
+  "Veselý",
+  "Horák",
+  "Němec",
+  "Pokorný",
+  "Marek",
+  "Pospíchal",
+  "Hájek",
+  "Král",
+  "Jelínek",
+  "Růžička",
+  "Beneš",
+  "Fiala",
+  "Sedláček",
+  "Zeman",
+  "Havránek",
+  "Šebesta",
+  "Dolejš",
+  "Kolář",
+  "Vodrážka",
+  "Beran",
+  "Šimek",
+  "Toman",
+  "Řehák",
+  "Vlček",
+  "Mareš",
+  "Dušek",
+  "Kratochvíl",
+  "Bartoš",
+  "Pospíšil",
+  "Štěpánek",
+  "Kubíček",
+  "Vávra",
+  "Sýkora",
+  "Polák",
+  "Musil",
+  "Konečný",
+  "Chalupa",
+  "Vaněk",
+  "Hrubý",
+  "Mlčoch",
+  "Nedoma",
+  "Opletal",
+  "Pekárek",
+  "Rychtera",
+  "Šourek",
+  "Trefný",
+  "Uhlíř",
+  "Vlach",
+  "Zítko",
+  "Žák",
+  "Brázda",
+  "Cihlář",
+  "Dvořáček",
+  "Fikejz",
+  "Hrabě",
+  "Chvojka",
+  "Jirsa",
+  "Kalous",
+  "Lojda",
+  "Maňák",
+  "Otradovec",
+  "Pátek",
+  "Rais",
+  "Skřivánek",
+  "Trnka",
+  "Zedník",
+  "Bílý",
+  "Dudek",
+  "Foltýn",
+  "Holas",
+  "Klíma",
+  "Michalec",
+  "Nekola",
+  "Oliva",
+  "Plíšek",
+  "Rambousek",
+  "Sova",
+  "Šmíd"
+ ],
+ "priezviskaZ": [
+  "Nováková",
+  "Svobodová",
+  "Dvořáková",
+  "Černá",
+  "Procházková",
+  "Kučerová",
+  "Veselá",
+  "Horáková",
+  "Němcová",
+  "Pokorná",
+  "Marková",
+  "Pospíchalová",
+  "Hájková",
+  "Králová",
+  "Jelínková",
+  "Růžičková",
+  "Benešová",
+  "Fialová",
+  "Sedláčková",
+  "Zemanová",
+  "Havránková",
+  "Šebestová",
+  "Dolejšová",
+  "Kolářová",
+  "Vodrážková",
+  "Beranová",
+  "Šimková",
+  "Tomanová",
+  "Řeháková",
+  "Vlčková",
+  "Marešová",
+  "Dušková",
+  "Kratochvílová",
+  "Bartošová",
+  "Pospíšilová",
+  "Štěpánková",
+  "Kubíčková",
+  "Vávrová",
+  "Sýkorová",
+  "Poláková",
+  "Musilová",
+  "Konečná",
+  "Chalupová",
+  "Vaňková",
+  "Hrubá",
+  "Mlčochová",
+  "Nedomová",
+  "Opletalová",
+  "Pekárková",
+  "Rychterová",
+  "Šourková",
+  "Trefná",
+  "Uhlířová",
+  "Vlachová",
+  "Zítková",
+  "Žáková",
+  "Brázdová",
+  "Cihlářová",
+  "Dvořáčková",
+  "Fikejzová",
+  "Hraběová",
+  "Chvojková",
+  "Jirsová",
+  "Kalousová",
+  "Lojdová",
+  "Maňáková",
+  "Otradovcová",
+  "Pátková",
+  "Raisová",
+  "Skřivánková",
+  "Trnková",
+  "Zedníková",
+  "Bílá",
+  "Dudková",
+  "Foltýnová",
+  "Holasová",
+  "Klímová",
+  "Michalcová",
+  "Nekolová",
+  "Olivová",
+  "Plíšková",
+  "Rambousková",
+  "Sovová",
+  "Šmídová"
+ ],
+ "stvrte": [
+  {
+   "lok": "v Karlíne",
+   "gen": "z Karlína"
   },
-  "povahy": ["mrzutý", "zhovorčivý", "nedôverčivý", "veselý", "ustráchaný", "pracovitý", "zvedavý", "zatrpknutý", "pobožný", "chvastavý", "tichý", "starostlivý"],
-  "vety": [
-    "Hore som mal záhradu. Teraz mám tri huby v kýbli.",
-    "Neviem, koľko je dnes. Ale viem, koľko mám nábojov.",
-    "Ak pôjdeš do tunela, nechoď sám. Ja som šiel raz.",
-    "Moja mama hovorila, že každá zima raz skončí. Táto trvá dvadsaťdva rokov.",
-    "Počul si to rádio? Vraj niekto vysiela z Brna. Vraj.",
-    "Na Hlavnom ti predajú aj vlastné topánky.",
-    "Kedysi som sa bál pavúkov. Smiešne, nie?",
-    "Ešte jeden rok a otvorím si vlastný stánok.",
-    "Ten správca je fajn, keď ho nepotrebuješ.",
-    "Deti sa ma pýtajú, aké je nebo. Klamem im.",
-    "Za konzervu ti poviem, kde je čistá voda.",
-    "Nehľadaj ma v noci. V noci nie som doma.",
-    "Videl som bledáka zblízka. Ešte teraz sa trasiem.",
-    "Pracujem dvanásť hodín, spím osem, zvyšok sa modlím.",
-    "Moja žena varí z húb sedem jedál. Všetky chutia rovnako.",
-    "Ktosi ukradol moju lampu. Keď ho nájdem…"
+  {
+   "lok": "na Žižkove",
+   "gen": "zo Žižkova"
+  },
+  {
+   "lok": "na Vinohradoch",
+   "gen": "z Vinohrad"
+  },
+  {
+   "lok": "na Smíchove",
+   "gen": "zo Smíchova"
+  },
+  {
+   "lok": "v Dejviciach",
+   "gen": "z Dejvic"
+  },
+  {
+   "lok": "v Holešoviciach",
+   "gen": "z Holešovíc"
+  },
+  {
+   "lok": "v Libni",
+   "gen": "z Libne"
+  },
+  {
+   "lok": "vo Vysočanoch",
+   "gen": "z Vysočian"
+  },
+  {
+   "lok": "v Nusliach",
+   "gen": "z Nuslí"
+  },
+  {
+   "lok": "v Střešoviciach",
+   "gen": "zo Střešovíc"
+  },
+  {
+   "lok": "na Zbraslavi",
+   "gen": "zo Zbraslavi"
+  },
+  {
+   "lok": "v Kobylisoch",
+   "gen": "z Kobylís"
+  },
+  {
+   "lok": "v Hostivaři",
+   "gen": "z Hostivaře"
+  },
+  {
+   "lok": "v Strašniciach",
+   "gen": "zo Strašníc"
+  },
+  {
+   "lok": "v Michli",
+   "gen": "z Michle"
+  },
+  {
+   "lok": "v Podolí",
+   "gen": "z Podolia"
+  },
+  {
+   "lok": "v Břevnove",
+   "gen": "z Břevnova"
+  },
+  {
+   "lok": "v Troji",
+   "gen": "z Troje"
+  },
+  {
+   "lok": "na Starom Meste",
+   "gen": "zo Starého Mesta"
+  },
+  {
+   "lok": "na Malej Strane",
+   "gen": "z Malej Strany"
+  },
+  {
+   "lok": "na Pankráci",
+   "gen": "z Pankráca"
+  },
+  {
+   "lok": "v Modřanoch",
+   "gen": "z Modřan"
+  },
+  {
+   "lok": "na Chodove",
+   "gen": "z Chodova"
+  },
+  {
+   "lok": "v Butoviciach",
+   "gen": "z Butovíc"
+  },
+  {
+   "lok": "v Brne",
+   "gen": "z Brna",
+   "cudzi": true
+  },
+  {
+   "lok": "v Bratislave",
+   "gen": "z Bratislavy",
+   "cudzi": true
+  },
+  {
+   "lok": "v Kladne",
+   "gen": "z Kladna",
+   "cudzi": true
+  },
+  {
+   "lok": "v Plzni",
+   "gen": "z Plzne",
+   "cudzi": true
+  }
+ ],
+ "profesie": [
+  "obuvník|obuvníčka",
+  "mäsiar|mäsiarka",
+  "učiteľ|učiteľka",
+  "skladník|skladníčka",
+  "vodič električky|vodička električky",
+  "murár|murárka",
+  "zdravotný brat|zdravotná sestra",
+  "kostolník|kostolníčka",
+  "tlmočník|tlmočníčka",
+  "zámočník|zámočníčka",
+  "pekár|pekárka",
+  "knihár|knihárka",
+  "právnik|právnička",
+  "huslista v orchestri|huslistka v orchestri",
+  "programátor|programátorka",
+  "elektrikár|elektrikárka",
+  "záhradník|záhradníčka",
+  "poštár|poštárka",
+  "fotograf|fotografka",
+  "major armády|kapitánka armády",
+  "colník|colníčka",
+  "plavčík na kúpalisku|plavčíčka na kúpalisku",
+  "kuchár v hoteli|kuchárka v hoteli",
+  "maliar izieb|maliarka izieb",
+  "informátor v metre|informátorka v metre",
+  "vrátnik|vrátnička",
+  "údržbár|údržbárka",
+  "stavebný robotník|stavebná robotníčka",
+  "zvukár v rozhlase|zvukárka v rozhlase",
+  "bábkoherec|bábkoherečka",
+  "veterinár|veterinárka",
+  "záchranár|záchranárka",
+  "matrikár|matrikárka",
+  "chemik|chemička",
+  "sústružník|sústružníčka",
+  "tesár|tesárka",
+  "kominár|kominárka",
+  "hodinár|hodinárka",
+  "optik|optička",
+  "hasič|hasička",
+  "spevák v zbore|speváčka v zbore",
+  "trubkár v kapele|trubkárka v kapele",
+  "geodet|geodetka",
+  "správca cintorína|správkyňa cintorína",
+  "upratovač|upratovačka",
+  "taxikár|taxikárka",
+  "predavač v trafike|predavačka v trafike",
+  "rušňovodič|rušňovodička",
+  "architekt|architektka",
+  "účtovník|účtovníčka",
+  "kaderník|kaderníčka",
+  "barman|barmanka",
+  "novinár|novinárka",
+  "policajt|policajtka",
+  "lekárnik|lekárnička",
+  "sprievodca turistov|sprievodkyňa turistov"
+ ],
+ "studium": [
+  "chodil{a} na gymnázium",
+  "učil{a} sa za elektrikára",
+  "učil{a} sa za kuchára",
+  "študoval{a} na konzervatóriu",
+  "učil{a} sa za automechanika",
+  "študoval{a} zdravotnú školu",
+  "chodil{a} na priemyslovku",
+  "učil{a} sa za cukrára",
+  "študoval{a} na stavebnej škole",
+  "hral{a} hokej za dorast a do školy chodil{a} len občas"
+ ],
+ "katastrofa": [
+  "V deň útoku čakal{a} na električku a do metra {ho} stiahol dav.",
+  "V deň útoku bol{a} v práci a už sa domov nevrátil{a}.",
+  "Keď zaznely sirény, bol{a} na nákupe a zbehol{a} do najbližšieho vestibulu.",
+  "Útok {ho} zastihol v podchode – mal{a} šťastie, že nešiel{a} hore o minútu skôr.",
+  "V ten deň mal{a} voľno a viezol{a} sa metrom na návštevu. Vlak zastal v tuneli a už sa nepohol.",
+  "Keď prišiel útok, bežal{a} po rodinu, ale dobehol{a} len k zatváraným vrátam stanice.",
+  "Pamätá si, že v ten deň pršalo a že mal{a} na sebe nové topánky. Viac o tom nehovorí.",
+  "V deň útoku pomáhal{a} ľuďom zísť dolu po eskalátoroch. {Sam} prišiel{a} posledn{y}."
+ ],
+ "pribuzni": [
+  {
+   "n": "otec",
+   "r": "m"
+  },
+  {
+   "n": "matka",
+   "r": "z"
+  },
+  {
+   "n": "starý otec",
+   "r": "m"
+  },
+  {
+   "n": "stará mama",
+   "r": "z"
+  },
+  {
+   "n": "starší brat",
+   "r": "m"
+  },
+  {
+   "n": "staršia sestra",
+   "r": "z"
+  },
+  {
+   "n": "suseda",
+   "r": "z"
+  },
+  {
+   "n": "sused",
+   "r": "m"
+  },
+  {
+   "n": "učiteľka",
+   "r": "z"
+  },
+  {
+   "n": "cudzí vojak",
+   "r": "m"
+  },
+  {
+   "n": "teta",
+   "r": "z"
+  },
+  {
+   "n": "strýko",
+   "r": "m"
+  }
+ ],
+ "detstvo": [
+  "Vyrastal{a} medzi stanovými plachtami a vlhkými stenami.",
+  "Prvé, čo si pamätá, je svetlo lampy a hlas, ktorý počítal zásoby.",
+  "Slnko pozná len z rozprávania a z jednej pohľadnice.",
+  "Ako dieťa nosil{a} vodu za pol porcie navyše.",
+  "Čítať {ho} naučila stará učiteľka z nástupišťa."
+ ],
+ "teraz": {
+  "obytna": [
+   "pestovateľ húb|pestovateľka húb",
+   "práč bielizne|práčka bielizne",
+   "strážnik pri vstupe|strážnička pri vstupe",
+   "opravár obuvi|opravárka obuvi",
+   "vodár|vodárka",
+   "učiteľ detí|učiteľka detí",
+   "pekár hubového chleba|pekárka hubového chleba",
+   "stolár|stolárka",
+   "krajčír|krajčírka",
+   "pomocník na ošetrovni|pomocníčka na ošetrovni"
+  ],
+  "obchodna": [
+   "nosič|nosička",
+   "stánkar|stánkarka",
+   "zmenárnik nábojov|zmenárnička nábojov",
+   "strážca karavány|strážkyňa karavány",
+   "krčmár|krčmárka",
+   "skladník|skladníčka",
+   "kuchár|kuchárka",
+   "váhar na trhu|váharka na trhu",
+   "vozkár drezín|vozkárka drezín",
+   "opravár zbraní|opravárka zbraní"
+  ],
+  "slum": [
+   "zberač šrotu|zberačka šrotu",
+   "nosič|nosička",
+   "žobrák|žobráčka",
+   "kartár|kartárka",
+   "vreckár|vreckárka",
+   "pomocník v kaplnke|pomocníčka v kaplnke",
+   "výrobca sviečok|výrobkyňa sviečok",
+   "lapač potkanov|lapačka potkanov",
+   "pradač povrazov|pradačka povrazov",
+   "nosič vody|nosička vody"
+  ],
+  "technicka": [
+   "zvárač|zváračka",
+   "elektrikár|elektrikárka",
+   "pomocník v dielni|pomocníčka v dielni",
+   "údržbár koľají|údržbárka koľají",
+   "uhliar|uhliarka",
+   "mechanik|mechanička",
+   "skladník súčiastok|skladníčka súčiastok",
+   "strojník generátora|strojníčka generátora",
+   "drotár|drotárka",
+   "kontrolór filtrov|kontrolórka filtrov"
   ]
+ },
+ "povahy": [
+  "mrzut{y}",
+  "zhovorčiv{y}",
+  "nedôverčiv{y}",
+  "vesel{y}",
+  "ustráchan{y}",
+  "pracovit{y}",
+  "zvedav{y}",
+  "zatrpknut{y}",
+  "pobožn{y}",
+  "chvastav{y}",
+  "tich{y}",
+  "starostliv{y}",
+  "poctiv{y} až do špiku",
+  "pomal{y}, ale nikdy sa nemýli",
+  "tvrdohlav{y}",
+  "zdvoril{y} až úzkostliv{y}",
+  "lakom{y} na slovo",
+  "výbušn{y}",
+  "nevypočítateľn{y}",
+  "pokojn{y} aj v najhoršom",
+  "večne unaven{y}",
+  "prefíkan{y}",
+  "štedr{y} aj keď nič nemá",
+  "snivý|snivá",
+  "melancholick{y}",
+  "rozhodn{y}",
+  "vtipn{y} na cudzí účet",
+  "citliv{y} na hluk aj na tmu",
+  "úprimn{y} až bolestivo",
+  "neúnavn{y}"
+ ],
+ "osudy": [
+  {
+   "t": "Prišiel{a} sem medzi prvými a nikto si {ho} nepamätá v inej podobe.",
+   "puvod": [
+    "dospely",
+    "student"
+   ]
+  },
+  {
+   "t": "Prežil{a} prepad na povrchu a odvtedy nevyšiel{a} ani o schod vyššie.",
+   "minVek": 24
+  },
+  {
+   "t": "Nosí mapu tunelov, ktorú považuje za tajnú. Polovica ľudí na stanici ju už videla."
+  },
+  {
+   "t": "Stále hľadá človeka, ktorý sa z výpravy nevrátil. Každý večer sa pýta nosičov."
+  },
+  {
+   "t": "Vychováva dieťa, ktoré našiel{a} samé v tuneli.",
+   "minVek": 26
+  },
+  {
+   "t": "Na oboch stranách zátarasu {ho} rešpektujú – nikto nevie prečo."
+  },
+  {
+   "t": "Celý {jeho} majetok je jedna kniha. Číta ju už po dvanásty raz."
+  },
+  {
+   "t": "Vie, ktoré dvere v tuneloch sa nikdy nemajú otvárať, a nepovie prečo."
+  },
+  {
+   "t": "Tvrdí, že prievan v tuneloch sa dá čítať ako počasie. Zatiaľ mal{a} vždy pravdu."
+  },
+  {
+   "t": "Pri výbuchu prišiel{a} o hlas a naučil{a} sa šepkať tak, že {ho} počuť cez celú halu."
+  },
+  {
+   "t": "Pozná každého na stanici podľa krokov."
+  },
+  {
+   "t": "Vedie zošit, do ktorého zapisuje všetko, čo sa stratilo."
+  },
+  {
+   "t": "Neverí, že vojna skončila. Spí oblečen{y} a s topánkami pri ruke."
+  },
+  {
+   "t": "Zbiera mená z hrobov a tabuliek, aby nikto nezmizol úplne."
+  },
+  {
+   "t": "Dohodne sa aj s tými, s ktorými sa dohodnúť nedá – zatiaľ."
+  },
+  {
+   "t": "Raz zachránil{a} človeka, ktorý {ho} potom okradol. Pomohol{a} by mu znova."
+  },
+  {
+   "t": "Tvrdí, že bol{a} vo vlaku, ktorý v deň útoku prešiel ako posledný.",
+   "puvod": [
+    "dospely",
+    "student"
+   ]
+  },
+  {
+   "t": "Brat stojí na zátarase o stanicu ďalej, na druhej strane. Neprehovorili spolu roky."
+  },
+  {
+   "t": "Vychoval{a} pol stanice detí, ktoré na {ho} dnes zabudli.",
+   "minVek": 45
+  },
+  {
+   "t": "Udržiava v kúte malý oheň, pri ktorom sa smie sadnúť každý."
+  },
+  {
+   "t": "Počíta zásoby, aj keď {ho} o to nikto nežiada. Zvyčajne presnejšie ako správca."
+  },
+  {
+   "t": "Spieva pri práci piesne, ktorým už nikto nerozumie.",
+   "minVek": 40
+  },
+  {
+   "t": "Opravuje veci, ktoré sa opraviť nedajú, a niekedy sa mu to podarí."
+  },
+  {
+   "t": "Nosí kľúče od bytu na povrchu. Dom už dávno nestojí.",
+   "minVek": 30
+  },
+  {
+   "t": "Za každý deň v metre si urobí zárez do lavičky. Lavička je už skoro celá.",
+   "minVek": 28
+  },
+  {
+   "t": "Pozná všetky piesne, ktoré sa v metre narodili. Jednu napísal{a} {sam}."
+  },
+  {
+   "t": "Ako jediný z rodiny prežil{a} prvú zimu.",
+   "minVek": 24
+  },
+  {
+   "t": "Chodí s nosičmi až po hranicu tunela a čaká, kým sa vrátia."
+  },
+  {
+   "t": "Snaží sa naučiť deti, ako vyzerali stromy. Kreslí ich uhlím na stenu.",
+   "minVek": 30
+  },
+  {
+   "t": "Raz za mesiac zíde do odpadovej šachty a nikomu nepovie, čo tam robí."
+  },
+  {
+   "t": "Nikdy nesedí chrbtom k tunelu."
+  },
+  {
+   "t": "Zarába tým, že píše listy za tých, čo nevedia písať."
+  },
+  {
+   "t": "Vymenil{a} by všetko za jednu fotografiu, ktorú stratil{a} pri úteku.",
+   "minVek": 26
+  },
+  {
+   "t": "Tvrdí, že raz videl{a} v tuneli svetlo, ktoré nebolo z lampy."
+  },
+  {
+   "t": "Je jediný človek, ktorého sa boja aj potkany. Aspoň to tvrdí."
+  },
+  {
+   "t": "Prežil{a} tri výpravy, z ktorých sa nikto iný nevrátil."
+  },
+  {
+   "t": "Narodil{a} sa počas výpadku prúdu a dodnes nespí potme.",
+   "puvod": [
+    "metro"
+   ]
+  },
+  {
+   "t": "Nikdy nevidel{a} oblohu a nechce ju vidieť – vraj je priveľká.",
+   "puvod": [
+    "metro"
+   ]
+  },
+  {
+   "t": "Je presvedčen{y}, že na povrchu sa dá žiť. Šetrí na filter a čaká na príležitosť.",
+   "maxVek": 40
+  },
+  {
+   "t": "Zbiera staré mince a vymieňa ich za náboje so stratou, len aby mal{a} úplnú sadu."
+  }
+ ],
+ "tajomstva": [
+  {
+   "t": "Má schovaný druhý filter, o ktorom nikto nevie."
+  },
+  {
+   "t": "Kedysi ukradol{a} kanister nafty zo skladu stanice. Vinu niesol niekto iný."
+  },
+  {
+   "t": "Nepoužíva svoje skutočné meno."
+  },
+  {
+   "t": "Kreslí si mapu cesty na povrch – pre seba, nie pre stanicu."
+  },
+  {
+   "t": "Vo svojom kúte niekoho ukrýva."
+  },
+  {
+   "t": "Píše listy človeku, ktorý zomrel pred rokmi, a posiela ich po karavánach."
+  },
+  {
+   "t": "Má kľúč od dverí, o ktorých si stanica myslí, že sú zavarené."
+  },
+  {
+   "t": "Je otcom dieťaťa, ktoré vychováva iná rodina.",
+   "pohlavie": "m",
+   "minVek": 30
+  },
+  {
+   "t": "Je matkou dieťaťa, ktoré vychováva iná rodina.",
+   "pohlavie": "z",
+   "minVek": 30
+  },
+  {
+   "t": "Plánuje odísť zo stanice aj s jej náhradným filtrom."
+  },
+  {
+   "t": "Pozná cestu do opusteného depa a mlčí o nej."
+  },
+  {
+   "t": "Nosí v kabáte fotografiu z povrchu urobenú po útoku."
+  },
+  {
+   "t": "Kedysi mal{a} niekoho zabiť a nechal{a} ho ujsť. Ten človek žije na tejto stanici."
+  },
+  {
+   "t": "Prežil{a} v tuneli bez masky – dvakrát. Lekár tvrdí, že to nie je možné."
+  },
+  {
+   "t": "Má zásobu liekov, ktorú si šetrí len pre seba."
+  },
+  {
+   "t": "Ukrýva funkčnú vysielačku a v noci počúva šum."
+  },
+  {
+   "t": "Vie, kde je sklad náhradných dielov pre vozne. Čaká, kto ponúkne najviac."
+  },
+  {
+   "t": "{Jeho} príbeh o dni útoku si vymyslel{a}. Skutočný je horší.",
+   "minVek": 26
+  },
+  {
+   "t": "Bol{a} raz v depe a vrátil{a} sa in{y}. Nikomu nepovedal{a}, čo tam videl{a}."
+  },
+  {
+   "t": "Nikdy neje to, čo predáva – vie, z čoho to je."
+  },
+  {
+   "t": "Platí výpalné dvom bandám naraz."
+  },
+  {
+   "t": "Donáša správcovi stanice, kto čo hovorí v krčme."
+  },
+  {
+   "t": "Za dlh sľúbil{a} pašerákom, že im raz otvorí bránu."
+  },
+  {
+   "t": "Dlhuje nosičom za cestu, ktorou utiekol{a} z inej stanice."
+  },
+  {
+   "t": "Pred rokmi zradil{a} svoju bývalú stanicu. Preto sa nikdy nevráti na svoju linku."
+  },
+  {
+   "t": "Je chor{y} a skrýva to. Bojí sa, že {ho} vyženú."
+  },
+  {
+   "t": "Má v tuneli skrýšu so zbraňami pre prípad, že stanica padne."
+  },
+  {
+   "t": "Kradne z vývarovne po lyžiciach. Nikdy nie pre seba."
+  },
+  {
+   "t": "Vie čítať šifrované správy karaván. Nikto to nevie."
+  },
+  {
+   "t": "V noci chodí na nástupište počúvať tunel – a niekedy mu tunel odpovedá."
+  },
+  {
+   "t": "Je o desať rokov starš{y}, ako tvrdí.",
+   "minVek": 35
+  },
+  {
+   "t": "Bol{a} pri tom, keď sa zatvárali vráta stanice, a vie, koho nechali vonku.",
+   "minVek": 30
+  },
+  {
+   "t": "Falšuje známky na prídel vody. Len trochu."
+  },
+  {
+   "t": "Miluje človeka z nepriateľskej stanice a stretávajú sa v tuneli."
+  },
+  {
+   "t": "Ako dieťa spôsobil{a} požiar, pri ktorom zomrelo dieťa susedov. Nevie o tom nikto.",
+   "puvod": [
+    "metro",
+    "dieta"
+   ]
+  }
+ ],
+ "vety": [
+  {
+   "t": "Hore som mal{a} záhradu. Teraz mám tri huby v kýbli.",
+   "minVek": 35
+  },
+  {
+   "t": "Neviem, koľko je dnes. Ale viem, koľko mám nábojov."
+  },
+  {
+   "t": "Ak pôjdeš do tunela, nechoď sám. Ja som šiel{a} raz."
+  },
+  {
+   "t": "Moja mama hovorila, že každá zima raz skončí. Táto trvá dvadsaťdva rokov."
+  },
+  {
+   "t": "Počul si to rádio? Vraj niekto vysiela z Brna. Vraj."
+  },
+  {
+   "t": "Na Hlavnom ti predajú aj vlastné topánky."
+  },
+  {
+   "t": "Kedysi som sa bál{a} pavúkov. Smiešne, nie?",
+   "minVek": 28
+  },
+  {
+   "t": "Ešte jeden rok a otvorím si vlastný stánok."
+  },
+  {
+   "t": "Správca je fajn, keď ho nepotrebuješ."
+  },
+  {
+   "t": "Deti sa ma pýtajú, aké je nebo. Klamem im.",
+   "minVek": 30
+  },
+  {
+   "t": "Za konzervu ti poviem, kde je čistá voda."
+  },
+  {
+   "t": "Nehľadaj ma v noci. V noci nie som doma."
+  },
+  {
+   "t": "Videl{a} som bledáka zblízka. Ešte teraz sa trasiem."
+  },
+  {
+   "t": "Pracujem dvanásť hodín, spím osem, zvyšok sa modlím."
+  },
+  {
+   "t": "Moja žena varí z húb sedem jedál. Všetky chutia rovnako.",
+   "pohlavie": "m",
+   "minVek": 25
+  },
+  {
+   "t": "Môj muž hovorí, že huby sú mäso chudobných. Mäso si nepamätám.",
+   "pohlavie": "z",
+   "minVek": 25
+  },
+  {
+   "t": "Slnko? Videl{a} som ho na pohľadnici. Bolo žlté.",
+   "puvod": [
+    "metro"
+   ]
+  },
+  {
+   "t": "Starí stále rozprávajú o autách. Načo by som chcel{a} auto pod zemou?",
+   "puvod": [
+    "metro"
+   ]
+  },
+  {
+   "t": "Kým prišla vojna, myslel{a} som si, že najhoršie je čakať na električku.",
+   "puvod": [
+    "dospely",
+    "student"
+   ]
+  },
+  {
+   "t": "Mal{a} som šesť, keď zavreli vráta. Pamätám si len ich zvuk.",
+   "puvod": [
+    "dieta"
+   ]
+  },
+  {
+   "t": "Kto počíta náboje, ten nespí. Kto nespí, ten žije."
+  },
+  {
+   "t": "Do krčmy nechodím. Tam sa rozdávajú len dlhy a klebety."
+  },
+  {
+   "t": "Vravia, že na Florenci má každý dve tváre. Ja mám jednu, ale unavenú."
+  },
+  {
+   "t": "Najprv ponúkni polievku. Až potom sa pýtaj, odkiaľ kto je."
+  },
+  {
+   "t": "Ticho v tuneli je najhlasnejšia vec, akú poznám."
+  },
+  {
+   "t": "Ak ti niekto sľúbi filter zadarmo, zober si nôž a odíď."
+  },
+  {
+   "t": "Pred vojnou som mal{a} v práci tri počítače. Teraz mám jednu lampu a je mi lepšie.",
+   "puvod": [
+    "dospely"
+   ]
+  },
+  {
+   "t": "Neboj sa potkanov. Boj sa toho, čo ich naháňa."
+  },
+  {
+   "t": "Ľudia sa tu nemenia. Len sa ich menej zmestí na nástupište."
+  },
+  {
+   "t": "Raz tu bude zase vlak. Ja ho už neuvidím, ale ty možno áno.",
+   "minVek": 50
+  },
+  {
+   "t": "Za tú lampu som dal{a} celý mesačný prídel. Stálo to za to."
+  },
+  {
+   "t": "Každý má na stanici dlh. Ja len viem, komu dlžím."
+  },
+  {
+   "t": "Keď spíš pri koľajniciach, počuješ, ako metro dýcha."
+  },
+  {
+   "t": "Nič nevyhadzuj. Všetko je raz náhradný diel."
+  },
+  {
+   "t": "Môj starý otec hovoril, že Praha prežije všetko. Mal pravdu – len my nie.",
+   "maxVek": 45
+  },
+  {
+   "t": "Nespýtaj sa ma na deň útoku. Spýtaj sa na včerajšok.",
+   "minVek": 26
+  },
+  {
+   "t": "Na povrchu je vraj jar. Tu je stále tá istá zima."
+  },
+  {
+   "t": "Kto ide prvý do tunela, ide aj prvý do zeme."
+  },
+  {
+   "t": "Ja nekradnem. Ja len nachádzam skôr ako ostatní."
+  },
+  {
+   "t": "Keby si vedel, čo všetko sa dá variť z koreňov, plakal by si."
+  }
+ ]
 }

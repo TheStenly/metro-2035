@@ -309,3 +309,6 @@ body.noc #hlavicka { box-shadow: inset 0 -1px 0 #2a2119; }
   .hud-hp { width: 58px; }
 }
 @media (max-width: 370px) { .logo span { display: none; } }
+
+.obyvatel details { margin: 4px 0 0; padding: 4px 8px; }
+.obyvatel details small { display: block; }

@@ -65,7 +65,10 @@ function zoznamObrazovka(s) {
       <div class="zoznam">${zoznam.map(karticka).join('') || '<p class="slabe">Nikto.</p>'}</div>
     </section>
     ${podsekcia === 'tu' ? `<section class="karta"><h3>Ďalší obyvatelia stanice</h3><p class="slabe"><small>Bežní ľudia. Pracujú, vychovávajú deti a snažia sa prežiť.</small></p>
-      ${s.obyvatelia.map(o => `<div class="riadok-predmetu"><span class="npc-portret">${portret(o.portret, 40)}</span><div><b>${esc(o.meno)}</b> <small>${o.vek} r., ${esc(o.povolanie)}, ${esc(o.povaha)}</small><small class="popis">„${esc(o.veta)}“</small></div></div>`).join('')}</section>` : ''}
+      ${s.obyvatelia.length ? s.obyvatelia.map(o => `<div class="riadok-predmetu obyvatel"><span class="npc-portret">${portret(o.portret, 40)}</span><div><b>${esc(o.meno)}</b> <small>${o.vek} r., ${esc(o.povolanie)}</small><small class="popis">„${esc(o.veta)}“</small>
+        <details><summary><small>Príbeh${o.tajomstvo ? ' · 🤫 poznáš tajomstvo' : ''}</small></summary><small>${esc(o.pribeh)}</small>${o.tajomstvo ? `<p><small class="slabe">Z klebiet vieš:</small> <small>${esc(o.tajomstvo)}</small></p>` : ''}</details></div></div>`).join('')
+        : '<p class="slabe"><small>Na opustenej stanici nikto nežije.</small></p>'}
+      <p class="slabe"><small>Tajomstvá obyvateľov sa dozvieš z klebiet na stanici.</small></p></section>` : ''}
     <section class="karta"><h3>📜 História sveta</h3>
       ${L.historia.map(h => `<p><small class="slabe">${new Date(h.cas).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}</small><br><small>${esc(h.text)}</small></p>`).join('') || '<p class="slabe"><small>Zatiaľ sa nestalo nič, čo by si pamätali všetci.</small></p>'}
     </section>`;

@@ -35,8 +35,7 @@ function vyberVahou(polozky, vaha) {
 function obsadeneMena() {
   const m = new Set(db.prepare("SELECT meno FROM rekruti WHERE stav IN ('ponuka', 'najaty')").all().map(r => r.meno));
   for (const n of data.npc) m.add(n.meno);
-  const { obyvatelia } = require('./obyvatelia');
-  for (const s of data.stanice) for (const o of obyvatelia(s.id)) m.add(o.meno);
+  for (const meno of require('./obyvatelia').vsetkyMena()) m.add(meno);
   return m;
 }
 function generuj(stanica, t = cas.teraz()) {

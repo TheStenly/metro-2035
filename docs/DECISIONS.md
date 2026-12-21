@@ -53,6 +53,8 @@
 - 2026-12-21 – **Mimo otváracích hodín sa dá zaklopať**, nie je úplne zatvorené (príplatok 25 % obchod, 50 % lekár, mrzutá postava). Dôvod: hráč, ktorý hrá v noci, nie je zablokovaný.
 - 2026-12-21 – **Vzdialené postavy dostali domov mimo staníc a návštevy podľa rozvrhu** namiesto čakania, kým autor dokončí ich stanice. Stretneš ich na obývaných staniciach v ich čase alebo pri prieskume pri ich domove.
 
+- 2026-12-21 – **Bežní obyvatelia sa generujú naraz pre všetkých 58 staníc v pevnom poradí.** Mená tak sú jedinečné v celom metre a zoznam sa nezmení, keď niekto obsadí novú stanicu. Opustené stanice ukážu obyvateľov až po obsadení. Tajomstvá obyvateľov sú odmenou z klebiet.
+
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).
 - Mená, ideológie a história frakcií (zatiaľ Frakcia 1–3).

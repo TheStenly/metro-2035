@@ -24,14 +24,39 @@ test('databáza NPC: aspoň 30 unikátnych postáv, každá stanica má viacero,
   assert.ok(data.npc.some(n => n.jazyk === 'sk'), 'Slovák hovorí po slovensky');
 });
 
-test('generátor obyvateľov: stále rovnakí, bez duplicít, bez mien unikátnych postáv', () => {
+test('generátor obyvateľov: stále rovnakí, jedineční v celom metre, príbeh sedí s vekom, tajomstvo z klebiet', () => {
+  const O = require('../server/logika/obyvatelia');
+  const vsetci = Object.values(O.kartoteka()).flat();
+  assert.ok(vsetci.length >= 500, `${vsetci.length}`);
+  assert.equal(new Set(vsetci.map(x => x.meno)).size, vsetci.length, 'meno sa v metre neopakuje');
+  assert.ok(!vsetci.some(x => data.npc.some(n => n.meno === x.meno)), 'nie mená hlavných postáv');
+  for (const x of vsetci) {
+    assert.ok(!/[{}|]/.test(x.pribeh + x.veta + x.tajomstvo + x.povolanie + x.povaha), `nedoplnený text: ${x.meno}`);
+    if (x.vek < 22) assert.match(x.pribeh, /Narodil/, `${x.meno} je mladší ako vojna`);
+    if (x.vek >= 42) assert.match(x.pribeh, /Pred vojnou bol/, `${x.meno} mal povolanie`);
+    if (x.pohlavie === 'žena') assert.ok(!/(šiela|ehola|adola|iezola|iekola)\b/.test(x.pribeh + x.tajomstvo + x.veta), x.meno);
+  }
   for (const s of data.stanice.filter(x => !x.kostra)) {
     const a = obyvatelia(s.id);
-    assert.equal(a.length, 6);
-    assert.equal(new Set(a.map(x => x.meno)).size, 6);
-    assert.ok(!a.some(x => data.npc.some(n => n.meno === x.meno)));
+    assert.ok(a.length >= 10, s.id);
+    for (const k of ['veta', 'tajomstvo']) assert.equal(new Set(a.map(x => x[k])).size, a.length, `${s.id}: ${k} sa opakuje`);
   }
   assert.deepEqual(obyvatelia('andel'), obyvatelia('andel'));
+  assert.deepEqual(obyvatelia('smichovske_nadrazi'), [], 'opustená stanica nemá obyvateľov');
+  // Tajomstvo sa hráč dozvie z klebiet, dovtedy ho nevidí.
+  const p = na(novaPostava(), 'andel');
+  db.prepare('UPDATE postavy SET naboje = 100 WHERE hrac_id = ?').run(p.hrac_id);
+  assert.ok(O.prehlad(p.hrac_id, 'andel').every(x => x.tajomstvo === null));
+  for (const n of data.npc) db.prepare('INSERT OR IGNORE INTO npc_poznatky VALUES (?, ?, ?, ?, ?)').run(p.hrac_id, n.id, 'predVojnou', 'test', 0);
+  db.prepare("DELETE FROM udrzba WHERE kluc LIKE 'klebety:%'").run();
+  const povodne = crypto.randomInt;
+  crypto.randomInt = (a, b) => (b === undefined ? 0 : a);
+  try {
+    let r, i = 0;
+    do { db.prepare("DELETE FROM udrzba WHERE kluc LIKE 'klebety:%'").run(); r = npc.klebety(postava.nacitaj(p.hrac_id)); } while (!r.obyvatel && ++i < 20);
+    assert.ok(r.obyvatel, r.sprava || r.chyba);
+    assert.ok(O.prehlad(p.hrac_id, 'andel').find(x => x.id === r.obyvatel).tajomstvo);
+  } finally { crypto.randomInt = povodne; }
 });
 
 test('rozhovor: stretnutie, denný bonus len raz, témy podľa dôvery, len na tej istej stanici', () => {

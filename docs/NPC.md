@@ -85,6 +85,19 @@ stretnúť ich pôjde, keď cestovanie dosiahne ich stanice.
 | Dary | ✅ | Darovaná vec prejde do vecí postavy. |
 | Nálezy o NPC v koristi | ⏳ | Listy a denníky o konkrétnych postavách v lokalitách. |
 
+## Bežní obyvatelia – kartotéka (2026-12-21)
+Generátor `server/logika/obyvatelia.js` s dátami `data/npc/generator.json` rozšírenými z autorovej predlohy (`docs/predlohy/`). Vytvorí **619 jedinečných ľudí** pre všetkých 58 staníc:
+- **Počet na stanici:** 1 obyvateľ na 25 ľudí, najmenej 10 a najviac 26. Anděl ich má 17, Florenc 21, Hlavné nádražie 26, Kačerov 15 a každá opustená stanica 10. Obyvatelia opustenej stanice sa ukážu, až keď ju niekto obsadí.
+- **Príbeh sedí s vekom.** Vojna bola v máji 2013:
+  - kto má menej ako 22 rokov, narodil sa v metre,
+  - 22–35 boli deti a do metra ich niekto priviedol,
+  - 36–41 boli študenti,
+  - starší mali povolanie, majú pražskú štvrť (alebo iné mesto) a spomienku na deň útoku.
+- **Ďalej má každý:** súčasnú prácu podľa typu stanice, povahu, osud, vetu, ktorú povie, a tajomstvo. Texty majú podmienky (vek, pohlavie, pôvod) a správny rod, aj pri nepravidelných tvaroch (šiel/šla).
+- **Jedinečnosť:** meno sa neopakuje v celom metre a nepoužije meno hlavnej postavy ani rekruta. Na stanici sa neopakuje osud, tajomstvo, veta ani dvojica práca + povaha.
+- **Tajomstvá** zistí hráč z **klebiet**. Keď o hlavných postavách nie je čo nové, prípadne v 30 % prípadov, povedia sa klebety o obyvateľovi. Potom ich hráč vidí v zozname Ľudia → na stanici.
+- **Admin:** `npm run npc -- obyvatelia` (počty) alebo `npm run npc -- obyvatelia andel` (celá kartotéka stanice).
+
 ## Herný čas a denný cyklus (2026-12-21)
 **Herný čas** (`server/logika/cas.js`, `data/pravidla/cas.json`):
 - Herný svet beží **6× rýchlejšie** (`pomer`). Herný deň trvá 4 skutočné hodiny, týždeň 28 hodín.

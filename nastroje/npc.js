@@ -8,6 +8,7 @@
 //   npm run npc -- rekruti STANICA N   vygeneruje presne N nových rekrutov na stanicu
 //   npm run npc -- limity              limity a rýchlosť dopĺňania pre každú stanicu (nastavenie: data/npc/rekruti.json)
 //   npm run npc -- umrtia              prehľad úmrtí (unikátne postavy aj rekruti)
+//   npm run npc -- obyvatelia [STANICA] kartotéka bežných obyvateľov s príbehmi a tajomstvami (bez stanice: počty)
 // Pozor: smrť unikátnej postavy má byť trvalá. Oživenie použi len pri chybe hry alebo s vierohodným príbehom.
 
 const db = require('../server/db');
@@ -69,6 +70,15 @@ if (prikaz === 'zoznam') {
     console.log(new Date(h.cas).toLocaleString('sk-SK'), h.text);
   const r = db.prepare("SELECT stav, COUNT(*) n FROM rekruti WHERE stav IN ('mrtvy', 'odisiel', 'prebehol') GROUP BY stav").all();
   console.log('Rekruti spolu:', r.map(x => `${x.stav} ${x.n}`).join(', ') || 'žiadne straty');
+} else if (prikaz === 'obyvatelia') {
+  const k = require('../server/logika/obyvatelia').kartoteka();
+  if (!id) {
+    for (const s of data.stanice) console.log(`${s.nazov.padEnd(24)} ${String(k[s.id].length).padStart(3)}${s.kostra ? '  (opustená – ožije po obsadení)' : ''}`);
+    console.log('Spolu:', Object.values(k).flat().length);
+  } else {
+    if (!k[id]) { console.log(`Stanica "${id}" neexistuje.`); process.exit(1); }
+    for (const o of k[id]) console.log(`\n${o.meno}, ${o.vek} r. – ${o.povolanie}\n  ${o.pribeh}\n  „${o.veta}“\n  Tajomstvo: ${o.tajomstvo}`);
+  }
 } else {
-  console.log('Príkazy: zoznam | historia | ozivit ID | zabit ID | udrzba | doplnit [STANICA] | rekruti STANICA N | limity | umrtia');
+  console.log('Príkazy: zoznam | historia | ozivit ID | zabit ID | udrzba | doplnit [STANICA] | rekruti STANICA N | limity | umrtia | obyvatelia [STANICA]');
 }

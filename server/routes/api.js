@@ -84,7 +84,7 @@ function stav(hracId) {
     klebetyCena: npc.cenaKlebiet(p.stanica),
     ktoKde: require('../logika/den').naStanicke(p.stanica, hracId).map(g => ({ miesto: g.miesto, ludia: g.ludia.map(x => ({ id: x.id, meno: x.meno, portret: x.portret, text: x.text, ikona: x.ikona, spi: x.spi, pozna: x.pozna })) })),
     osadnici: require('../logika/obsadenie').verbovaniePrehlad(p),
-    obyvatelia: require('../logika/obyvatelia').obyvatelia(p.stanica),
+    obyvatelia: require('../logika/obyvatelia').prehlad(hracId, p.stanica),
     kronika: loot.posledneNalezy(10).map(n => ({ cas: n.cas, hrac: n.meno, predmet: data.predmetyPodlaId[n.definicia]?.nazov, ikona: data.predmetyPodlaId[n.definicia]?.ikona,
       rarita: data.raritaPodlaId[n.rarita], stanica: n.stanica, miesto: n.miesto })),
     prieskum: prieskum.prehlad(p),
