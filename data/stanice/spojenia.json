@@ -1,0 +1,8 @@
+{
+  "_poznamka": "Cestovanie medzi stanicami (zjednodušené, kým nepríde mapa s úsekmi – etapa 5). minuty = dĺžka cesty, dc = obtiažnosť hodu na prežitie (neúspech = zranenie, kritický neúspech = aj strata nábojov), popis = čo ťa čaká. Spojenia platia oboma smermi. Poradie staníc na linkách je skutočné, dĺžky sú herné.",
+  "spojenia": [
+    { "z": "andel", "do": "florenc", "minuty": 10, "dc": 11, "popis": "Linka B cez Národní třídu a Můstek. Dlhý úsek, karavány ho chodia v skupinách." },
+    { "z": "florenc", "do": "hlavni_nadrazi", "minuty": 4, "dc": 9, "popis": "Krátky úsek linky C. Rušný, ale vo výmoľoch číhajú vreckári." },
+    { "z": "hlavni_nadrazi", "do": "kacerov", "minuty": 14, "dc": 13, "popis": "Linka C na juh cez Muzeum, Vyšehrad a Pankrác. Most nad Nuslami sa ide tunelom v moste – vietor a tma." }
+  ]
+}

@@ -14,6 +14,8 @@ const cas = require('../logika/cas');
 const pouzitie = require('../logika/pouzitie');
 const vyroba = require('../logika/vyroba');
 const loot = require('../logika/loot');
+const npc = require('../logika/npc');
+const cesta = require('../logika/cesta');
 
 const r = express.Router();
 
@@ -67,6 +69,9 @@ function stav(hracId) {
     inventar: inventar.prehlad(hracId),
     obchod: obchod.prehlad(p),
     vyroba: vyroba.prehlad(p),
+    cesta: cesta.prehlad(p),
+    ludia: npc.katalog(p),
+    obyvatelia: require('../logika/obyvatelia').obyvatelia(p.stanica),
     kronika: loot.posledneNalezy(10).map(n => ({ cas: n.cas, hrac: n.meno, predmet: data.predmetyPodlaId[n.definicia]?.nazov, ikona: data.predmetyPodlaId[n.definicia]?.ikona,
       rarita: data.raritaPodlaId[n.rarita], stanica: n.stanica, miesto: n.miesto })),
     prieskum: prieskum.prehlad(p),
@@ -88,7 +93,7 @@ const akcia = fn => (req, res) => {
   res.json({ ...v, stav: stav(req.hracId) });
 };
 const vBoji = p => !!boj.nacitaj(p.hrac_id);
-const naStanici = fn => (p, b) => (vBoji(p) ? { chyba: 'Práve bojuješ.' } : prieskum.aktivna(p.hrac_id) && prieskum.aktivna(p.hrac_id).stav !== 'prebieha' ? { chyba: 'Najprv dokonči prieskum.' } : fn(p, b));
+const naStanici = fn => (p, b) => (vBoji(p) ? { chyba: 'Práve bojuješ.' } : cesta.aktivna(p.hrac_id) ? { chyba: 'Práve cestuješ.' } : prieskum.aktivna(p.hrac_id) && prieskum.aktivna(p.hrac_id).stav !== 'prebieha' ? { chyba: 'Najprv dokonči prieskum.' } : fn(p, b));
 
 r.post('/atribut', vyzadujPrihlasenie, akcia((p, b) => postava.zlepsiAtribut(p, b.atribut)));
 r.post('/schopnost', vyzadujPrihlasenie, akcia((p, b) => postava.zlepsiSchopnost(p, b.vetva)));
@@ -111,6 +116,21 @@ r.post('/vyroba/vyrob', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.vyr
 r.post('/vyroba/rozober', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.rozober(p, b.predmet))));
 r.post('/vyroba/oprav', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.opravSam(p, b.predmet))));
 r.post('/vyroba/plan', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.naucPlan(p, b.predmet))));
+r.post('/cesta/zacni', vyzadujPrihlasenie, akcia((p, b) => cesta.zacni(p, b.ciel)));
+r.post('/cesta/dorazit', vyzadujPrihlasenie, akcia(p => cesta.dorazit(p)));
+// NPC: profil sa načíta zvlášť (je veľký), akcie vracajú celý stav ako ostatné.
+r.get('/npc/:id', vyzadujPrihlasenie, (req, res) => {
+  const p = postava.nacitaj(req.hracId);
+  if (!p) return res.status(400).json({ chyba: 'Najprv si vytvor postavu.' });
+  const v = npc.detail(p, req.params.id);
+  return v.chyba ? res.status(400).json(v) : res.json(v);
+});
+r.post('/npc/rozhovor', vyzadujPrihlasenie, akcia(naStanici((p, b) => npc.rozhovor(p, b.npc, b.tema))));
+r.post('/npc/daruj', vyzadujPrihlasenie, akcia(naStanici((p, b) => npc.daruj(p, b.npc, b.predmet))));
+r.post('/npc/uloha/prijmi', vyzadujPrihlasenie, akcia(naStanici((p, b) => npc.prijmiUlohu(p, b.npc))));
+r.post('/npc/uloha/pokracuj', vyzadujPrihlasenie, akcia(naStanici((p, b) => npc.pokracujUlohu(p, b.npc, b.volba))));
+r.post('/npc/naverbuj', vyzadujPrihlasenie, akcia(naStanici((p, b) => npc.naverbuj(p, b.npc))));
+r.post('/npc/prirad', vyzadujPrihlasenie, akcia(naStanici((p, b) => npc.prirad(p, b.npc, b.praca))));
 r.post('/obchod/oprav', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.oprav(p, b.predmet))));
 r.post('/osetrovna', vyzadujPrihlasenie, akcia(naStanici(p => obchod.liecenie(p))));
 

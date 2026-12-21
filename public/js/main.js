@@ -9,9 +9,11 @@ import { zobrazInventar } from './obrazovky/inventar.js';
 import { zobrazPrieskum } from './obrazovky/prieskum.js';
 import { zobrazBoj } from './obrazovky/boj.js';
 import { zobrazMenu } from './obrazovky/menu.js';
+import { zobrazLudi } from './obrazovky/ludia.js';
 
 const SEKCIE = [
   { id: 'stanica', nazov: 'Stanica', ikona: '🚇' },
+  { id: 'ludia', nazov: 'Ľudia', ikona: '👥' },
   { id: 'postava', nazov: 'Postava', ikona: '🧍' },
   { id: 'prieskum', nazov: 'Prieskum', ikona: '🔦' },
   { id: 'inventar', nazov: 'Inventár', ikona: '🎒' },
@@ -55,6 +57,7 @@ function lista() {
   if (!stav?.postava) { el.hidden = true; return; }
   const odznak = id => {
     if (id === 'prieskum' && (stav.prieskum?.udalost || (stav.prieskum?.aktivna && stav.prieskum.aktivna.koniec <= Date.now() + (stav.cas - Date.now()) && stav.prieskum.aktivna.stav === 'prebieha'))) return '<i class="odznak">!</i>';
+    if (id === 'ludia' && stav.ludia?.postavy.some(n => n.tu && n.pozna !== 'stretnuta' && n.stav === 'zivy')) return '<i class="odznak">?</i>';
     if (id === 'postava' && (stav.postava.bodySchopnosti > 0 || stav.postava.bodyAtributov > 0)) return '<i class="odznak">+</i>';
     return '';
   };
@@ -72,7 +75,7 @@ export function vykresli() {
   lista();
   if (stav.boj) { document.body.classList.add('v-boji'); return zobrazBoj(stav); }   // boj má prednosť pred všetkým
   document.body.classList.remove('v-boji');
-  ({ stanica: zobrazStanicu, postava: zobrazPostavu, inventar: zobrazInventar, prieskum: zobrazPrieskum, menu: zobrazMenu }[sekcia] || zobrazStanicu)(stav);
+  ({ stanica: zobrazStanicu, postava: zobrazPostavu, inventar: zobrazInventar, prieskum: zobrazPrieskum, menu: zobrazMenu, ludia: zobrazLudi }[sekcia] || zobrazStanicu)(stav);
 }
 
 obnov();

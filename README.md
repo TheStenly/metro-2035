@@ -17,6 +17,9 @@ Survival, hody kockou k20, ťahový boj, prieskum v štýle Shakes & Fidget, pov
 | `npm run rychlo` | server so zrýchleným časom |
 | `npm test` | automatické testy (dočasná databáza, tvoju nezmení) |
 | `npm run reset` | zmaže databázu (všetky účty a postavy), server musí byť vypnutý |
+| `npm run simulacia` | simulácia prieskumov na kontrolu vyváženia |
+| `npm run korist -- report` | čo a ako často padá v lokalitách (aj `csv`, `unikaty`, `nalezy`, `daj`, `obnov`) |
+| `npm run npc -- zoznam` | stav unikátnych postáv (aj `historia`, `ozivit ID`, `zabit ID`) |
 
 ## Práca na dvoch počítačoch
 - Pred prácou: `git pull`, potom `npm install`.

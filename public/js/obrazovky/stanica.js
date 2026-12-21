@@ -1,6 +1,7 @@
 // Stanica: popis, rada "Čo teraz?", obchodník (kúpa, predaj, opravy, zberateľ), dielňa a ošetrovňa.
-import { obsah, esc } from '../ui.js';
+import { obsah, esc, portret, formatCasu } from '../ui.js';
 import { akcia, prepni } from '../main.js';
+import { otvorPostavu } from './ludia.js';
 
 let zalozka = 'kupit';
 let dielnaOtvorena = false;
@@ -31,6 +32,7 @@ function rada(s) {
   const p = s.postava, pr = s.prieskum;
   if (pr.udalost) return ['Na prieskume ťa čaká rozhodnutie.', 'prieskum', 'Na prieskum'];
   if (pr.aktivna?.stav === 'prebieha') return ['Práve si na prieskume. Keď sa vrátiš, vyhodnotíš korisť.', 'prieskum', 'Pozrieť'];
+  if (s.ludia.postavy.some(n => n.tu && n.pozna !== 'stretnuta' && n.stav === 'zivy')) return ['Na stanici sú ľudia, ktorých ešte nepoznáš. Prihovor sa im – niektorí potrebujú pomoc a niektorí sa k tebe môžu pridať.', 'ludia', 'Ľudia'];
   if (p.zivoty < p.maxZivoty * 0.5) return ['Si zranený. Odpočiň si (životy sa na stanici dopĺňajú) alebo zájdi na ošetrovňu.', null];
   if (p.bodySchopnosti > 0 || p.bodyAtributov > 0) return ['Máš body na rozdanie. Zlepši sa v záložke Postava.', 'postava', 'Postava'];
   if (!s.inventar.vybava.hlavna) return ['Nožom ďaleko nedôjdeš. Keď našetríš, kúp si strelnú zbraň a náboje.', null];
@@ -39,7 +41,40 @@ function rada(s) {
   return ['Vyraz na prieskum okolia stanice. Nájdeš suroviny, ktoré sa dajú predať.', 'prieskum', 'Na prieskum'];
 }
 
+let odpocetCesty;
+// Cestovanie: kam sa dá ísť, alebo prebiehajúca cesta s odpočtom.
+function cestovanie(s) {
+  const c = s.cesta;
+  if (c.aktivna) return '';
+  return `<section class="karta"><h3>🚇 Cestovanie</h3>
+    <p class="slabe"><small>Cesta tunelom trvá a môže byť nebezpečná (hod na prežitie). Sklad ostáva na stanici, kde si ho nechal.</small></p>
+    <div class="miesta">${c.spojenia.map(x => `<button class="miesto" data-cesta="${x.ciel}"><b>${esc(x.nazov)}</b><span class="slabe">${formatCasu(x.trvanieMs)}</span>
+      <small>Linka ${esc(x.linka)} · ${esc(x.popis)} · bezpečne prejdeš na ${x.sanca} %</small></button>`).join('')}</div></section>`;
+}
+function ludiaNaStanici(s) {
+  const tu = s.ludia.postavy.filter(n => n.tu);
+  if (!tu.length) return '';
+  return `<section class="karta"><h3>👥 Ľudia na stanici</h3><div class="ludia-riadok">${tu.map(n => `<button class="npc-mini" data-npc="${n.id}">${portret(n.portret, 44)}<small>${esc(n.meno.replace(/ „.*“/, '').split(' ').slice(-1)[0])}</small>${n.pozna !== 'stretnuta' ? '<i class="odznak">?</i>' : ''}</button>`).join('')}</div></section>`;
+}
+function zobrazCestu(s) {
+  const c = s.cesta.aktivna, rozdiel = s.cas - Date.now();
+  obsah().innerHTML = `<section class="karta prieskum-bezi"><h3>🚇 Cesta na stanicu ${esc(c.nazov)}</h3>
+    <p>Kráčaš tunelom. Môžeš zatvoriť hru, cesta beží ďalej.</p><div class="odpocet" id="odpocet"></div>
+    <button class="hlavne" id="dorazit" hidden>Doraziť</button></section>`;
+  const el = document.getElementById('odpocet'), btn = document.getElementById('dorazit');
+  btn.onclick = () => { btn.disabled = true; akcia('/cesta/dorazit', {}, r => r.sprava); };
+  const tik = () => {
+    const zostava = c.koniec - (Date.now() + rozdiel), celkom = c.koniec - c.zaciatok;
+    el.innerHTML = zostava > 0 ? `<b>${formatCasu(zostava)}</b><div class="pruh"><span style="width:${100 - (zostava / celkom) * 100}%"></span></div>` : '<b>Si na mieste</b>';
+    btn.hidden = zostava > 0;
+    if (zostava <= 0) clearInterval(odpocetCesty);
+  };
+  clearInterval(odpocetCesty); tik();
+  odpocetCesty = setInterval(() => { if (!document.getElementById('odpocet')) return clearInterval(odpocetCesty); tik(); }, 1000);
+}
+
 export function zobrazStanicu(s) {
+  if (s.cesta.aktivna) return zobrazCestu(s);
   const st = s.stanica, o = s.obchod, inv = s.inventar;
   const vsetky = [...inv.batoh, ...inv.sklad, ...Object.values(inv.vybava)];
   const podlaId = Object.fromEntries(vsetky.map(x => [x.id, x]));
@@ -71,6 +106,7 @@ export function zobrazStanicu(s) {
       <p>${esc(st.popis)}</p>
       <small class="slabe">Vládne: <span class="farba" style="background:${esc(st.frakcia?.farba)}"></span> ${esc(st.frakcia?.nazov || '—')}</small>
     </section>
+    ${ludiaNaStanici(s)}
     <section class="karta rada"><b>🧭 Čo teraz?</b><p>${esc(radaText)}</p>${radaCiel ? `<button class="maly" data-ides="${radaCiel}">${esc(radaTlacidlo)}</button>` : ''}</section>
     <section class="karta">
       <h3>🛒 ${esc(o.obchodnik.meno)}</h3><p class="slabe"><small>${esc(o.obchodnik.popis)}</small></p>
@@ -80,6 +116,7 @@ export function zobrazStanicu(s) {
       <p class="slabe"><small>Kúpené veci idú do batohu, a ak sa nezmestia, do skladu na stanici.</small></p>
     </section>
     ${dielna(s)}
+    ${cestovanie(s)}
     <section class="karta">
       <h3>🩺 Ošetrovňa – ${esc(o.lekar.meno)}</h3>
       <p class="slabe"><small>Na stanici sa životy dopĺňajú samé (pomaly). Lekár ťa dá dokopy hneď${s.postava.zraneny ? ' a vylieči aj ťažké zranenie' : ''}.</small></p>
@@ -91,6 +128,8 @@ export function zobrazStanicu(s) {
   q('[data-kup]').forEach(b => { b.onclick = () => akcia('/obchod/kup', { predmet: b.dataset.kup }, r => `Kúpené za ${r.cena} 💰${r.doSkladu ? ' (do skladu)' : ''}`); });
   q('[data-predaj]').forEach(b => { b.onclick = () => akcia('/obchod/predaj', { predmet: Number(b.dataset.predaj), mnozstvo: Number(b.dataset.n) }, r => `Predané za ${r.cena} 💰`); });
   q('[data-oprav]').forEach(b => { b.onclick = () => akcia('/obchod/oprav', { predmet: Number(b.dataset.oprav) }, r => `Opravené za ${r.cena} 💰`); });
+  q('[data-npc]').forEach(b => { b.onclick = () => { otvorPostavu(b.dataset.npc); prepni('ludia'); }; });
+  q('[data-cesta]').forEach(b => { b.onclick = () => akcia('/cesta/zacni', { ciel: b.dataset.cesta }, r => r.sprava); });
   q('[data-zberatel]').forEach(b => { b.onclick = () => akcia('/obchod/zberatel', { predmet: Number(b.dataset.zberatel) }, r => r.sprava); });
   q('[data-vyrob]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/vyroba/vyrob', { recept: b.dataset.vyrob }, r => r.sprava); }; });
   document.getElementById('dielnaPrepni').onclick = () => { dielnaOtvorena = !dielnaOtvorena; zobrazStanicu(s); };

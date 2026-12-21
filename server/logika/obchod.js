@@ -13,6 +13,15 @@ const loot = require('./loot');
 const cas = require('./cas');
 
 const stanica = p => data.stanicePodlaId[p.stanica];
+// Postava, ktorá na stanici poskytuje službu (obchod / lekar / zberatel). Ak zomrela alebo zmizla, vráti jej meno –
+// službu potom vedie náhradník s horšími cenami (NPC §13: smrť má následky). Zberateľ náhradu nemá.
+function chybajuci(stanicaId, sluzba) {
+  const n = data.npc.find(x => x.stanica === stanicaId && x.sluzba === sluzba);
+  if (!n) return null;
+  return require('./npc').zije(n.id) ? null : n.meno;
+}
+const NAHR = () => data.npcPravidla.nahradnik;
+const nasobokObchodu = (p, k) => (chybajuci(p.stanica, 'obchod') ? NAHR().obchod[k] : 1);
 const zaokruhli = n => Math.max(1, Math.round(n));
 const E = () => data.ekonomika;
 
@@ -41,18 +50,18 @@ function trh(stanicaId, id) {
 
 function cenaNakup(p, id) {
   const o = stanica(p).obchodnik, b = postava.bonusy(p), d = inventar.def(id);
-  return zaokruhli(d.cena * o.prirazka * dopyt(p.stanica, d.kategoria) * trh(p.stanica, id) * (1 - (b.cenaNakup || 0) / 100));
+  return zaokruhli(d.cena * o.prirazka * nasobokObchodu(p, 'prirazka') * dopyt(p.stanica, d.kategoria) * trh(p.stanica, id) * (1 - (b.cenaNakup || 0) / 100));
 }
 function cenaVykup(p, r) {
   const d = inventar.def(r.definicia), o = stanica(p).obchodnik, b = postava.bonusy(p);
   const q = d.stack ? 1 : data.kvalityPodlaId[r.kvalita]?.nasobokCeny || 1;
   const st = loot.stavRiadku(r);
-  return Math.max(1, Math.floor(d.cena * q * o.vykupnaCena * (st ? st.cena : 1) * dopyt(p.stanica, d.kategoria) * trh(p.stanica, r.definicia) * (1 + (b.cenaPredaj || 0) / 100)));
+  return Math.max(1, Math.floor(d.cena * q * o.vykupnaCena * nasobokObchodu(p, 'vykup') * (st ? st.cena : 1) * dopyt(p.stanica, d.kategoria) * trh(p.stanica, r.definicia) * (1 + (b.cenaPredaj || 0) / 100)));
 }
 // Zberateľ: platí zberateľskú hodnotu × stav × jeho násobok (+ bonus vyjednávania z povolania).
 function cenaZberatel(p, r) {
   const z = stanica(p).zberatel, d = inventar.def(r.definicia);
-  if (!z || !d.zberatelska || !z.kategorie.includes(d.kategoria)) return 0;
+  if (!z || chybajuci(p.stanica, 'zberatel') || !d.zberatelska || !z.kategorie.includes(d.kategoria)) return 0;
   const st = loot.stavRiadku(r), b = postava.bonusy(p);
   return Math.max(1, Math.floor(d.zberatelska * (st ? st.cena : 1) * z.nasobok * (1 + (b.cenaPredaj || 0) / 100)));
 }
@@ -61,7 +70,7 @@ function cenaOpravy(p, r) {
   const chyba = 1 - r.zivotnost / d.zivotnost;
   if (chyba <= 0) return 0;
   const q = data.kvalityPodlaId[r.kvalita]?.nasobokCeny || 1;
-  return zaokruhli(d.cena * q * chyba * 0.5 * (o.opravaNasobok || 1) * Math.max(0.1, 1 - (b.oprava || 0) / 100));
+  return zaokruhli(d.cena * q * chyba * 0.5 * (o.opravaNasobok || 1) * nasobokObchodu(p, 'oprava') * Math.max(0.1, 1 - (b.oprava || 0) / 100));
 }
 const vykupuje = (p, id) => stanica(p).obchodnik.vykupuje.includes(inventar.def(id).kategoria);
 
@@ -132,11 +141,16 @@ function oprav(p, predmetId) {
 }
 
 // Ošetrovňa: doplní životy za náboje a zruší zranenie.
+function cenaLiecenia(p, st) {
+  const l = stanica(p).lekar, nasobok = chybajuci(p.stanica, 'lekar') ? NAHR().lekar.cena : 1;
+  const chyba = Math.max(0, st.maxZivoty - p.zivoty);
+  return chyba <= 0 && !st.zraneny ? 0 : Math.max(1, Math.round(chyba * l.cenaZaZivot * nasobok)) + (st.zraneny ? 10 : 0);
+}
 function liecenie(p) {
   const st = postava.statistiky(p), l = stanica(p).lekar;
   const chyba = st.maxZivoty - p.zivoty;
   if (chyba <= 0 && !st.zraneny) return { chyba: 'Si zdravý.' };
-  const cena = Math.max(1, chyba * l.cenaZaZivot) + (st.zraneny ? 10 : 0);
+  const cena = cenaLiecenia(p, st);
   if (p.naboje < cena) return { chyba: `Ošetrenie stojí ${cena} nábojov.` };
   db.prepare('UPDATE postavy SET naboje = naboje - ?, zivoty = ?, zraneny_do = 0, krvacanie = 0 WHERE hrac_id = ?').run(cena, st.maxZivoty, p.hrac_id);
   return { ok: true, cena };
@@ -146,14 +160,16 @@ function prehlad(p) {
   const s = stanica(p), st = postava.statistiky(p);
   const moje = inventar.riadky(p.hrac_id).filter(r => r.miesto !== 'vybava');
   return {
-    obchodnik: { meno: s.obchodnik.meno, popis: s.obchodnik.popis },
+    obchodnik: chybajuci(p.stanica, 'obchod')
+      ? { meno: NAHR().obchod.meno, popis: NAHR().obchod.popis.replace('{meno}', chybajuci(p.stanica, 'obchod')) }
+      : { meno: s.obchodnik.meno, popis: s.obchodnik.popis },
     ponuka: s.obchodnik.ponuka.map(id => ({ ...inventar.def(id), rarita: data.raritaPodlaId[inventar.def(id).rarita], cena: cenaNakup(p, id), trh: Math.round((trh(p.stanica, id) - 1) * 100) })),
     vykup: moje.filter(r => vykupuje(p, r.definicia)).map(r => ({ id: r.id, cena: cenaVykup(p, r) })),
-    zberatel: s.zberatel ? { meno: s.zberatel.meno, popis: s.zberatel.popis,
+    zberatel: s.zberatel && !chybajuci(p.stanica, 'zberatel') ? { meno: s.zberatel.meno, popis: s.zberatel.popis,
       vykup: moje.map(r => ({ id: r.id, cena: cenaZberatel(p, r) })).filter(x => x.cena > 0) } : null,
     dopyt: Object.entries(s.dopyt || {}).filter(([, v]) => v > 1).map(([k]) => k),
     opravy: inventar.riadky(p.hrac_id).filter(r => r.zivotnost !== null && cenaOpravy(p, r) > 0).map(r => ({ id: r.id, cena: cenaOpravy(p, r) })),
-    lekar: { meno: s.lekar.meno, cena: Math.max(0, st.maxZivoty - p.zivoty) * s.lekar.cenaZaZivot + (st.zraneny ? 10 : 0) },
+    lekar: { meno: chybajuci(p.stanica, 'lekar') ? NAHR().lekar.meno : s.lekar.meno, cena: cenaLiecenia(p, st) },
   };
 }
 

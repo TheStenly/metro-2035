@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 2;
+const VERZIA = 3;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -173,6 +173,65 @@ db.exec(`
     hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
     recept  TEXT NOT NULL,
     PRIMARY KEY (hrac_id, recept)
+  );
+`);
+db.exec(`
+  -- ---------- NPC (verzia 3) ----------
+  -- Stav unikátneho NPC je SPOLOČNÝ pre celý svet: smrť a zmiznutie platia pre všetkých hráčov.
+  CREATE TABLE IF NOT EXISTS npc_stav (
+    npc        TEXT PRIMARY KEY,
+    stav       TEXT NOT NULL DEFAULT 'zivy' CHECK (stav IN ('zivy', 'zraneny', 'zmizly', 'mrtvy')),
+    stanica    TEXT,                          -- kde práve je (spoločník chodí s hráčom)
+    nalada     TEXT NOT NULL DEFAULT '{}',    -- { strach, stres, unava, moral, spokojnost } 0–100
+    cas        INTEGER NOT NULL,              -- kedy sa nálada naposledy prepočítala
+    zraneny_do INTEGER NOT NULL DEFAULT 0
+  );
+  -- Vzťah konkrétneho hráča ku konkrétnemu NPC (každý hráč má vlastný) a čo si NPC pamätá.
+  CREATE TABLE IF NOT EXISTS npc_vztahy (
+    hrac_id   INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    npc       TEXT NOT NULL,
+    hodnota   INTEGER NOT NULL DEFAULT 0,     -- −100 až 100
+    stretnutie INTEGER NOT NULL,              -- kedy sa prvýkrát stretli
+    rozhovor  INTEGER NOT NULL DEFAULT 0,     -- posledný rozhovor (denný bonus)
+    dar       INTEGER NOT NULL DEFAULT 0,     -- posledný dar
+    spomienky TEXT NOT NULL DEFAULT '[]',     -- dôležité udalosti, ktoré si NPC pamätá
+    PRIMARY KEY (hrac_id, npc)
+  );
+  -- Tajomstvá odomknuté úlohou (tie podľa dôvery sa počítajú priebežne).
+  CREATE TABLE IF NOT EXISTS npc_tajomstva (
+    hrac_id   INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    npc       TEXT NOT NULL,
+    tajomstvo TEXT NOT NULL,
+    PRIMARY KEY (hrac_id, npc, tajomstvo)
+  );
+  -- Osobné úlohy NPC. krok = index aktuálneho kroku. Stav ide len dopredu: aktivna -> hotova / zlyhala.
+  CREATE TABLE IF NOT EXISTS npc_ulohy (
+    hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    npc     TEXT NOT NULL,
+    krok    INTEGER NOT NULL DEFAULT 0,
+    stav    TEXT NOT NULL DEFAULT 'aktivna' CHECK (stav IN ('aktivna', 'hotova', 'zlyhala')),
+    koniec  TEXT,                             -- dobry / neutralny / zly
+    cas     INTEGER NOT NULL,
+    PRIMARY KEY (hrac_id, npc)
+  );
+  -- Naverbované NPC. Jedno NPC môže pracovať len pre jedného hráča (npc je primárny kľúč).
+  CREATE TABLE IF NOT EXISTS npc_spolocnici (
+    npc        TEXT PRIMARY KEY,
+    hrac_id    INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    praca      TEXT NOT NULL DEFAULT 'odpocinok', -- sprievod / zber / dielna / osetrovna / kuchyna / odpocinok
+    od         INTEGER NOT NULL,
+    produkcia_cas INTEGER NOT NULL,
+    zvysok     TEXT NOT NULL DEFAULT '{}',    -- zlomky produkcie, ktoré sa ešte nesčítali do celého kusu
+    mzda_cas   INTEGER NOT NULL
+  );
+  -- História sveta: smrti, zmiznutia, konce úloh, verbovanie. Vidia ju všetci.
+  CREATE TABLE IF NOT EXISTS svet_historia (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    cas     INTEGER NOT NULL,
+    typ     TEXT NOT NULL,
+    npc     TEXT,
+    hrac_id INTEGER REFERENCES hraci(id) ON DELETE SET NULL,
+    text    TEXT NOT NULL
   );
 `);
 db.exec(`PRAGMA user_version = ${VERZIA}`);

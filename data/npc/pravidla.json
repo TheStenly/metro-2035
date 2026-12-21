@@ -1,0 +1,225 @@
+{
+  "_poznamka": "Pravidlá NPC. vztahy: hodnota vzťahu hráča k NPC (−100 až 100) a jej názvy (od = najmenej). rozhovor: prvé stretnutie a denný rozhovor zvýšia vzťah (raz za herný deň = 'denMinut' minút). dar: vzťah = hodnota daru / 'zaNaboj' (max 'max' za dar), obľúbená kategória × 'oblubenaKategoria', obľúbený predmet × 'oblubenyPredmet'. specializacie: bonus, ktorý NPC dá ako spoločník na prieskume (rovnaké efekty ako výbava). prace: čo NPC vyrobí za hodinu na pracovisku stanice (predmet: počet za hodinu, zlomky sa sčítavajú). nalada: základ nálady NPC (0–100) a ako rýchlo sa vracia (bodov za hodinu). Spoločník odmietne dlhý prieskum, ak strach > 'strachOdmietnutie', a odíde, ak spokojnosť klesne pod 'odchod'.",
+  "vztahy": [
+    {
+      "id": "nenavist",
+      "nazov": "Nenávisť",
+      "od": -100
+    },
+    {
+      "id": "nepriatelstvo",
+      "nazov": "Nepriateľstvo",
+      "od": -60
+    },
+    {
+      "id": "nedovera",
+      "nazov": "Nedôvera",
+      "od": -30
+    },
+    {
+      "id": "neutralny",
+      "nazov": "Neutrálny",
+      "od": -10
+    },
+    {
+      "id": "sympatia",
+      "nazov": "Sympatia",
+      "od": 10
+    },
+    {
+      "id": "dovera",
+      "nazov": "Dôvera",
+      "od": 30
+    },
+    {
+      "id": "priatelstvo",
+      "nazov": "Priateľstvo",
+      "od": 55
+    },
+    {
+      "id": "vernost",
+      "nazov": "Vernosť",
+      "od": 80
+    }
+  ],
+  "rozhovor": {
+    "prveStretnutie": 3,
+    "denne": 2,
+    "denMinut": 1440
+  },
+  "dar": {
+    "zaNaboj": 4,
+    "max": 15,
+    "oblubenaKategoria": 1.5,
+    "oblubenyPredmet": 2.5,
+    "denMinut": 1440
+  },
+  "zivotopisDovera": {
+    "predVojnou": 0,
+    "katastrofa": 10,
+    "prveRoky": 20,
+    "straty": 35,
+    "teraz": 0,
+    "nedokoncene": 50
+  },
+  "statistikyPresneOd": 30,
+  "specializacie": {
+    "bojovnik": {
+      "nazov": "Bojovník",
+      "efekt": {
+        "utok": 1,
+        "poskodenie": 15
+      },
+      "popis": "+1 k útoku, +15 % poškodenia"
+    },
+    "strelec": {
+      "nazov": "Strelec",
+      "efekt": {
+        "utokStrelny": 2,
+        "krit": 1
+      },
+      "popis": "+2 k streľbe, ľahší kritický zásah"
+    },
+    "medik": {
+      "nazov": "Medik",
+      "efekt": {
+        "liecenie": 30,
+        "kocka": {
+          "medicina": 2
+        }
+      },
+      "popis": "+30 % liečenia, +2 k medicíne"
+    },
+    "prieskumnik": {
+      "nazov": "Prieskumník",
+      "efekt": {
+        "kocka": {
+          "prieskum": 3
+        },
+        "korist": 10,
+        "iniciativa": 1
+      },
+      "popis": "+3 k prieskumu, vzácnejšie nálezy"
+    },
+    "technik": {
+      "nazov": "Technik",
+      "efekt": {
+        "kocka": {
+          "technika": 3,
+          "opravy": 2
+        }
+      },
+      "popis": "+3 k technike (zámky), +2 k opravám"
+    },
+    "nosic": {
+      "nazov": "Nosič",
+      "efekt": {
+        "nosnost": 15
+      },
+      "popis": "+15 kg nosnosti"
+    },
+    "vyjednavac": {
+      "nazov": "Vyjednávač",
+      "efekt": {
+        "cenaNakup": 5,
+        "cenaPredaj": 5,
+        "kocka": {
+          "vyjednavanie": 2
+        }
+      },
+      "popis": "lepšie ceny, +2 k vyjednávaniu"
+    },
+    "kuchar": {
+      "nazov": "Kuchár",
+      "efekt": {
+        "liecenie": 10
+      },
+      "popis": "+10 % liečenia z jedla"
+    },
+    "pestovatel": {
+      "nazov": "Pestovateľ",
+      "efekt": {
+        "kocka": {
+          "zber": 2
+        }
+      },
+      "popis": "+2 k zberu"
+    }
+  },
+  "prace": {
+    "zber": {
+      "nazov": "Zber v okolí",
+      "produkcia": {
+        "srot": 0.5,
+        "textil": 0.25,
+        "drevo": 0.2
+      }
+    },
+    "dielna": {
+      "nazov": "Práca v dielni",
+      "produkcia": {
+        "spojovaci": 0.3,
+        "strelivo_pistol": 0.6
+      }
+    },
+    "osetrovna": {
+      "nazov": "Ošetrovňa",
+      "produkcia": {
+        "obvaz": 0.25,
+        "bylinna_mast": 0.1
+      }
+    },
+    "kuchyna": {
+      "nazov": "Kuchyňa",
+      "produkcia": {
+        "hubova_polievka": 0.4,
+        "huby_susene": 0.2
+      }
+    }
+  },
+  "pracePodlaSpecializacie": {
+    "bojovnik": "zber",
+    "strelec": "zber",
+    "medik": "osetrovna",
+    "prieskumnik": "zber",
+    "technik": "dielna",
+    "nosic": "zber",
+    "vyjednavac": "zber",
+    "kuchar": "kuchyna",
+    "pestovatel": "kuchyna"
+  },
+  "maxHodinProdukcie": 24,
+  "nalada": {
+    "zaklad": {
+      "strach": 25,
+      "stres": 30,
+      "unava": 30,
+      "moral": 60,
+      "spokojnost": 55
+    },
+    "navratZaHodinu": 2,
+    "strachOdmietnutie": 70,
+    "odchod": 20,
+    "neplatenaMzda": 15
+  },
+  "spolocnik": {
+    "maxSpolocnikov": 3,
+    "zranenieHodin": 6,
+    "strachZaPorazku": 25,
+    "moralZaVyhru": 5
+  },
+  "nahradnik": {
+    "_poznamka": "Keď postava so službou (obchod, lekár, zberateľ) zomrie alebo zmizne, službu prevezme náhradník s horšími cenami. Zberateľ nemá náhradu.",
+    "obchod": {
+      "meno": "Náhradný predavač",
+      "popis": "Prevzal stánok po {meno}. Nevyzná sa v tovare a nechce riskovať.",
+      "prirazka": 1.25,
+      "vykup": 0.8,
+      "oprava": 1.5
+    },
+    "lekar": {
+      "meno": "Neskúsený pomocník",
+      "cena": 1.5
+    }
+  }
+}

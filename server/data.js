@@ -24,6 +24,9 @@ const data = {
   ekonomika: nacitaj('pravidla/ekonomika.json'),
   lokality: nacitaj('lokality.json').lokality,
   recepty: nacitaj('recepty.json').recepty,
+  npc: nacitaj('npc/postavy.json').postavy,
+  npcPravidla: nacitaj('npc/pravidla.json'),
+  spojenia: nacitaj('stanice/spojenia.json').spojenia,
   kvality: nacitaj('pravidla/kvalita.json').kvality,
   kocky: nacitaj('pravidla/kocky.json'),
   urovne: nacitaj('pravidla/urovne.json'),
@@ -41,6 +44,7 @@ data.raritaPodlaId = podlaId(data.rarity);
 data.stavPodlaId = podlaId(data.stavy.stavy);
 data.lokalityPodlaId = podlaId(data.lokality);
 data.receptyPodlaId = podlaId(data.recepty);
+data.npcPodlaId = podlaId(data.npc);
 data.KATEGORIE = ['zbrane', 'municia', 'brnenie', 'oblecenie', 'ochrana', 'batohy', 'naradie', 'jedlo', 'lieky', 'suroviny', 'dokumenty'];
 data.kvalityPodlaId = podlaId(data.kvality);
 data.nepriateliaPodlaId = podlaId(data.nepriatelia);
@@ -154,6 +158,57 @@ for (const u of data.udalosti) for (const v of u.volby) {
   }
   if (v.hod && !v.neuspech) chyby.push(`udalosti ${u.id}: voľba s hodom potrebuje "neuspech"`);
 }
+// ---------- NPC ----------
+{
+  const NP = data.npcPravidla, STAT = ['sila', 'obratnost', 'vydrz', 'inteligencia', 'vnimanie', 'charizma', 'technika', 'medicina', 'boj', 'obchod', 'remeslo', 'plizenie', 'prezitie', 'vyjednavanie', 'vedenie'];
+  for (const sp of Object.values(NP.specializacie)) overEfekt('npc/pravidla.json specializacie', sp.efekt);
+  for (const pr of Object.values(NP.prace)) Object.keys(pr.produkcia).forEach(id => overPredmet('npc/pravidla.json prace', id));
+  const mena = new Set(), texty = new Set(), povahy = new Set(), ids = new Set();
+  const miestaStanice = st => (data.stanicePodlaId[st]?.prieskum?.miesta || []).map(m => m.nazov);
+  for (const n of data.npc) {
+    const kde = `npc/postavy.json ${n.id}`;
+    if (ids.has(n.id)) chyby.push(`${kde}: id je dvakrát`); ids.add(n.id);
+    if (mena.has(n.meno)) chyby.push(`${kde}: meno "${n.meno}" už má iná postava`); mena.add(n.meno);
+    const povaha = [n.typ, ...n.osobnost].join('|');
+    if (povahy.has(povaha)) chyby.push(`${kde}: rovnaká kombinácia osobnosti ako iná postava`); povahy.add(povaha);
+    for (const t of Object.values(n.zivotopis)) { if (t !== 'Neznáme.' && texty.has(t)) chyby.push(`${kde}: rovnaký text životopisu ako iná postava`); texty.add(t); }
+    if (n.vzdialeny ? n.stanica : !data.stanicePodlaId[n.stanica]) chyby.push(`${kde}: stanica "${n.stanica}" (vzdialené postavy majú stanica null a domov)`);
+    if (n.frakcia && !data.frakciePodlaId[n.frakcia]) chyby.push(`${kde}: neznáma frakcia "${n.frakcia}"`);
+    if (n.specializacia && !NP.specializacie[n.specializacia]) chyby.push(`${kde}: neznáma špecializácia "${n.specializacia}"`);
+    for (const st of STAT) if (!(n.statistiky[st] >= 1 && n.statistiky[st] <= 20)) chyby.push(`${kde}: štatistika ${st} musí byť 1–20`);
+    const vz = new Set();
+    for (const v of n.vztahy) { if (!ids.has(v.npc) && !data.npc.some(x => x.id === v.npc)) chyby.push(`${kde}: vzťah k neznámej postave "${v.npc}"`); if (vz.has(v.npc)) chyby.push(`${kde}: dva vzťahy k "${v.npc}"`); vz.add(v.npc); }
+    [...n.obluba.predmety].forEach(id => overPredmet(`${kde} obluba`, id));
+    for (const k of n.obluba.kategorie) if (!data.KATEGORIE.includes(k)) chyby.push(`${kde}: obľúbená kategória "${k}"`);
+    if (n.verbovanie) Object.keys(n.verbovanie.vyzaduje || {}).forEach(id => { if (!data.npc.some(x => x.id === id)) chyby.push(`${kde} verbovanie: neznáma postava "${id}"`); });
+    if (n.sluzba && !n.stanica) chyby.push(`${kde}: služba bez stanice`);
+    const overEfekty = (k2, e) => {
+      if (!e) return;
+      for (const id of Object.keys(e.dovera || {})) if (!data.npc.some(x => x.id === id)) chyby.push(`${k2}: dôvera k neznámej postave "${id}"`);
+      for (const id of Object.keys({ ...e.predmety, ...e.minPredmety })) overPredmet(k2, id);
+      for (const f of Object.keys(e.reputacia || {})) if (!data.frakciePodlaId[f]) chyby.push(`${k2}: neznáma frakcia "${f}"`);
+      for (const id of [e.smrt, e.zmizne].filter(Boolean)) if (!data.npc.some(x => x.id === id)) chyby.push(`${k2}: neznáma postava "${id}"`);
+      if (e.odomkni) { const t = data.npc.find(x => x.id === e.odomkni.npc); if (!t?.tajomstva.some(x => x.id === e.odomkni.tajomstvo)) chyby.push(`${k2}: neznáme tajomstvo ${JSON.stringify(e.odomkni)}`); }
+      Object.keys(e.odmenaSkill || {}).forEach(sk => overSkill(k2, sk));
+    };
+    if (n.uloha) {
+      const u = n.uloha;
+      u.kroky.forEach((k, i) => {
+        const k2 = `${kde} úloha krok ${i + 1}`;
+        if (!['doniest', 'preskumaj', 'nastanici', 'rozhovor', 'naboje', 'volba'].includes(k.typ)) chyby.push(`${k2}: neznámy typ "${k.typ}"`);
+        if (k.typ === 'doniest') overPredmet(k2, k.predmet);
+        if ((k.typ === 'preskumaj' || k.typ === 'nastanici') && !data.stanicePodlaId[k.stanica]) chyby.push(`${k2}: neznáma stanica "${k.stanica}"`);
+        if (k.typ === 'preskumaj' && !miestaStanice(k.stanica).includes(k.miesto)) chyby.push(`${k2}: stanica ${k.stanica} nemá miesto "${k.miesto}"`);
+        if (k.typ === 'rozhovor' && !data.npc.some(x => x.id === k.npc)) chyby.push(`${k2}: neznáma postava "${k.npc}"`);
+        if (k.typ === 'volba') { if (i !== u.kroky.length - 1) chyby.push(`${k2}: voľba musí byť posledný krok`); k.moznosti.forEach((m, j) => { overEfekty(`${k2} možnosť ${j + 1}`, m.efekty); Object.keys(m.vyzaduje || {}).forEach(id => overPredmet(k2, id)); }); }
+      });
+      overEfekty(`${kde} úloha odmena`, u.odmena);
+      if (u.kroky[u.kroky.length - 1].typ !== 'volba' && !u.odmena) chyby.push(`${kde}: úloha bez voľby potrebuje "odmena"`);
+    }
+  }
+  for (const sp of data.spojenia) for (const s of [sp.z, sp.do]) if (!data.stanicePodlaId[s]) chyby.push(`stanice/spojenia.json: neznáma stanica "${s}"`);
+}
+
 if (chyby.length) {
   console.error('\nCHYBY V HERNÝCH DÁTACH:\n - ' + chyby.join('\n - ') + '\n');
   throw new Error(`V dátach je ${chyby.length} chýb (pozri vyššie).`);

@@ -22,6 +22,12 @@
 | 2026-12-21 | Značky a výrobcovia predmetov sú vymyslené (napr. čokoláda „Pražanka“), skutočné sú len všeobecné typy (vz. 58, vz. 61). | Ochranné známky. |
 | 2026-12-21 | Výrobky z dielne idú do skladu, suroviny sa berú najprv zo skladu. Vlastná oprava len po hranicu stavu, obchodník opraví úplne. | Dielňa je na stanici; obchodník má zmysel aj keď vieš opravovať. |
 | 2026-12-21 | Trh: predaj zníži výkupnú cenu o 3 % za kus (max −50 %), nákup zvýši cenu, obnova 0,05 kusu za minútu. | Proti farmeniu jednej veci; čísla v `pravidla/ekonomika.json`. |
+| 2026-12-21 | NPC: stav postavy (živá, mŕtva, kde je, nálada, zamestnávateľ) je spoločný pre svet; vzťah, spomienky, tajomstvá a úloha patria každému hráčovi zvlášť. | Multiplayer: smrť postavy musí platiť pre všetkých, ale každý hráč si buduje vlastný vzťah. |
+| 2026-12-21 | Nálada NPC a práca spoločníkov sa dopočítajú pri načítaní za uplynulý čas, nič nebeží na pozadí. | Lacné, bez plánovača, rovnaké ako regenerácia životov. |
+| 2026-12-21 | Spoločník dáva na prieskume bonus podľa špecializácie, v boji zatiaľ nebojuje sám. Max 3 spoločníci. | Plný boj v skupine príde s etapou 3. |
+| 2026-12-21 | Smrť unikátneho NPC je trvalá, oživiť môže len správca hry. Po smrti obchodníka/lekára službu vedie náhradník (+25 % ceny, −20 % výkup, ošetrenie +50 %), zberateľ zmizne. | Zadanie NPC §13: strata služieb, ale hra sa nezasekne. |
+| 2026-12-21 | Cestovanie medzi štartovacími stanicami bez mapy (úseky s časom a hodom na prežitie). | Bez neho by sa nedalo stretnúť NPC z iných staníc; mapa ostáva skrytá do etapy 5. |
+| 2026-12-21 | Dialógy pražských postáv sú po česky, ostatné po slovensky (podľa pôvodu postavy). | Zadanie NPC §17. |
 
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).

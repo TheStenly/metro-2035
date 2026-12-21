@@ -52,6 +52,9 @@ function zacni(p, dlzkaId, miesto = null) {
   if (!d) return { chyba: 'Vyber dĺžku prieskumu.' };
   if (miesto !== null && miesto !== undefined && miesto !== '' && !dostupneMiesta(p.hrac_id, p.stanica).some(m => m.i === Number(miesto))) return { chyba: 'Toto miesto nepoznáš.' };
   if (aktivna(p.hrac_id)) return { chyba: 'Už si na prieskume.' };
+  if (require('./cesta').aktivna(p.hrac_id)) return { chyba: 'Práve cestuješ.' };
+  const odmieta = require('./npc').odmietaPrieskum(p.hrac_id, dlzkaId);
+  if (odmieta) return { chyba: odmieta };
   if (boj.nacitaj(p.hrac_id)) return { chyba: 'Práve bojuješ.' };
   const st = postava.statistiky(p);
   if (p.zivoty < st.maxZivoty * 0.25) return { chyba: 'Si príliš zranený. Odpočiň si alebo choď na ošetrovňu.' };
@@ -249,6 +252,11 @@ function dokonci(hracId, a) {
   v.nalezy = [];
   db.prepare('UPDATE postavy SET naboje = naboje + ? WHERE hrac_id = ?').run(v.naboje, hracId);
   v.novaUroven = postava.pridajXp(hracId, v.xp);
+  // Úlohy NPC („preskúmaj miesto“) a nálada spoločníka.
+  const spr = require('./npc').poPrieskume(hracId, a.stanica, v.miesto?.nazov, v.boj?.koniec);
+  if (spr) (v.sprava = v.sprava || []).push(spr);
+  const sp = require('./npc').sprievod(hracId);
+  if (sp) v.spolocnik = data.npcPodlaId[sp].meno;
   if (Object.keys(v.ziskane).length) postava.trenujSkill(hracId, 'zber', true);
   ulozAktivitu(a, 'hotova');
   return { ok: true, stav: 'hotova' };

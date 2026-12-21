@@ -1,0 +1,33 @@
+{
+  "_poznamka": "Generátor bežných obyvateľov (procedurálne NPC). Dopĺňajú populáciu staníc, NENAHRÁDZAJÚ unikátne postavy (tie sú ručne v postavy.json). Každá stanica má 'pocet' obyvateľov, ktorí sa vygenerujú vždy rovnako (podľa id stanice). Generátor kontroluje, aby sa neopakovalo meno ani kombinácia povolania a povahy, a nepoužije meno unikátnej postavy.",
+  "pocet": 6,
+  "menaMuzi": ["Jiří", "Petr", "Martin", "Tomáš", "Jan", "Lukáš", "David", "Michal", "Ondřej", "Vojtěch", "Zdeněk", "Miroslav", "Antonín", "Libor", "Bohuslav", "Václav", "Rudolf", "Emil"],
+  "menaZeny": ["Jana", "Eva", "Hana", "Lucie", "Petra", "Kateřina", "Lenka", "Věra", "Alžběta", "Jitka", "Monika", "Simona", "Dagmar", "Irena", "Magda", "Ludmila", "Olga", "Blanka"],
+  "priezviskaM": ["Novák", "Svoboda", "Dvořák", "Černý", "Procházka", "Kučera", "Veselý", "Horák", "Němec", "Pokorný", "Marek", "Pospíchal", "Hájek", "Král", "Jelínek", "Růžička", "Beneš", "Fiala", "Sedláček", "Zeman"],
+  "priezviskaZ": ["Nováková", "Svobodová", "Dvořáková", "Černá", "Procházková", "Kučerová", "Veselá", "Horáková", "Němcová", "Pokorná", "Marková", "Pospíchalová", "Hájková", "Králová", "Jelínková", "Růžičková", "Benešová", "Fialová", "Sedláčková", "Zemanová"],
+  "povolania": {
+    "obytna": ["pestovateľ húb", "práčka", "strážnik", "opravár obuvi", "vodár", "učiteľ", "pekár hubového chleba"],
+    "obchodna": ["nosič", "stánkar", "zmenárnik nábojov", "strážca karavány", "krčmár", "skladník", "kuchár"],
+    "slum": ["zberač šrotu", "nosič", "žobrák", "kartár", "vreckár", "pomocník v kaplnke", "výrobca sviečok"],
+    "technicka": ["zvárač", "elektrikár", "pomocník v dielni", "údržbár koľají", "pecár dreveného uhlia", "mechanik", "skladník súčiastok"]
+  },
+  "povahy": ["mrzutý", "zhovorčivý", "nedôverčivý", "veselý", "ustráchaný", "pracovitý", "zvedavý", "zatrpknutý", "pobožný", "chvastavý", "tichý", "starostlivý"],
+  "vety": [
+    "Hore som mal záhradu. Teraz mám tri huby v kýbli.",
+    "Neviem, koľko je dnes. Ale viem, koľko mám nábojov.",
+    "Ak pôjdeš do tunela, nechoď sám. Ja som šiel raz.",
+    "Moja mama hovorila, že každá zima raz skončí. Táto trvá dvadsaťdva rokov.",
+    "Počul si to rádio? Vraj niekto vysiela z Brna. Vraj.",
+    "Na Hlavnom ti predajú aj vlastné topánky.",
+    "Kedysi som sa bál pavúkov. Smiešne, nie?",
+    "Ešte jeden rok a otvorím si vlastný stánok.",
+    "Ten správca je fajn, keď ho nepotrebuješ.",
+    "Deti sa ma pýtajú, aké je nebo. Klamem im.",
+    "Za konzervu ti poviem, kde je čistá voda.",
+    "Nehľadaj ma v noci. V noci nie som doma.",
+    "Videl som bledáka zblízka. Ešte teraz sa trasiem.",
+    "Pracujem dvanásť hodín, spím osem, zvyšok sa modlím.",
+    "Moja žena varí z húb sedem jedál. Všetky chutia rovnako.",
+    "Ktosi ukradol moju lampu. Keď ho nájdem…"
+  ]
+}

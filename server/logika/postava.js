@@ -36,6 +36,8 @@ function bonusy(p) {
   }
   if (p.rys) pripocitaj(s, data.rysyPodlaId[p.rys]?.efekt);
   for (const r of Object.values(inventar.vybava(p.hrac_id))) if (r.zivotnost === null || r.zivotnost > 0) pripocitaj(s, inventar.def(r.definicia).efekt);
+  // Spoločník na prieskume pridáva bonus svojej špecializácie (npc.js).
+  pripocitaj(s, require('./npc').bonusSpolocnika(p.hrac_id));
   return s;
 }
 

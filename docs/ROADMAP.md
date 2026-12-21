@@ -32,11 +32,11 @@ Stav 2026-12-21: **hotové** (overené testami, simuláciou a prechodom v prehli
 
 ## Etapa 2 – NPC
 
-- [ ] Generátor NPC (seed, rysy, príbeh zo šablón, motivácia, potreby, odlišné skilly v rámci povolania).
-- [ ] 5–8 kľúčových NPC na štartovacej stanici (ručne napísané).
-- [ ] Vzťahy (−100 až +100, strach), rozhovory s voľbami a D20 testami.
-- [ ] Osobné úlohy NPC (aspoň 3).
-- [ ] Verbovanie s požiadavkami, strop počtu, udržiavanie (jedlo, voda, plat).
+- [x] Generátor bežných obyvateľov (seed podľa stanice, kontrola duplicít). Unikátne postavy sú ručne napísané (35). Pozri `docs/NPC.md`.
+- [x] 6–8 kľúčových NPC na každej štartovacej stanici + 7 vzdialených (bunker, Metro 2, ďalšie stanice).
+- [~] Vzťahy (−100 až +100, spomienky), nálada, rozhovory s témami podľa dôvery. *(D20 vo vyjednávaní chýba)*
+- [x] Osobné úlohy NPC (28, s voľbami a rôznymi koncami).
+- [x] Verbovanie s požiadavkami, strop 3, mzda, pracoviská s produkciou, spoločník na prieskume.
 - [ ] Inventár a vybavenie NPC, hráč ich spravuje.
 - [ ] Simulácia stanice po cykloch (spotreba, morálka, drobné udalosti).
 
@@ -70,7 +70,7 @@ Stav 2026-12-21: **hotové** (overené testami, simuláciou a prechodom v prehli
 - [ ] Zásoby, stamina, survival stavy na výprave, nosnosť.
 - [x] Špeciálne lokácie s loot tabuľkami, požiadavkami na prístup (zámky, skryté miesta) a obnovou. *(nebezpečenstvo podľa lokality ešte chýba)*
 - [ ] Cestovanie medzi stanicami (úseky, náhodné udalosti) – oddelené rozhranie.
-- [ ] 3–4 štartovacie stanice prepojené na mape.
+- [~] 3–4 štartovacie stanice prepojené (cestovanie bez mapy, `data/stanice/spojenia.json`).
 - [ ] Denné úlohy.
 
 **Hotové, keď:** hráč naplánuje výpravu, odíde z hry, dostane notifikáciu o voľbe, vráti sa s korisťou a potom docestuje na inú stanicu s inou ponukou.
