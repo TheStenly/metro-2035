@@ -26,7 +26,7 @@ Stav: ✅ hotové · 🟡 čiastočne · ⏳ čaká
 |---|---|---|---|
 | 1 | Vláda, zákony, ústava, hodnoty, rozpočet, zásoby, bezpečnosť, ekonomika, obyvatelia | ✅ | 4 stanice, každá iná: Anděl rada, Florenc obchodná republika, Hlavní nádraží autokracia, Kačerov technokracia. |
 | 2 | 11 hodnôt | ✅ | Ovplyvňujú skupiny obyvateľov, udalosti, migráciu a náladu NPC. |
-| 3 | Zákony | ✅ | 12 oblastí, 31 zákonov, každý s plusmi aj mínusmi. Herné účinky: ceny, výkup, daň z obchodu a koristi, vstupné, povolenky, cena ošetrenia a opráv, produkcia, spotreba, výdavky, ceny zbraní, cesty, štrajky. |
+| 3 | Zákony | ✅ | 12 oblastí, 32 zákonov, každý s plusmi aj mínusmi. Herné účinky: ceny, výkup, daň z obchodu a koristi, vstupné, povolenky, cena ošetrenia a opráv, produkcia, spotreba, výdavky, ceny zbraní, cesty, štrajky. |
 | 3 | Ústava | ✅ | 6 foriem vlády (rada, priama demokracia, obchodná republika, technokracia, vojenská rada, autokracia) s rôznymi pravidlami hlasovania, vetom a hodnotami. |
 | 4 | Investície | ✅ | 12 stavieb × 3 úrovne: cena, suroviny (dary hráčov alebo dokúpenie), čas, pracovníci, efekty. |
 | 5 | Diplomacia | 🟡 | Obchodná dohoda, voľný pohyb, pakt o neútočení, aliancia, embargo, clo; vzťahy staníc. ⏳ Vojna a mier, územné spory, podpora opozície inde. |
