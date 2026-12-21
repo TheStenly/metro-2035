@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 6;
+const VERZIA = 7;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -418,6 +418,38 @@ db.exec(`
     stanica TEXT NOT NULL,
     do      INTEGER NOT NULL,
     PRIMARY KEY (kto, hrac_id, stanica)
+  );
+`);
+db.exec(`
+  -- ---------- Ríša (verzia 7) ----------
+  -- Ríša patrí hlavnej stanici: kto vedie hlavnú stanicu, vedie celú ríšu (vždy jeden vodca).
+  CREATE TABLE IF NOT EXISTS rise (
+    hlavna   TEXT PRIMARY KEY,
+    nazov    TEXT NOT NULL,
+    zalozena INTEGER NOT NULL
+  );
+  -- Členské stanice. Ich vodca (sprava_funkcie 'vodca') je správca.
+  CREATE TABLE IF NOT EXISTS rise_stanice (
+    stanica    TEXT PRIMARY KEY,
+    hlavna     TEXT NOT NULL REFERENCES rise(hlavna) ON DELETE CASCADE,
+    sposob     TEXT NOT NULL,              -- pripojenie / prevzatie / obsadenie / politika
+    od         INTEGER NOT NULL,
+    odvod      INTEGER NOT NULL,
+    lojalita   REAL NOT NULL,
+    poctivost  INTEGER NOT NULL,
+    ukradnute  INTEGER NOT NULL DEFAULT 0, -- koľko správca potajomky ukradol (odhalí kontrola)
+    odhalene   INTEGER NOT NULL DEFAULT 0,
+    den        INTEGER NOT NULL DEFAULT 0  -- posledný spracovaný deň (idempotencia)
+  );
+  CREATE TABLE IF NOT EXISTS rise_utoky (
+    id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    utocnik  TEXT NOT NULL,                -- hlavná stanica útočiacej ríše
+    ciel     TEXT NOT NULL,
+    cas      INTEGER NOT NULL,
+    kedy     INTEGER NOT NULL,
+    stav     TEXT NOT NULL DEFAULT 'ohlaseny' CHECK (stav IN ('ohlaseny', 'vyhra', 'prehra', 'zruseny')),
+    priprava INTEGER NOT NULL DEFAULT 0,
+    vysledok TEXT
   );
 `);
 // Občianstvo: domovská stanica hráča (môže byť iná, než kde práve je). Existujúcim postavám = kde sú.

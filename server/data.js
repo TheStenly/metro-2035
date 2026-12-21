@@ -40,6 +40,7 @@ const data = {
     stanice: nacitaj('sprava/stanice.json'),
     dohody: nacitaj('sprava/diplomacia.json').dohody,
     moc: nacitaj('sprava/moc.json'),
+    rise: nacitaj('sprava/rise.json'),
   },
   kvality: nacitaj('pravidla/kvalita.json').kvality,
   kocky: nacitaj('pravidla/kocky.json'),

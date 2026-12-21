@@ -19,6 +19,7 @@ const cesta = require('../logika/cesta');
 const sprava = require('../logika/sprava');
 const rekruti = require('../logika/rekruti');
 const moc = require('../logika/moc');
+const rise = require('../logika/rise');
 
 const r = express.Router();
 
@@ -155,6 +156,17 @@ r.post('/moc/vydieraj', vyzadujPrihlasenie, akcia(naStanici((p, b) => moc.vydier
 r.post('/moc/prevrat', vyzadujPrihlasenie, akcia(naStanici(p => moc.prevrat(p))));
 r.post('/moc/atentat', vyzadujPrihlasenie, akcia(naStanici(p => moc.atentat(p))));
 r.post('/moc/trest', vyzadujPrihlasenie, akcia((p, b) => moc.zvolTrest(p, b.id, b.volba)));
+// Ríša: získavanie staníc a správa.
+r.post('/rise/pripojenie', vyzadujPrihlasenie, akcia((p, b) => rise.ponukniPripojenie(p, b.ciel)));
+r.post('/rise/pripojenie/odpoved', vyzadujPrihlasenie, akcia((p, b) => rise.odpovedzNaPripojenie(p, b.id, b.prijat)));
+r.post('/rise/prevzatie', vyzadujPrihlasenie, akcia((p, b) => rise.prevezmi(p, b.ciel)));
+r.post('/rise/utok', vyzadujPrihlasenie, akcia((p, b) => rise.ohlasUtok(p, b.ciel)));
+r.post('/rise/obrana', vyzadujPrihlasenie, akcia((p, b) => rise.pripravObranu(p, b.id)));
+r.post('/rise/spravca', vyzadujPrihlasenie, akcia((p, b) => rise.menujSpravcu(p, b.stanica, b.kto)));
+r.post('/rise/odvod', vyzadujPrihlasenie, akcia((p, b) => rise.nastavOdvod(p, b.stanica, b.odvod)));
+r.post('/rise/kontrola', vyzadujPrihlasenie, akcia((p, b) => rise.kontrola(p, b.stanica)));
+r.post('/rise/prepust', vyzadujPrihlasenie, akcia((p, b) => rise.prepust(p, b.stanica)));
+r.post('/rise/odtrhnut', vyzadujPrihlasenie, akcia(p => rise.odtrhniSa(p)));
 r.post('/sprava/obcianstvo', vyzadujPrihlasenie, spr(naStanici(p => sprava.zmenObcianstvo(p))));
 r.post('/sprava/rada/vstup', vyzadujPrihlasenie, spr(p => sprava.vstupDoRady(p)));
 r.post('/sprava/rada/odstup', vyzadujPrihlasenie, spr(p => sprava.odstupZRady(p)));

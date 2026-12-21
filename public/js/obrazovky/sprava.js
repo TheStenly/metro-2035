@@ -10,7 +10,7 @@ let data = null, nacitavam = false, otvorenaOblast = null;
 const PODSEKCIE = [
   ['prehlad', 'Prehľad'], ['vlada', 'Vláda'], ['zakony', 'Zákony'], ['hodnoty', 'Hodnoty'], ['obyvatelia', 'Obyvatelia'],
   ['ekonomika', 'Ekonomika'], ['investicie', 'Investície'], ['bezpecnost', 'Bezpečnosť'], ['udalosti', 'Udalosti'],
-  ['diplomacia', 'Diplomacia'], ['vztahy', 'Vzťahy'], ['moc', 'Cesty k moci'], ['historia', 'História'],
+  ['diplomacia', 'Diplomacia'], ['vztahy', 'Vzťahy'], ['moc', 'Cesty k moci'], ['risa', 'Ríša'], ['historia', 'História'],
 ];
 const ZASOBA = { jedlo: ['🍄', 'Jedlo'], voda: ['💧', 'Voda'], energia: ['🔌', 'Energia'] };
 const STAV_SKUPINY = { podpora: ['podporuje vedenie', 'var(--zelena)'], neutralni: ['čaká, čo bude', 'var(--slabe)'], protest: ['protestuje', 'var(--zlato)'], strajk: ['štrajkuje', 'var(--cervena)'] };
@@ -42,8 +42,8 @@ export function zobrazSpravu(s, obnovit = true, hlavicka = '') {
   const el = document.getElementById('sprava') || (() => { obsah().innerHTML = hlavicka + '<div id="sprava"></div>'; return document.getElementById('sprava'); })();
   if (!d) { el.innerHTML = '<section class="karta"><p class="slabe">Načítavam záznamy rady…</p></section>'; return; }
   if (d.chyba) { el.innerHTML = `<section class="karta"><p class="chyba">${esc(d.chyba)}</p></section>`; return; }
-  const cipy = `<div class="cipy">${PODSEKCIE.map(([id, n]) => `<button class="cip ${podsekcia === id ? 'aktivny' : ''}" data-pod="${id}">${n}${id === 'udalosti' && d.udalosti.length ? ' ❗' : ''}${id === 'moc' && d.moc.mojeRozhodnutia.length ? ' ⚖️' : ''}${id === 'vlada' && d.navrhy.some(n2 => n2.mozemHlasovat) ? ' 🗳️' : ''}</button>`).join('')}</div>`;
-  const obsahy = { prehlad, vlada, zakony, hodnoty, obyvatelia, ekonomika, investicie, bezpecnost, udalosti, diplomacia, vztahy, moc, historia };
+  const cipy = `<div class="cipy">${PODSEKCIE.map(([id, n]) => `<button class="cip ${podsekcia === id ? 'aktivny' : ''}" data-pod="${id}">${n}${id === 'udalosti' && d.udalosti.length ? ' ❗' : ''}${id === 'moc' && d.moc.mojeRozhodnutia.length ? ' ⚖️' : ''}${id === 'risa' && (d.rise.hrozby.length || d.rise.ponuky.length) ? ' ⚠️' : ''}${id === 'vlada' && d.navrhy.some(n2 => n2.mozemHlasovat) ? ' 🗳️' : ''}</button>`).join('')}</div>`;
+  const obsahy = { prehlad, vlada, zakony, hodnoty, obyvatelia, ekonomika, investicie, bezpecnost, udalosti, diplomacia, vztahy, moc, risa, historia };
   el.innerHTML = `${mojeMiesto(d)}${cipy}${(obsahy[podsekcia] || prehlad)(d)}`;
   napoj(el, d, s);
 }
@@ -59,7 +59,7 @@ function mojeMiesto(d) {
     text = `Si občan. Vplyv ${j.vplyv} / ${j.vplyvNaVstup} potrebných na vstup do rady. Vplyv získaš darmi pokladnici a surovinami na stavby (Ekonomika).`;
     tlacidlo = `<button class="maly" data-rada ${j.vplyv >= j.vplyvNaVstup ? '' : 'disabled'}>Vstúpiť do rady</button>`;
   } else {
-    text = `Si ${j.vodca ? '<b>vodca stanice</b>' : 'člen rady'}${j.funkcie.filter(f => f !== 'rada').length ? ` (${j.funkcie.filter(f => f !== 'rada' && f !== 'vodca').map(f => d.funkcie.find(x => x.id === f)?.nazov || f).join(', ')})` : ''}. Vplyv ${j.vplyv}.`;
+    text = `Si ${j.vodca ? '<b>vodca stanice</b>' : 'člen rady'}${j.funkcie.filter(f => f !== 'rada' && f !== 'vodca').length ? ` (${j.funkcie.filter(f => f !== 'rada' && f !== 'vodca').map(f => d.funkcie.find(x => x.id === f)?.nazov || f).join(', ')})` : ''}. Vplyv ${j.vplyv}.`;
     tlacidlo = '<button class="maly vedlajsie" data-odstup>Odstúpiť z rady</button>';
   }
   return `<section class="karta sprava-ja"><div><h3>🏛️ Správa stanice ${esc(d.nazov)}</h3><p><small>${text}</small></p></div>${tlacidlo}</section>`;
@@ -220,6 +220,36 @@ function moc(d) {
       <button class="maly nebezpecne" data-moc="atentat" ${L.atentat ? 'disabled' : ''}>Pokúsiť sa o atentát${lehota('atentat')}</button></section>`}`;
 }
 
+// Ríša: viac staníc pod jedným vodcom. Získavanie staníc, správcovia, odvody, útoky.
+function risa(d) {
+  const R = d.rise, P = R.pravidla, V = R.vediem;
+  const casDo = t => trvanie(t - Date.now());
+  let h = '';
+  if (R.rise) h += `<section class="karta"><h3>🏰 Ríša stanice ${esc(R.rise.hlavna)}</h3><p><small>Vodca ríše: ${esc(R.rise.vodca)}. Stanice: ${esc(R.rise.stanice.join(', '))}.</small></p></section>`;
+  h += R.hrozby.map(u => `<section class="karta upozornenie"><h3>⚔️ Hrozí útok!</h3><p><small>${esc(u.od)} zaútočí o ${casDo(u.kedy)}. Šanca útočníka: ${u.sanca} %.${u.priprava ? ' Obrana je pripravená.' : ''}</small></p>
+    ${u.priprava ? '' : `<button class="maly" data-obrana="${u.id}">Pripraviť obranu (💰 ${P.pripravaCena} z pokladnice)</button>`}</section>`).join('');
+  h += R.ponuky.map(x => `<section class="karta upozornenie"><h3>📜 Ponuka pripojenia</h3><p><small>${esc(x.od)} ponúka tvojej stanici pripojenie k ríši. Zostaneš správcom, ale stanica bude odvádzať časť pokladnice.</small></p>
+    <div class="tlacidla"><button class="maly" data-pripojenie="${x.id}" data-prijat="1">Prijať</button><button class="maly vedlajsie" data-pripojenie="${x.id}" data-prijat="0">Odmietnuť</button></div></section>`).join('');
+  if (R.spravca) h += `<section class="karta"><h3>Si správca stanice</h3><p><small>Odvádzaš ${R.spravca.odvod} % pokladnice denne. Môžeš vyhlásiť nezávislosť – ríša to nezabudne a môže zaútočiť.</small></p><button class="maly nebezpecne" data-odtrhnut>Vyhlásiť nezávislosť</button></section>`;
+  if (!V) return h + `<section class="karta"><p><small>Ríšu vedie vodca svojej stanice. Ako vodca môžeš získavať ďalšie stanice: dohodou, bez boja (stanica v núdzi prijme ochranu), politicky (prevrat na cudzej stanici) alebo silou (útok ohlásený ${P.ohlasenie} h vopred). Vodca ríše je vždy jeden, ostatné stanice vedú správcovia.</small></p>
+    <p class="slabe"><small>Väčšia ríša = väčšie bremeno: dôvera ${P.bremenoDovera} za každú stanicu navyše na všetkých staniciach, o ${P.bremenoUdalosti} % viac žiadostí, ${P.spravaZaStanicu} 💰 denne na správu za stanicu.</small></p></section>`;
+  h += `<section class="karta"><h3>👑 Vedieš ríšu (${V.pocet} ${V.pocet === 1 ? 'stanica' : 'stanice'})</h3><p><small>Vojenská sila ríše: ${V.sila}. Väčšia ríša = väčšie bremeno: dôvera ${P.bremenoDovera} za každú stanicu navyše, o ${P.bremenoUdalosti} % viac žiadostí, ${P.spravaZaStanicu} 💰 denne na správu za stanicu.</small></p></section>`;
+  h += V.clenovia.map(c => `<section class="karta"><b>${esc(c.nazov)}</b> <small class="slabe">${esc({ pripojenie: 'dohodou', prevzatie: 'bez boja', obsadenie: 'obsadená', politika: 'politicky' }[c.sposob])} · spokojnosť ${c.spokojnost} · lojalita správcu ${c.lojalita}</small>
+    <small>Správca: ${esc(c.spravca)}${c.poctivost !== null ? ` · poctivosť ${c.poctivost} · ukradol ${c.ukradnute} 💰` : ' · poctivosť neznáma'}</small>
+    <select data-spravca="${c.id}">${c.kandidati.map(k => `<option value="${esc(k.kto)}" ${k.kto === c.spravcaKto ? 'selected' : ''}>${esc(k.meno)}</option>`).join('')}</select>
+    <div class="dar"><input type="number" min="0" max="${P.odvodMax}" value="${c.odvod}" id="odvod-${c.id}"><button class="maly" data-odvod="${c.id}">Odvod %</button></div>
+    <div class="tlacidla"><button class="maly vedlajsie" data-kontrola="${c.id}">Kontrola účtov (💰 ${P.kontrolaCena})</button><button class="maly vedlajsie" data-prepust="${c.id}">Prepustiť</button></div>
+    <small class="slabe">Vyšší odvod znižuje životnú úroveň stanice a lojalitu správcu. Nelojálny správca nespokojnú stanicu odtrhne.</small></section>`).join('');
+  h += `<section class="karta"><h3>Získať stanicu</h3>${V.ciele.map(c => `<div class="moznost"><b>${esc(c.nazov)}</b> <small class="slabe">vedie ${esc(c.vodca)} · vzťah ${c.vztah > 0 ? '+' : ''}${c.vztah}${c.vRisi ? ` · v ríši ${esc(c.vRisi)}` : ''}</small>
+      ${c.vRisi ? '' : `<small>Ochota pripojiť sa: ${c.ochota} (treba ${c.prah})</small>`}
+      <small>Obrana ${c.obrana} · šanca útoku ${c.sanca} %${c.chraneny ? ' · chráni ju pakt alebo aliancia s tebou' : ''}${c.utok ? ` · útok o ${casDo(c.utok)}` : ''}</small>
+      <div class="tlacidla">${c.vRisi ? '' : `<button class="maly" data-pripoj="${c.id}">Ponúknuť pripojenie</button>`}${c.prevzatie ? `<button class="maly" data-prevezmi="${c.id}">Prevziať bez boja</button>` : ''}
+      <button class="maly nebezpecne" data-utok="${c.id}" ${c.chraneny || c.utok ? 'disabled' : ''}>Ohlásiť útok (💰 ${P.utokCena})</button></div></div>`).join('')}
+    <small class="slabe">Politicky: prevrat na cudzej stanici (Cesty k moci) ju pripojí k tvojej ríši so správcom z rady.</small></section>`;
+  if (V.utoky.length) h += `<section class="karta"><h3>Ťaženia</h3>${V.utoky.map(u => `<p><small>${esc(u.ciel)}: ${u.stav === 'ohlaseny' ? `začne o ${casDo(u.kedy)}` : u.stav === 'vyhra' ? `obsadená (${u.vysledok.ka}+${u.vysledok.sila} proti ${u.vysledok.ko}+${u.vysledok.obrana})` : u.stav === 'prehra' ? `odrazený (${u.vysledok.ka}+${u.vysledok.sila} proti ${u.vysledok.ko}+${u.vysledok.obrana})` : 'zrušený'}</small></p>`).join('')}</section>`;
+  return h;
+}
+
 const historia = d => `<section class="karta"><h3>📜 História rozhodnutí</h3><p class="slabe"><small>Záznamy sa nedajú zmeniť ani zmazať.</small></p>
   ${d.historia.map(h => `<p class="historia-riadok"><small><span class="slabe">${new Date(h.cas).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}</span> ${esc(h.text)}</small></p>`).join('')}</section>`;
 
@@ -250,5 +280,15 @@ function napoj(el, d, s) {
   q('[data-zverejni]').forEach(b => { b.onclick = () => urob('/moc/zverejni', { id: Number(b.dataset.zverejni) }, s); });
   q('[data-vydieraj]').forEach(b => { b.onclick = () => urob('/moc/vydieraj', { id: Number(b.dataset.vydieraj), poziadavka: b.dataset.poz }, s); });
   q('[data-trest]').forEach(b => { b.onclick = () => { if (b.dataset.volba !== 'poprava' || confirm('Poprava znamená možnú trvalú smrť jeho postavy. Naozaj?')) urob('/moc/trest', { id: Number(b.dataset.trest), volba: b.dataset.volba }, s); }; });
+  q('[data-obrana]').forEach(b => { b.onclick = () => urob('/rise/obrana', { id: Number(b.dataset.obrana) }, s); });
+  q('[data-pripojenie]').forEach(b => { b.onclick = () => urob('/rise/pripojenie/odpoved', { id: Number(b.dataset.pripojenie), prijat: b.dataset.prijat === '1' }, s); });
+  q('[data-odtrhnut]').forEach(b => { b.onclick = () => { if (confirm('Vyhlásiť nezávislosť? Ríša to môže pomstiť.')) urob('/rise/odtrhnut', {}, s); }; });
+  q('[data-spravca]').forEach(sel => { sel.onchange = () => urob('/rise/spravca', { stanica: sel.dataset.spravca, kto: sel.value }, s); });
+  q('[data-odvod]').forEach(b => { b.onclick = () => urob('/rise/odvod', { stanica: b.dataset.odvod, odvod: Number(document.getElementById('odvod-' + b.dataset.odvod).value) }, s); });
+  q('[data-kontrola]').forEach(b => { b.onclick = () => urob('/rise/kontrola', { stanica: b.dataset.kontrola }, s); });
+  q('[data-prepust]').forEach(b => { b.onclick = () => { if (confirm('Prepustiť stanicu z ríše?')) urob('/rise/prepust', { stanica: b.dataset.prepust }, s); }; });
+  q('[data-pripoj]').forEach(b => { b.onclick = () => urob('/rise/pripojenie', { ciel: b.dataset.pripoj }, s); });
+  q('[data-prevezmi]').forEach(b => { b.onclick = () => urob('/rise/prevzatie', { ciel: b.dataset.prevezmi }, s); });
+  q('[data-utok]').forEach(b => { b.onclick = () => { if (confirm('Ohlásiť útok? Obrancovia budú mať čas sa pripraviť a ostatné stanice ti to zazlia.')) urob('/rise/utok', { ciel: b.dataset.utok }, s); }; });
   q('[data-zrus]').forEach(b => { b.onclick = () => { if (confirm('Zrušiť dohodu? Zhorší to vzťahy.')) urob('/sprava/dohoda/zrus', { id: Number(b.dataset.zrus) }, s); }; });
 }

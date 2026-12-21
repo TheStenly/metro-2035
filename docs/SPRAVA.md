@@ -48,6 +48,19 @@ Stav: ✅ hotové · 🟡 čiastočne · ⏳ čaká
 | Tresty | ✅ | Vyberá obeť: vyhnanstvo, väzenie, poprava (možná trvalá smrť). |
 | Voľby s kampaňou | ⏳ | Pri demokracii po uvoľnení miesta (neskôr). |
 
+## Ríša (`server/logika/rise.js`, nastavenie `data/sprava/rise.json`)
+| Časť | Stav | Ako |
+|---|---|---|
+| Jeden vodca | ✅ | Ríša patrí hlavnej stanici; jej vodca vedie celú ríšu a má práva vodcu na všetkých jej staniciach. |
+| Správcovia | ✅ | NPC z rady alebo hráč-občan. Poctivosť a lojalita NPC podľa povahy. Poctivý: +produkcia, +dôvera. Nepoctivý kradne z odvodu (odhalí kontrola účtov). |
+| Pripojenie dohodou | ✅ | Ochota = vzťah + núdza stanice + sila ríše + aliancia. Hráčova stanica rozhodne sama. |
+| Prevzatie bez boja | ✅ | Stanica v zlej morálke prijme ochranu bezpečnejšej ríše (hráča vodcu ľudia zosadia). |
+| Politicky | ✅ | Prevrat vodcu ríše na cudzej stanici ju pripojí so správcom z rady. Prevrat proti správcovi = stanica sa odtrhne. |
+| Silou | ✅ | Útok ohlásený 12 h vopred (100 💰), obrana sa dá pripraviť, pakt o neútočení a aliancia útok bránia. Výhra: stanica obsadená, ľudia nahnevaní, vzťahy so všetkými horšie. |
+| Bremeno veľkosti | ✅ | −3 dôvera za stanicu navyše všade, +25 % žiadostí, 12 💰/deň správa za stanicu, odvod znižuje životnú úroveň a lojalitu. |
+| Odtrhnutie | ✅ | Nelojálny NPC správca nespokojnej stanice; hráč správca kedykoľvek (zrada). |
+| NPC ríše | ⏳ | NPC vodcovia zatiaľ sami nedobývajú (príde s frakciami). |
+
 ## Ako pridať obsah
 - Zákon: `data/sprava/zakony.json` (hodnoty + efekty, plusy a mínusy).
 - Stavba: `data/sprava/stavby.json`. Udalosť: `data/sprava/udalosti.json`. Forma vlády: `data/sprava/formy.json`.

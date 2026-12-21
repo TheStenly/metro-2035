@@ -237,11 +237,19 @@ function prevrat(p) {
       const st = sprava.aktualizuj(stanica) || sprava.nacitajRiadok(stanica);
       for (const [h, v] of Object.entries(P.hodnoty)) st.hodnoty[h] = obmedz(st.hodnoty[h] + v);
       sprava.uloz(st);
-      // Pučista sa stáva občanom a vodcom. Ak bol občanom inde, tam stráca funkcie.
-      if (p.obcan && p.obcan !== stanica && sprava.konfig(p.obcan)) sprava.opustiFunkcie(p.obcan, p);
-      db.prepare('UPDATE postavy SET obcan = ?, obcan_cas = ? WHERE hrac_id = ?').run(stanica, cas.teraz(), p.hrac_id);
-      db.prepare('INSERT OR IGNORE INTO sprava_rada VALUES (?, ?, ?)').run(stanica, ktoHrac(p.hrac_id), cas.teraz());
-      sprava.nastavVodcu(stanica, ktoHrac(p.hrac_id));
+      const rise = require('./rise'), mojaHlavna = rise.mojaHlavna(p), cudzia = rise.hlavnaPre(stanica);
+      if (cudzia && cudzia !== mojaHlavna) rise.odtrhni(stanica, 'prevrat zvrhol správcu ríše');
+      if (mojaHlavna && mojaHlavna !== stanica) {
+        // Vodca ríše získal stanicu politicky: zvrhnutého nahradí správca z rady a stanica sa pripojí.
+        sprava.zosadVodcu(stanica, cas.teraz(), 'bol zvrhnutý prevratom');
+        rise.pripoj(mojaHlavna, stanica, 'politika');
+      } else {
+        // Pučista sa stáva občanom a vodcom. Ak bol občanom inde, tam stráca funkcie.
+        if (p.obcan && p.obcan !== stanica && sprava.konfig(p.obcan)) sprava.opustiFunkcie(p.obcan, p);
+        db.prepare('UPDATE postavy SET obcan = ?, obcan_cas = ? WHERE hrac_id = ?').run(stanica, cas.teraz(), p.hrac_id);
+        db.prepare('INSERT OR IGNORE INTO sprava_rada VALUES (?, ?, ?)').run(stanica, ktoHrac(p.hrac_id), cas.teraz());
+        sprava.nastavVodcu(stanica, ktoHrac(p.hrac_id));
+      }
       for (const k of npcVRade(stanica)) if (k !== vodca) npc().zmenVztah(p.hrac_id, k.slice(4), P.vztahyRady / (spojenci ? 2 : 1), 'Prevzal stanicu silou.');
       if (vodca.startsWith('npc:')) { npc().zmenVztah(p.hrac_id, vodca.slice(4), -60, 'Zvrhol ho prevratom.'); db.prepare('DELETE FROM sprava_rada WHERE stanica = ? AND kto = ?').run(stanica, vodca); }
       else postava().zapisDennik(Number(vodca.slice(5)), `${p.meno} ťa zvrhol prevratom.`);

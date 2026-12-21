@@ -1,0 +1,88 @@
+{
+  "_poznamka": "Ríša: viac staníc pod jedným vodcom (zadanie „NPC, frakcie a politika“ §4). Ríša patrí hlavnej stanici – jej vodca vedie celú ríšu (vždy jeden). Ostatné stanice vedú správcovia (NPC alebo hráči). Všetko sa dá ladiť tu.",
+  "velkost": {
+    "_poznamka": "Bremeno veľkosti: každá stanica navyše zníži cieľ dôvery všetkých staníc ríše, zvýši počet žiadostí (udalostí) a výdavky hlavnej stanice na správu.",
+    "dovera": -3,
+    "udalosti": 0.25,
+    "spravaZaStanicu": 12
+  },
+  "odvod": {
+    "_poznamka": "Percento pokladnice stanice, ktoré denne odvedie hlavnej stanici. Vyšší odvod = nižšia životná úroveň a lojalita správcu.",
+    "predvolene": 10,
+    "max": 40,
+    "zivotnaUrovenZaBod": -0.25
+  },
+  "spravca": {
+    "_poznamka": "NPC správca: poctivosť a lojalita podľa povahy a postoja k vedeniu. Nepoctivý kradne z odvodu, poctivý zlepší správu. Nelojálny pri nespokojnej stanici odtrhne stanicu.",
+    "poctivostZaklad": 55,
+    "lojalitaZaklad": 55,
+    "lojalitaZaVedenie": 12,
+    "slovaPoctivy": [
+      "čestn",
+      "poctiv",
+      "spoľahliv",
+      "obetav",
+      "zásadov",
+      "verný",
+      "starostliv"
+    ],
+    "slovaNepoctivy": [
+      "vypočítav",
+      "cynick",
+      "chamtiv",
+      "pašer",
+      "manipul",
+      "zištn",
+      "prefíkan",
+      "bezohľad"
+    ],
+    "zaSlovo": 20,
+    "dobryOd": 70,
+    "zlyPod": 45,
+    "dobryProdukcia": 5,
+    "dobryDovera": 3,
+    "kradezZaBod": 0.01,
+    "kontrolaCena": 30,
+    "lojalita": {
+      "vysokyOdvodNad": 15,
+      "vysokyOdvod": -1,
+      "nespokojnaPod": 35,
+      "nespokojna": -2,
+      "spokojnaNad": 55,
+      "spokojna": 1
+    },
+    "odtrhnutiePod": 20,
+    "odtrhnutieSpokojnostPod": 40
+  },
+  "pripojenie": {
+    "_poznamka": "Pripojenie dohodou: NPC vedená stanica súhlasí, ak ochota = vzťah + (50 − spokojnosť)/2 + (obyvatelia ríše − obyvatelia stanice)/50 + aliancia ≥ prah.",
+    "prah": 40,
+    "aliancia": 15,
+    "vztah": 10
+  },
+  "prevzatie": {
+    "_poznamka": "Prevzatie bez boja: stanica so zlou morálkou prijme ochranu silnejšej ríše.",
+    "spokojnostPod": 30,
+    "doveraPod": 25,
+    "hracDoveraPod": 20
+  },
+  "utok": {
+    "_poznamka": "Obsadenie silou. Útok sa ohlasuje vopred (obrancovia sa môžu pripraviť). Sila = Σ (obyvatelia × militarizácia / 1000) staníc ríše + stráž hlavnej stanice × 2 + k20. Obrana = obyvatelia × militarizácia / 1000 + bezpečnosť / 4 + opevnenie × 4 + spojenci (militarizácia / 10) + príprava + k20.",
+    "ohlasenieHodin": 12,
+    "cena": 100,
+    "pripravaCena": 50,
+    "pripravaBonus": 10,
+    "cooldownHodin": 72,
+    "vyhra": {
+      "spokojnost": -20,
+      "dovera": -25,
+      "obyvatelia": -0.05,
+      "vztahCiel": -50,
+      "vztahOstatni": -15
+    },
+    "prehra": {
+      "obyvatelia": -0.03,
+      "vztahCiel": -20
+    }
+  }
+}

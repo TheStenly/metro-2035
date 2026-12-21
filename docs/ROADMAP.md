@@ -108,6 +108,8 @@ Stav 2026-12-21: **hotové** (overené testami, simuláciou a prechodom v prehli
 - [ ] Frakčné vojny s pravidlami (ohlásenie, časové okná, ochrana), obliehanie, dobývanie staníc.
 - [ ] Ďalšie povolania: Veliteľ, Infiltrátor (špionáž, sabotáž).
 
+- [x] Cesty k moci (výzva, škandál, vydieranie, prevrat, atentát, tresty) a ríša viacerých staníc (správcovia, pripojenie, prevzatie, útok, odtrhnutie) – 2026-12-21.
+
 ## Etapa 9 – Herný svet
 
 - [ ] Všetky stanice liniek A, B, C s identitou podľa `GAME_DESIGN.md` §23.

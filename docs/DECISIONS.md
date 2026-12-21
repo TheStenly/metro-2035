@@ -39,6 +39,8 @@
 | 2026-12-21 | Cesty k moci: výzva (podpora väčšiny NPC v rade), škandál (pátranie alebo tajomstvo od NPC), vydieranie, prevrat, atentát. Ochranné lehoty proti opakovaniu. | Zadanie §3, voľba autora (všetky štyri cesty). |
 | 2026-12-21 | Trest za zlyhaný čin vyberá obeť: vyhnanstvo so zranením, väzenie, poprava (posledný hod na útek, inak trvalá smrť postavy; účet zostáva). Hráč má 12 h, inak vyhnanstvo. NPC vyberá podľa povahy (prísni popravujú atentátnikov). | Voľba autora: „kombinácia všetkých 3, vyberá ten, na koho bol atentát spáchaný“. |
 | 2026-12-21 | Úspešný atentát na hráča ho nezabije natrvalo (ťažké zranenie + strata funkcie). Trvalá smrť hráča len popravou za vlastný zlyhaný čin. | Aby sa hráč nedal vyradiť z hry bez vlastnej chyby. Navrhnuté autorovi, môže zmeniť. |
+| 2026-12-21 | Ríša patrí hlavnej stanici: kto ju vedie, vedie ríšu (aj NPC po prevrate). Vodca je vždy jeden, ostatné stanice vedú správcovia (NPC z rady alebo hráč-občan). | Voľba autora: „leader je vždy iba jeden“; ríša nezanikne, keď vodcu zvrhnú. |
+| 2026-12-21 | Stanica sa dá získať 4 spôsobmi: dohodou, bez boja pri zlej morálke, politicky (prevrat), silou (útok ohlásený 12 h vopred, pakty ho bránia). | Voľba autora: „ako by sa to dialo v realite“. Ohlásenie chráni hráčov, ktorí nie sú online. |
 
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).

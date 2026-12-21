@@ -100,6 +100,7 @@ function zlozEfekty(st, zakony = zakonyStanice(st.stanica), stavby = stavbyStani
   for (const d of st.docasne) if (d.do > t) pridaj(d.efekty, `Dočasne: ${d.nazov}`);
   for (const d of dohodyStanice(st.stanica)) if (d.typ === 'aliancia') pridaj({ bezpecnost: S().dohodyPodlaId.aliancia.efekty.bezpecnost }, `Aliancia s ${nazovStanice(d.od === st.stanica ? d.pre : d.od)}`);
   pridaj(require('./rekruti').efektyStanice(st.stanica), 'Najatí ľudia v službách stanice');
+  pridaj(require('./rise').efektyRise(st.stanica), 'Ríša');
   if (e.strajkPovoleny !== false) for (const g of skupiny(st)) if (g.stav === 'strajk') pridaj(g.strajk_efekt, `Štrajk: ${g.nazov}`);
   // Pracovníci na stavbách chýbajú vo výrobe.
   for (const s of S().stavby) {
@@ -119,6 +120,7 @@ function ciele(st, zakony = zakonyStanice(st.stanica), stavby = stavbyStanice(st
   for (const [o, z] of Object.entries(zakony)) if (o !== 'ustava') { const m = moznost(o, z); pridaj(m.hodnoty, `Zákon: ${m.nazov}`); }
   for (const s of S().stavby) for (let i = 0; i < (stavby[s.id]?.uroven || 0); i++) pridaj(s.urovne[i].hodnoty, `${s.nazov} ${i + 1}`);
   if (e.bezpecnost) pridaj({ bezpecnost: e.bezpecnost }, 'Aliancie a štrajky');
+  pridaj(require('./rise').hodnotyRise(st.stanica), 'Ríša (veľkosť, odvod, správca)');
   for (const h of Object.keys(c)) c[h] = obmedz(c[h]);
   c.spokojnost = celkovaSpokojnost(st);
   return { c, dovody };
@@ -234,6 +236,7 @@ function hodinaStanice(st, t) {
   if (!db.prepare("SELECT 1 FROM sprava_udalosti WHERE stanica = ? AND stav = 'otvorena'").get(st.stanica)) mozno_udalost(st, e, t);
   // 6) NPC vodca raz za deň zváži investíciu (stanica žije aj bez hráčov).
   if (Math.floor(t / HODINA()) % 24 === 0) npcInvestuje(st, t);
+  if (Math.floor(t / HODINA()) % 24 === 0) require('./rise').denne(st, t);   // odvod, správca, lojalita
 }
 
 // Čo sa má stať k času t: dokončené stavby, skončené hlasovania, udalosti po lehote (rozhodne rada).
@@ -262,7 +265,7 @@ function splna(st, u, e) {
 }
 function mozno_udalost(st, e, t) {
   const U = S().udalosti;
-  if (!kocky.sanca(U.sancaZaHodinu)) return;
+  if (!kocky.sanca(U.sancaZaHodinu * require('./rise').nasobokUdalosti(st.stanica))) return;   // väčšia ríša = viac žiadostí
   const nedavne = new Set(db.prepare('SELECT udalost FROM sprava_udalosti WHERE stanica = ? AND vznik > ?').all(st.stanica, t - 72 * HODINA()).map(r => r.udalost));
   const mozne = U.udalosti.filter(u => u.vaha > 0 && !nedavne.has(u.id) && splna(st, u, e));
   if (!mozne.length) return;
@@ -378,6 +381,8 @@ function funkcieHraca(stanica, hracId) {
   return f;
 }
 function pravaHraca(p, stanica) {
+  // Vodca ríše má na členských staniciach práva vodcu.
+  if (require('./rise').vediemRisu(p, stanica)) return [...new Set(S().funkciePodlaId.vodca.prava)];
   if (p.obcan !== stanica) return [];
   return [...new Set(funkcieHraca(stanica, p.hrac_id).flatMap(f => S().funkciePodlaId[f].prava))];
 }
@@ -953,10 +958,11 @@ function prehlad(p, stanica = p.stanica) {
     diplomacia: {
       stanice: druhe.map(s => ({ id: s.id, nazov: s.nazov, vztah: vztah(stanica, s.id), vodca: (zaloz(s.id), menoKto(vodcaStanice(s.id))), forma: S().formyPodlaId[nacitajRiadok(s.id).forma].nazov,
         dohody: dohodyMedzi(stanica, s.id).map(d => ({ id: d.id, typ: d.typ, nazov: S().dohodyPodlaId[d.typ].nazov, ikona: S().dohodyPodlaId[d.typ].ikona, smer: S().dohodyPodlaId[d.typ].obojstranna ? 'obe' : d.od === stanica ? 'my' : 'oni' })) })),
-      ponuky: db.prepare("SELECT * FROM sprava_dohody WHERE stav = 'ponuka' AND (od = ? OR pre = ?)").all(stanica, stanica).map(d => ({ id: d.id, od: nazovStanice(d.od), pre: nazovStanice(d.pre), prichadzajuca: d.pre === stanica, nazov: S().dohodyPodlaId[d.typ].nazov })),
+      ponuky: db.prepare("SELECT * FROM sprava_dohody WHERE stav = 'ponuka' AND typ != 'pripojenie' AND (od = ? OR pre = ?)").all(stanica, stanica).map(d => ({ id: d.id, od: nazovStanice(d.od), pre: nazovStanice(d.pre), prichadzajuca: d.pre === stanica, nazov: S().dohodyPodlaId[d.typ].nazov })),
       druhy: S().dohody.map(d => ({ id: d.id, nazov: d.nazov, ikona: d.ikona, popis: d.popis, obojstranna: d.obojstranna, minVztah: d.minVztah, vztah: d.vztah })),
     },
     moc: require('./moc').prehlad(p, stanica),
+    rise: require('./rise').prehlad(p, stanica),
     opravnenia: {
       navrh: vysvetliPravo('navrh'), stavba: vysvetliPravo('stavba'), udalost: vysvetliPravo('udalost'), diplomacia: vysvetliPravo('diplomacia'), menovanie: vysvetliPravo('menovanie'),
     },
@@ -973,5 +979,5 @@ function prehlad(p, stanica = p.stanica) {
 module.exports = {
   aktualizuj, prehlad, zmenObcianstvo, vstupDoRady, odstupZRady, menuj, navrhni, hlasuj, uzavri, daruj, darujSuroviny, stavba, rozhodni,
   navrhniDohodu, prijmiDohodu, zrusDohodu, obchodPre, priNakupe, nasobokSluzby, danZKoristi, cestaUprava, poplatokOdchod, vstupne, pripisNaboje,
-  bonusObcana, hodnotyBezPrepoctu, pridajVplyv, odstupVodcu, nastavVodcu, zosadVodcu, opustiFunkcie, historia, menoKto, uloz, konfig, vplyv, nahradnyVodca, podpora, vodcaStanice, clenoviaRady, spustUdalost, vztah, zakonyStanice, nacitajRiadok, skupiny, efektyPre, ktoHrac, ktoNpc,
+  bonusObcana, hodnotyBezPrepoctu, pridajVplyv, odstupVodcu, nastavVodcu, zmenVztah, dohodyMedzi, dohodyStanice, smie, zosadVodcu, opustiFunkcie, historia, menoKto, uloz, konfig, vplyv, nahradnyVodca, podpora, vodcaStanice, clenoviaRady, spustUdalost, vztah, zakonyStanice, nacitajRiadok, skupiny, efektyPre, ktoHrac, ktoNpc,
 };
