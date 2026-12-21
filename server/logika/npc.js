@@ -367,7 +367,9 @@ function aplikujEfekty(hracId, zdroj, e) {
   for (const [id, k] of Object.entries(e.predmety || {})) { inventar.pridaj(hracId, id, k, 'sklad', 'bezne', { nalez: { kde: `odmena: ${def(zdroj).meno}` } }); casti.push(`${k}× ${inventar.def(id).nazov} (sklad)`); }
   for (const [id, k] of Object.entries(e.minPredmety || {})) minPredmet(hracId, id, k);
   if (e.xp) { postava.pridajXp(hracId, e.xp); casti.push(`+${e.xp} XP`); }
-  for (const [f, o] of Object.entries(e.reputacia || {})) db.prepare('UPDATE reputacia SET hodnota = hodnota + ? WHERE hrac_id = ? AND frakcia = ?').run(o, hracId, f);
+  for (const [f, o] of Object.entries(e.reputacia || {})) { require('./frakcie').zmenReputaciu(hracId, f, o); casti.push(`${data.frakciePodlaId[f].nazov}: reputácia ${o > 0 ? '+' : ''}${o}`); }
+  // Vplyv na stanici (dôvera ľudí na konkrétnej stanici) – bez denného stropu, lebo je to odmena za úlohu.
+  for (const [s, o] of Object.entries(e.vplyv || {})) { require('./sprava').pridajVplyv(hracId, s, o, true); casti.push(`vplyv ${data.stanicePodlaId[s].nazov} ${o > 0 ? '+' : ''}${o}`); }
   for (const [sk, o] of Object.entries(e.odmenaSkill || {})) {
     const p = postava.nacitaj(hracId);
     p.skilly[sk] = Math.min(data.skilly.max, (p.skilly[sk] || 0) + o);
@@ -472,6 +474,10 @@ function podmienkyVerbovania(p, n) {
     const r = db.prepare('SELECT hodnota FROM reputacia WHERE hrac_id = ? AND frakcia = ?').get(p.hrac_id, f)?.hodnota || 0;
     if (r < min) chyby.push(`reputácia u ${data.frakciePodlaId[f].nazov} aspoň ${min}`);
   }
+  for (const [s, min] of Object.entries(v.vplyv || {})) {
+    const r = require('./sprava').vplyv(p.hrac_id, s);
+    if (r < min) chyby.push(`vplyv na stanici ${data.stanicePodlaId[s].nazov} aspoň ${min}`);
+  }
   if (v.uloha && ulohaRiadok(p.hrac_id, n.id)?.stav !== 'hotova') chyby.push('splnená jeho osobná úloha');
   if (n.frakcia) {
     const r = db.prepare('SELECT hodnota FROM reputacia WHERE hrac_id = ? AND frakcia = ?').get(p.hrac_id, n.frakcia)?.hodnota || 0;
@@ -539,7 +545,7 @@ function profil(p, n, plny = true) {
   const zaklad = {
     id: n.id, meno: n.meno, portret: n.portret, typ: pozna === 'stretnuta' ? n.typ : null, povolanie: n.povolanie,
     stanica: n.stanica ? data.stanicePodlaId[n.stanica].nazov : n.domov, stanicaId: n.stanica, vzdialeny: !!n.vzdialeny,
-    frakcia: n.frakcia ? data.frakciePodlaId[n.frakcia] : null, pozna, stav: st.stav,
+    frakcia: n.frakcia ? (({ id, nazov, hud }) => ({ id, nazov, hud }))(data.frakciePodlaId[n.frakcia]) : null,   // bez tajomstiev frakcie pozna, stav: st.stav,
     vztah: v ? { hodnota: h, ...urovenVztahu(h) } : { hodnota: 0, id: 'neznamy', nazov: 'Neznámy' },
     spolocnik: S ? (S.hrac_id === p.hrac_id ? { praca: S.praca, moj: true } : { moj: false }) : null,
     tu: kdeJe(n, p.hrac_id) === p.stanica && zije(n.id),

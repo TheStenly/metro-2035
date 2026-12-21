@@ -13,7 +13,8 @@
     "simulacia": "node nastroje/simulacia.js",
     "korist": "node nastroje/korist.js",
     "npc": "node nastroje/npc.js",
-    "stanice": "node nastroje/stanice.js"
+    "stanice": "node nastroje/stanice.js",
+    "frakcie": "node nastroje/frakcie.js"
   },
   "engines": {
     "node": ">=22.13"

@@ -127,7 +127,7 @@ export function zobrazStanicu(s) {
     <section class="karta stanica-hlavicka">
       <div class="stanica-nazov"><h2>${esc(st.nazov)}</h2><span class="linka">Linka ${esc(st.linka)}</span></div>
       <p>${esc(st.popis)}</p>
-      <small class="slabe">Vládne: <span class="farba" style="background:${esc(st.frakcia?.farba)}"></span> ${esc(st.frakcia?.nazov || st.vodca || '—')}${st.risa ? ` · ríša ${esc(st.risa)}` : ''}${st.obcan ? ' · si tu občan' : st.domov ? ` · tvoj domov: ${esc(st.domov)}` : ''}</small>
+      <small class="slabe">Vládne: ${st.frakcia ? `${esc(st.frakcia.hud.ikona)} ${esc(st.frakcia.nazov)}` : esc(st.vodca || '—')}${st.risa ? ` · ríša ${esc(st.risa)}` : ''}${st.obcan ? ' · si tu občan' : st.domov ? ` · tvoj domov: ${esc(st.domov)}` : ''}</small>
       <div class="prepinac">${[['zivot', '🏚 Život'], ['sprava', '🏛️ Správa']].map(([id, n]) => `<button data-pohlad="${id}" class="${pohlad === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
     </section>`;
   const napojPohlad = () => obsah().querySelectorAll('[data-pohlad]').forEach(b => { b.onclick = () => { pohlad = b.dataset.pohlad; sessionStorage.setItem('stanicaPohlad', pohlad); zobrazStanicu(s); window.scrollTo(0, 0); }; });

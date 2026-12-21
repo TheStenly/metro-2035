@@ -95,7 +95,7 @@ function profilObrazovka(s, n) {
       <div class="npc-hlavicka"><span class="npc-portret velky">${portret(n.portret, 96)}</span>
         <div><h2>${esc(n.meno)}</h2>
           <small>${n.vek ? `${n.vek} r. · ` : ''}${esc(n.povolanie)}${n.povolanieKedysi ? ` (kedysi ${esc(n.povolanieKedysi)})` : ''}</small><br>
-          <small>${esc(n.stanica)}${n.frakcia ? ` · <span class="farba" style="background:${esc(n.frakcia.farba)}"></span> ${esc(n.frakcia.nazov)}` : ''}${STAV[n.stav] ? ` · <span class="chyba">${STAV[n.stav]}</span>` : ''}</small><br>
+          <small>${esc(n.stanica)}${n.frakcia ? ` · <span style="color:${esc(n.frakcia.hud.farba)}">${esc(n.frakcia.hud.ikona)} ${esc(n.frakcia.nazov)}</span>` : ''}${STAV[n.stav] ? ` · <span class="chyba">${STAV[n.stav]}</span>` : ''}</small><br>
           <small>Vzťah: <b style="color:${farbaVztahu(n.vztah.hodnota)}">${esc(n.vztah.nazov)} (${n.vztah.hodnota})</b></small>${n.cinnost ? `<br><small>Teraz: ${esc(n.cinnost.ikona)} ${esc(n.cinnost.text)} · ${esc(n.cinnost.miesto.nazov)}</small>` : ''}</div></div>
       <p class="pribeh">${esc(n.vzhlad)}</p>
       <p><small class="slabe">Hlas:</small> <small>${esc(n.hlas)}</small></p>

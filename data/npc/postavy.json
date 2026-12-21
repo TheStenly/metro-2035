@@ -7,7 +7,7 @@
       "vek": 66,
       "pohlavie": "muž",
       "stanica": "andel",
-      "frakcia": "frakcia1",
+      "frakcia": null,
       "dolezitost": "vyznamna",
       "typ": "Obchodník",
       "povolanieKedysi": "taxikár",
@@ -311,7 +311,7 @@
       "vek": 60,
       "pohlavie": "žena",
       "stanica": "andel",
-      "frakcia": "frakcia1",
+      "frakcia": null,
       "dolezitost": "klucova",
       "typ": "Lekár",
       "povolanieKedysi": "detská lekárka v nemocnici v Motole",
@@ -524,10 +524,10 @@
           },
           "naboje": 80,
           "xp": 60,
-          "reputacia": {
-            "frakcia1": 15
-          },
-          "historia": "Horúčka na Anděli bola zastavená vďaka dodávke antibiotík."
+          "historia": "Horúčka na Anděli bola zastavená vďaka dodávke antibiotík.",
+          "vplyv": {
+            "andel": 15
+          }
         },
         "dovera": 0
       },
@@ -568,7 +568,7 @@
       "vek": 70,
       "pohlavie": "muž",
       "stanica": "andel",
-      "frakcia": "frakcia1",
+      "frakcia": null,
       "dolezitost": "klucova",
       "typ": "Charizmatický vodca",
       "povolanieKedysi": "úradník stavebného odboru Prahy 5",
@@ -789,8 +789,8 @@
                   },
                   "naboje": 40,
                   "xp": 40,
-                  "reputacia": {
-                    "frakcia1": 10
+                  "vplyv": {
+                    "andel": 10
                   }
                 },
                 "koniec": "dobry"
@@ -804,11 +804,11 @@
                   },
                   "naboje": 50,
                   "xp": 20,
-                  "reputacia": {
-                    "frakcia2": 5,
-                    "frakcia1": -10
-                  },
-                  "historia": "Rokovania medzi Anděl a Florenc stroskotali na zmätku v správach."
+                  "historia": "Rokovania medzi Anděl a Florenc stroskotali na zmätku v správach.",
+                  "vplyv": {
+                    "florenc": 5,
+                    "andel": -10
+                  }
                 },
                 "koniec": "zly"
               }
@@ -892,7 +892,7 @@
       "vek": 78,
       "pohlavie": "žena",
       "stanica": "andel",
-      "frakcia": "frakcia1",
+      "frakcia": null,
       "dolezitost": "bezna",
       "typ": "Obyčajná preživšia",
       "povolanieKedysi": "predavačka v pekárni",
@@ -1126,7 +1126,7 @@
       "vek": 52,
       "pohlavie": "muž",
       "stanica": "andel",
-      "frakcia": "frakcia1",
+      "frakcia": null,
       "dolezitost": "vyznamna",
       "typ": "Skúsený veterán",
       "povolanieKedysi": "hasič HZS Praha, stanica Smíchov",
@@ -1397,7 +1397,7 @@
       "vek": 52,
       "pohlavie": "žena",
       "stanica": "andel",
-      "frakcia": "frakcia1",
+      "frakcia": "jarna_konfederacia",
       "dolezitost": "vyznamna",
       "typ": "Idealista",
       "povolanieKedysi": "učiteľka dejepisu na gymnáziu",
@@ -1603,10 +1603,10 @@
           },
           "naboje": 30,
           "xp": 50,
-          "reputacia": {
-            "frakcia1": 10
-          },
-          "historia": "Na Anděli otvorili prvú knižnicu v metre. Volá sa „Kriedová“."
+          "historia": "Na Anděli otvorili prvú knižnicu v metre. Volá sa „Kriedová“.",
+          "vplyv": {
+            "andel": 10
+          }
         },
         "dovera": 0
       },
@@ -1929,7 +1929,7 @@
       "vek": 62,
       "pohlavie": "muž",
       "stanica": "florenc",
-      "frakcia": "frakcia2",
+      "frakcia": "cech",
       "dolezitost": "vyznamna",
       "typ": "Obchodník",
       "povolanieKedysi": "vodič diaľkových autobusov",
@@ -2132,8 +2132,8 @@
           },
           "naboje": 100,
           "xp": 50,
-          "reputacia": {
-            "frakcia2": 10
+          "vplyv": {
+            "florenc": 10
           }
         },
         "dovera": 10
@@ -2165,7 +2165,7 @@
       "vek": 74,
       "pohlavie": "muž",
       "stanica": "florenc",
-      "frakcia": "frakcia2",
+      "frakcia": null,
       "dolezitost": "bezna",
       "typ": "Lekár",
       "povolanieKedysi": "veterinár na Praze 8",
@@ -2390,7 +2390,7 @@
       "vek": 55,
       "pohlavie": "muž",
       "stanica": "florenc",
-      "frakcia": "frakcia2",
+      "frakcia": "cech",
       "dolezitost": "klucova",
       "typ": "Manipulátor",
       "povolanieKedysi": "manažér developerskej firmy",
@@ -2599,11 +2599,11 @@
                   },
                   "naboje": 150,
                   "xp": 30,
-                  "reputacia": {
-                    "frakcia2": 10,
-                    "frakcia1": -20
-                  },
-                  "historia": "Ktosi ukradol Pepovi Hrdličkovi zošit dlžníkov. Na Anděli sa šíria mená."
+                  "historia": "Ktosi ukradol Pepovi Hrdličkovi zošit dlžníkov. Na Anděli sa šíria mená.",
+                  "vplyv": {
+                    "florenc": 10,
+                    "andel": -20
+                  }
                 },
                 "koniec": "zly"
               },
@@ -2615,8 +2615,8 @@
                     "viktor_simek": -30
                   },
                   "xp": 40,
-                  "reputacia": {
-                    "frakcia1": 5
+                  "vplyv": {
+                    "andel": 5
                   }
                 },
                 "koniec": "dobry"
@@ -2665,7 +2665,7 @@
       "vek": 43,
       "pohlavie": "žena",
       "stanica": "florenc",
-      "frakcia": "frakcia2",
+      "frakcia": null,
       "dolezitost": "vyznamna",
       "typ": "Prieskumník",
       "povolanieKedysi": "študentka FTVS (atletika)",
@@ -3158,7 +3158,7 @@
       "vek": 64,
       "pohlavie": "žena",
       "stanica": "florenc",
-      "frakcia": "frakcia2",
+      "frakcia": null,
       "dolezitost": "bezna",
       "typ": "Obyčajná preživšia",
       "povolanieKedysi": "bufetárka na autobusovom nádraží",
@@ -3392,7 +3392,7 @@
       "vek": 63,
       "pohlavie": "muž",
       "stanica": "florenc",
-      "frakcia": "frakcia2",
+      "frakcia": "cech",
       "dolezitost": "vyznamna",
       "typ": "Vojak",
       "povolanieKedysi": "rotmajster Armády ČR, posádka Praha",
@@ -3565,8 +3565,8 @@
         "podmienka": "Pridá sa len so súhlasom obchodnej rady (reputácia u Frakcie 2 aspoň 20) a za 250 nábojov.",
         "uloha": false,
         "mzda": 15,
-        "reputacia": {
-          "frakcia2": 20
+        "vplyv": {
+          "florenc": 20
         }
       },
       "uloha": {
@@ -3625,7 +3625,7 @@
       "vek": 50,
       "pohlavie": "muž",
       "stanica": "hlavni_nadrazi",
-      "frakcia": "frakcia3",
+      "frakcia": null,
       "dolezitost": "vyznamna",
       "typ": "Obchodník",
       "povolanieKedysi": "predavač ojazdených áut",
@@ -3812,10 +3812,10 @@
                   },
                   "naboje": 120,
                   "xp": 40,
-                  "reputacia": {
-                    "frakcia3": 5
-                  },
-                  "historia": "Vondráčkova banda sa rozhádala o peniaze. Dvaja jeho muži odišli."
+                  "historia": "Vondráčkova banda sa rozhádala o peniaze. Dvaja jeho muži odišli.",
+                  "vplyv": {
+                    "hlavni_nadrazi": 5
+                  }
                 },
                 "koniec": "dobry"
               },
@@ -3871,7 +3871,7 @@
       "vek": 81,
       "pohlavie": "muž",
       "stanica": "hlavni_nadrazi",
-      "frakcia": "frakcia3",
+      "frakcia": "taboriti",
       "dolezitost": "bezna",
       "typ": "Lekár",
       "povolanieKedysi": "lekárnik a bylinkár",
@@ -4318,7 +4318,7 @@
       "vek": 35,
       "pohlavie": "žena",
       "stanica": "hlavni_nadrazi",
-      "frakcia": "frakcia3",
+      "frakcia": "jarna_konfederacia",
       "dolezitost": "klucova",
       "typ": "Vzbúrenec",
       "povolanieKedysi": "gymnazistka (mala 13 rokov)",
@@ -4522,11 +4522,11 @@
                     "juraj_hudak": 20
                   },
                   "xp": 80,
-                  "reputacia": {
-                    "frakcia3": -10
-                  },
                   "zmizne": "max_vondracek",
-                  "historia": "Nástupišťový odbor vyhnal Vondráčkovu bandu z Hlavného nádražia. Max Vondráček ušiel do tunelov."
+                  "historia": "Nástupišťový odbor vyhnal Vondráčkovu bandu z Hlavného nádražia. Max Vondráček ušiel do tunelov.",
+                  "vplyv": {
+                    "hlavni_nadrazi": -10
+                  }
                 },
                 "koniec": "dobry"
               },
@@ -4587,7 +4587,7 @@
       "vek": 58,
       "pohlavie": "muž",
       "stanica": "hlavni_nadrazi",
-      "frakcia": "frakcia3",
+      "frakcia": null,
       "dolezitost": "vyznamna",
       "typ": "Robotník",
       "povolanieKedysi": "murár na pražských stavbách",
@@ -5032,7 +5032,7 @@
       "vek": 50,
       "pohlavie": "muž",
       "stanica": "hlavni_nadrazi",
-      "frakcia": "frakcia3",
+      "frakcia": null,
       "dolezitost": "klucova",
       "typ": "Zločinec",
       "povolanieKedysi": "vyhadzovač a vymáhač dlhov",
@@ -5217,10 +5217,10 @@
                   },
                   "naboje": 200,
                   "xp": 20,
-                  "reputacia": {
-                    "frakcia3": 10
-                  },
-                  "historia": "Vondráčkova banda zatkla troch ľudí z nástupišťového odboru."
+                  "historia": "Vondráčkova banda zatkla troch ľudí z nástupišťového odboru.",
+                  "vplyv": {
+                    "hlavni_nadrazi": 10
+                  }
                 },
                 "koniec": "zly"
               },
@@ -5465,8 +5465,8 @@
             "sarka_benesova": 5
           },
           "xp": 40,
-          "reputacia": {
-            "frakcia3": 5
+          "vplyv": {
+            "hlavni_nadrazi": 5
           }
         },
         "dovera": 0
@@ -5539,7 +5539,7 @@
       "vek": 72,
       "pohlavie": "muž",
       "stanica": "kacerov",
-      "frakcia": "frakcia2",
+      "frakcia": "zbrojovka",
       "dolezitost": "klucova",
       "typ": "Vynálezca",
       "povolanieKedysi": "údržbár v depe Kačerov",
@@ -5745,10 +5745,10 @@
           },
           "naboje": 200,
           "xp": 100,
-          "reputacia": {
-            "frakcia2": 15
-          },
-          "historia": "Na Kačerove prvýkrát po rokoch zahučal elektromotor. Drezína majstra Hynka sa pohla o tridsať metrov."
+          "historia": "Na Kačerove prvýkrát po rokoch zahučal elektromotor. Drezína majstra Hynka sa pohla o tridsať metrov.",
+          "vplyv": {
+            "kacerov": 15
+          }
         },
         "dovera": 20
       },
@@ -5791,7 +5791,7 @@
       "vek": 63,
       "pohlavie": "muž",
       "stanica": "kacerov",
-      "frakcia": "frakcia2",
+      "frakcia": null,
       "dolezitost": "bezna",
       "typ": "Zdravotník",
       "povolanieKedysi": "sanitár záchrannej služby",
@@ -6021,7 +6021,7 @@
       "vek": 62,
       "pohlavie": "žena",
       "stanica": "kacerov",
-      "frakcia": "frakcia2",
+      "frakcia": "strojarska_aliancia",
       "dolezitost": "klucova",
       "typ": "Technokrat",
       "povolanieKedysi": "elektroinžinierka v Dopravnom podniku",
@@ -6213,10 +6213,10 @@
           },
           "naboje": 180,
           "xp": 70,
-          "reputacia": {
-            "frakcia2": 15
-          },
-          "historia": "Kačerov získal palivo na ďalšie mesiace. Svetlo nezhaslo."
+          "historia": "Kačerov získal palivo na ďalšie mesiace. Svetlo nezhaslo.",
+          "vplyv": {
+            "kacerov": 15
+          }
         },
         "dovera": 15
       },
@@ -6259,7 +6259,7 @@
       "vek": 28,
       "pohlavie": "muž",
       "stanica": "kacerov",
-      "frakcia": "frakcia2",
+      "frakcia": null,
       "dolezitost": "bezna",
       "typ": "Učeň",
       "povolanieKedysi": "dieťa (mal 6 rokov)",
@@ -6515,7 +6515,7 @@
       "vek": 75,
       "pohlavie": "muž",
       "stanica": "kacerov",
-      "frakcia": "frakcia2",
+      "frakcia": null,
       "dolezitost": "bezna",
       "typ": "Dopravný pracovník",
       "povolanieKedysi": "strojvodca metra na linke C",
@@ -6942,10 +6942,10 @@
                   },
                   "naboje": 120,
                   "xp": 40,
-                  "reputacia": {
-                    "frakcia2": 5
-                  },
-                  "historia": "Obchodná rada Florenca kúpila mapu k bráne pod Kačerovom."
+                  "historia": "Obchodná rada Florenca kúpila mapu k bráne pod Kačerovom.",
+                  "vplyv": {
+                    "kacerov": 5
+                  }
                 },
                 "koniec": "neutralny"
               }
@@ -7576,7 +7576,7 @@
       "pohlavie": "muž",
       "stanica": null,
       "domov": "Laboratórium pod Dejvickou",
-      "frakcia": null,
+      "frakcia": "archiv",
       "dolezitost": "vyznamna",
       "typ": "Vedec",
       "povolanieKedysi": "docent na technickej univerzite",
@@ -7785,7 +7785,7 @@
       "pohlavie": "žena",
       "stanica": null,
       "domov": "Sklady pod Můstkom",
-      "frakcia": null,
+      "frakcia": "cech",
       "dolezitost": "vyznamna",
       "typ": "Obchodník",
       "povolanieKedysi": "manažérka obchodného domu",

@@ -54,8 +54,16 @@ const data = {
   korist: nacitaj('korist.json').tabulky,
   stanice: nacitaj('stanice/stanice.json').stanice,
   udalosti: nacitaj('udalosti/udalosti.json').udalosti,
-  frakcie: nacitaj('frakcie.json').frakcie,
+  frakcieSubor: nacitaj('frakcie.json'),
 };
+// Frakcie: v textoch sa na frakciu odkazuje {id} – doplní sa jej aktuálne meno (premenovanie = zmena jedného poľa 'nazov').
+{
+  const F = data.frakcieSubor, mena = Object.fromEntries(F.frakcie.map(f => [f.id, f.nazov]));
+  const dopln = o => (typeof o === 'string' ? o.replace(/\{([a-z_0-9]+)\}/g, (m, id) => mena[id] ?? m)
+    : Array.isArray(o) ? o.map(dopln) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, dopln(v)])) : o);
+  data.frakcie = dopln(F.frakcie);
+  data.frakcieInfo = dopln({ vysvetlenieVztahov: F.vysvetlenieVztahov, hrozby: F.hrozby, mier: F.mier, konflikty: F.konflikty, urovne: F.urovne, typyVztahov: F.typyVztahov, tajomstvoOd: F.tajomstvoOd });
+}
 data.predmetyPodlaId = podlaId(data.predmety);
 data.raritaPodlaId = podlaId(data.rarity);
 data.stavPodlaId = podlaId(data.stavy.stavy);
@@ -222,6 +230,7 @@ for (const u of data.udalosti) for (const v of u.volby) {
     for (const v of n.vztahy) { if (!ids.has(v.npc) && !data.npc.some(x => x.id === v.npc)) chyby.push(`${kde}: vzťah k neznámej postave "${v.npc}"`); if (vz.has(v.npc)) chyby.push(`${kde}: dva vzťahy k "${v.npc}"`); vz.add(v.npc); }
     [...n.obluba.predmety].forEach(id => overPredmet(`${kde} obluba`, id));
     for (const k of n.obluba.kategorie) if (!data.KATEGORIE.includes(k)) chyby.push(`${kde}: obľúbená kategória "${k}"`);
+    if (n.verbovanie) Object.keys(n.verbovanie.vplyv || {}).forEach(st => { if (!data.stanicePodlaId[st]) chyby.push(`${kde} verbovanie: neznáma stanica "${st}"`); });
     if (n.verbovanie) Object.keys(n.verbovanie.vyzaduje || {}).forEach(id => { if (!data.npc.some(x => x.id === id)) chyby.push(`${kde} verbovanie: neznáma postava "${id}"`); });
     if (n.sluzba && !n.stanica) chyby.push(`${kde}: služba bez stanice`);
     const overEfekty = (k2, e) => {
@@ -229,6 +238,7 @@ for (const u of data.udalosti) for (const v of u.volby) {
       for (const id of Object.keys(e.dovera || {})) if (!data.npc.some(x => x.id === id)) chyby.push(`${k2}: dôvera k neznámej postave "${id}"`);
       for (const id of Object.keys({ ...e.predmety, ...e.minPredmety })) overPredmet(k2, id);
       for (const f of Object.keys(e.reputacia || {})) if (!data.frakciePodlaId[f]) chyby.push(`${k2}: neznáma frakcia "${f}"`);
+      for (const st of Object.keys(e.vplyv || {})) if (!data.stanicePodlaId[st]) chyby.push(`${k2}: vplyv na neznámej stanici "${st}"`);
       for (const id of [e.smrt, e.zmizne].filter(Boolean)) if (!data.npc.some(x => x.id === id)) chyby.push(`${k2}: neznáma postava "${id}"`);
       if (e.odomkni) { const t = data.npc.find(x => x.id === e.odomkni.npc); if (!t?.tajomstva.some(x => x.id === e.odomkni.tajomstvo)) chyby.push(`${k2}: neznáme tajomstvo ${JSON.stringify(e.odomkni)}`); }
       Object.keys(e.odmenaSkill || {}).forEach(sk => overSkill(k2, sk));
@@ -364,6 +374,27 @@ for (const u of data.udalosti) for (const v of u.volby) {
   for (const z of ['denna', 'nocna', 'odpocinok']) overBloky(`npc/rozvrhy.json rekruti.${z}`, RZ.rekruti[z]);
   for (const [pr, m] of Object.entries(RZ.rekruti.miestoPrace)) if (!RZ.miesta[m]) chyby.push(`npc/rozvrhy.json rekruti.miestoPrace ${pr}: neznáme miesto "${m}"`);
   for (const s of data.stanice) for (const m of Object.keys(s.priestory || {})) if (!RZ.miesta[m]) chyby.push(`stanica ${s.id}: neznámy priestor "${m}"`);
+}
+
+// Frakcie: vzťahy, odkazy na mená, znaky.
+{
+  const F = data.frakcieSubor, typy = Object.keys(F.typyVztahov), hlavne = F.frakcie.filter(f => f.typ === 'hlavna');
+  for (const f of F.frakcie) {
+    const kde = `frakcie.json ${f.id}`;
+    if (!['hlavna', 'mensia'].includes(f.typ)) chyby.push(`${kde}: typ je "hlavna" alebo "mensia"`);
+    if (!f.nazov || !f.hud?.farba || !f.hud?.ikona) chyby.push(`${kde}: chýba nazov alebo hud (farba, ikona)`);
+    for (const [id, t] of Object.entries(f.vztahy || {})) {
+      if (!data.frakciePodlaId[id]) chyby.push(`${kde}: vzťah k neznámej frakcii "${id}"`);
+      if (!typy.includes(t)) chyby.push(`${kde}: neznámy typ vzťahu "${t}" (${typy.join(', ')})`);
+    }
+  }
+  for (const a of hlavne) for (const b of hlavne) if (a !== b) {
+    if (!a.vztahy?.[b.id]) chyby.push(`frakcie.json: chýba vzťah ${a.id} → ${b.id} (hlavné frakcie musia mať vzťah s každou)`);
+    else if (a.vztahy[b.id] !== b.vztahy?.[a.id]) chyby.push(`frakcie.json: vzťah ${a.id} ↔ ${b.id} nie je rovnaký z oboch strán`);
+  }
+  for (const k of F.konflikty) if (!data.frakciePodlaId[k.frakcia]) chyby.push(`frakcie.json konflikt ${k.id}: neznáma frakcia "${k.frakcia}"`);
+  const zvysne = JSON.stringify([data.frakcie, data.frakcieInfo]).match(/\{[a-z_0-9]+\}/g);
+  if (zvysne) chyby.push(`frakcie.json: odkaz na neznámu frakciu ${[...new Set(zvysne)].join(', ')}`);
 }
 
 if (chyby.length) {

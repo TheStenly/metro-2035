@@ -1,6 +1,41 @@
 // Menu: denník, bestiár, pravidlá v skratke, odhlásenie.
 import { obsah, esc } from '../ui.js';
 import { odhlas } from '../main.js';
+import { api } from '../api.js';
+
+// Frakcie podzemia: načítajú sa zvlášť (je to veľa textu). Čo hráč vidí, závisí od jeho reputácie.
+function frakcieHtml(F) {
+  const zoz = x => (x || []).map(t => `<small>• ${esc(t)}</small>`).join('<br>');
+  const karta = f => `<details class="frakcia" style="--f:${esc(f.hud.farba)}"><summary><span class="frakcia-znak">${esc(f.hud.ikona)}</span> <b>${esc(f.nazov)}</b>
+      <small class="slabe">${esc(f.reputacia.nazov)} (${f.reputacia.hodnota > 0 ? '+' : ''}${f.reputacia.hodnota})</small></summary>
+    ${f.celyNazov ? `<p><small class="slabe">${esc(f.celyNazov)} · znak: ${esc(f.hud.znak)}</small></p>` : `<p><small class="slabe">Znak: ${esc(f.hud.znak)}</small></p>`}
+    ${f.typ === 'mensia' ? `<p><small>${esc(f.kto)} ${esc(f.zivi)} ${esc(f.chce)}</small></p>` : `
+    <p><small>${esc(f.ideologia)}</small></p>
+    <p><small class="slabe">Vláda:</small> <small>${esc(f.vlada.typ)}. ${esc(f.vlada.rozhoduje)}</small></p>
+    <p><small class="slabe">Na čele:</small> <small><b>${esc(f.nastupnictvo.drzitel.meno)}</b> – ${esc(f.nastupnictvo.drzitel.popis)}</small></p>
+    <p><small class="slabe">Nástupníctvo:</small> <small>${esc(f.nastupnictvo.pravidlo)} ${esc(f.nastupnictvo.priSmrti)}</small></p>
+    ${f.nastupnictvo.nastupca ? `<p><small class="slabe">Najpravdepodobnejší nástupca:</small> <small><b>${esc(f.nastupnictvo.nastupca.meno)}</b> – ${esc(f.nastupnictvo.nastupca.popis)} ${esc(f.nastupnictvo.nebezpecenstvo)}</small></p>` : ''}
+    <p><small class="slabe">Živí sa:</small> <small>${esc(f.zivi)}</small><br><small class="slabe">Bráni sa:</small> <small>${esc(f.brani)}</small></p>
+    <p><small class="slabe">K novému človeku:</small> <small>${esc(f.novacik)}</small><br><small class="slabe">K cudzincovi v maske:</small> <small>${esc(f.hrac.cudzinec)}</small></p>
+    <p><small class="slabe">Úlohy, ktoré dáva:</small><br>${zoz(f.hrac.ulohy)}</p>
+    <p><small class="slabe">Čo sa u nich dá získať:</small><br>${zoz(f.hrac.tovar)}</p>
+    ${f.problem ? `<p><small class="slabe">Čo ich trápi:</small> <small>${esc(f.problem)}</small></p>` : ''}
+    ${f.tajomstvo ? `<p class="zatvorene"><small>🤫 ${esc(f.tajomstvo)}</small></p>` : ''}
+    <p class="popis"><small>„${esc(f.uvitanie)}“</small></p>`}
+    ${f.vztahy.length ? `<p><small class="slabe">Vzťahy:</small> ${f.vztahy.map(v => `<small class="dohoda">${esc(v.nazov)}: ${esc(v.text)}</small>`).join(' ')}</p>` : ''}
+  </details>`;
+  return `<section class="karta"><h3>🏴 Frakcie podzemia</h3>
+    <p class="slabe"><small>Čím vyššia reputácia, tým viac o frakcii vieš: od úrovne „${esc(F.urovne.find(u => u.od === F.priatelOd)?.nazov || '')}“ jej vnútorné problémy a nástupcu, od ${F.tajomstvoOd} jej tajomstvo a tajné dohody.</small></p>
+    <h4>Veľké frakcie</h4>${F.frakcie.filter(f => f.typ === 'hlavna').map(karta).join('')}
+    <h4>Menšie frakcie</h4>${F.frakcie.filter(f => f.typ === 'mensia').map(karta).join('')}</section>
+    <section class="karta"><h3>☠️ Hrozby v tuneloch</h3>${F.hrozby.map(h => `<p><b>${esc(h.nazov)}</b> <small class="slabe">nebezpečenstvo: ${esc(h.nebezpecenstvo)}</small><br><small>${esc(h.popis)}</small><br><small class="slabe">Čo z nich: ${esc(h.zdroj)}</small></p>`).join('')}</section>`;
+}
+async function nacitajFrakcie() {
+  const el = document.getElementById('frakcie');
+  if (!el) return;
+  try { el.innerHTML = frakcieHtml(await api('GET', '/frakcie')); }
+  catch (e) { el.innerHTML = `<section class="karta"><p class="chyba">${esc(e.message)}</p></section>`; }
+}
 
 export function zobrazMenu(s) {
   obsah().innerHTML = `
@@ -8,6 +43,7 @@ export function zobrazMenu(s) {
     <section class="karta"><h3>✨ Kronika vzácnych nálezov</h3><p class="slabe"><small>Čo našli obyvatelia metra.</small></p>
       ${s.kronika.map(n => `<p class="vzacny-nalez" style="--q:${n.rarita.farba}">${esc(n.ikona || '')} <b>${esc(n.predmet || '?')}</b> <small style="color:${n.rarita.farba}">${esc(n.rarita.nazov)}</small><br>
         <small class="slabe">${esc(n.hrac || 'niekto')} · ${esc(n.stanica || '')}${n.miesto ? `, ${esc(n.miesto)}` : ''} · ${new Date(n.cas).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}</small></p>`).join('') || '<p class="slabe">Zatiaľ nikto nič vzácne nenašiel.</p>'}</section>
+    <div id="frakcie"><section class="karta"><h3>🏴 Frakcie podzemia</h3><p class="slabe"><small>Načítavam…</small></p></section></div>
     <section class="karta"><h3>🐀 Bestiár</h3>${s.bestiar.map(n => `<p><b>${esc(n.ikona)} ${esc(n.nazov)}</b> <small class="slabe">úroveň ${n.uroven}</small><br><small>${esc(n.popis)}</small></p>`).join('')}</section>
     <section class="karta"><h3>❓ Ako sa hrá</h3>
       <p><small><b>Prieskum</b> okolia stanice: vyber miesto (lekáreň dáva lieky, dielňa náradie, bunker vzácne veci). Zamknuté miesta treba otvoriť hodom, skryté najprv objaviť. Miesta sa vyplienia pre všetkých a pomaly obnovujú.</small></p>
@@ -18,4 +54,5 @@ export function zobrazMenu(s) {
       <p><small><b>Životy</b> sa na stanici dopĺňajú samé. Porážka ťa nezabije, ale prídeš o časť vecí z batohu.</small></p></section>
     <section class="karta"><button class="vedlajsie" id="odhlasit">Odhlásiť sa</button></section>`;
   document.getElementById('odhlasit').onclick = odhlas;
+  nacitajFrakcie();
 }

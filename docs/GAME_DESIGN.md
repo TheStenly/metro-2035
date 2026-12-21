@@ -660,7 +660,7 @@ Návrh entít, ktoré treba pokryť (presnú podobu prispôsob existujúcej data
 
 ## 25. Otvorené rozhodnutia (rozhodne autor)
 
-- Mená veľkých frakcií (zatiaľ Frakcia 1–X) a ich ideológie.
+- Územia veľkých frakcií (mená a ideológie sú v `data/frakcie.json`, popis v `docs/FRAKCIE.md`).
 - Či bude prémiová mena a čo presne bude predávať (len kozmetika a pohodlie).
 - Presná dĺžka sezóny.
 - Štartovacie stanice (návrh: Anděl, Florenc, Hlavní nádraží, Kačerov).

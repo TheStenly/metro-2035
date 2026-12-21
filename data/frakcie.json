@@ -1,32 +1,769 @@
 {
-  "_poznamka": "Frakcie. Mená, ideológie a históriu dodá autor (zatiaľ zástupné Frakcia 1–X). dopyt = frakcia platí viac za tieto kategórie na svojich staniciach.",
+  "_poznamka": "Frakcie podzemia (vlastný svet; podstata a ideológie podľa zadania autora, mená vlastné). MENO frakcie zmeníš len tu v poli 'nazov' (prípadne 'celyNazov') – v textoch sa na frakcie odkazuje cez {id} (napr. {cech}), takže sa nové meno doplní všade v hre aj v dokumentácii (npm run frakcie znova vytvorí docs/FRAKCIE.md). Frakcie zatiaľ nemajú stanice ani územia – doplní ich autor neskôr (pole 'stanice' pri stanici v data/stanice/*.json → 'frakcia'). typ: hlavna / mensia. skryta = hráč o nej nevie, kým s ňou nemá reputáciu. Veci označené navrh (mená vodcov a nástupcov, sprisahania) sú návrh, ktorý môže autor zmeniť. vztahy: vojna, primerie, obchod, tajna_dohoda, podriadenost (pri podriadenosti: frakcia A je podriadená B – zapísané u oboch). dopyt = za čo frakcia platí viac (keď bude mať územie). urovne = názvy úrovní reputácie hráča (od = od akej hodnoty). tajomstvo hráč uvidí pri reputácii od 'tajomstvoOd'. vysvetlenieVztahov = jedna veta, prečo je vzťah taký (kľúč 'a|b').",
+  "tajomstvoOd": 75,
+  "urovne": [
+    {
+      "od": -100,
+      "id": "nepriatel",
+      "nazov": "Nepriateľ"
+    },
+    {
+      "od": -50,
+      "id": "podozrivy",
+      "nazov": "Podozrivý"
+    },
+    {
+      "od": -15,
+      "id": "cudzinec",
+      "nazov": "Cudzinec"
+    },
+    {
+      "od": 15,
+      "id": "znamy",
+      "nazov": "Známy"
+    },
+    {
+      "od": 40,
+      "id": "priatel",
+      "nazov": "Priateľ"
+    },
+    {
+      "od": 75,
+      "id": "doverník",
+      "nazov": "Dôverník"
+    }
+  ],
+  "typyVztahov": {
+    "vojna": "vojna",
+    "primerie": "prímerie",
+    "obchod": "obchod",
+    "tajna_dohoda": "tajná dohoda",
+    "podriadenost": "podriadenosť"
+  },
   "frakcie": [
     {
-      "id": "frakcia1",
-      "nazov": "Frakcia 1",
-      "farba": "#6f8f4f",
+      "id": "zelezny_poriadok",
+      "nazov": "Železný poriadok",
+      "typ": "hlavna",
+      "ideologia": "Fašistický štát. Verí v „čistých“ ľudí bez mutácií a ožiarenia a v jedného vodcu, ktorý myslí za všetkých. Kto sa od normy líši, je hrozba alebo pracovná sila. Hra ho stavia jasne ako záporáka – jeho ideológia je klamstvo, ktoré drží pri moci hŕstku.",
+      "vlada": {
+        "typ": "diktatúra",
+        "rozhoduje": "Vodca. Pod ním Čierna stráž (polícia a armáda v jednom) a Úrad čistoty, ktorý meria, kto je „čistý“."
+      },
+      "nastupnictvo": {
+        "pravidlo": "Moc sa nikdy neodovzdáva voľbou. Nový Vodca prichádza prevratom alebo súbojom – kto porazí starého alebo jeho stráž, je Vodca.",
+        "priSmrti": "Tri dni nikto nesmie vysloviť, že Vodca je mŕtvy. Veliteľ Čiernej stráže drží moc „v zastúpení“ a medzitým sa dôstojníci zabíjajú navzájom, kým nezostane jeden.",
+        "drzitel": {
+          "meno": "Vodca Oldřich Stach",
+          "popis": "Bývalý vrátnik ministerstva, ktorý v deň útoku zatvoril bránu pred tisíckami ľudí. Dnes to volá „prvým činom poriadku“.",
+          "navrh": true
+        },
+        "nastupca": {
+          "meno": "Radim Kroupa, veliteľ Čiernej stráže",
+          "popis": "Mladší, tvrdší a bez Stachovej opatrnosti.",
+          "navrh": true
+        },
+        "nebezpecenstvo": "Kroupa chce vojnu, ktorú Stach odkladá. S ním na čele by {zelezny_poriadok} do týždňa zaútočil na {ruda_zastava} a podzemie by horelo."
+      },
+      "zivi": "Otrocká práca „nečistých“ v dielňach a na plantážach húb, výpalné od susedov, predaj zbraní cez {prekladisko}.",
+      "brani": "Najdisciplinovanejšie vojsko pod zemou, ostnaté zátarasy, popravy pre výstrahu. Strach je ich najlepšia zbraň.",
+      "novacik": "Prehliadka u Úradu čistoty: zuby, koža, oči, dozimeter. „Čistý“ dostane prácu a uniformu, „nečistý“ okovy. Kto sa nehodí, nevráti sa.",
+      "tajomstvo": "Vodca Stach je sám ožiarený – na chrbte má škvrny, ktoré by ho podľa jeho vlastných zákonov poslali do okov. Úrad čistoty falšuje jeho záznamy.",
+      "problem": "Bez nepriateľa sa rozpadne. Čierna stráž je hladná po vojne a Stach ju drží len sľubmi.",
+      "uvitanie": "Stoj. Ukáž ruky, zuby a doklady. Rýchlo – kto váha, ten niečo skrýva.",
+      "hrac": {
+        "ulohy": [
+          "chytiť utečeného „nečistého“ (alebo ho potajomky pustiť)",
+          "doručiť zásielku cez nepriateľské územie bez otázok",
+          "vystopovať tlačiara letákov proti Vodcovi"
+        ],
+        "tovar": [
+          "vojenské uniformy a prilby",
+          "nové náboje z vlastnej dielne",
+          "ostnatý drôt, putá"
+        ],
+        "cudzinec": "Cudzinca v plynovej maske donútia masku zložiť – chcú vidieť tvár. Kto odmietne, ide na „prehliadku“ násilím."
+      },
+      "hud": {
+        "znak": "Železný kríž v ozubenom kolese",
+        "ikona": "⚙️",
+        "farba": "#5a5a5a"
+      },
       "dopyt": {
-        "jedlo": 1.1,
-        "lieky": 1.1
+        "zbrane": 1.2,
+        "strelivo": 1.15
+      },
+      "vztahy": {
+        "cech": "obchod",
+        "archiv": "primerie",
+        "strazny_rad": "vojna",
+        "ruda_zastava": "vojna",
+        "krizovy_stab": "tajna_dohoda"
       }
     },
     {
-      "id": "frakcia2",
-      "nazov": "Frakcia 2",
-      "farba": "#4f6f9f",
+      "id": "cech",
+      "nazov": "Cech",
+      "celyNazov": "Cech slobodných staníc",
+      "typ": "hlavna",
+      "ideologia": "Obchodná a obranná republika. Verí, že kto obchoduje, nestrieľa. Sloboda je pre toho, kto si ju zaplatí – a Cech sa stará, aby si ju väčšina zaplatiť mohla.",
+      "vlada": {
+        "typ": "obchodná republika s volenou radou",
+        "rozhoduje": "Rada cechmajstrov (volia ju platiaci členovia cechov – kupci, nosiči, remeselníci). Rada volí prezidenta na päť rokov."
+      },
+      "nastupnictvo": {
+        "pravidlo": "Prezidenta volí rada cechmajstrov. Hlas má váhu podľa toho, koľko cech platí do spoločnej pokladnice.",
+        "priSmrti": "Úrad preberá najstarší cechmajster, do mesiaca musia byť voľby. Mesiac, keď sa kupujú hlasy.",
+        "drzitel": {
+          "meno": "prezident Leopold Šafránek",
+          "popis": "Bývalý bankový úradník. Vie, kto komu dlží, a to je jeho moc.",
+          "navrh": true
+        },
+        "nastupca": {
+          "meno": "cechmajsterka Irena Dlouhá",
+          "popis": "Vedie cech nosičov a karaván, ľudia ju majú radi.",
+          "navrh": true
+        },
+        "nebezpecenstvo": "Dlouhá chce Cech vyzbrojiť a viesť ostrejšie. Keby vyhrala, {ruda_zastava} by to vzala ako vyhlásenie vojny a obchodné cesty by sa zavreli."
+      },
+      "zivi": "Clo, poplatky za prechod karaván, úvery, spoločný sklad, ktorý nakupuje lacno v lete a predáva draho v zime.",
+      "brani": "Platená stráž karaván, hraničné brány, dlhy – kto Cechu dlží, nezaútočí naň.",
+      "novacik": "Spýtajú sa, čo vieš robiť a čím zaplatíš vstup. Kto má remeslo, dostane prácu v ceche. Kto nemá nič, môže odísť alebo podpísať dlhopis.",
+      "tajomstvo": "Spoločná pokladnica Cechu je prázdna. Polovica jej „zlatej rezervy“ sú falošné dlhopisy, ktoré drží {krizovy_stab}. Keby ich chcel vyplatiť, Cech padne.",
+      "problem": "Bohatí cechmajstri a chudobní nosiči. Nosičský cech hovorí o štrajku.",
+      "uvitanie": "Vitaj, priateľ. Ak nesieš tovar, nájdeme dohodu. Ak nesieš problémy, nájdeme ti cestu von.",
+      "hrac": {
+        "ulohy": [
+          "sprevádzať karavánu",
+          "vymáhať dlh (po dobrom alebo po zlom)",
+          "zistiť, kto falšuje plomby na tovare"
+        ],
+        "tovar": [
+          "najširší výber všetkého",
+          "filtre a masky",
+          "úvery a dlhopisy"
+        ],
+        "cudzinec": "Cudzinca v maske nechajú v maske – zaujíma ich len, či má čím platiť. Masku si zloží pri bráne na dezinfekciu."
+      },
+      "hud": {
+        "znak": "Dve prekrížené váhy",
+        "ikona": "⚖️",
+        "farba": "#c9a24a"
+      },
       "dopyt": {
         "suroviny": 1.1,
-        "naradie": 1.15
+        "naradie": 1.1
+      },
+      "vztahy": {
+        "zelezny_poriadok": "obchod",
+        "archiv": "obchod",
+        "strazny_rad": "tajna_dohoda",
+        "ruda_zastava": "primerie",
+        "krizovy_stab": "tajna_dohoda"
       }
     },
     {
-      "id": "frakcia3",
-      "nazov": "Frakcia 3",
-      "farba": "#9f5f3f",
+      "id": "archiv",
+      "nazov": "Archív",
+      "typ": "hlavna",
+      "ideologia": "Strážcovia predvojnového poznania. Veria, že ľudstvo prežije len vtedy, ak si zapamätá, ako sa robili lieky, elektrina a zákony. Kniha je cennejšia ako náboj.",
+      "vlada": {
+        "typ": "rada učencov bez hlavy štátu",
+        "rozhoduje": "Rada deviatich (Deviati) – lekárka, inžinier, historik, právnik, učiteľ a ďalší. Predsedajúci sa každý rok strieda a nemá viac moci ako ostatní."
+      },
+      "nastupnictvo": {
+        "pravidlo": "Uvoľnené miesto v Rade obsadí ten, koho zvyšní ôsmi jednomyseľne prijmú. Kandidát musí odovzdať Archívu niečo, čo v ňom ešte nebolo.",
+        "priSmrti": "Rada pracuje ďalej v ôsmich. Kým sa nezhodnú na novom členovi, nemôže prijímať veľké rozhodnutia – a zhodnúť sa trvá mesiace.",
+        "drzitel": {
+          "meno": "predsedajúci Emanuel Pokorný, historik",
+          "popis": "Starý, opatrný, miluje kompromisy.",
+          "navrh": true
+        },
+        "nastupca": {
+          "meno": "MUDr. Kamila Riegrová",
+          "popis": "Najmladšia z Deviatich a jediná, kto chce Archív otvoriť všetkým.",
+          "navrh": true
+        },
+        "nebezpecenstvo": "Riegrová chce rozdávať poznanie zadarmo – aj návody na výbušniny a výrobu liekov. Ostatní sa boja, že to zbrane dá do rúk {zelezny_poriadok}."
+      },
+      "zivi": "Lieky, opravy, vzdelanie, mapy a rady za tovar. Školí lekárov a inžinierov pre všetky frakcie.",
+      "brani": "Neutralita a užitočnosť – nikto nechce prísť o jediných lekárov. A vlastná ozbrojená zložka, Strážcovia regálov.",
+      "novacik": "Test: čítanie, počty, jedna otázka, na ktorú neexistuje správna odpoveď. Kto prejde, môže sa učiť. Kto nie, môže pracovať pre Archív ako nosič.",
+      "tajomstvo": "Traja z Deviatich roky dostávajú pokyny od {krizovy_stab}. Archív si myslí, že vládne sebe; v skutočnosti rozhoduje, čo sa v podzemí zabudne.",
+      "problem": "Kto smie čítať čo? Rada tají celé police („zakázané fondy“) a mladí učenci sa búria.",
+      "uvitanie": "Dobrý deň. Ak hľadáte lekára, vpravo. Ak hľadáte pravdu, budete musieť počkať.",
+      "hrac": {
+        "ulohy": [
+          "nájsť na povrchu konkrétnu knihu alebo prístroj",
+          "sprevádzať lekára na vzdialenú stanicu",
+          "zistiť, kto kradne zo zakázaných fondov"
+        ],
+        "tovar": [
+          "lieky a liečba",
+          "mapy a plány",
+          "výcvik zručností (medicína, technika)"
+        ],
+        "cudzinec": "Cudzinca v maske pošlú do karantény na deň. Masku si nechá, kým lekár nepovie inak."
+      },
+      "hud": {
+        "znak": "Otvorená kniha so sviečkou",
+        "ikona": "📖",
+        "farba": "#4f7fbf"
+      },
+      "dopyt": {
+        "dokumenty": 1.3,
+        "lieky": 1.1
+      },
+      "vztahy": {
+        "zelezny_poriadok": "primerie",
+        "cech": "obchod",
+        "strazny_rad": "obchod",
+        "ruda_zastava": "primerie",
+        "krizovy_stab": "podriadenost"
+      }
+    },
+    {
+      "id": "strazny_rad",
+      "nazov": "Strážny rád",
+      "typ": "hlavna",
+      "ideologia": "Polovojenskí ochrancovia podzemia. Neslúžia žiadnej stanici, ale všetkým ľuďom: lovia mutantov a banditov, otvárajú cesty a strážia tunely. Prísaha znie: nikto nezostane v tme sám.",
+      "vlada": {
+        "typ": "vojenský rád",
+        "rozhoduje": "Veliteľ a Snem dôstojníkov. Veliteľ rozhoduje v boji, Snem o všetkom ostatnom."
+      },
+      "nastupnictvo": {
+        "pravidlo": "Veliteľa volia dôstojníci zo svojich radov. Volí sa až po pohrebe, pri sviečkach, tajne.",
+        "priSmrti": "Velenie preberá najstarší dôstojník do volieb. Rád pokračuje v hliadkach, akoby sa nič nestalo – tak to káže prísaha.",
+        "drzitel": {
+          "meno": "veliteľka Magda Horná",
+          "popis": "Prežila tri roky sama v tuneloch. Hovorí málo a nikdy nespí dlhšie ako štyri hodiny.",
+          "navrh": true
+        },
+        "nastupca": {
+          "meno": "major Ctibor Lang",
+          "popis": "Výborný vojak, ktorý verí, že Rád by mal vládnuť, nie slúžiť.",
+          "navrh": true
+        },
+        "nebezpecenstvo": "Lang by z Rádu urobil štvrtú armádu podzemia. Ochrancovia by sa stali dobyvateľmi."
+      },
+      "zivi": "Platby od staníc za ochranu tunelov, odmeny za zabité mutanty, korisť od banditov. {cech} ich potajomky financuje.",
+      "brani": "Najlepší bojovníci v tuneloch, znalosť každej šachty, výcvik od detstva.",
+      "novacik": "Rád berie každého, kto vydrží skúšku: tri noci strážiť tunel sám. Minulosť sa nepýta. Kto prisahá, dostane nové meno.",
+      "tajomstvo": "Rád zistil, že útoky „mutantov“ na dve stanice boli v skutočnosti práca ľudí v maskách – a stopy vedú k {krizovy_stab}. Veliteľka to drží v tajnosti, kým nemá dôkaz.",
+      "problem": "Nie je dosť ľudí. Rád stráca vojakov rýchlejšie, než ich vycvičí, a stanice za ochranu platia čoraz menej.",
+      "uvitanie": "Si celý? Dobre. Tunel za tebou je čistý – postarali sme sa. Čo ťa sem privádza?",
+      "hrac": {
+        "ulohy": [
+          "vyčistiť hniezdo mutantov",
+          "nájsť stratenú hliadku",
+          "vystopovať banditov, ktorí prepadávajú cestujúcich"
+        ],
+        "tovar": [
+          "výcvik boja a prežitia",
+          "lovecké trofeje a mäso",
+          "opravy zbraní"
+        ],
+        "cudzinec": "Cudzinca v maske skontrolujú dozimetrom a nechajú prejsť. Masku rešpektujú – sami ich nosia."
+      },
+      "hud": {
+        "znak": "Lampa v štíte",
+        "ikona": "🛡️",
+        "farba": "#6f9a4a"
+      },
       "dopyt": {
         "zbrane": 1.1,
-        "dokumenty": 1.15
+        "lieky": 1.15
+      },
+      "vztahy": {
+        "zelezny_poriadok": "vojna",
+        "cech": "tajna_dohoda",
+        "archiv": "obchod",
+        "ruda_zastava": "primerie",
+        "krizovy_stab": "vojna"
+      }
+    },
+    {
+      "id": "ruda_zastava",
+      "nazov": "Rudá zástava",
+      "typ": "hlavna",
+      "ideologia": "Štát jednej strany podľa vzoru stalinizmu. Všetko patrí všetkým, teda strane. Plán, prídel a disciplína; súkromný obchod je zločin, pochybnosť je zrada.",
+      "vlada": {
+        "typ": "stranícka diktatúra",
+        "rozhoduje": "Generálny tajomník a Ústredný výbor strany. Skutočnú moc má Bezpečnosť – tajná polícia."
+      },
+      "nastupnictvo": {
+        "pravidlo": "Nového generálneho tajomníka „zvolí“ Ústredný výbor, ale rozhodne to vopred aparát – kto ovláda Bezpečnosť a sklady, ten vyhrá.",
+        "priSmrti": "Úmrtie sa týždeň tají. Aparát medzitým zatýka. Kto prežije čistky, ten je nový tajomník a všetko bude „podľa vôle zosnulého“.",
+        "drzitel": {
+          "meno": "generálny tajomník Bohuslav Kraus",
+          "popis": "Starý, chorý a čoraz podozrievavejší. Podpisuje viac rozsudkov ako kedykoľvek predtým.",
+          "navrh": true
+        },
+        "nastupca": {
+          "meno": "Evžen Dvorský, šéf Bezpečnosti",
+          "popis": "Tichý muž s kartotékou na každého.",
+          "navrh": true
+        },
+        "nebezpecenstvo": "Dvorský nepotrebuje vojnu – potrebuje strach. Za neho by čistky zasiahli aj ľudí za hranicami: únosy, vraždy agentov, rozvrat susedov."
+      },
+      "zivi": "Kolektívne farmy, ťažká práca, prídelový systém. Nikto nemá veľa, ale v dobrých rokoch nikto nehladuje.",
+      "brani": "Masa – veľká armáda brancov, propaganda, sieť udavačov. Kto by zaútočil, bojuje s každým.",
+      "novacik": "Výsluch, potom „prevýchova“: práca, školenia, sledovanie. Po roku sa z cudzinca stane súdruh – alebo zmizne.",
+      "tajomstvo": "Prídely sú vypočítané tak, aby ľudia boli stále trochu hladní – hlad je lacnejší než polícia. A časť obilia predáva strana potajomky {zelezny_poriadok}.",
+      "problem": "Tajomník je chorý a aparát sa delí na dva tábory. Každý chce byť pripravený na deň, keď zomrie.",
+      "uvitanie": "Súdruh, alebo cudzinec? Doklady. A nepozeraj sa tak – tu sa pozerá do zeme.",
+      "hrac": {
+        "ulohy": [
+          "prepašovať „zradcu“ von (alebo ho udať)",
+          "zistiť, kto predáva obilie na čiernom trhu",
+          "doručiť správu do odbojovej bunky"
+        ],
+        "tovar": [
+          "lacné potraviny z prídelov (ak máš známosti)",
+          "pracovná výstroj",
+          "propagandistické letáky (zberateľom sa hodia)"
+        ],
+        "cudzinec": "Cudzinca v maske zadržia ako podozrivého zo špionáže. Maska ide do skladu, cudzinec na výsluch."
+      },
+      "hud": {
+        "znak": "Červená hviezda nad kladivom",
+        "ikona": "⭐",
+        "farba": "#b0402f"
+      },
+      "dopyt": {
+        "jedlo": 1.15,
+        "naradie": 1.1
+      },
+      "vztahy": {
+        "zelezny_poriadok": "vojna",
+        "cech": "primerie",
+        "archiv": "primerie",
+        "strazny_rad": "primerie",
+        "krizovy_stab": "tajna_dohoda"
+      }
+    },
+    {
+      "id": "krizovy_stab",
+      "nazov": "Krízový štáb",
+      "typ": "hlavna",
+      "skryta": true,
+      "ideologia": "Zvyšky predvojnovej vlády z protiatómových krytov. Veria, že majú zákonné právo vládnuť – a že kým nie sú pripravení vyjsť, musia podzemie potichu riadiť, aby sa nezničilo samo. Ľudia pre nich nie sú občania, ale zdroj.",
+      "vlada": {
+        "typ": "tajná organizácia",
+        "rozhoduje": "Nikto vonku nevie. Rozkazy podpisuje „Prvý“. Agenti poznajú len svojho riadiaceho, nikdy nikoho vyššie."
+      },
+      "nastupnictvo": {
+        "pravidlo": "Nejasné a nikdy verejné. Vraj existuje zapečatený zoznam z roku 2013 a vraj sa podľa neho stále postupuje.",
+        "priSmrti": "Rozkazy jednoducho prídu s iným podpisom. Agenti nemusia ani zistiť, že sa niečo zmenilo.",
+        "drzitel": {
+          "meno": "„Prvý“ (skutočné meno neznáme)",
+          "popis": "Vraj bývalý štátny tajomník. Vraj už dávno mŕtvy a podpis používa niekto iný.",
+          "navrh": true
+        },
+        "nastupca": {
+          "meno": "„Druhý“",
+          "popis": "Riadi agentov v {archiv} a {cech}. Ak je pravda, že Prvý je mŕtvy, Druhý už vládne.",
+          "navrh": true
+        },
+        "nebezpecenstvo": "Ak sa Druhý rozhodne vyjsť z tieňa, môže jedným rozkazom zrútiť {cech} (dlhopisy) a ochromiť {archiv} (traja z Deviatich)."
+      },
+      "zivi": "Predvojnové zásoby z krytov: lieky, konzervy, palivo – a informácie. Kupuje si ľudí.",
+      "brani": "Tým, že neexistuje. Kto sa priblíži k pravde, zmizne alebo sa stane jedným z nich.",
+      "novacik": "Nikoho neprijíma. Vyberá si sám – oslovuje ľudí, ktorí niečo dlžia alebo niečo stratili.",
+      "tajomstvo": "Kryty sa vyprázdňujú. O pár rokov nebude čím kupovať ľudí – preto sa Štáb potrebuje zmocniť niektorej frakcie celej, kým ešte môže.",
+      "problem": "Starnú. Pôvodní úradníci umierajú a ich deti sa narodili pod zemou – už neveria, že nejaký „štát“ niekedy bol.",
+      "uvitanie": "Vieme, kto si. Nemusíš sa báť – zatiaľ. Máme pre teba ponuku, ktorú je ťažké odmietnuť.",
+      "hrac": {
+        "ulohy": [
+          "doručiť zapečatenú obálku bez otvorenia",
+          "presvedčiť konkrétneho človeka, aby hlasoval inak",
+          "odstrániť dôkazy (alebo ich zachrániť a zverejniť)"
+        ],
+        "tovar": [
+          "predvojnové lieky a zásoby",
+          "informácie a falošné doklady",
+          "nič verejne – všetko cez sprostredkovateľov"
+        ],
+        "cudzinec": "Je im jedno, čo má cudzinec na tvári. Vedia, kto pod maskou je."
+      },
+      "hud": {
+        "znak": "Prázdny kruh (pečať bez znaku)",
+        "ikona": "◯",
+        "farba": "#8a7f6a"
+      },
+      "dopyt": {},
+      "vztahy": {
+        "zelezny_poriadok": "tajna_dohoda",
+        "cech": "tajna_dohoda",
+        "archiv": "podriadenost",
+        "strazny_rad": "vojna",
+        "ruda_zastava": "tajna_dohoda"
+      }
+    },
+    {
+      "id": "sedliacka_obec",
+      "nazov": "Sedliacka obec",
+      "typ": "mensia",
+      "kto": "Sedliaci, ktorí chovajú prasatá a pestujú huby a z húb varia čaj, za ktorý sa platí po celom podzemí.",
+      "zivi": "Živia sa jedlom – sú obilnicou tých, čo s nimi obchodujú.",
+      "chce": "Od ostatných chcú pokoj, ochranu pred tvormi z hlbín a nikoho, kto by im rozkazoval.",
+      "hud": {
+        "znak": "Sedliacka obec",
+        "ikona": "🍄",
+        "farba": "#8f7a4a"
+      },
+      "vztahy": {
+        "cech": "obchod",
+        "strazny_rad": "obchod"
+      }
+    },
+    {
+      "id": "jarna_konfederacia",
+      "nazov": "Jarná konfederácia",
+      "typ": "mensia",
+      "kto": "Malý zväz komunít pomenovaný po Pražskej jari, ktorý verí vo voľby a slobodné slovo.",
+      "zivi": "Živí sa remeslami a tým, že je bezpečným miestom pre utečencov.",
+      "chce": "Chce, aby ju veľké frakcie brali ako rovnocennú, a tajne dúfa, že raz zjednotí podzemie bez diktátora.",
+      "hud": {
+        "znak": "Jarná konfederácia",
+        "ikona": "🌱",
+        "farba": "#7fae6a"
+      },
+      "vztahy": {
+        "cech": "obchod",
+        "ruda_zastava": "primerie",
+        "zelezny_poriadok": "vojna"
+      }
+    },
+    {
+      "id": "divadelna_konfederacia",
+      "nazov": "Divadelná konfederácia",
+      "typ": "mensia",
+      "kto": "Herci, hudobníci a maliari, ktorí hrajú divadlo za jedlo a pamätajú si celé hry naspamäť.",
+      "zivi": "Živia sa predstaveniami, poštou a tým, že pre každú frakciu sú neškodní.",
+      "chce": "Chcú, aby sa kultúra neskončila – a potrebujú ochranu, lebo nemajú zbrane.",
+      "hud": {
+        "znak": "Divadelná konfederácia",
+        "ikona": "🎭",
+        "farba": "#a46ab0"
+      },
+      "vztahy": {
+        "archiv": "obchod",
+        "cech": "obchod"
+      }
+    },
+    {
+      "id": "strojarska_aliancia",
+      "nazov": "Strojárska aliancia",
+      "typ": "mensia",
+      "kto": "Inžinieri a strojníci, ktorí udržujú generátory, čerpadlá a vetranie aj pre susedov.",
+      "zivi": "Živia sa opravami a výrobou súčiastok – bez nich by polovica podzemia zamrzla potme.",
+      "chce": "Od {cech} chcú výhodné zmluvy a od ostatných, aby im nebrali ľudí.",
+      "hud": {
+        "znak": "Strojárska aliancia",
+        "ikona": "🔧",
+        "farba": "#6a8fa4"
+      },
+      "vztahy": {
+        "cech": "tajna_dohoda",
+        "archiv": "obchod"
+      }
+    },
+    {
+      "id": "zbrojovka",
+      "nazov": "Zbrojovka",
+      "typ": "mensia",
+      "kto": "Puškári a pyrotechnici, ktorí vyrábajú zbrane a strelivo podľa starých predvojnových plánov.",
+      "zivi": "Živia sa predajom zbraní komukoľvek, kto zaplatí.",
+      "chce": "Chcú zostať nezávislí a chcú suroviny – kov, olovo a pušný prach.",
+      "hud": {
+        "znak": "Zbrojovka",
+        "ikona": "🔫",
+        "farba": "#7a5a3a"
+      },
+      "vztahy": {
+        "zelezny_poriadok": "obchod",
+        "cech": "obchod",
+        "strazny_rad": "obchod"
+      }
+    },
+    {
+      "id": "prekladisko",
+      "nazov": "Prekladisko",
+      "typ": "mensia",
+      "kto": "Obchodná burza, ktorá obchoduje so všetkými – aj s tými, s ktorými nikto iný nechce.",
+      "zivi": "Žije z provízií a z toho, že pozná ceny skôr ako ostatní.",
+      "chce": "Chce mier, lebo vojna kazí obchod, a dobré vzťahy so {zelezny_poriadok}, lebo tí platia najlepšie.",
+      "hud": {
+        "znak": "Prekladisko",
+        "ikona": "📦",
+        "farba": "#a48a5a"
+      },
+      "vztahy": {
+        "zelezny_poriadok": "obchod",
+        "cech": "primerie"
+      }
+    },
+    {
+      "id": "deti_tunelov",
+      "nazov": "Deti tunelov",
+      "typ": "mensia",
+      "kto": "Siroty, ktoré vyrástli v hlbinách a vraj vedia vnímať veci, ktoré dospelí nevidia.",
+      "zivi": "Živia sa tým, čo nájdu, a službami ako sprievodcovia tam, kam sa nikto neodváži.",
+      "chce": "Od ostatných chcú, aby ich nechali na pokoji – a vraj hľadajú niečo, o čom nehovoria.",
+      "hud": {
+        "znak": "Deti tunelov",
+        "ikona": "👁️",
+        "farba": "#5a6a8a"
+      },
+      "vztahy": {}
+    },
+    {
+      "id": "kult_hlbiny",
+      "nazov": "Kult Matky hlbiny",
+      "typ": "mensia",
+      "kto": "Sekta, ktorá verí, že podzemie je živé a že ľudia sú jeho deti, ktoré ho nesmú raniť technikou.",
+      "zivi": "Živí sa obetami veriacich a hubami z hlbokých šácht.",
+      "chce": "Chce, aby ostatní prestali kopať, vŕtať a páliť – a niektorí veriaci sú ochotní ich k tomu donútiť.",
+      "hud": {
+        "znak": "Kult Matky hlbiny",
+        "ikona": "🌀",
+        "farba": "#4a6a5a"
+      },
+      "vztahy": {
+        "archiv": "vojna",
+        "strojarska_aliancia": "vojna"
+      }
+    },
+    {
+      "id": "vecna_revolucia",
+      "nazov": "Večná revolúcia",
+      "typ": "mensia",
+      "kto": "Ľavicoví radikáli, ktorí odišli z {ruda_zastava}, lebo podľa nich zradila revolúciu.",
+      "zivi": "Živia sa darmi sympatizantov a drobnými prepadmi skladov „bohatých“.",
+      "chce": "Chcú zvrhnúť vedenie {ruda_zastava} aj {cech} a začať revolúciu nanovo – správne.",
+      "hud": {
+        "znak": "Večná revolúcia",
+        "ikona": "🚩",
+        "farba": "#c0504a"
+      },
+      "vztahy": {
+        "ruda_zastava": "vojna",
+        "cech": "vojna"
+      }
+    },
+    {
+      "id": "bratstvo_rohateho",
+      "nazov": "Bratstvo Rohatého",
+      "typ": "mensia",
+      "kto": "Temná sekta, ktorá verí, že svet patrí tme a že vojna bola trest, nie nešťastie.",
+      "zivi": "Živí sa výpalným od tých, čo sa ich boja, a lúpežami v odľahlých tuneloch.",
+      "chce": "Chcú strach a obete; ostatné frakcie ich považujú za hrozbu, nie za suseda.",
+      "hud": {
+        "znak": "Bratstvo Rohatého",
+        "ikona": "🐐",
+        "farba": "#5a2a2a"
+      },
+      "vztahy": {
+        "strazny_rad": "vojna",
+        "zelezny_poriadok": "vojna"
+      }
+    },
+    {
+      "id": "hlasnici",
+      "nazov": "Hlásnici",
+      "typ": "mensia",
+      "kto": "Kazatelia, ktorí veria, že koniec sveta ešte len príde, a chodia od stanice k stanici varovať.",
+      "zivi": "Živia sa almužnou a lacnou prácou, ktorú berú za pokánie.",
+      "chce": "Chcú obrátiť každého – a vedieť, kedy presne príde Posledný deň.",
+      "hud": {
+        "znak": "Hlásnici",
+        "ikona": "🔔",
+        "farba": "#b0a04a"
+      },
+      "vztahy": {
+        "archiv": "primerie"
+      }
+    },
+    {
+      "id": "taboriti",
+      "nazov": "Táboriti",
+      "typ": "mensia",
+      "kto": "Anarchistická komúna, ktorá prevzala meno po husitoch: žiadni páni, žiadne dane, spoločný kotol.",
+      "zivi": "Živí sa spoločnou prácou a tým, čo vezme bohatým karavánam.",
+      "chce": "Chcú, aby ich nechali žiť bez vládcov – a radi pomôžu každému, kto chce svojho pána zhodiť.",
+      "hud": {
+        "znak": "Táboriti",
+        "ikona": "⚔️",
+        "farba": "#8a6a3a"
+      },
+      "vztahy": {
+        "cech": "vojna",
+        "zelezny_poriadok": "vojna",
+        "ruda_zastava": "primerie"
+      }
+    },
+    {
+      "id": "generacia_nula",
+      "nazov": "Generácia nula",
+      "typ": "mensia",
+      "kto": "Mladí, ktorí sa narodili po vojne a nechcú, aby im vládli „starí“, čo svet zničili.",
+      "zivi": "Živia sa prácou, ktorú starší nechcú, a rýchlymi nohami ako poslovia.",
+      "chce": "Chcú hlas v radách všetkých frakcií – a niektorí z nich chcú, aby starí odišli úplne.",
+      "hud": {
+        "znak": "Generácia nula",
+        "ikona": "✊",
+        "farba": "#5aa4a4"
+      },
+      "vztahy": {
+        "jarna_konfederacia": "obchod"
       }
     }
-  ]
+  ],
+  "hrozby": [
+    {
+      "id": "banditi",
+      "nazov": "Banditi",
+      "popis": "Gangy, ktoré prepadávajú cestujúcich v tuneloch medzi stanicami. Berú všetko, niekedy aj ľudí.",
+      "nebezpecenstvo": "stredné – v skupinách",
+      "zdroj": "Korisť, zbrane, odmeny od {strazny_rad} a staníc za ich hlavy."
+    },
+    {
+      "id": "sepkajuci",
+      "nazov": "Šepkajúci",
+      "popis": "Bytosti, ktoré nikto poriadne nevidel. Ich prítomnosť cítiť ako tlak v hlave, ľudia po stretnutí hovoria o hlasoch a snoch.",
+      "nebezpecenstvo": "vysoké – zatiaľ nepochopené",
+      "zdroj": "Záhada pre {archiv}; vraj s nimi vedia hovoriť {deti_tunelov}."
+    },
+    {
+      "id": "mutanti",
+      "nazov": "Mutanti",
+      "popis": "Zvieratá a tvory zmenené žiarením – potkany veľké ako psy, bledáci, slepé hniezda v šachtách.",
+      "nebezpecenstvo": "od nízkeho po smrteľné",
+      "zdroj": "Mäso, kože, trofeje, odmeny za vyčistenie hniezd."
+    },
+    {
+      "id": "hladaci",
+      "nazov": "Hľadači",
+      "popis": "Samotári, ktorí chodia na povrch a do opustených tunelov po korisť. Nie sú frakcia – každý je sám za seba.",
+      "nebezpecenstvo": "nízke – kým sa nehádaš o korisť",
+      "zdroj": "Vzácny tovar z povrchu, mapy, správy. Môžu byť spojenci aj konkurencia."
+    },
+    {
+      "id": "straze_regalov",
+      "nazov": "Strážcovia regálov",
+      "popis": "Ozbrojená zložka {archiv} – vojaci, ktorí chodia na povrch po knihy a prístroje a nepýtajú sa, kto ich mal predtým.",
+      "nebezpecenstvo": "vysoké, keď ide o „ich“ korisť",
+      "zdroj": "Sprevádzanie na povrch, výmena nálezov za lieky a výcvik."
+    }
+  ],
+  "mier": {
+    "drzi": [
+      "Každá frakcia potrebuje {archiv} – bez jeho lekárov by epidémia zabila všetkých. Kto by ho napadol, má proti sebe všetkých.",
+      "{cech} drží v rukách dlhy polovice podzemia. Vojna by znamenala, že dlhy prepadnú – a to nechce nikto, kto má čo stratiť.",
+      "{strazny_rad} stojí medzi všetkými a mutantmi. Kým tunely strážia oni, nikto nemusí posielať do tmy vlastných vojakov."
+    ],
+    "zlomi": [
+      "Smrť generálneho tajomníka {ruda_zastava}: týždeň čistiek, utečenci na hraniciach a {zelezny_poriadok} cíti príležitosť. Do troch dní môžu padnúť prvé výstrely.",
+      "Odhalenie falošných dlhopisov {cech}: panika, útok na sklady, každý chce svoje teraz. Za tri dni sa obchod zastaví a začne sa brať silou.",
+      "Dôkaz, že „útoky mutantov“ robili ľudia {krizovy_stab}: {strazny_rad} vyhlási lov, frakcie sa začnú podozrievať navzájom a tajné dohody prasknú naraz."
+    ]
+  },
+  "konflikty": [
+    {
+      "id": "tri_dni_mlcania",
+      "frakcia": "zelezny_poriadok",
+      "nazov": "Tri dni mlčania",
+      "vedie": "Radim Kroupa, veliteľ Čiernej stráže (návrh)",
+      "chce": "Zvrhnúť Vodcu Stacha – a dokázať, že je sám „nečistý“.",
+      "zradi": "Úrad čistoty, ktorý roky falšoval Stachove záznamy – a teraz ich predá Kroupovi.",
+      "odmena": {
+        "pomoc": "Kroupova vďačnosť a miesto v Čiernej stráži; prístup k zbrojnici. Cena: Kroupa okamžite pripraví vojnu.",
+        "proti": "Ak varuješ Stacha, Vodca ti bude dlžiť život – a zbaví sa Kroupu. Podzemie získa pár rokov pokoja s diktátorom, ktorý ťa pozná po mene."
+      },
+      "popis": "Kroupa potrebuje niekoho zvonku, kto prinesie Stachove lekárske záznamy z Úradu čistoty."
+    },
+    {
+      "id": "prazdna_pokladnica",
+      "frakcia": "cech",
+      "nazov": "Prázdna pokladnica",
+      "vedie": "cechmajsterka Irena Dlouhá (návrh)",
+      "chce": "Zverejniť, že pokladnica je prázdna, zvrhnúť prezidenta Šafránka a prevziať Cech, kým to zistí niekto iný.",
+      "zradi": "Malých veriteľov – nosičov a remeselníkov, ktorí prídu o úspory, keď panika vypukne.",
+      "odmena": {
+        "pomoc": "Miesto v novej rade Cechu a podiel na tom, čo sa zachráni. Cena: týždne chaosu na trhoch.",
+        "proti": "Ak pomôžeš Šafránkovi utajiť pravdu, získaš jeho dlhopisy a vplyv – a staneš sa spoluvinníkom najväčšieho podvodu pod zemou."
+      },
+      "popis": "Dlouhá potrebuje dôkaz – originál dlhopisov, ktoré drží niekto z {krizovy_stab}."
+    },
+    {
+      "id": "zakazane_fondy",
+      "frakcia": "archiv",
+      "nazov": "Zakázané fondy",
+      "vedie": "MUDr. Kamila Riegrová (návrh)",
+      "chce": "Otvoriť zakázané fondy Archívu všetkým a odhaliť, kto z Deviatich počúva cudzie rozkazy.",
+      "zradi": "Predsedajúceho Pokorného, ktorému sľúbila, že bude postupovať pomaly.",
+      "odmena": {
+        "pomoc": "Prístup k zakázaným fondom: plány, recepty, mapy, ktoré nikto iný nemá. Cena: Archív stratí neutralitu.",
+        "proti": "Ak ju udáš Rade, Archív ťa prijme medzi svojich a zostane jednotný – ale Štáb si ťa všimne."
+      },
+      "popis": "Riegrová potrebuje niekoho, kto ukradne kľúče od zakázaných políc a prečíta zoznamy výpožičiek Deviatich."
+    },
+    {
+      "id": "rad_ma_vladnut",
+      "frakcia": "strazny_rad",
+      "nazov": "Rád má vládnuť",
+      "vedie": "major Ctibor Lang (návrh)",
+      "chce": "Na najbližšom Sneme presadiť, aby Rád nebral peniaze od staníc, ale prevzal ich ochranu – a vládu.",
+      "zradi": "Veliteľku Hornú a prísahu, že Rád slúži, nie vládne.",
+      "odmena": {
+        "pomoc": "Hodnosť v novom Ráde a jednotka pod tvojím velením. Cena: z ochrancov sa stanú dobyvatelia.",
+        "proti": "Ak pomôžeš Hornej, Rád ostane čistý a ty získaš priateľov v každom tuneli – Lang sa ti však pomstí."
+      },
+      "popis": "Lang zbiera hlasy dôstojníkov. Hlasy sa dajú kúpiť, presvedčiť – alebo vydierať."
+    },
+    {
+      "id": "vola_zosnuleho",
+      "frakcia": "ruda_zastava",
+      "nazov": "Vôľa zosnulého",
+      "vedie": "Evžen Dvorský, šéf Bezpečnosti (návrh)",
+      "chce": "Byť pripravený na deň, keď generálny tajomník zomrie: mať zoznamy, sklady a vojsko skôr ako ostatní.",
+      "zradi": "Svojich spojencov v Ústrednom výbore – sú na jeho zozname tiež.",
+      "odmena": {
+        "pomoc": "Ochrana Bezpečnosti a voľný pohyb v {ruda_zastava}. Cena: zoznamy, podľa ktorých sa bude zatýkať.",
+        "proti": "Ak zoznamy ukradneš a dáš odboju, zachrániš stovky ľudí – a Bezpečnosť ťa bude hľadať do smrti."
+      },
+      "popis": "Dvorský potrebuje kuriéra, ktorý prenesie zoznamy mimo územia strany, kde ich nikto nebude hľadať."
+    },
+    {
+      "id": "zapecateny_zoznam",
+      "frakcia": "krizovy_stab",
+      "nazov": "Zapečatený zoznam",
+      "vedie": "„Druhý“ (návrh)",
+      "chce": "Vyjsť z tieňa a ovládnuť jednu z veľkých frakcií celú, kým sa kryty nevyprázdnia.",
+      "zradi": "„Prvého“ – ak ešte žije – a všetkých agentov, ktorí veria, že slúžia štátu.",
+      "odmena": {
+        "pomoc": "Predvojnové zásoby a miesto v štruktúre, ktorá prežije všetky ostatné. Cena: podzemie dostane pána, ktorého nikto nevolil.",
+        "proti": "Ak Štáb odhalíš, frakcie sa zjednotia proti spoločnému nepriateľovi – alebo sa navzájom obvinia. Ty budeš ten, kto pozná pravdu."
+      },
+      "popis": "Druhý hľadá niekoho bez minulosti, kto doručí zapečatený zoznam správnemu človeku vo vybranej frakcii."
+    }
+  ],
+  "vysvetlenieVztahov": {
+    "zelezny_poriadok|cech": "{cech} predáva každému, kto platí – a {zelezny_poriadok} platí palivom a zbraňami. Verejne to obe strany popierajú.",
+    "zelezny_poriadok|archiv": "{archiv} lieči aj vojakov {zelezny_poriadok}, lebo inak by prišli po lekárov silou. Mier stojí na strachu z epidémie.",
+    "zelezny_poriadok|strazny_rad": "{strazny_rad} chráni ľudí, ktorých {zelezny_poriadok} loví ako „nečistých“. Každá hliadka, ktorá sa stretne, strieľa.",
+    "zelezny_poriadok|ruda_zastava": "Dve diktatúry, dve pravdy, jedno podzemie. Ich vojna nikdy neskončila – len sa občas unaví.",
+    "zelezny_poriadok|krizovy_stab": "{krizovy_stab} dodáva Vodcovi informácie o nepriateľoch a drží ho pri moci ako hrozbu, ktorá ostatných udrží v strehu.",
+    "cech|archiv": "Jedlo a ochrana karaván za lieky, mapy a vzdelaných ľudí. Najstabilnejšie partnerstvo pod zemou.",
+    "cech|strazny_rad": "{cech} potajomky platí {strazny_rad} za bezpečné tunely. Verejne je neutrálny, aby si nepohneval tých, ktorých Rád loví.",
+    "cech|ruda_zastava": "Hranica, cez ktorú sa nesmie obchodovať – a predsa sa cez ňu prepašuje všetko. Nikto nechce prvý vystreliť.",
+    "cech|krizovy_stab": "{krizovy_stab} drží dlhopisy, ktoré tvoria „rezervu“ {cech}. Prezident to vie a robí, čo sa mu povie.",
+    "archiv|strazny_rad": "{strazny_rad} sprevádza lekárov a učencov, {archiv} lieči ranených vojakov a cvičí ich v čítaní máp.",
+    "archiv|ruda_zastava": "{ruda_zastava} potrebuje lekárov a {archiv} potrebuje, aby strana nepálila knihy. Opatrné prímerie.",
+    "archiv|krizovy_stab": "Traja z Deviatich počúvajú rozkazy {krizovy_stab}. Archív je jeho najpodriadenejší nástroj a nevie o tom.",
+    "strazny_rad|ruda_zastava": "{strazny_rad} chodí cez územie strany za mutantmi a strana ho toleruje, kým sa nemieša do politiky.",
+    "strazny_rad|krizovy_stab": "Jediná veľká frakcia, ktorú {krizovy_stab} nedokázal ovládnuť. Rád jeho ľudí loví – zatiaľ bez dôkazu, koho.",
+    "ruda_zastava|krizovy_stab": "{krizovy_stab} posiela strane správy o {zelezny_poriadok} a za to dostáva mlčanie a ľudí na špinavú prácu."
+  }
 }

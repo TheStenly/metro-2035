@@ -14,7 +14,7 @@ Každý súbor má na začiatku pole `_poznamka`, ktoré vysvetľuje jeho čísl
 | `udalosti/` | udalosti na prieskume |
 | `npc/` | unikátne postavy (aj ich denný rozvrh `rezim`), pravidlá NPC, rekruti, príbehy rekrutov, generátor obyvateľov, `rozvrhy.json` = miesta, činnosti a pravidlá denného cyklu, `generator.json` = generátor a život bežných obyvateľov, `obyvatelia.json` = ručne napísaní obyvatelia – pozri `docs/NPC.md` |
 | `sprava/` | správa staníc, zákony, stavby, udalosti stanice, diplomacia, cesty k moci, ríša – pozri `docs/SPRAVA.md` |
-| `frakcie.json` | frakcie (zatiaľ Frakcia 1–3) |
+| `frakcie.json` | frakcie podzemia: 6 veľkých, 13 menších, hrozby, vzťahy, mier, sprisahania; meno zmeníš v `nazov`, texty odkazujú `{id}` – popis v `docs/FRAKCIE.md` (`npm run frakcie`) |
 
 ## Predmety – polia
 `id`, `nazov`, `kategoria`, `podkategoria`, `povod` (predvojnovy/povojnovy), `rarita`, `cena`, `vaha` (kg), `objem` (l),

@@ -1,0 +1,544 @@
+{
+  "frakcie": [
+    {
+      "id": "zelezny_poriadok",
+      "nazov": "Železný poriadok",
+      "typ": "hlavna",
+      "vlada": {
+        "typ": "diktatúra",
+        "rozhoduje": "Vodca. Pod ním Čierna stráž (polícia a armáda v jednom) a Úrad čistoty, ktorý meria, kto je „čistý“."
+      },
+      "nastupnictvo": {
+        "pravidlo": "Moc sa nikdy neodovzdáva voľbou. Nový Vodca prichádza prevratom alebo súbojom – kto porazí starého alebo jeho stráž, je Vodca.",
+        "priSmrti": "Tri dni nikto nesmie vysloviť, že Vodca je mŕtvy. Veliteľ Čiernej stráže drží moc „v zastúpení“ a medzitým sa dôstojníci zabíjajú navzájom, kým nezostane jeden.",
+        "drzitel": {
+          "meno": "Vodca Oldřich Stach",
+          "popis": "Bývalý vrátnik ministerstva, ktorý v deň útoku zatvoril bránu pred tisíckami ľudí. Dnes to volá „prvým činom poriadku“.",
+          "navrh": true
+        },
+        "nastupca": {
+          "meno": "Radim Kroupa, veliteľ Čiernej stráže",
+          "popis": "Mladší, tvrdší a bez Stachovej opatrnosti.",
+          "navrh": true
+        },
+        "nebezpecenstvo": "Kroupa chce vojnu, ktorú Stach odkladá. S ním na čele by Železný poriadok do týždňa zaútočil na Rudá zástava a podzemie by horelo."
+      },
+      "vztahy": {
+        "cech": "obchod",
+        "archiv": "primerie",
+        "strazny_rad": "vojna",
+        "ruda_zastava": "vojna",
+        "krizovy_stab": "tajna_dohoda"
+      },
+      "tajomstvo": "Vodca Stach je sám ožiarený – na chrbte má škvrny, ktoré by ho podľa jeho vlastných zákonov poslali do okov. Úrad čistoty falšuje jeho záznamy.",
+      "hud": {
+        "znak": "Železný kríž v ozubenom kolese",
+        "ikona": "⚙️",
+        "farba": "#5a5a5a"
+      },
+      "uvitanie": "Stoj. Ukáž ruky, zuby a doklady. Rýchlo – kto váha, ten niečo skrýva."
+    },
+    {
+      "id": "cech",
+      "nazov": "Cech",
+      "typ": "hlavna",
+      "vlada": {
+        "typ": "obchodná republika s volenou radou",
+        "rozhoduje": "Rada cechmajstrov (volia ju platiaci členovia cechov – kupci, nosiči, remeselníci). Rada volí prezidenta na päť rokov."
+      },
+      "nastupnictvo": {
+        "pravidlo": "Prezidenta volí rada cechmajstrov. Hlas má váhu podľa toho, koľko cech platí do spoločnej pokladnice.",
+        "priSmrti": "Úrad preberá najstarší cechmajster, do mesiaca musia byť voľby. Mesiac, keď sa kupujú hlasy.",
+        "drzitel": {
+          "meno": "prezident Leopold Šafránek",
+          "popis": "Bývalý bankový úradník. Vie, kto komu dlží, a to je jeho moc.",
+          "navrh": true
+        },
+        "nastupca": {
+          "meno": "cechmajsterka Irena Dlouhá",
+          "popis": "Vedie cech nosičov a karaván, ľudia ju majú radi.",
+          "navrh": true
+        },
+        "nebezpecenstvo": "Dlouhá chce Cech vyzbrojiť a viesť ostrejšie. Keby vyhrala, Rudá zástava by to vzala ako vyhlásenie vojny a obchodné cesty by sa zavreli."
+      },
+      "vztahy": {
+        "zelezny_poriadok": "obchod",
+        "archiv": "obchod",
+        "strazny_rad": "tajna_dohoda",
+        "ruda_zastava": "primerie",
+        "krizovy_stab": "tajna_dohoda"
+      },
+      "tajomstvo": "Spoločná pokladnica Cechu je prázdna. Polovica jej „zlatej rezervy“ sú falošné dlhopisy, ktoré drží Krízový štáb. Keby ich chcel vyplatiť, Cech padne.",
+      "hud": {
+        "znak": "Dve prekrížené váhy",
+        "ikona": "⚖️",
+        "farba": "#c9a24a"
+      },
+      "uvitanie": "Vitaj, priateľ. Ak nesieš tovar, nájdeme dohodu. Ak nesieš problémy, nájdeme ti cestu von."
+    },
+    {
+      "id": "archiv",
+      "nazov": "Archív",
+      "typ": "hlavna",
+      "vlada": {
+        "typ": "rada učencov bez hlavy štátu",
+        "rozhoduje": "Rada deviatich (Deviati) – lekárka, inžinier, historik, právnik, učiteľ a ďalší. Predsedajúci sa každý rok strieda a nemá viac moci ako ostatní."
+      },
+      "nastupnictvo": {
+        "pravidlo": "Uvoľnené miesto v Rade obsadí ten, koho zvyšní ôsmi jednomyseľne prijmú. Kandidát musí odovzdať Archívu niečo, čo v ňom ešte nebolo.",
+        "priSmrti": "Rada pracuje ďalej v ôsmich. Kým sa nezhodnú na novom členovi, nemôže prijímať veľké rozhodnutia – a zhodnúť sa trvá mesiace.",
+        "drzitel": {
+          "meno": "predsedajúci Emanuel Pokorný, historik",
+          "popis": "Starý, opatrný, miluje kompromisy.",
+          "navrh": true
+        },
+        "nastupca": {
+          "meno": "MUDr. Kamila Riegrová",
+          "popis": "Najmladšia z Deviatich a jediná, kto chce Archív otvoriť všetkým.",
+          "navrh": true
+        },
+        "nebezpecenstvo": "Riegrová chce rozdávať poznanie zadarmo – aj návody na výbušniny a výrobu liekov. Ostatní sa boja, že to zbrane dá do rúk Železný poriadok."
+      },
+      "vztahy": {
+        "zelezny_poriadok": "primerie",
+        "cech": "obchod",
+        "strazny_rad": "obchod",
+        "ruda_zastava": "primerie",
+        "krizovy_stab": "podriadenost"
+      },
+      "tajomstvo": "Traja z Deviatich roky dostávajú pokyny od Krízový štáb. Archív si myslí, že vládne sebe; v skutočnosti rozhoduje, čo sa v podzemí zabudne.",
+      "hud": {
+        "znak": "Otvorená kniha so sviečkou",
+        "ikona": "📖",
+        "farba": "#4f7fbf"
+      },
+      "uvitanie": "Dobrý deň. Ak hľadáte lekára, vpravo. Ak hľadáte pravdu, budete musieť počkať."
+    },
+    {
+      "id": "strazny_rad",
+      "nazov": "Strážny rád",
+      "typ": "hlavna",
+      "vlada": {
+        "typ": "vojenský rád",
+        "rozhoduje": "Veliteľ a Snem dôstojníkov. Veliteľ rozhoduje v boji, Snem o všetkom ostatnom."
+      },
+      "nastupnictvo": {
+        "pravidlo": "Veliteľa volia dôstojníci zo svojich radov. Volí sa až po pohrebe, pri sviečkach, tajne.",
+        "priSmrti": "Velenie preberá najstarší dôstojník do volieb. Rád pokračuje v hliadkach, akoby sa nič nestalo – tak to káže prísaha.",
+        "drzitel": {
+          "meno": "veliteľka Magda Horná",
+          "popis": "Prežila tri roky sama v tuneloch. Hovorí málo a nikdy nespí dlhšie ako štyri hodiny.",
+          "navrh": true
+        },
+        "nastupca": {
+          "meno": "major Ctibor Lang",
+          "popis": "Výborný vojak, ktorý verí, že Rád by mal vládnuť, nie slúžiť.",
+          "navrh": true
+        },
+        "nebezpecenstvo": "Lang by z Rádu urobil štvrtú armádu podzemia. Ochrancovia by sa stali dobyvateľmi."
+      },
+      "vztahy": {
+        "zelezny_poriadok": "vojna",
+        "cech": "tajna_dohoda",
+        "archiv": "obchod",
+        "ruda_zastava": "primerie",
+        "krizovy_stab": "vojna"
+      },
+      "tajomstvo": "Rád zistil, že útoky „mutantov“ na dve stanice boli v skutočnosti práca ľudí v maskách – a stopy vedú k Krízový štáb. Veliteľka to drží v tajnosti, kým nemá dôkaz.",
+      "hud": {
+        "znak": "Lampa v štíte",
+        "ikona": "🛡️",
+        "farba": "#6f9a4a"
+      },
+      "uvitanie": "Si celý? Dobre. Tunel za tebou je čistý – postarali sme sa. Čo ťa sem privádza?"
+    },
+    {
+      "id": "ruda_zastava",
+      "nazov": "Rudá zástava",
+      "typ": "hlavna",
+      "vlada": {
+        "typ": "stranícka diktatúra",
+        "rozhoduje": "Generálny tajomník a Ústredný výbor strany. Skutočnú moc má Bezpečnosť – tajná polícia."
+      },
+      "nastupnictvo": {
+        "pravidlo": "Nového generálneho tajomníka „zvolí“ Ústredný výbor, ale rozhodne to vopred aparát – kto ovláda Bezpečnosť a sklady, ten vyhrá.",
+        "priSmrti": "Úmrtie sa týždeň tají. Aparát medzitým zatýka. Kto prežije čistky, ten je nový tajomník a všetko bude „podľa vôle zosnulého“.",
+        "drzitel": {
+          "meno": "generálny tajomník Bohuslav Kraus",
+          "popis": "Starý, chorý a čoraz podozrievavejší. Podpisuje viac rozsudkov ako kedykoľvek predtým.",
+          "navrh": true
+        },
+        "nastupca": {
+          "meno": "Evžen Dvorský, šéf Bezpečnosti",
+          "popis": "Tichý muž s kartotékou na každého.",
+          "navrh": true
+        },
+        "nebezpecenstvo": "Dvorský nepotrebuje vojnu – potrebuje strach. Za neho by čistky zasiahli aj ľudí za hranicami: únosy, vraždy agentov, rozvrat susedov."
+      },
+      "vztahy": {
+        "zelezny_poriadok": "vojna",
+        "cech": "primerie",
+        "archiv": "primerie",
+        "strazny_rad": "primerie",
+        "krizovy_stab": "tajna_dohoda"
+      },
+      "tajomstvo": "Prídely sú vypočítané tak, aby ľudia boli stále trochu hladní – hlad je lacnejší než polícia. A časť obilia predáva strana potajomky Železný poriadok.",
+      "hud": {
+        "znak": "Červená hviezda nad kladivom",
+        "ikona": "⭐",
+        "farba": "#b0402f"
+      },
+      "uvitanie": "Súdruh, alebo cudzinec? Doklady. A nepozeraj sa tak – tu sa pozerá do zeme."
+    },
+    {
+      "id": "krizovy_stab",
+      "nazov": "Krízový štáb",
+      "typ": "hlavna",
+      "vlada": {
+        "typ": "tajná organizácia",
+        "rozhoduje": "Nikto vonku nevie. Rozkazy podpisuje „Prvý“. Agenti poznajú len svojho riadiaceho, nikdy nikoho vyššie."
+      },
+      "nastupnictvo": {
+        "pravidlo": "Nejasné a nikdy verejné. Vraj existuje zapečatený zoznam z roku 2013 a vraj sa podľa neho stále postupuje.",
+        "priSmrti": "Rozkazy jednoducho prídu s iným podpisom. Agenti nemusia ani zistiť, že sa niečo zmenilo.",
+        "drzitel": {
+          "meno": "„Prvý“ (skutočné meno neznáme)",
+          "popis": "Vraj bývalý štátny tajomník. Vraj už dávno mŕtvy a podpis používa niekto iný.",
+          "navrh": true
+        },
+        "nastupca": {
+          "meno": "„Druhý“",
+          "popis": "Riadi agentov v Archív a Cech. Ak je pravda, že Prvý je mŕtvy, Druhý už vládne.",
+          "navrh": true
+        },
+        "nebezpecenstvo": "Ak sa Druhý rozhodne vyjsť z tieňa, môže jedným rozkazom zrútiť Cech (dlhopisy) a ochromiť Archív (traja z Deviatich)."
+      },
+      "vztahy": {
+        "zelezny_poriadok": "tajna_dohoda",
+        "cech": "tajna_dohoda",
+        "archiv": "podriadenost",
+        "strazny_rad": "vojna",
+        "ruda_zastava": "tajna_dohoda"
+      },
+      "tajomstvo": "Kryty sa vyprázdňujú. O pár rokov nebude čím kupovať ľudí – preto sa Štáb potrebuje zmocniť niektorej frakcie celej, kým ešte môže.",
+      "hud": {
+        "znak": "Prázdny kruh (pečať bez znaku)",
+        "ikona": "◯",
+        "farba": "#8a7f6a"
+      },
+      "uvitanie": "Vieme, kto si. Nemusíš sa báť – zatiaľ. Máme pre teba ponuku, ktorú je ťažké odmietnuť."
+    },
+    {
+      "id": "sedliacka_obec",
+      "nazov": "Sedliacka obec",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "cech": "obchod",
+        "strazny_rad": "obchod"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Sedliacka obec",
+        "ikona": "🍄",
+        "farba": "#8f7a4a"
+      },
+      "uvitanie": null
+    },
+    {
+      "id": "jarna_konfederacia",
+      "nazov": "Jarná konfederácia",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "cech": "obchod",
+        "ruda_zastava": "primerie",
+        "zelezny_poriadok": "vojna"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Jarná konfederácia",
+        "ikona": "🌱",
+        "farba": "#7fae6a"
+      },
+      "uvitanie": null
+    },
+    {
+      "id": "divadelna_konfederacia",
+      "nazov": "Divadelná konfederácia",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "archiv": "obchod",
+        "cech": "obchod"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Divadelná konfederácia",
+        "ikona": "🎭",
+        "farba": "#a46ab0"
+      },
+      "uvitanie": null
+    },
+    {
+      "id": "strojarska_aliancia",
+      "nazov": "Strojárska aliancia",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "cech": "tajna_dohoda",
+        "archiv": "obchod"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Strojárska aliancia",
+        "ikona": "🔧",
+        "farba": "#6a8fa4"
+      },
+      "uvitanie": null
+    },
+    {
+      "id": "zbrojovka",
+      "nazov": "Zbrojovka",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "zelezny_poriadok": "obchod",
+        "cech": "obchod",
+        "strazny_rad": "obchod"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Zbrojovka",
+        "ikona": "🔫",
+        "farba": "#7a5a3a"
+      },
+      "uvitanie": null
+    },
+    {
+      "id": "prekladisko",
+      "nazov": "Prekladisko",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "zelezny_poriadok": "obchod",
+        "cech": "primerie"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Prekladisko",
+        "ikona": "📦",
+        "farba": "#a48a5a"
+      },
+      "uvitanie": null
+    },
+    {
+      "id": "deti_tunelov",
+      "nazov": "Deti tunelov",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {},
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Deti tunelov",
+        "ikona": "👁️",
+        "farba": "#5a6a8a"
+      },
+      "uvitanie": null
+    },
+    {
+      "id": "kult_hlbiny",
+      "nazov": "Kult Matky hlbiny",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "archiv": "vojna",
+        "strojarska_aliancia": "vojna"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Kult Matky hlbiny",
+        "ikona": "🌀",
+        "farba": "#4a6a5a"
+      },
+      "uvitanie": null
+    },
+    {
+      "id": "vecna_revolucia",
+      "nazov": "Večná revolúcia",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "ruda_zastava": "vojna",
+        "cech": "vojna"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Večná revolúcia",
+        "ikona": "🚩",
+        "farba": "#c0504a"
+      },
+      "uvitanie": null
+    },
+    {
+      "id": "bratstvo_rohateho",
+      "nazov": "Bratstvo Rohatého",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "strazny_rad": "vojna",
+        "zelezny_poriadok": "vojna"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Bratstvo Rohatého",
+        "ikona": "🐐",
+        "farba": "#5a2a2a"
+      },
+      "uvitanie": null
+    },
+    {
+      "id": "hlasnici",
+      "nazov": "Hlásnici",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "archiv": "primerie"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Hlásnici",
+        "ikona": "🔔",
+        "farba": "#b0a04a"
+      },
+      "uvitanie": null
+    },
+    {
+      "id": "taboriti",
+      "nazov": "Táboriti",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "cech": "vojna",
+        "zelezny_poriadok": "vojna",
+        "ruda_zastava": "primerie"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Táboriti",
+        "ikona": "⚔️",
+        "farba": "#8a6a3a"
+      },
+      "uvitanie": null
+    },
+    {
+      "id": "generacia_nula",
+      "nazov": "Generácia nula",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "jarna_konfederacia": "obchod"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Generácia nula",
+        "ikona": "✊",
+        "farba": "#5aa4a4"
+      },
+      "uvitanie": null
+    }
+  ],
+  "konflikty": [
+    {
+      "id": "tri_dni_mlcania",
+      "frakcia": "zelezny_poriadok",
+      "nazov": "Tri dni mlčania",
+      "vedie": "Radim Kroupa, veliteľ Čiernej stráže (návrh)",
+      "chce": "Zvrhnúť Vodcu Stacha – a dokázať, že je sám „nečistý“.",
+      "zradi": "Úrad čistoty, ktorý roky falšoval Stachove záznamy – a teraz ich predá Kroupovi.",
+      "odmena": {
+        "pomoc": "Kroupova vďačnosť a miesto v Čiernej stráži; prístup k zbrojnici. Cena: Kroupa okamžite pripraví vojnu.",
+        "proti": "Ak varuješ Stacha, Vodca ti bude dlžiť život – a zbaví sa Kroupu. Podzemie získa pár rokov pokoja s diktátorom, ktorý ťa pozná po mene."
+      },
+      "popis": "Kroupa potrebuje niekoho zvonku, kto prinesie Stachove lekárske záznamy z Úradu čistoty."
+    },
+    {
+      "id": "prazdna_pokladnica",
+      "frakcia": "cech",
+      "nazov": "Prázdna pokladnica",
+      "vedie": "cechmajsterka Irena Dlouhá (návrh)",
+      "chce": "Zverejniť, že pokladnica je prázdna, zvrhnúť prezidenta Šafránka a prevziať Cech, kým to zistí niekto iný.",
+      "zradi": "Malých veriteľov – nosičov a remeselníkov, ktorí prídu o úspory, keď panika vypukne.",
+      "odmena": {
+        "pomoc": "Miesto v novej rade Cechu a podiel na tom, čo sa zachráni. Cena: týždne chaosu na trhoch.",
+        "proti": "Ak pomôžeš Šafránkovi utajiť pravdu, získaš jeho dlhopisy a vplyv – a staneš sa spoluvinníkom najväčšieho podvodu pod zemou."
+      },
+      "popis": "Dlouhá potrebuje dôkaz – originál dlhopisov, ktoré drží niekto z Krízový štáb."
+    },
+    {
+      "id": "zakazane_fondy",
+      "frakcia": "archiv",
+      "nazov": "Zakázané fondy",
+      "vedie": "MUDr. Kamila Riegrová (návrh)",
+      "chce": "Otvoriť zakázané fondy Archívu všetkým a odhaliť, kto z Deviatich počúva cudzie rozkazy.",
+      "zradi": "Predsedajúceho Pokorného, ktorému sľúbila, že bude postupovať pomaly.",
+      "odmena": {
+        "pomoc": "Prístup k zakázaným fondom: plány, recepty, mapy, ktoré nikto iný nemá. Cena: Archív stratí neutralitu.",
+        "proti": "Ak ju udáš Rade, Archív ťa prijme medzi svojich a zostane jednotný – ale Štáb si ťa všimne."
+      },
+      "popis": "Riegrová potrebuje niekoho, kto ukradne kľúče od zakázaných políc a prečíta zoznamy výpožičiek Deviatich."
+    },
+    {
+      "id": "rad_ma_vladnut",
+      "frakcia": "strazny_rad",
+      "nazov": "Rád má vládnuť",
+      "vedie": "major Ctibor Lang (návrh)",
+      "chce": "Na najbližšom Sneme presadiť, aby Rád nebral peniaze od staníc, ale prevzal ich ochranu – a vládu.",
+      "zradi": "Veliteľku Hornú a prísahu, že Rád slúži, nie vládne.",
+      "odmena": {
+        "pomoc": "Hodnosť v novom Ráde a jednotka pod tvojím velením. Cena: z ochrancov sa stanú dobyvatelia.",
+        "proti": "Ak pomôžeš Hornej, Rád ostane čistý a ty získaš priateľov v každom tuneli – Lang sa ti však pomstí."
+      },
+      "popis": "Lang zbiera hlasy dôstojníkov. Hlasy sa dajú kúpiť, presvedčiť – alebo vydierať."
+    },
+    {
+      "id": "vola_zosnuleho",
+      "frakcia": "ruda_zastava",
+      "nazov": "Vôľa zosnulého",
+      "vedie": "Evžen Dvorský, šéf Bezpečnosti (návrh)",
+      "chce": "Byť pripravený na deň, keď generálny tajomník zomrie: mať zoznamy, sklady a vojsko skôr ako ostatní.",
+      "zradi": "Svojich spojencov v Ústrednom výbore – sú na jeho zozname tiež.",
+      "odmena": {
+        "pomoc": "Ochrana Bezpečnosti a voľný pohyb v Rudá zástava. Cena: zoznamy, podľa ktorých sa bude zatýkať.",
+        "proti": "Ak zoznamy ukradneš a dáš odboju, zachrániš stovky ľudí – a Bezpečnosť ťa bude hľadať do smrti."
+      },
+      "popis": "Dvorský potrebuje kuriéra, ktorý prenesie zoznamy mimo územia strany, kde ich nikto nebude hľadať."
+    },
+    {
+      "id": "zapecateny_zoznam",
+      "frakcia": "krizovy_stab",
+      "nazov": "Zapečatený zoznam",
+      "vedie": "„Druhý“ (návrh)",
+      "chce": "Vyjsť z tieňa a ovládnuť jednu z veľkých frakcií celú, kým sa kryty nevyprázdnia.",
+      "zradi": "„Prvého“ – ak ešte žije – a všetkých agentov, ktorí veria, že slúžia štátu.",
+      "odmena": {
+        "pomoc": "Predvojnové zásoby a miesto v štruktúre, ktorá prežije všetky ostatné. Cena: podzemie dostane pána, ktorého nikto nevolil.",
+        "proti": "Ak Štáb odhalíš, frakcie sa zjednotia proti spoločnému nepriateľovi – alebo sa navzájom obvinia. Ty budeš ten, kto pozná pravdu."
+      },
+      "popis": "Druhý hľadá niekoho bez minulosti, kto doručí zapečatený zoznam správnemu človeku vo vybranej frakcii."
+    }
+  ]
+}

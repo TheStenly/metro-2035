@@ -6,7 +6,6 @@
       "nazov": "Anděl",
       "linka": "B",
       "typ": "obytna",
-      "frakcia": "frakcia1",
       "popis": "Pôvodne Moskevská. Na stenách sa zachovali reliéfy z čias socializmu a ľudia pod nimi pestujú huby. Pokojná obytná komunita, kde sa ešte pozdravíš so susedom.",
       "obchodnik": {
         "meno": "Pepa Hrdlička",
@@ -133,7 +132,6 @@
       "nazov": "Florenc",
       "linka": "B/C",
       "typ": "obchodna",
-      "frakcia": "frakcia2",
       "popis": "Prestupný uzol pri starom autobusovom nádraží. Karavány, nosiči, pašeráci a nájomníci. Kto chce niečo kúpiť alebo predať, skôr či neskôr príde sem.",
       "obchodnik": {
         "meno": "Fanda Vozík",
@@ -260,7 +258,6 @@
       "nazov": "Hlavní nádraží",
       "linka": "C",
       "typ": "slum",
-      "frakcia": "frakcia3",
       "popis": "Preplnená stanica pri hlavnej železničnej stanici. Čierny trh, lacný tovar, drahé životy. Kto tu nemá oči na chrbte, nemá ani batoh.",
       "obchodnik": {
         "meno": "Lišiak",
@@ -393,7 +390,6 @@
       "nazov": "Kačerov",
       "linka": "C",
       "typ": "technicka",
-      "frakcia": "frakcia2",
       "popis": "Pri starom depe metra. Dielne, vozne a mechanici s olejom pod nechtami. Ak sa niečo dá opraviť, opravia to tu.",
       "obchodnik": {
         "meno": "Majster Hynek",

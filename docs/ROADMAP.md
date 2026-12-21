@@ -103,6 +103,8 @@ Stav 2026-12-21: **hotové** (overené testami, simuláciou a prechodom v prehli
 
 ## Etapa 8 – Frakcie
 
+- [x] Frakčný systém (2026-12-21): 6 veľkých a 13 menších frakcií s vládou, nástupníctvom, tajomstvami, vzťahmi, hrozbami a sprisahaniami; reputácia hráča s úrovňami; prehľad v Menu. Územia zatiaľ nie (doplní autor). Pozri `docs/FRAKCIE.md`.
+
 - [ ] Slide FRAKCIE: založenie, znak, ideológia, hodnosti a práva, pokladnica.
 - [ ] NPC frakcie s jednoduchou AI.
 - [~] Diplomacia, zmluvy, zákony, hlasovanie – hotové na úrovni staníc; frakcie (viac staníc) na to nadviažu.

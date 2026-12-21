@@ -72,7 +72,7 @@ function stav(hracId) {
     povolanie: data.povolaniaPodlaId[p.povolanie],
     schopnostiData: data.boj.schopnosti,
     skilly: data.skilly.skilly, atributy: data.atributy.atributy,
-    stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: data.frakciePodlaId[s.frakcia], obcan: p.obcan === s.id,
+    stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: s.frakcia ? (({ id, nazov, hud }) => ({ id, nazov, hud }))(data.frakciePodlaId[s.frakcia]) : null, obcan: p.obcan === s.id,
       // Kto stanicu vedie (pri osídlených staniciach bez frakcie), prípadne ku ktorej ríši patrí.
       vodca: sprava.konfig(s.id) ? sprava.menoKto(sprava.vodcaStanice(s.id)) : null, risa: (h => h && h !== s.id ? data.stanicePodlaId[h].nazov : null)(require('../logika/rise').hlavnaPre(s.id)), domov: data.stanicePodlaId[p.obcan]?.nazov || null },
     inventar: inventar.prehlad(hracId),
@@ -89,13 +89,14 @@ function stav(hracId) {
       rarita: data.raritaPodlaId[n.rarita], stanica: n.stanica, miesto: n.miesto })),
     prieskum: prieskum.prehlad(p),
     boj: boj.prehlad(hracId),
-    reputacia: db.prepare('SELECT frakcia, hodnota FROM reputacia WHERE hrac_id = ?').all(hracId).map(x => ({ ...data.frakciePodlaId[x.frakcia], hodnota: x.hodnota })),
+    reputacia: require('../logika/frakcie').reputacie(hracId),
     dennik: db.prepare('SELECT cas, text FROM dennik WHERE hrac_id = ? ORDER BY id DESC LIMIT 30').all(hracId),
     bestiar: data.nepriatelia.map(n => ({ id: n.id, nazov: n.nazov, ikona: n.ikona, popis: n.popis, uroven: n.uroven })),
     kvality: data.kvality,
   };
 }
 r.get('/stav', vyzadujPrihlasenie, (req, res) => res.json(stav(req.hracId)));
+r.get('/frakcie', vyzadujPrihlasenie, (req, res) => res.json(require('../logika/frakcie').prehlad(req.hracId)));
 
 // Pomocník: akcia s postavou, potom celý nový stav (aby prehliadač nemusel volať dvakrát).
 const akcia = fn => (req, res) => {

@@ -197,7 +197,7 @@ function vytvor(hracId, v) {
     }
     for (const [id, n] of Object.entries(T.startInventar)) inventar.pridaj(hracId, id, n);
     if (r.predmet) inventar.pridaj(hracId, r.predmet, 1, 'batoh', 'kvalitne');
-    for (const f of data.frakcie) db.prepare('INSERT INTO reputacia (hrac_id, frakcia, hodnota) VALUES (?, ?, ?)').run(hracId, f.id, r.reputacia[f.id] || 0);
+    for (const f of data.frakcie) db.prepare('INSERT INTO reputacia (hrac_id, frakcia, hodnota) VALUES (?, ?, ?)').run(hracId, f.id, Math.max(-100, Math.min(100, r.reputacia[f.id] || 0)));
     // plné životy
     const p = nacitaj(hracId);
     db.prepare('UPDATE postavy SET zivoty = ? WHERE hrac_id = ?').run(statistiky(p).maxZivoty, hracId);

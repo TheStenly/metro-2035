@@ -42,7 +42,7 @@ export function zobrazPostavu(s) {
       <div class="skilly">${s.skilly.map(k => `<div><span>${esc(k.nazov)}</span><b>${p.skilly[k.id] || 0}</b></div>`).join('')}</div>
     </section>
     <section class="karta">
-      <h3>Reputácia</h3>${s.reputacia.map(r => `<div class="stat-riadok"><span><span class="farba" style="background:${esc(r.farba)}"></span> ${esc(r.nazov)}</span><b>${znamienko(r.hodnota)}</b></div>`).join('')}
+      <h3>Reputácia</h3><p class="slabe"><small>Podrobnosti o frakciách nájdeš v Menu → Frakcie podzemia.</small></p>${s.reputacia.filter(r => r.typ === 'hlavna' || r.hodnota !== 0).map(r => `<div class="stat-riadok"><span>${esc(r.ikona)} ${esc(r.nazov)}</span><b>${esc(r.uroven)} (${znamienko(r.hodnota)})</b></div>`).join('')}
     </section>`;
   obsah().querySelectorAll('[data-atribut]').forEach(b => { b.onclick = () => akcia('/atribut', { atribut: b.dataset.atribut }, 'Atribút zlepšený.'); });
   obsah().querySelectorAll('[data-vetva]').forEach(b => { b.onclick = () => akcia('/schopnost', { vetva: b.dataset.vetva }, 'Schopnosť zlepšená.'); });

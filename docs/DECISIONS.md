@@ -59,7 +59,12 @@
 - 2026-12-21 – **Pomenovaní osadníci: 1 na 25 naverbovaných ľudí.** Rovnaký pomer ako na stanici, náhodne zaokrúhlené.
 - 2026-12-21 – **Nástupca služby je obyvateľ s najbližšou prácou (najstarší).** Ceny ostávajú ako u náhradníka, lebo je to začiatočník. Členstvo obyvateľov v rade zatiaľ nie je, príde s frakciami.
 
+- 2026-12-21 – **Frakcie: podstata zo zadania, mená a obsah vlastné.** Zadanie autora opisovalo frakcie z kníh Metro (mená aj obsah). Podľa pravidiel projektu sme zachovali ich podstatu a ideológie (fašistická diktatúra, obchodná republika, rada učencov, vojenský rád, stranícka diktatúra, skrytí bábkari zo zvyškov vlády) a všetko ostatné je vlastné. Test kontroluje, že sa mená z Metra do hry nedostanú.
+- 2026-12-21 – **Meno frakcie je na jednom mieste.** Texty odkazujú `{id}` a doplní sa im `nazov` pri načítaní dát. Dokumentácia sa z dát vytvára príkazom `npm run frakcie`.
+- 2026-12-21 – **Zástupné Frakcia 1–3 boli v skutočnosti komunity staníc** (Anděl, Florenc a Kačerov, Hlavné nádražie). Ich odmeny v úlohách sa zmenili na vplyv na danej stanici. Stanice zatiaľ nepatria žiadnej frakcii a postavy sú členmi frakcií len tam, kde to sedí s ich povahou (napr. Fanda a Viktor sú v Cechu, Klára a Šárka v Jarnej konfederácii).
+- 2026-12-21 – **Fašistická frakcia je zobrazená ako záporák.** Jej „čistota“ sa týka ožiarených a zmutovaných ľudí v hre, nie skutočných skupín. Tajomstvo ju usvedčuje z pokrytectva.
+
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).
-- Mená, ideológie a história frakcií (zatiaľ Frakcia 1–3).
+- Územia frakcií (ktoré stanice a linky komu patria) a či sú mená a vodcovia z návrhu konečné.
 - Prémiová mena, dĺžka sezóny.
