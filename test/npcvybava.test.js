@@ -88,7 +88,10 @@ test('príbeh rekruta: rozhovory postupne, tajomstvo až pri vysokej lojalite', 
 
 test('príbeh unikátnej postavy inak než dôverou: klebety a osobný predmet; dar ostane postave', () => {
   const p = na('andel', 100);
-  const r = npc.klebety(p);
+  const crypto = require('crypto'), povodne = crypto.randomInt;
+  crypto.randomInt = (a, b) => (b === undefined ? a - 1 : b - 1);   // náhoda „vysoko“: klebeta o hlavnej postave, nie o obyvateľovi
+  let r;
+  try { r = npc.klebety(p); } finally { crypto.randomInt = povodne; }
   assert.ok(r.ok, r.chyba);
   assert.ok(r.npc, 'klebeta je o konkrétnej postave');
   const poz = npc.poznatky(p.hrac_id, r.npc);
