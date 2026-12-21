@@ -282,3 +282,7 @@ p.chyba { color: #d07a3a; }
 .rekrut select { grid-column: 1 / -1; }
 .rekrut > div select { margin-top: 0.3rem; }
 .rekrut button small { display: block; font-size: 0.65rem; color: var(--slabe); }
+.npc-vybava .riadok-predmetu { display: flex; gap: 0.5rem; align-items: center; justify-content: space-between; border-top: 1px solid var(--okraj); padding: 0.3rem 0; }
+.npc-vybava .riadok-predmetu > div { flex: 1; font-size: 0.85rem; }
+.mini-slot { font-size: 0.7rem; min-width: 4.5rem; }
+.zlate { color: var(--zlato); }

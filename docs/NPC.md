@@ -72,6 +72,19 @@ Metro 2, Vyšehrad, Dejvická, Můstek, opustené stanice za Palmovkou, Smíchov
 Mená, frakcie a udalosti sú vymyslené, stanice sú skutočné. Vzdialené postavy zatiaľ len poznáš z rozprávania –
 stretnúť ich pôjde, keď cestovanie dosiahne ich stanice.
 
+## Výbava, schopnosti a príbeh každého NPC (2026-12-21)
+| Časť | Stav | Kde |
+|---|---|---|
+| Vlastné veci | ✅ | Každá unikátna postava má výbavu, veci v batohu a **osobný predmet** s príbehom (`data/npc/postavy.json` → vybava, veci, osobnyPredmet; `data/predmety/osobne.json`). Rekruti dostanú výbavu podľa povolania (`data/npc/rekruti.json`). |
+| Jeden systém predmetov | ✅ | Predmety NPC sú v tej istej tabuľke ako hráčove (vlastník `npc:<id>` / `rekrut:<id>`), DB verzia 8. |
+| Hráč spravuje výbavu | ✅ | Svojim ľuďom (spoločníci, rekruti): dať, nasadiť, zložiť, vziať. Nosnosť podľa sily a batohu. Osobnú vec nevezmeš. Pri prepustení sa dary vrátia, kto odíde či prebehne, odnesie všetko. |
+| Účinok výbavy | ✅ | Zbraň: útok a poškodenie na výprave; batoh: nosnosť; brnenie: menšia šanca na zranenie; náradie: +25 % výroby v dielni; výbava sa opotrebúva. |
+| Vlastné schopnosti | ✅ | Unikátne postavy majú zručnosti 1–10 odvodené zo svojich štatistík (ten istý tvar ako hráč a rekruti), ovplyvňujú výrobu. Test overuje, že žiadne dve nemajú rovnaké schopnosti aj veci. |
+| Príbeh rekrutov | ✅ | Poskladaný z dielov (`data/npc/pribehy.json`), kombinácia sa neopakuje, zvláštnosť sa na stanici neopakuje. Rozpráva ho postupne v rozhovoroch, tajomstvo až pri lojalite 65. |
+| Príbeh inými cestami | ✅ | Dôvera (rozhovory), **klebety** na stanici (3 💰, raz za 4 h – len to, čo by postava ešte nepovedala), **osobný predmet** (pri dôvere 50 alebo ako spoločník). Profil ukazuje, odkiaľ to vieš. |
+| Dary | ✅ | Darovaná vec prejde do vecí postavy. |
+| Nálezy o NPC v koristi | ⏳ | Listy a denníky o konkrétnych postavách v lokalitách. |
+
 ## Ďalšie kroky
 1. Inventár a výstroj NPC (rovnaký systém ako hráč – CLAUDE.md pravidlo 8).
 2. Spoločník ako účastník boja (so skupinami).

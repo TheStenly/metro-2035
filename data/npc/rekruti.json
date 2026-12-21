@@ -118,7 +118,25 @@
         "obchodna": 2,
         "slum": 2,
         "technicka": 2
-      }
+      },
+      "vybava": {
+        "telo": [
+          "montérky",
+          "mikina"
+        ],
+        "nohy": [
+          "gumaky"
+        ]
+      },
+      "veci": [
+        [
+          "huby_cerstve",
+          [
+            1,
+            4
+          ]
+        ]
+      ]
     },
     {
       "id": "mechanik",
@@ -143,7 +161,35 @@
         "obchodna": 1,
         "slum": 1,
         "technicka": 5
-      }
+      },
+      "vybava": {
+        "telo": [
+          "montérky"
+        ],
+        "nastroj": [
+          "pacidlo",
+          "multimeter"
+        ],
+        "ruky": [
+          "rukavice_pracovne"
+        ]
+      },
+      "veci": [
+        [
+          "spojovaci",
+          [
+            2,
+            5
+          ]
+        ],
+        [
+          "drot",
+          [
+            1,
+            3
+          ]
+        ]
+      ]
     },
     {
       "id": "strazca",
@@ -168,7 +214,29 @@
         "obchodna": 3,
         "slum": 2,
         "technicka": 2
-      }
+      },
+      "vybava": {
+        "chladna": [
+          "trubka",
+          "maceta",
+          "palica_klince"
+        ],
+        "brnenie": [
+          "vesta_plechova"
+        ],
+        "hlava": [
+          "prilba_hrniec"
+        ]
+      },
+      "veci": [
+        [
+          "obvaz",
+          [
+            1,
+            2
+          ]
+        ]
+      ]
     },
     {
       "id": "lekar",
@@ -189,7 +257,31 @@
         "obchodna": 1,
         "slum": 1,
         "technicka": 2
-      }
+      },
+      "vybava": {
+        "telo": [
+          "mikina"
+        ],
+        "chladna": [
+          "noz"
+        ]
+      },
+      "veci": [
+        [
+          "obvaz",
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          "bylinna_mast",
+          [
+            1,
+            2
+          ]
+        ]
+      ]
     },
     {
       "id": "lovec",
@@ -214,7 +306,26 @@
         "obchodna": 2,
         "slum": 3,
         "technicka": 1
-      }
+      },
+      "vybava": {
+        "hlavna": [
+          "vzduchovka",
+          "pistol_rurkova",
+          "kusa_armatura"
+        ],
+        "telo": [
+          "kabat_presivany"
+        ]
+      },
+      "veci": [
+        [
+          "maso_susene",
+          [
+            1,
+            3
+          ]
+        ]
+      ]
     },
     {
       "id": "obchodnik",
@@ -235,7 +346,29 @@
         "obchodna": 5,
         "slum": 3,
         "technicka": 1
-      }
+      },
+      "vybava": {
+        "telo": [
+          "kabat_presivany",
+          "mikina"
+        ]
+      },
+      "veci": [
+        [
+          "mince",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "caj_cierny",
+          [
+            0,
+            1
+          ]
+        ]
+      ]
     },
     {
       "id": "kopac",
@@ -260,7 +393,25 @@
         "obchodna": 2,
         "slum": 4,
         "technicka": 3
-      }
+      },
+      "vybava": {
+        "chladna": [
+          "trubka"
+        ],
+        "batoh": [
+          "vrece",
+          "batoh_skolsky"
+        ]
+      },
+      "veci": [
+        [
+          "srot",
+          [
+            2,
+            6
+          ]
+        ]
+      ]
     },
     {
       "id": "kuchar",
@@ -281,7 +432,24 @@
         "obchodna": 2,
         "slum": 1,
         "technicka": 1
-      }
+      },
+      "vybava": {
+        "chladna": [
+          "noz"
+        ],
+        "telo": [
+          "mikina"
+        ]
+      },
+      "veci": [
+        [
+          "hubova_polievka",
+          [
+            2,
+            4
+          ]
+        ]
+      ]
     },
     {
       "id": "stopar",
@@ -306,7 +474,28 @@
         "obchodna": 1,
         "slum": 2,
         "technicka": 2
-      }
+      },
+      "vybava": {
+        "nastroj": [
+          "baterka",
+          "lampa_karbidka"
+        ],
+        "chladna": [
+          "noz"
+        ],
+        "nohy": [
+          "gumaky"
+        ]
+      },
+      "veci": [
+        [
+          "huby_susene",
+          [
+            1,
+            2
+          ]
+        ]
+      ]
     }
   ],
   "praceZoSkillu": {
@@ -319,5 +508,10 @@
   "udrzba": {
     "_poznamka": "Hodinová údržba na serveri: prepočíta stanice, doplní rekrutov, strhne platy. 'minut' = ako často (reálne minúty pri rýchlosti 1). Vypnúť sa dá premennou prostredia METRO_BEZ_UDRZBY=1.",
     "minut": 60
+  },
+  "nosnost": {
+    "_poznamka": "Koľko kg unesie NPC (unikátne aj rekrut): zaklad + sila × naSilu (sila unikátnych z ich štatistík, rekruti 10) + nosnosť batohu.",
+    "zaklad": 10,
+    "naSilu": 1
   }
 }

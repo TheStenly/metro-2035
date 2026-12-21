@@ -3,6 +3,7 @@
 import { obsah, esc, portret } from '../ui.js';
 import { akcia } from '../main.js';
 import { api } from '../api.js';
+import { vybavaHtml, napojVybavu } from './npcVybava.js';
 
 const PODSEKCIE = [
   ['tu', 'Na stanici'], ['zname', 'Známe postavy'], ['spolocnici', 'Moji spoločníci'], ['verbovatelne', 'Verbovateľné'],
@@ -10,6 +11,7 @@ const PODSEKCIE = [
   ['vojenske', 'Vojenské osobnosti'], ['nepriatelia', 'Nepriatelia'], ['zosnule', 'Zosnulé a nezvestné'], ['pribehy', 'Osobné príbehy'], ['vztahy', 'Vzťahy a kontakty'],
 ];
 const PRACE = { odpocinok: 'Odpočinok', sprievod: 'Sprievod na prieskum', zber: 'Zber v okolí', dielna: 'Práca v dielni', osetrovna: 'Ošetrovňa', kuchyna: 'Kuchyňa' };
+const ZDROJ = { klebety: ' · z klebiet', predmet: ' · z osobnej veci' };
 const STAT = { sila: 'Sila', obratnost: 'Obratnosť', vydrz: 'Výdrž', inteligencia: 'Inteligencia', vnimanie: 'Vnímavosť', charizma: 'Charizma', technika: 'Technika', medicina: 'Medicína', boj: 'Boj', obchod: 'Obchod', remeslo: 'Remeslo', plizenie: 'Plíženie', prezitie: 'Prežitie', vyjednavanie: 'Vyjednávanie', vedenie: 'Vedenie ľudí' };
 const ZIVOTOPIS = { predVojnou: 'Pred vojnou', katastrofa: 'Deň katastrofy', prveRoky: 'Prvé roky v metre', straty: 'Straty', teraz: 'Teraz', nedokoncene: 'Nedokončené záležitosti' };
 const STAV = { zivy: '', zraneny: '🩹 zranený', zmizly: '❔ nezvestný', mrtvy: '✝ mŕtvy' };
@@ -106,13 +108,17 @@ function profilObrazovka(s, n) {
       ${n.obluba ? `<p><small class="slabe">Poteší ho:</small> <small>${[...n.obluba.predmety, ...n.obluba.kategorie].map(esc).join(', ')}</small></p>` : ''}
       ${nal ? `<p><small class="slabe">Nálada:</small> <small>strach ${nal.strach} · stres ${nal.stres} · morálka ${nal.moral} · spokojnosť ${nal.spokojnost}</small></p>` : ''}
     </section>
-    <section class="karta"><h3>Životný príbeh</h3>${Object.entries(ZIVOTOPIS).map(([k, nazov]) => n.zivotopis[k] ? `<p><small class="slabe">${nazov}</small><br>${esc(n.zivotopis[k])}</p>` : `<p><small class="slabe">${nazov}: ??? – povie ti, keď ti bude viac dôverovať.</small></p>`).join('')}</section>
+    <section class="karta"><h3>Životný príbeh</h3>${Object.entries(ZIVOTOPIS).map(([k, nazov]) => n.zivotopis[k] ? `<p><small class="slabe">${nazov}${ZDROJ[n.zivotopisZdroj?.[k]] || ''}</small><br>${esc(n.zivotopis[k])}</p>` : `<p><small class="slabe">${nazov}: ??? – povie ti, keď ti bude viac dôverovať. Niečo sa dá zistiť aj z klebiet na stanici.</small></p>`).join('')}</section>
+    ${n.osobnyPredmet ? `<section class="karta"><h3>Osobná vec</h3>${n.osobnyPredmet.skryty ? `<p class="slabe"><small>Nosí so sebou niečo, na čom mu veľmi záleží. Ukáže ti to pri dôvere ${n.osobnyPredmet.od} alebo keď bude s tebou.</small></p>` : `<p>${esc(n.osobnyPredmet.ikona)} <b>${esc(n.osobnyPredmet.nazov)}</b><br><small>${esc(n.osobnyPredmet.popis)}</small></p><p><small class="slabe">${esc(n.osobnyPredmet.pribeh)}</small></p>`}</section>` : ''}
+    ${n.vybava ? `<section class="karta"><h3>Výbava${n.spravujem ? ' (spravuješ ju)' : ''}</h3>${vybavaHtml(n.vybava, n.spravujem, s.inventar)}</section>` : ''}
     <section class="karta"><h3>Tajomstvá</h3>${n.tajomstva.map(t => `<p>🔓 ${esc(t.text)}</p>`).join('')}${n.skrytychTajomstiev ? `<p class="slabe"><small>🔒 ${n.skrytychTajomstiev}× niečo, čo ti zatiaľ nepovedal.</small></p>` : ''}${!n.tajomstva.length && !n.skrytychTajomstiev ? '<p class="slabe"><small>Žiadne, o ktorých by si vedel.</small></p>' : ''}</section>
     <section class="karta"><h3>Schopnosti ${n.statistikyPresne ? '' : '<small class="slabe">(odhad – presné čísla uvidíš pri dôvere 30)</small>'}</h3>
       ${n.specializacia ? `<p><small>Špecializácia: <b>${esc(n.specializacia.nazov)}</b></small></p>` : ''}
-      <div class="stat-mriezka">${Object.entries(STAT).map(([k, nazov]) => `<small><span class="slabe">${nazov}</span> ${n.statistiky[k] === null ? '???' : esc(n.statistiky[k])}</small>`).join('')}</div></section>
+      <div class="stat-mriezka">${Object.entries(STAT).map(([k, nazov]) => `<small><span class="slabe">${nazov}</span> ${n.statistiky[k] === null ? '???' : esc(n.statistiky[k])}</small>`).join('')}</div>
+      ${n.skilly?.length ? `<h4>Zručnosti (1–10)</h4><div class="stat-mriezka">${n.skilly.map(x => `<small><span class="slabe">${esc(x.nazov)}</span> ${x.hodnota ?? '?'}</small>`).join('')}</div>` : ''}</section>
     ${n.vztahy.length ? `<section class="karta"><h3>Vzťahy</h3>${n.vztahy.map(v => `<p><small><b>${esc(v.meno)}</b> – ${esc(v.typ)}${STAV[v.stav] ? ` (${STAV[v.stav]})` : ''}: ${esc(v.popis)}</small></p>`).join('')}</section>` : ''}
     ${n.spomienky.length ? `<section class="karta"><h3>Čo si o tebe pamätá</h3>${n.spomienky.map(m => `<p><small>${m.zmena > 0 ? '👍' : '👎'} ${esc(m.text)}</small></p>`).join('')}</section>` : ''}`;
+  napojVybavu(obsah(), () => { profil = null; });
   const $ = id => document.getElementById(id);
   $('spat').onclick = () => { otvorene = null; profil = null; darOtvoreny = false; sessionStorage.removeItem('npc'); zobrazLudi(s); };
   const po = r => { profil = null; return r?.sprava || r; };

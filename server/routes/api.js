@@ -146,6 +146,17 @@ r.get('/sprava', vyzadujPrihlasenie, (req, res) => {
 });
 const spr = fn => akcia((p, b) => db.transakcia(() => fn(p, b)));
 r.post('/rekruti/najmi', vyzadujPrihlasenie, akcia(naStanici((p, b) => rekruti.najmi(p, b.id))));
+r.post('/rekruti/rozhovor', vyzadujPrihlasenie, akcia((p, b) => rekruti.rozhovor(p, b.id)));
+// Výbava NPC (spoločníci a najatí): kto = 'npc:<id>' alebo 'rekrut:<id>'.
+r.post('/npc/vybava', vyzadujPrihlasenie, akcia(naStanici((p, b) => {
+  const v = require('../logika/npcVybava'), kto = String(b.kto || '');
+  if (b.akcia === 'daj') return v.daj(p, kto, b.predmet, b.mnozstvo);
+  if (b.akcia === 'vezmi') return v.vezmi(p, kto, b.predmet, b.mnozstvo);
+  if (b.akcia === 'nasad') return v.nasad(p, kto, b.predmet);
+  if (b.akcia === 'zloz') return v.zloz(p, kto, b.slot);
+  return { chyba: 'Neznáma akcia.' };
+})));
+r.post('/klebety', vyzadujPrihlasenie, akcia(naStanici(p => npc.klebety(p))));
 r.post('/rekruti/prirad', vyzadujPrihlasenie, akcia(naStanici((p, b) => rekruti.prirad(p, b.id, b.praca))));
 r.post('/sprava/vodca/odstup', vyzadujPrihlasenie, spr(p => sprava.odstupVodcu(p)));
 // Cesty k moci (výzva, škandál, vydieranie, prevrat, atentát) a tresty.

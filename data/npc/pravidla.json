@@ -221,5 +221,15 @@
       "meno": "Neskúsený pomocník",
       "cena": 1.5
     }
+  },
+  "osobnyPredmetOd": 50,
+  "veciOd": 30,
+  "klebety": {
+    "_poznamka": "Klebety na stanici: za pohárik (cena) prezradí obyvateľ časť príbehu niektorej postavy zo stanice. Raz za 'hodin' hodín na stanicu. 'nikdy' = časti, ktoré klebety neprezradia (tie povie len postava sama).",
+    "cena": 3,
+    "hodin": 4,
+    "nikdy": [
+      "nedokoncene"
+    ]
   }
 }

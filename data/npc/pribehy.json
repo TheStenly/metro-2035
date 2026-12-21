@@ -1,0 +1,134 @@
+{
+  "_poznamka": "Diely príbehov rekrutov. Server z nich poskladá príbeh: pred vojnou (podľa povolania), deň katastrofy, strata, čo robí teraz, zvláštnosť a tajomstvo. Kombinácia sa medzi žijúcimi rekrutmi neopakuje. {stvrt}, {blizky}, {stanica} sa doplnia.",
+  "stvrte": [
+    "na Žižkove",
+    "v Libni",
+    "na Smíchove",
+    "v Karlíne",
+    "na Vinohradoch",
+    "v Nuslích",
+    "v Holešoviciach",
+    "na Chodove",
+    "v Strašniciach",
+    "v Řepoch",
+    "v Dejviciach",
+    "v Modřanoch",
+    "v Letňanoch",
+    "na Proseku",
+    "v Kobylisoch"
+  ],
+  "blizki": [
+    "mama",
+    "otec",
+    "brat",
+    "sestra",
+    "manžel",
+    "manželka",
+    "syn",
+    "dcéra",
+    "najlepší kamarát",
+    "snúbenica",
+    "snúbenec",
+    "dedo",
+    "stará mama"
+  ],
+  "predVojnou": {
+    "farmar": [
+      "Mal záhradku {stvrt} a predával paradajky na trhu.",
+      "Pracoval v kvetinárstve {stvrt}. Rastliny mu vždy išli lepšie ako ľudia.",
+      "Študoval agronómiu a bývať chodil {stvrt}."
+    ],
+    "mechanik": [
+      "Opravoval autá v dielni {stvrt}.",
+      "Bol údržbár výťahov. Pozná každú šachtu v meste.",
+      "Robil elektrikára na stavbách {stvrt}."
+    ],
+    "strazca": [
+      "Robil vyhadzovača v klube {stvrt}.",
+      "Bol strážnik v obchodnom centre {stvrt}.",
+      "Slúžil dva roky v armáde a potom robil v sklade."
+    ],
+    "lekar": [
+      "Bol zdravotný brat v nemocnici {stvrt}.",
+      "Študoval medicínu, do štátnic mu chýbal rok.",
+      "Robil v lekárni {stvrt}."
+    ],
+    "lovec": [
+      "Chodil s otcom na poľovačky za mestom.",
+      "Bol strelec v športovom klube.",
+      "Robil lesníka a v Prahe bol len na návšteve."
+    ],
+    "obchodnik": [
+      "Predával telefóny v stánku {stvrt}.",
+      "Viedol malú večierku {stvrt}.",
+      "Bol obchodný zástupca a cestoval po celej republike."
+    ],
+    "kopac": [
+      "Robil na stavbe tunela Blanka.",
+      "Kopal výkopy pre plynárne {stvrt}.",
+      "Bol baník na Ostravsku a do Prahy prišiel za prácou."
+    ],
+    "kuchar": [
+      "Varil v jedálni závodu {stvrt}.",
+      "Bol kuchár v hoteli pri Václaváku.",
+      "Robil pomocného kuchára v hospode {stvrt}."
+    ],
+    "stopar": [
+      "Bol skaut a chodil po lesoch okolo Prahy.",
+      "Robil kuriéra na bicykli po celom meste.",
+      "Študoval geológiu a skúmal jaskyne v Českom krase."
+    ]
+  },
+  "katastrofa": [
+    "V ten deň sa viezol metrom do práce. Vlak zastal v tuneli a už sa nepohol.",
+    "Bol na nákupe pod zemou, keď zahučali sirény.",
+    "Šiel vyzdvihnúť {blizky} zo školy, ale do metra sa dostal sám.",
+    "Prežil len preto, že zmeškal autobus a zišiel do metra.",
+    "Ten deň mal voľno. Spal, keď sa zem zatriasla, a utekal v pyžame.",
+    "Pomáhal ľuďom na schodoch na stanici {stanica}, kým sa nezavreli brány.",
+    "Bol v nemocnici na kontrole. Vyviedli ich do krytu pod budovou.",
+    "Viezol sa na eskalátore dolu, keď vypadol prúd. Dole už zostal."
+  ],
+  "strata": [
+    "Jeho {blizky} zostal(a) hore. Dodnes nevie, čo sa stalo.",
+    "Jeho {blizky} zomrel(a) v prvú zimu na zápal pľúc.",
+    "Jeho {blizky} odišiel s karavánou a nevrátil sa.",
+    "Jeho {blizky} prežil(a) – žijú spolu na inej stanici a posiela mu správy.",
+    "Jeho {blizky} zahynul(a) pri útoku banditov na stanicu.",
+    "Nemal nikoho. Hovorí, že je to tak lepšie."
+  ],
+  "teraz": [
+    "Šetrí na lepšiu výbavu, chce sa raz dostať na povrch.",
+    "Chce si zarobiť na miesto v lepšej časti stanice.",
+    "Hľadá prácu, kde ho nikto nebude rozkazovať. Zatiaľ márne.",
+    "Posiela polovicu zárobku rodine na inej stanici.",
+    "Chce sa naučiť niečo nové. Hovorí, že bez toho by sa zbláznil.",
+    "Spláca dlh u obchodníka, ktorý mu raz zachránil život."
+  ],
+  "zvlastnost": [
+    "Stále si pohvizduje tú istú melódiu.",
+    "Zbiera gombíky a vie o každom, odkiaľ je.",
+    "Nikdy si nesadne chrbtom k tunelu.",
+    "Rozpráva sa s potkanmi. Tvrdí, že mu odpovedajú.",
+    "Vždy si dvakrát skontroluje, či má zapnutú baterku.",
+    "Píše si denník do zošita s rozprávkovými postavičkami.",
+    "Neznáša hubovú polievku, aj keď nič iné nie je.",
+    "Každé ráno si cvičí, aj keď je hladný.",
+    "Pamätá si všetky výsledky hokeja z roku 2012.",
+    "Nosí so sebou kameň z povrchu pre šťastie."
+  ],
+  "tajomstvo": [
+    "V skutočnosti dezertoval zo stráže inej stanice.",
+    "Raz kradol zo skladu, keď hladoval. Nikto to nezistil.",
+    "Pozná cestu do skrýše plnej konzerv, ale nechce sa o ňu deliť.",
+    "Utiekol pred dlhom u bandy z Hlavného nádražia.",
+    "Videl v tuneli niečo, čomu nik neverí, a preto o tom mlčí.",
+    "Jeho skutočné meno je iné. To staré by ho stálo život."
+  ],
+  "rozhovor": {
+    "_poznamka": "Ako často sa dá s rekrutom porozprávať (hodiny) a koľko lojality to pridá. Tajomstvo prezradí až pri lojalite tajomstvoOd.",
+    "hodin": 6,
+    "lojalita": 2,
+    "tajomstvoOd": 65
+  }
+}

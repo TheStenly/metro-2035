@@ -122,7 +122,17 @@ function bonusSpolocnika(hracId) {
   const s = db.prepare("SELECT * FROM npc_spolocnici WHERE hrac_id = ? AND praca = 'sprievod'").get(hracId);
   if (!s || stavNpc(s.npc).stav !== 'zivy') return s ? null : require('./rekruti').bonusSprievodu(hracId);   // bez unikátneho sprievodu môže ísť rekrut
   const sp = def(s.npc).specializacia;
-  return sp ? P().specializacie[sp].efekt : null;
+  return spojEfekty(sp ? P().specializacie[sp].efekt : {}, require('./npcVybava').efektSprievodu('npc:' + s.npc));
+}
+// Spojí dva efekty (čísla sčíta, vnorené objekty ako kocka spojí).
+function spojEfekty(a = {}, b = {}) {
+  const e = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    if (typeof v === 'number') e[k] = (e[k] || 0) + v;
+    else if (v && typeof v === 'object') e[k] = spojEfekty(e[k], v);
+    else e[k] = v;
+  }
+  return e;
 }
 const sprievod = hracId => db.prepare("SELECT npc FROM npc_spolocnici WHERE hrac_id = ? AND praca = 'sprievod'").get(hracId)?.npc || null;
 
@@ -145,9 +155,11 @@ function poPrieskume(hracId, stanica, miesto, koniecBoja) {
   const id = sprievod(hracId);
   if (!id) return null;
   const S = P().spolocnik;
+  const vyb = require('./npcVybava');
+  if (koniecBoja) vyb.opotrebuj('npc:' + id);
   if (koniecBoja === 'prehra') {
     zmenNaladu(id, { strach: S.strachZaPorazku, moral: -10 });
-    if (kocky.sanca(0.4)) {
+    if (kocky.sanca(0.4 * vyb.nasobokZranenia('npc:' + id))) {   // brnenie chráni
       db.prepare("UPDATE npc_stav SET stav = 'zraneny', zraneny_do = ? WHERE npc = ?").run(cas.teraz() + cas.minut(S.zranenieHodin * HODINA), id);
       zmenVztah(hracId, id, -3, 'Bol zranený, keď s tebou prehral boj.');
       return `${def(id).meno} bol v boji zranený.`;
@@ -186,7 +198,9 @@ function dopocitajPracu(hracId) {
     if (hodin >= 1) {
       const zv = JSON.parse(s.zvysok);
       if (prac && stavNpc(s.npc).stav === 'zivy') {
-        const ucinnost = 0.5 + stavNpc(s.npc).nalada.moral / 100;     // spokojný robí viac
+        // Spokojný robí viac, zručný tiež; v dielni s náradím o 25 % viac.
+        const skill = skillyNpc(n)[data.rekruti.praceZoSkillu[s.praca]] || 5;
+        const ucinnost = (0.5 + stavNpc(s.npc).nalada.moral / 100) * (0.6 + skill / 12.5) * (s.praca === 'dielna' && require('./npcVybava').maNaradie('npc:' + s.npc) ? 1.25 : 1);
         for (const [id, zaHod] of Object.entries(prac.produkcia)) {
           const spolu = (zv[id] || 0) + zaHod * Math.floor(hodin) * ucinnost;
           const cele = Math.floor(spolu);
@@ -260,8 +274,12 @@ function daruj(p, id, predmetId) {
   if (n.obluba.predmety.includes(d.id)) zisk *= D.oblubenyPredmet;
   zisk = Math.max(1, Math.min(D.max, Math.round(zisk)));
   return db.transakcia(() => {
-    inventar.odoberRiadok(r, 1);
-    if (d.unikatny) require('./loot').uvolniUnikat(d.id);
+    // Dar je jeho: vec prejde do jeho vecí (ten istý systém predmetov ako hráč).
+    require('./npcVybava').zalozVybavu('npc:' + id);
+    if (d.stack || r.mnozstvo > 1) {
+      inventar.odoberRiadok(r, 1);
+      db.prepare('INSERT INTO predmety (npc, definicia, miesto, kvalita, zivotnost, mnozstvo, stav) VALUES (?, ?, ?, ?, ?, 1, ?)').run('npc:' + id, r.definicia, 'batoh', r.kvalita, r.zivotnost, r.stav);
+    } else db.prepare("UPDATE predmety SET hrac_id = NULL, npc = ?, miesto = 'batoh', slot = NULL WHERE id = ?").run('npc:' + id, r.id);
     db.prepare('UPDATE npc_vztahy SET dar = ? WHERE hrac_id = ? AND npc = ?').run(cas.teraz(), p.hrac_id, id);
     zmenVztah(p.hrac_id, id, zisk, n.obluba.predmety.includes(d.id) ? `Daroval mu ${d.nazov}. Presne to potreboval.` : null);
     zmenNaladu(id, { spokojnost: Math.ceil(zisk / 2) });
@@ -439,6 +457,7 @@ function naverbuj(p, id) {
     const t = cas.teraz();
     const ok = db.prepare('INSERT OR IGNORE INTO npc_spolocnici (npc, hrac_id, praca, od, produkcia_cas, mzda_cas) VALUES (?, ?, ?, ?, ?, ?)').run(id, p.hrac_id, 'odpocinok', t, t, t).changes;
     if (!ok) return { chyba: `${n.meno} už pracuje pre niekoho iného.` };
+    require('./npcVybava').zalozVybavu('npc:' + id);
     zmenVztah(p.hrac_id, id, 5, 'Pridal sa k tebe.');
     historia('verbovanie', id, p.hrac_id, `${n.meno} sa pridal k hráčovi ${p.meno}.`);
     postava.zapisDennik(p.hrac_id, `${n.meno} sa k tebe pridal.`);
@@ -450,10 +469,11 @@ function prirad(p, id, praca) {
   if (!s || s.hrac_id !== p.hrac_id) return { chyba: 'Táto postava pre teba nepracuje.' };
   const n = def(id);
   if (praca === 'prepustit') {
+    const vratene = require('./npcVybava').vratDary('npc:' + id, p.hrac_id);
     db.prepare('DELETE FROM npc_spolocnici WHERE npc = ?').run(id);
     db.prepare('UPDATE npc_stav SET stanica = ? WHERE npc = ?').run(n.stanica, id);
     zmenVztah(p.hrac_id, id, -5, 'Prepustil ho.');
-    return { ok: true, sprava: `${n.meno} sa vrátil domov na stanicu ${data.stanicePodlaId[n.stanica].nazov}.` };
+    return { ok: true, sprava: `${n.meno} sa vrátil domov na stanicu ${data.stanicePodlaId[n.stanica].nazov}.${vratene ? ` Veci, ktoré si mu dal, sú v tvojom sklade (${vratene}).` : ''}` };
   }
   const povolene = ['odpocinok', 'sprievod', ...povolenePrace(n)];
   if (!povolene.includes(praca)) return { chyba: 'Na túto prácu sa nehodí.' };
@@ -495,6 +515,12 @@ function profil(p, n, plny = true) {
   if (!plny) return zaklad;
   const Z = P().zivotopisDovera;
   const presne = h >= P().statistikyPresneOd;
+  const moj = S?.hrac_id === p.hrac_id;
+  // Osobný predmet uvidíš, keď je s tebou, alebo keď ti veľmi dôveruje – a dozvieš sa z neho časť príbehu.
+  const osobny = require('./npcVybava').osobnyPredmet(n.id);
+  const vidiOsobny = pozna === 'stretnuta' && osobny && (moj || h >= P().osobnyPredmetOd);
+  if (vidiOsobny) pridajPoznatok(p.hrac_id, n.id, osobny.odhaluje, 'predmet');
+  const poz = poznatky(p.hrac_id, n.id);
   const odhad = x => (x >= 16 ? 'výborný' : x >= 12 ? 'dobrý' : x >= 8 ? 'priemerný' : 'slabý');
   const u = ulohaRiadok(p.hrac_id, n.id);
   return {
@@ -505,7 +531,12 @@ function profil(p, n, plny = true) {
     osobnost: pozna === 'stretnuta' ? n.osobnost : null,
     silne: h >= 15 ? n.silne : null, slabe: h >= 35 ? n.slabe : null, strachy: h >= 45 ? n.strachy : null, tuzby: h >= 25 ? n.tuzby : null,
     moralka: h >= 20 ? n.moralka : null, politika: h >= 15 ? n.politika : null, viera: h >= 30 ? n.viera : null,
-    zivotopis: Object.fromEntries(Object.entries(n.zivotopis).map(([k, t]) => [k, pozna === 'stretnuta' && h >= Z[k] ? t : null])),
+    zivotopis: Object.fromEntries(Object.entries(n.zivotopis).map(([k, t]) => [k, (pozna === 'stretnuta' && h >= Z[k]) || poz[k] ? t : null])),
+    zivotopisZdroj: Object.fromEntries(Object.entries(n.zivotopis).map(([k]) => [k, pozna === 'stretnuta' && h >= Z[k] ? 'dovera' : poz[k] || null])),
+    skilly: pozna === 'stretnuta' ? Object.entries(skillyNpc(n)).map(([id, x]) => ({ id, nazov: data.skillyPodlaId[id].nazov, hodnota: presne || moj ? x : null })) : [],
+    vybava: pozna === 'stretnuta' ? require('./npcVybava').prehlad('npc:' + n.id, moj || h >= P().veciOd) : null,
+    osobnyPredmet: vidiOsobny ? { nazov: osobny.nazov, ikona: osobny.ikona, popis: osobny.popis, pribeh: osobny.pribeh } : (osobny && pozna === 'stretnuta' ? { skryty: true, od: P().osobnyPredmetOd } : null),
+    spravujem: moj,
     specializacia: n.specializacia ? { ...P().specializacie[n.specializacia], id: n.specializacia } : null,
     statistiky: Object.fromEntries(Object.entries(n.statistiky).map(([k, x]) => [k, pozna !== 'stretnuta' ? null : presne ? x : odhad(x)])),
     statistikyPresne: presne,
@@ -531,6 +562,45 @@ function profil(p, n, plny = true) {
   };
 }
 
+// Schopnosti unikátnej postavy v tom istom tvare ako hráč a rekruti (skilly 1–10), odvodené z jej štatistík (1–20).
+const SKILLY_ZO_STATISTIK = { boj_zblizka: 'boj', strelba: 'boj', technika: 'technika', opravy: 'remeslo', vyroba: 'remeslo', medicina: 'medicina',
+  obchod: 'obchod', vyjednavanie: 'vyjednavanie', plizenie: 'plizenie', prezitie: 'prezitie', prieskum: 'vnimanie', zber: 'prezitie' };
+function skillyNpc(n) {
+  const s = {};
+  for (const [sk, st] of Object.entries(SKILLY_ZO_STATISTIK)) s[sk] = Math.max(1, Math.min(10, Math.round(n.statistiky[st] / 2)));
+  if (n.specializacia === 'strelec') s.strelba = Math.min(10, s.strelba + 2);
+  if (n.specializacia === 'pestovatel') s.zber = Math.min(10, s.zber + 2);
+  if (n.specializacia === 'kuchar') s.vyroba = Math.min(10, s.vyroba + 2);
+  return s;
+}
+
+// ---------- Príbeh inými cestami: klebety a osobné predmety ----------
+const poznatky = (hracId, npc) => Object.fromEntries(db.prepare('SELECT diel, zdroj FROM npc_poznatky WHERE hrac_id = ? AND npc = ?').all(hracId, npc).map(r => [r.diel, r.zdroj]));
+const pridajPoznatok = (hracId, npc, diel, zdroj) => db.prepare('INSERT OR IGNORE INTO npc_poznatky VALUES (?, ?, ?, ?, ?)').run(hracId, npc, diel, zdroj, cas.teraz());
+// Klebety: obyvateľ stanice za pár nábojov (drink) prezradí kus príbehu niektorej postavy zo stanice, ktorý ešte nepoznáš.
+function klebety(p) {
+  const K = P().klebety, kl = `klebety:${p.hrac_id}:${p.stanica}`;
+  const posledne = db.prepare('SELECT cas FROM udrzba WHERE kluc = ?').get(kl)?.cas;
+  if (posledne && cas.teraz() - posledne < cas.minut(K.hodin * 60)) return { chyba: `Ľudia už povedali, čo vedeli. Skús to o ${Math.ceil((posledne + cas.minut(K.hodin * 60) - cas.teraz()) / cas.minut(60))} h.` };
+  const Z = P().zivotopisDovera;
+  const moznosti = [];
+  // Len to, čo by ti postava sama ešte nepovedala (kvôli nízkej dôvere).
+  for (const n of data.npc.filter(x => x.stanica === p.stanica)) {
+    const h = hodnotaVztahu(p.hrac_id, n.id), poz = poznatky(p.hrac_id, n.id);
+    for (const [k, t] of Object.entries(n.zivotopis)) if (h < Z[k] && !poz[k] && !K.nikdy.includes(k)) moznosti.push({ n, k, t });
+  }
+  return db.transakcia(() => {
+    if (!db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ? AND naboje >= ?').run(K.cena, p.hrac_id, K.cena).changes) return { chyba: `Za pohárik pre klebetníkov treba ${K.cena} 💰.` };
+    db.prepare('INSERT INTO udrzba VALUES (?, ?) ON CONFLICT (kluc) DO UPDATE SET cas = excluded.cas').run(kl, cas.teraz());
+    if (!moznosti.length) return { ok: true, sprava: 'Ľudia opakujú len to, čo už vieš.' };
+    const x = moznosti[kocky.medzi([0, moznosti.length - 1])];
+    pridajPoznatok(p.hrac_id, x.n.id, x.k, 'klebety');
+    const obyv = require('./obyvatelia').obyvatelia(p.stanica);
+    const kto = obyv.length ? obyv[kocky.medzi([0, obyv.length - 1])].meno : 'Niekto pri ohni';
+    return { ok: true, sprava: `${kto} sa nakloní: „Poznáš ${x.n.meno}? Vraj… ${x.t}“`, npc: x.n.id };
+  });
+}
+
 // Katalóg: postavy, ktoré hráč pozná (stretol alebo o nich počul), plus kto je práve na stanici.
 function katalog(p) {
   db.transakcia(() => dopocitajPracu(p.hrac_id));
@@ -553,6 +623,6 @@ function detail(p, id) {
 module.exports = {
   stavNpc, zmenNaladu, zije, historia, hodnotaVztahu, urovenVztahu, zmenVztah, stretni, cinnost, poznana,
   rozhovor, daruj, prijmiUlohu, pokracujUlohu, naverbuj, prirad, podmienkyVerbovania,
-  bonusSpolocnika, odmietaPrieskum, poPrieskume, dopocitajPracu, sprievod, spolocnici,
+  bonusSpolocnika, spojEfekty, skillyNpc, klebety, poznatky, odmietaPrieskum, poPrieskume, dopocitajPracu, sprievod, spolocnici,
   zabi, zmizni, katalog, detail, profil, aplikujEfekty,
 };

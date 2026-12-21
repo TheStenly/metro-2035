@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 7;
+const VERZIA = 8;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -457,6 +457,51 @@ if (!stlpce('postavy').includes('obcan')) {
   db.exec('ALTER TABLE postavy ADD COLUMN obcan TEXT');
   db.exec('ALTER TABLE postavy ADD COLUMN obcan_cas INTEGER NOT NULL DEFAULT 0');
   db.exec('UPDATE postavy SET obcan = stanica');
+}
+// ---------- Verzia 8: predmety môžu patriť aj NPC (jeden systém predmetov pre hráčov aj NPC) ----------
+// Tabuľka predmety sa prestavia: hrac_id môže byť prázdne, ak predmet patrí NPC ('npc:<id>' / 'rekrut:<id>').
+// Bezpečná migrácia: nová tabuľka, skopírovanie všetkých riadkov, výmena (v jednej transakcii).
+if (!stlpce('predmety').includes('npc')) {
+  db.exec('PRAGMA foreign_keys = OFF');
+  db.exec(`BEGIN;
+    CREATE TABLE predmety_nove (
+      id         INTEGER PRIMARY KEY AUTOINCREMENT,
+      hrac_id    INTEGER REFERENCES hraci(id) ON DELETE CASCADE,
+      npc        TEXT,                          -- vlastník NPC: 'npc:<id>' alebo 'rekrut:<id>' (vtedy hrac_id je NULL)
+      definicia  TEXT NOT NULL,
+      miesto     TEXT NOT NULL CHECK (miesto IN ('batoh', 'sklad', 'vybava')),
+      slot       TEXT,
+      kvalita    TEXT NOT NULL DEFAULT 'bezne',
+      zivotnost  INTEGER,
+      mnozstvo   INTEGER NOT NULL DEFAULT 1 CHECK (mnozstvo > 0),
+      stav       TEXT,
+      nalez      TEXT,
+      CHECK ((hrac_id IS NULL) != (npc IS NULL))
+    );
+    INSERT INTO predmety_nove (id, hrac_id, definicia, miesto, slot, kvalita, zivotnost, mnozstvo, stav, nalez)
+      SELECT id, hrac_id, definicia, miesto, slot, kvalita, zivotnost, mnozstvo, stav, nalez FROM predmety;
+    DROP TABLE predmety;
+    ALTER TABLE predmety_nove RENAME TO predmety;
+    CREATE INDEX IF NOT EXISTS predmety_hrac ON predmety (hrac_id, miesto);
+    CREATE INDEX IF NOT EXISTS predmety_npc ON predmety (npc, miesto);
+  COMMIT;`);
+  db.exec('PRAGMA foreign_keys = ON');
+}
+db.exec(`
+  -- Čo hráč vie o príbehu postavy inak než dôverou (klebety, osobný predmet).
+  CREATE TABLE IF NOT EXISTS npc_poznatky (
+    hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    npc     TEXT NOT NULL,
+    diel    TEXT NOT NULL,                   -- časť životopisu (predVojnou, katastrofa, …)
+    zdroj   TEXT NOT NULL,
+    cas     INTEGER NOT NULL,
+    PRIMARY KEY (hrac_id, npc, diel)
+  );
+`);
+if (!stlpce('rekruti').includes('pribeh')) {
+  db.exec("ALTER TABLE rekruti ADD COLUMN pribeh TEXT NOT NULL DEFAULT '{}'");
+  db.exec('ALTER TABLE rekruti ADD COLUMN pribeh_odhalene INTEGER NOT NULL DEFAULT 0');
+  db.exec('ALTER TABLE rekruti ADD COLUMN pribeh_cas INTEGER NOT NULL DEFAULT 0');
 }
 db.exec(`PRAGMA user_version = ${VERZIA}`);
 

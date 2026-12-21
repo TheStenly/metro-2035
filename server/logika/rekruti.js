@@ -60,9 +60,60 @@ function generuj(stanica, t = cas.teraz()) {
     cena: Math.round(C.zaklad + C.zaUroven * sucet), plat: Math.max(1, Math.round(C.platZaklad + C.platZaUroven * sucet)),
     portret: JSON.stringify({ tvar: kocky.medzi([0, 3]), plet: kocky.medzi([0, 4]), vlasy: zena ? kocky.medzi([3, 6]) : kocky.medzi([0, 4]), farbaVlasov: kocky.medzi([0, 5]), brada: zena ? 0 : kocky.medzi([0, 4]), oci: kocky.medzi([0, 3]), jazva: kocky.sanca(0.25) ? kocky.medzi([1, 3]) : 0, spina: kocky.medzi([0, 2]) }),
   };
-  const id = db.prepare(`INSERT INTO rekruti (stanica, meno, prezyvka, vek, pohlavie, povolanie, skilly, portret, lojalita, cena, plat, vznik)
-    VALUES (@stanica, @meno, @prezyvka, @vek, @pohlavie, @povolanie, @skilly, @portret, @lojalita, @cena, @plat, ${t})`).run(r).lastInsertRowid;
+  r.pribeh = JSON.stringify(generujPribeh(pov.id, stanica));
+  const id = db.prepare(`INSERT INTO rekruti (stanica, meno, prezyvka, vek, pohlavie, povolanie, skilly, portret, lojalita, cena, plat, vznik, pribeh)
+    VALUES (@stanica, @meno, @prezyvka, @vek, @pohlavie, @povolanie, @skilly, @portret, @lojalita, @cena, @plat, ${t}, @pribeh)`).run(r).lastInsertRowid;
+  require('./npcVybava').zalozVybavu('rekrut:' + id);
   return Number(id);
+}
+
+// ---------- Príbeh rekruta (z dielov v data/npc/pribehy.json, kombinácia sa medzi žijúcimi neopakuje) ----------
+const PB = () => require('../../data/npc/pribehy.json');
+function generujPribeh(povolanieId, stanica) {
+  const D = PB(), vyber = z => kocky.medzi([0, z.length - 1]);
+  const zivi = db.prepare("SELECT pribeh, stanica FROM rekruti WHERE stav IN ('ponuka', 'najaty')").all().map(r => ({ ...JSON.parse(r.pribeh), stanica: r.stanica }));
+  const pouzite = new Set(zivi.map(r => r.kluc).filter(Boolean));
+  // Zvláštnosť a súčasný život sa na tej istej stanici neopakujú (ak to ide).
+  const volne = (pole, pole2) => { const o = new Set(zivi.filter(r => r.stanica === stanica).map(r => r[pole2])); const v = pole.map((x, k) => k).filter(k => !o.has(pole[k])); return v.length ? v[kocky.medzi([0, v.length - 1])] : vyber(pole); };
+  let i = {};
+  for (let pokus = 0; pokus < 40; pokus++) {
+    i = { p: vyber(D.predVojnou[povolanieId]), k: vyber(D.katastrofa), s: vyber(D.strata), t: volne(D.teraz, 'teraz'), z: volne(D.zvlastnost, 'zvlastnost'), j: vyber(D.tajomstvo), st: vyber(D.stvrte), b: vyber(D.blizki) };
+    if (!pouzite.has(`${povolanieId}-${i.p}-${i.k}-${i.s}-${i.t}-${i.z}`)) break;
+  }
+  const dopln = t => t.replace('{stvrt}', D.stvrte[i.st]).replace('{blizky}', D.blizki[i.b]).replace('{stanica}', data.stanicePodlaId[stanica]?.nazov || 'Můstek');
+  return {
+    kluc: `${povolanieId}-${i.p}-${i.k}-${i.s}-${i.t}-${i.z}`,
+    predVojnou: dopln(D.predVojnou[povolanieId][i.p]), katastrofa: dopln(D.katastrofa[i.k]), strata: dopln(D.strata[i.s]),
+    teraz: dopln(D.teraz[i.t]), zvlastnost: D.zvlastnost[i.z], tajomstvo: D.tajomstvo[i.j],
+  };
+}
+// Poradie, v akom rekrut rozpráva o sebe pri rozhovoroch (teraz a zvláštnosť vidno hneď).
+const DIELY = [['predVojnou', 'Pred vojnou'], ['katastrofa', 'V ten deň'], ['strata', 'Koho stratil'], ['tajomstvo', 'Tajomstvo']];
+function rozhovor(p, id) {
+  const r = nacitaj(id);
+  if (!r || r.stav !== 'najaty' || r.hrac_id !== p.hrac_id) return { chyba: 'Tento človek pre teba nepracuje.' };
+  const R2 = PB().rozhovor;
+  if (cas.teraz() - r.pribeh_cas < cas.minut(R2.hodin * 60)) return { chyba: `${meno(r)} teraz nemá náladu na reči. Skús o ${Math.ceil((r.pribeh_cas + cas.minut(R2.hodin * 60) - cas.teraz()) / HODINA())} h.` };
+  const pribeh = JSON.parse(r.pribeh);
+  const dalsi = DIELY[r.pribeh_odhalene];
+  return db.transakcia(() => {
+    let text;
+    if (!dalsi) text = `${meno(r)}: „Všetko som ti už povedal. Ale dobre sa s tebou kecá.“`;
+    else if (dalsi[0] === 'tajomstvo' && r.lojalita < R2.tajomstvoOd) text = `${meno(r)} zaváha: „Je tu ešte niečo… ale to ti poviem, až ti budem viac veriť.“ (lojalita ${Math.round(r.lojalita)} / ${R2.tajomstvoOd})`;
+    else { text = `${meno(r)}: „${pribeh[dalsi[0]]}“`; db.prepare('UPDATE rekruti SET pribeh_odhalene = pribeh_odhalene + 1 WHERE id = ?').run(r.id); }
+    db.prepare('UPDATE rekruti SET pribeh_cas = ?, lojalita = MIN(100, lojalita + ?) WHERE id = ?').run(cas.teraz(), R2.lojalita, r.id);
+    return { ok: true, sprava: text };
+  });
+}
+// Starší rekruti (pred verziou 8) dostanú príbeh a výbavu dodatočne.
+function dopln(r) {
+  if (r.pribeh === '{}' || !r.pribeh) {
+    const pb = JSON.stringify(generujPribeh(r.povolanie, r.stanica));
+    db.prepare('UPDATE rekruti SET pribeh = ? WHERE id = ?').run(pb, r.id);
+    r.pribeh = pb;
+  }
+  require('./npcVybava').zalozVybavu('rekrut:' + r.id);
+  return r;
 }
 
 // ---------- Ponuka na stanici ----------
@@ -131,8 +182,10 @@ function prirad(p, id, praca) {
   return db.transakcia(() => {
     dopocitaj(p.hrac_id);
     if (praca === 'prepustit') {
+      const vyb = require('./npcVybava'), vratene = vyb.vratDary('rekrut:' + r.id, p.hrac_id);
+      vyb.odnes('rekrut:' + r.id);
       db.prepare("UPDATE rekruti SET stav = 'odisiel', koniec = ?, poznamka = 'prepustený', hrac_id = NULL WHERE id = ?").run(cas.teraz(), r.id);
-      return { ok: true, sprava: `${meno(r)} odišiel.` };
+      return { ok: true, sprava: `${meno(r)} odišiel.${vratene ? ` Veci, ktoré si mu dal, sú v tvojom sklade (${vratene}).` : ''}` };
     }
     if (!povolenePrace().includes(praca)) return { chyba: 'Neznáma práca.' };
     if (r.zraneny_do > cas.teraz() && praca !== 'odpocinok') return { chyba: `${meno(r)} je zranený, môže len odpočívať.` };
@@ -172,6 +225,7 @@ function dopocitaj(hracId) {
       if (loj < L.prebehnutiePod) {
         const ine = data.stanice.filter(s => s.id !== r.stanica);
         const kam = ine[kocky.medzi([0, ine.length - 1])].id;
+        require('./npcVybava').odnes('rekrut:' + r.id);   // odnesie si všetko, aj čo si mu dal
         db.prepare("UPDATE rekruti SET stav = 'prebehol', hrac_id = NULL, koniec = ?, stanica = ?, poznamka = ? WHERE id = ?").run(t, kam, `prebehol od hráča ${hracId}`, r.id);
         require('./npc').historia('prebehnutie', null, hracId, `${meno(r)} prebehol na stanicu ${data.stanicePodlaId[kam].nazov}.`);
         postava.zapisDennik(hracId, `${meno(r)} ťa zradil a prebehol na stanicu ${data.stanicePodlaId[kam].nazov}.`);
@@ -186,6 +240,7 @@ function dopocitaj(hracId) {
         }
       }
       if (loj < L.odchodPod && kocky.sanca(L.odchodSanca)) {
+        require('./npcVybava').odnes('rekrut:' + r.id);
         db.prepare("UPDATE rekruti SET stav = 'odisiel', hrac_id = NULL, koniec = ?, poznamka = 'odišiel – nízka lojalita' WHERE id = ?").run(t, r.id);
         postava.zapisDennik(hracId, `${meno(r)} od teba odišiel (lojalita ${Math.round(loj)}).`);
         vysledky.push(`${meno(r)} odišiel.`); odisiel = true;
@@ -200,7 +255,7 @@ function dopocitaj(hracId) {
       const zv = JSON.parse(r.zvysok);
       if (prac && r.zraneny_do <= t) {
         const skill = JSON.parse(r.skilly)[R().praceZoSkillu[r.praca]] || 1;
-        const ucinnost = 0.4 + skill / 10;
+        const ucinnost = (0.4 + skill / 10) * (r.praca === 'dielna' && require('./npcVybava').maNaradie('rekrut:' + r.id) ? 1.25 : 1);   // náradie v dielni
         for (const [id, zaHod] of Object.entries(prac.produkcia)) {
           const spolu = (zv[id] || 0) + zaHod * Math.floor(hodin) * ucinnost, cele = Math.floor(spolu);
           zv[id] = spolu - cele;
@@ -218,20 +273,22 @@ const sprievod = hracId => db.prepare("SELECT * FROM rekruti WHERE hrac_id = ? A
 function bonusSprievodu(hracId) {
   const r = sprievod(hracId);
   if (!r || r.zraneny_do > cas.teraz()) return null;
-  return data.npcPravidla.specializacie[povolanie(r.povolanie).specializacia].efekt;
+  return require('./npc').spojEfekty(data.npcPravidla.specializacie[povolanie(r.povolanie).specializacia].efekt, require('./npcVybava').efektSprievodu('rekrut:' + r.id));
 }
 function poPrieskume(hracId, koniecBoja) {
   const r = sprievod(hracId);
   if (!r) return null;
-  const B = R().boj;
+  const B = R().boj, vyb = require('./npcVybava'), ochrana = vyb.nasobokZranenia('rekrut:' + r.id);
+  if (koniecBoja) vyb.opotrebuj('rekrut:' + r.id);
   if (koniecBoja === 'prehra') {
-    if (kocky.sanca(B.smrtSanca)) {
+    if (kocky.sanca(B.smrtSanca * ochrana)) {
+      vyb.odnes('rekrut:' + r.id);
       db.prepare("UPDATE rekruti SET stav = 'mrtvy', koniec = ?, poznamka = 'padol na výprave' WHERE id = ?").run(cas.teraz(), r.id);
       require('./npc').historia('smrt', null, hracId, `${meno(r)} padol na výprave.`);
       require('./postava').zapisDennik(hracId, `${meno(r)} padol na výprave.`);
       return `${meno(r)} padol v boji.`;
     }
-    if (kocky.sanca(B.zranenieSanca)) {
+    if (kocky.sanca(B.zranenieSanca * ochrana)) {
       db.prepare("UPDATE rekruti SET zraneny_do = ?, zdravie = 40, praca = 'odpocinok', lojalita = MAX(0, lojalita - 5) WHERE id = ?").run(cas.teraz() + B.zranenieHodin * HODINA(), r.id);
       return `${meno(r)} bol zranený.`;
     }
@@ -252,22 +309,29 @@ function efektyStanice(stanica) {
 }
 
 // ---------- Prehľad ----------
-function karta(r) {
-  const p = povolanie(r.povolanie), sk = JSON.parse(r.skilly);
+function karta(r, moj = false) {
+  dopln(r);
+  const p = povolanie(r.povolanie), sk = JSON.parse(r.skilly), pb = JSON.parse(r.pribeh);
   return {
     id: r.id, meno: meno(r), vek: r.vek, pohlavie: r.pohlavie, povolanie: p.nazov, portret: JSON.parse(r.portret),
     skilly: Object.entries(sk).map(([id, v]) => ({ id, nazov: nazovSkillu(id), hodnota: v })),
     specializacia: data.npcPravidla.specializacie[p.specializacia].popis, lojalita: Math.round(r.lojalita), zdravie: r.zdravie,
     zraneny: r.zraneny_do > cas.teraz(), cena: r.cena, plat: r.plat, praca: r.praca, pracaNazov: nazovPrace(r.praca),
     stanica: data.stanicePodlaId[r.stanica]?.nazov,
+    // Čo o sebe povie hneď, a čo prezradil v rozhovoroch.
+    oSebe: { teraz: pb.teraz, zvlastnost: pb.zvlastnost },
+    pribeh: moj ? DIELY.slice(0, r.pribeh_odhalene).map(([k, nazov]) => ({ nazov, text: pb[k] })) : [],
+    pribehZostava: moj ? DIELY.length - r.pribeh_odhalene : null,
+    rozhovorO: moj && cas.teraz() - r.pribeh_cas < cas.minut(PB().rozhovor.hodin * 60) ? r.pribeh_cas + cas.minut(PB().rozhovor.hodin * 60) : null,
+    vybava: require('./npcVybava').prehlad('rekrut:' + r.id, moj),
   };
 }
 function prehlad(p) {
   if (data.sprava.staniceSpravaPodlaId[p.stanica]) doplnPonuku(p.stanica);
   return {
-    ponuka: ponukaStanice(p.stanica).map(karta), moji: moji(p.hrac_id).map(karta), max: R().maxNajatych,
+    ponuka: ponukaStanice(p.stanica).map(r => karta(r)), moji: moji(p.hrac_id).map(r => karta(r, true)), max: R().maxNajatych,
     prace: povolenePrace().map(id => ({ id, nazov: nazovPrace(id) })),
   };
 }
 
-module.exports = { generuj, doplnPonuku, vygeneruj, cielPonuky, sancaDoplnenia, najmi, prirad, dopocitaj, bonusSprievodu, poPrieskume, efektyStanice, prehlad, moji, meno, nacitaj, ponukaStanice };
+module.exports = { rozhovor, generujPribeh, generuj, doplnPonuku, vygeneruj, cielPonuky, sancaDoplnenia, najmi, prirad, dopocitaj, bonusSprievodu, poPrieskume, efektyStanice, prehlad, moji, meno, nacitaj, ponukaStanice };

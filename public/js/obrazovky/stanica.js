@@ -3,6 +3,7 @@ import { obsah, esc, portret, formatCasu } from '../ui.js';
 import { akcia, prepni } from '../main.js';
 import { otvorPostavu } from './ludia.js';
 import { zobrazSpravu } from './sprava.js';
+import { vybavaHtml, napojVybavu } from './npcVybava.js';
 
 let pohlad = sessionStorage.getItem('stanicaPohlad') || 'zivot';   // život na stanici / správa stanice
 
@@ -55,6 +56,7 @@ function cestovanie(s) {
       <small>Linka ${esc(x.linka)} · ${esc(x.popis)} · bezpečne prejdeš na ${x.sanca} %${x.poplatok ? ` · povolenka ${x.poplatok} 💰` : ''}${x.vstupne ? ` · vstupné ${x.vstupne} 💰` : ''}</small></button>`).join('')}</div></section>`;
 }
 // Rekruti: ponuka na najatie a vlastní najatí ľudia (práca, plat, lojalita).
+const otvoreny = new Set();   // ktoré karty rekrutov má hráč rozbalené
 function rekruti(s) {
   const R = s.rekruti;
   if (!R) return '';
@@ -64,17 +66,22 @@ function rekruti(s) {
     <p class="slabe"><small>Plat sa strháva každý deň. Nezaplatený človek stráca lojalitu – potom odíde, kradne alebo prebehne.</small></p>
     ${R.moji.map(r => `<div class="rekrut">${portret(r.portret, 44)}<div><b>${esc(r.meno)}</b> <small class="slabe">${esc(r.povolanie)}${r.zraneny ? ' · 🩹 zranený' : ''}</small>
       <small>${skilly(r)}</small><small>${loj(r)} · plat ${r.plat} 💰/deň · ${esc(r.pracaNazov)}</small>
-      <select data-rekrut-praca="${r.id}">${R.prace.map(x => `<option value="${x.id}" ${x.id === r.praca ? 'selected' : ''}>${esc(x.nazov)}</option>`).join('')}<option value="prepustit">Prepustiť</option></select></div></div>`).join('')}</section>` : ''}
+      <select data-rekrut-praca="${r.id}">${R.prace.map(x => `<option value="${x.id}" ${x.id === r.praca ? 'selected' : ''}>${esc(x.nazov)}</option>`).join('')}<option value="prepustit">Prepustiť</option></select>
+      <details ${otvoreny.has(r.id) ? 'open' : ''} data-rekrut-detail="${r.id}"><summary><small>Príbeh a výbava</small></summary>
+        <p><small><i>${esc(r.oSebe.zvlastnost)}</i> ${esc(r.oSebe.teraz)}</small></p>
+        ${r.pribeh.map(x => `<p><small class="slabe">${esc(x.nazov)}</small><br><small>${esc(x.text)}</small></p>`).join('')}
+        ${r.pribehZostava ? `<button class="maly vedlajsie" data-rozhovor="${r.id}" ${r.rozhovorO ? 'disabled' : ''}>💬 Porozprávať sa${r.rozhovorO ? ' (neskôr)' : ''}</button>` : '<p class="slabe"><small>Povedal ti o sebe všetko.</small></p>'}
+        ${vybavaHtml(r.vybava, true, s.inventar)}</details></div></div>`).join('')}</section>` : ''}
     <section class="karta"><h3>🪧 Na najatie</h3>
     <p class="slabe"><small>Ľudia, ktorí hľadajú prácu. Ponuka sa obnovuje – na spokojnú a bezpečnú stanicu prichádza viac ľudí.</small></p>
     ${R.ponuka.length ? R.ponuka.map(r => `<div class="rekrut">${portret(r.portret, 44)}<div><b>${esc(r.meno)}</b> <small class="slabe">${esc(r.povolanie)}, ${r.vek} r.</small>
-      <small>${skilly(r)}</small><small class="slabe">Na výprave: ${esc(r.specializacia)} · ${loj(r)}</small></div>
+      <small>${skilly(r)}</small><small class="slabe">Na výprave: ${esc(r.specializacia)} · ${loj(r)}</small><small><i>${esc(r.oSebe.zvlastnost)}</i></small></div>
       <button class="maly" data-najmi="${r.id}" ${s.postava.naboje >= r.cena && R.moji.length < R.max ? '' : 'disabled'}>💰 ${r.cena}<small>+${r.plat}/deň</small></button></div>`).join('') : '<p class="slabe"><small>Teraz tu nikto prácu nehľadá.</small></p>'}</section>`;
 }
 function ludiaNaStanici(s) {
   const tu = s.ludia.postavy.filter(n => n.tu);
   if (!tu.length) return '';
-  return `<section class="karta"><h3>👥 Ľudia na stanici</h3><div class="ludia-riadok">${tu.map(n => `<button class="npc-mini" data-npc="${n.id}">${portret(n.portret, 44)}<small>${esc(n.meno.replace(/ „.*“/, '').split(' ').slice(-1)[0])}</small>${n.pozna !== 'stretnuta' ? '<i class="odznak">?</i>' : ''}</button>`).join('')}</div></section>`;
+  return `<section class="karta"><h3>👥 Ľudia na stanici</h3><button class="maly vedlajsie" data-klebety>🍺 Vypočuť klebety (3 💰)</button><div class="ludia-riadok">${tu.map(n => `<button class="npc-mini" data-npc="${n.id}">${portret(n.portret, 44)}<small>${esc(n.meno.replace(/ „.*“/, '').split(' ').slice(-1)[0])}</small>${n.pozna !== 'stretnuta' ? '<i class="odznak">?</i>' : ''}</button>`).join('')}</div></section>`;
 }
 function zobrazCestu(s) {
   const c = s.cesta.aktivna, rozdiel = s.cas - Date.now();
@@ -163,6 +170,10 @@ export function zobrazStanicu(s) {
   q('[data-oprav]').forEach(b => { b.onclick = () => akcia('/obchod/oprav', { predmet: Number(b.dataset.oprav) }, r => `Opravené za ${r.cena} 💰`); });
   q('[data-npc]').forEach(b => { b.onclick = () => { otvorPostavu(b.dataset.npc); prepni('ludia'); }; });
   q('[data-cesta]').forEach(b => { b.onclick = () => akcia('/cesta/zacni', { ciel: b.dataset.cesta }, r => r.sprava); });
+  q('[data-rekrut-detail]').forEach(d => { d.ontoggle = () => { const id = Number(d.dataset.rekrutDetail); d.open ? otvoreny.add(id) : otvoreny.delete(id); }; });
+  q('[data-rozhovor]').forEach(b => { b.onclick = () => akcia('/rekruti/rozhovor', { id: Number(b.dataset.rozhovor) }, r => r.sprava); });
+  q('[data-klebety]').forEach(b => { b.onclick = () => akcia('/klebety', {}, r => r.sprava); });
+  napojVybavu(obsah());
   q('[data-najmi]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/rekruti/najmi', { id: Number(b.dataset.najmi) }, r => r.sprava); }; });
   q('[data-rekrut-praca]').forEach(sel => { sel.onchange = () => { if (sel.value === 'prepustit' && !confirm('Naozaj prepustiť?')) return zobrazStanicu(s); akcia('/rekruti/prirad', { id: Number(sel.dataset.rekrutPraca), praca: sel.value }, r => r.sprava); }; });
   q('[data-zberatel]').forEach(b => { b.onclick = () => akcia('/obchod/zberatel', { predmet: Number(b.dataset.zberatel) }, r => r.sprava); });
