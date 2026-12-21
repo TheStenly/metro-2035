@@ -82,7 +82,7 @@ function prehlad(p) {
       return { ciel: s.ciel, nazov: data.stanicePodlaId[s.ciel].nazov, linka: data.stanicePodlaId[s.ciel].linka, minuty: Math.round(s.minuty * u.cas), trvanieMs: cas.minut(s.minuty * u.cas), dc, popis: s.popis,
         sanca: kocky.sance(postava.bonusHodu(p, 'prezitie').spolu, dc).ciastocny, poplatok: sp.poplatokOdchod(p, s.ciel), vstupne: sp.vstupne(p, s.ciel) };
     }),
-    aktivna: a ? { ciel: JSON.parse(a.data).ciel, nazov: data.stanicePodlaId[JSON.parse(a.data).ciel].nazov, zaciatok: a.zaciatok, koniec: a.koniec } : null,
+    aktivna: a ? { ciel: JSON.parse(a.data).ciel, z: a.stanica, linka: (data.spojenia.find(x => [x.z, x.do].includes(a.stanica) && [x.z, x.do].includes(JSON.parse(a.data).ciel))?.linka) || null, nazov: data.stanicePodlaId[JSON.parse(a.data).ciel].nazov, zaciatok: a.zaciatok, koniec: a.koniec } : null,
   };
 }
 

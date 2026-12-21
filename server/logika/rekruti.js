@@ -328,6 +328,7 @@ function karta(r, moj = false) {
   dopln(r);
   const p = povolanie(r.povolanie), sk = JSON.parse(r.skilly), pb = JSON.parse(r.pribeh);
   return {
+    obr: require('./obrazky').ludia(r.meno, r.pohlavie, r.vek),   // nahraný portrét, inak kreslený
     id: r.id, meno: meno(r), vek: r.vek, pohlavie: r.pohlavie, povolanie: p.nazov, portret: JSON.parse(r.portret),
     skilly: Object.entries(sk).map(([id, v]) => ({ id, nazov: nazovSkillu(id), hodnota: v })),
     specializacia: data.npcPravidla.specializacie[p.specializacia].popis, lojalita: Math.round(r.lojalita), zdravie: r.zdravie,

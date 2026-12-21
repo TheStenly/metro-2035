@@ -1,0 +1,4 @@
+Sem patria obrázky: Nepriatelia.
+Rozmer: 768×768 (pomer 1:1). Formát: webp, png alebo jpg.
+Názov súboru = ID z hry, napr. potkan.webp
+Úplný zoznam s promptami: docs/OBRAZKY.md a docs/obrazky.csv (vytvorí npm run obrazky).

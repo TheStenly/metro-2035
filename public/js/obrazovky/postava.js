@@ -1,5 +1,5 @@
 // Postava: portrét, životy, XP, atribúty (+ body z úrovní), skilly, povolanie a strom schopností, reputácia.
-import { obsah, esc, portret, pruh, znamienko } from '../ui.js';
+import { obsah, esc, portret, pruh, znamienko, obr } from '../ui.js';
 import { akcia } from '../main.js';
 
 export function zobrazPostavu(s) {
@@ -27,7 +27,7 @@ export function zobrazPostavu(s) {
     </section>
     <section class="karta">
       <h3>Atribúty ${p.bodyAtributov > 0 ? `<span class="odznak-text">+${p.bodyAtributov} na rozdanie</span>` : ''}</h3>
-      <div class="atributy">${s.atributy.map(a => `<div class="atr"><span>${esc(a.nazov)}</span><b>${p.atributy[a.id]}</b><small>${znamienko(p.modifikatory[a.id])}</small>
+      <div class="atributy">${s.atributy.map(a => `<div class="atr"><span><span class="znak">${obr('ikony', `atribut-${a.id}`)}</span>${esc(a.nazov)}</span><b>${p.atributy[a.id]}</b><small>${znamienko(p.modifikatory[a.id])}</small>
         ${p.bodyAtributov > 0 ? `<button class="maly" data-atribut="${a.id}">+</button>` : ''}</div>`).join('')}</div>
       <p class="slabe"><small>Bod atribútu dostaneš každú 2. úroveň. Modifikátor (+/−) sa pripočíta k hodom kockou.</small></p>
     </section>
@@ -39,10 +39,10 @@ export function zobrazPostavu(s) {
     </section>
     <section class="karta">
       <h3>Skilly</h3><p class="slabe"><small>Rastú používaním (0–100). K hodu kockou sa pripočíta desatina.</small></p>
-      <div class="skilly">${s.skilly.map(k => `<div><span>${esc(k.nazov)}</span><b>${p.skilly[k.id] || 0}</b></div>`).join('')}</div>
+      <div class="skilly">${s.skilly.map(k => `<div><span><span class="znak">${obr('ikony', `skill-${k.id}`)}</span>${esc(k.nazov)}</span><b>${p.skilly[k.id] || 0}</b></div>`).join('')}</div>
     </section>
     <section class="karta">
-      <h3>Reputácia</h3><p class="slabe"><small>Podrobnosti o frakciách nájdeš v Menu → Frakcie podzemia.</small></p>${s.reputacia.filter(r => r.typ === 'hlavna' || r.hodnota !== 0).map(r => `<div class="stat-riadok"><span>${esc(r.ikona)} ${esc(r.nazov)}</span><b>${esc(r.uroven)} (${znamienko(r.hodnota)})</b></div>`).join('')}
+      <h3>Reputácia</h3><p class="slabe"><small>Podrobnosti o frakciách nájdeš v Menu → Frakcie podzemia.</small></p>${s.reputacia.filter(r => r.typ === 'hlavna' || r.hodnota !== 0).map(r => `<div class="stat-riadok"><span><span class="znak">${obr('frakcie', r.id, esc(r.ikona))}</span> ${esc(r.nazov)}</span><b>${esc(r.uroven)} (${znamienko(r.hodnota)})</b></div>`).join('')}
     </section>`;
   obsah().querySelectorAll('[data-atribut]').forEach(b => { b.onclick = () => akcia('/atribut', { atribut: b.dataset.atribut }, 'Atribút zlepšený.'); });
   obsah().querySelectorAll('[data-vetva]').forEach(b => { b.onclick = () => akcia('/schopnost', { vetva: b.dataset.vetva }, 'Schopnosť zlepšená.'); });

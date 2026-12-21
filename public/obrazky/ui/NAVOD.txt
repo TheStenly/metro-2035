@@ -1,0 +1,4 @@
+Sem patria obrázky: Rozhranie.
+Rozmer: podľa riadku (pomer podľa riadku). Formát: webp, png alebo jpg.
+Názov súboru = ID z hry, napr. logo.webp
+Úplný zoznam s promptami: docs/OBRAZKY.md a docs/obrazky.csv (vytvorí npm run obrazky).

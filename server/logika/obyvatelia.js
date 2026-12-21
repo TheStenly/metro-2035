@@ -343,6 +343,7 @@ function prehlad(hracId, stanica) {
   const FUNKCIE = { obchod: 'vedie obchod', lekar: 'vedie ošetrovňu' };
   return obyvatelia(stanica).map(({ tajomstvo, hrac_id, rid, zdrojTextov, chranit, ...o }) => ({
     ...o, funkciaNazov: FUNKCIE[o.funkcia] || null, tajomstvo: zname.has(kluc(o)) ? tajomstvo : null,
+    obr: require('./obrazky').ludia(o.meno, o.pohlavie, o.vek),   // nahraný portrét (public/obrazky/ludia), inak kreslený
     zaznamy: o.zaznamy.map(z => z.text),
   }));
 }

@@ -1,0 +1,4 @@
+Sem patria obrázky: Ikony atribútov a zručností.
+Rozmer: 128×128 (pomer 1:1). Formát: webp, png alebo jpg.
+Názov súboru = ID z hry, napr. atribut-sila.webp
+Úplný zoznam s promptami: docs/OBRAZKY.md a docs/obrazky.csv (vytvorí npm run obrazky).

@@ -1,0 +1,4 @@
+Sem patria obrázky: Miesta prieskumu.
+Rozmer: 1280×720 (pomer 16:9). Formát: webp, png alebo jpg.
+Názov súboru = ID z hry, napr. tunel.webp
+Úplný zoznam s promptami: docs/OBRAZKY.md a docs/obrazky.csv (vytvorí npm run obrazky).

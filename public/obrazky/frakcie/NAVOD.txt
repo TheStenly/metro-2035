@@ -1,0 +1,4 @@
+Sem patria obrázky: Znaky frakcií.
+Rozmer: 512×512 (pomer 1:1). Formát: webp, png alebo jpg.
+Názov súboru = ID z hry, napr. zelezny_poriadok.webp
+Úplný zoznam s promptami: docs/OBRAZKY.md a docs/obrazky.csv (vytvorí npm run obrazky).

@@ -971,7 +971,7 @@ function prehlad(p, stanica = p.stanica) {
     }),
     udalosti: otvUdalosti.map(u => {
       const d = S().udalostiPodlaId[u.udalost];
-      return { id: u.id, nazov: d.nazov, text: d.text, oblast: d.oblast, lehota: u.vznik + u.lehota * HODINA_SKUT(), kto: S().pravidla.funkcie.filter(f => f.prava.includes('udalost') || f.prava.includes(`udalost:${d.oblast}`)).map(f => f.nazov),
+      return { id: u.id, typ: u.udalost, nazov: d.nazov, text: d.text, oblast: d.oblast, lehota: u.vznik + u.lehota * HODINA_SKUT(), kto: S().pravidla.funkcie.filter(f => f.prava.includes('udalost') || f.prava.includes(`udalost:${d.oblast}`)).map(f => f.nazov),
         moznosti: d.moznosti.map(m => ({ id: m.id, text: m.text, mozne: !(m.vyzaduje?.rozpocet > st.rozpocet), dosledky: [
           ...popisHodnot(m.dosledky.hodnoty),
           ...(m.dosledky.rozpocet ? [`pokladnica ${m.dosledky.rozpocet > 0 ? '+' : ''}${m.dosledky.rozpocet} 💰`] : []),

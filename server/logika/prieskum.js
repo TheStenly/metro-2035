@@ -97,7 +97,7 @@ function vyhodnot(p) {
       miesto = a.data.miesto !== null && a.data.miesto !== undefined ? mm.find(m => m.i === a.data.miesto) : null;
       miesto = miesto || vyberVahou(mm, m => m.vaha);
     }
-    v.miesto = { nazov: miesto.nazov, typ: data.lokalityPodlaId[miesto.typ].nazov };
+    v.miesto = { nazov: miesto.nazov, typ: data.lokalityPodlaId[miesto.typ].nazov, typId: miesto.typ };
     let extraStretnutie = 0;
 
     // Zamknuté miesto: hod na skill (páčidlo, multimeter... pridávajú bonus cez výbavu).
@@ -276,7 +276,7 @@ function prehlad(p) {
   let udalost = null;
   if (a?.stav === 'udalost') {
     const u = data.udalostiPodlaId[a.data.udalost];
-    udalost = { nazov: u.nazov, text: u.text, volby: u.volby.map((v, i) => {
+    udalost = { id: u.id, nazov: u.nazov, text: u.text, volby: u.volby.map((v, i) => {
       if (!v.hod) return { index: i, text: v.text };
       const b = postava.bonusHodu(p, v.hod.skill);
       return { index: i, text: v.text, skill: data.skillyPodlaId[v.hod.skill].nazov, dc: v.hod.dc, bonus: b.spolu, sance: kocky.sance(b.spolu, v.hod.dc) };
@@ -289,7 +289,7 @@ function prehlad(p) {
   return {
     zona: { nazov: z.nazov, popis: z.popis, vynos: Math.round(100 - vycerpanie(p.hrac_id, p.stanica)),
       nepriatelia: [...new Set(z.stretnutia.map(s => data.nepriateliaPodlaId[s.nepriatel].nazov))],
-      miesta: dostupneMiesta(p.hrac_id, p.stanica).map(m => ({ i: m.i, nazov: m.nazov, typ: data.lokalityPodlaId[m.typ].nazov,
+      miesta: dostupneMiesta(p.hrac_id, p.stanica).map(m => ({ i: m.i, nazov: m.nazov, typId: m.typ, typ: data.lokalityPodlaId[m.typ].nazov,
         popisTypu: data.lokalityPodlaId[m.typ].popis, vynos: Math.round(100 - vycerpanieMiesta(p.stanica, m.i)),
         zamok: m.pristup ? { popis: m.pristup.popis, skill: data.skillyPodlaId[m.pristup.skill].nazov, dc: m.pristup.dc,
           sance: kocky.sance(postava.bonusHodu(p, m.pristup.skill).spolu, m.pristup.dc) } : null, skryte: !!m.skryte })),

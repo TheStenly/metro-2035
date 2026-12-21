@@ -1,6 +1,6 @@
 // Inventár (looting §12): výbava (sloty), batoh (váha a objem), sklad na stanici.
 // Filtre: kategória, pôvod, rarita, stav. Ťuknutím na vec sa otvorí karta s príbehom, hodnotami a akciami.
-import { obsah, esc, pruh } from '../ui.js';
+import { obsah, esc, pruh, ikonaPredmetu, obr, obrUrl, obrUrlZ, banner } from '../ui.js';
 import { akcia } from '../main.js';
 
 const SLOTY = { hlavna: 'Strelná zbraň', chladna: 'Chladná zbraň', hlava: 'Hlava', maska: 'Maska', telo: 'Telo', brnenie: 'Brnenie', ruky: 'Ruky', nohy: 'Nohy', batoh: 'Batoh', nastroj: 'Nástroj' };
@@ -66,7 +66,7 @@ function karta(x) {
 function riadok(x) {
   const otvoreny = vybrany === x.id;
   return `<div class="riadok-predmetu ${otvoreny ? 'otvoreny' : ''}" data-vyber="${x.id}" style="--q:${x.rarita.farba}">
-    <span class="ikona">${esc(x.ikona)}</span>
+    ${ikonaPredmetu(x)}
     <div><b>${esc(x.nazov)}</b>${x.mnozstvo > 1 ? ` <span class="pocet">×${x.mnozstvo}</span>` : ''}<small>${kratko(x)}</small>
       ${otvoreny ? karta(x) : ''}</div></div>`;
 }

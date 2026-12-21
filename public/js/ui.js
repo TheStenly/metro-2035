@@ -19,10 +19,37 @@ export const pruh = (hodnota, max, trieda = '') =>
   `<div class="pruh ${trieda}"><span style="width:${Math.max(0, Math.min(100, (hodnota / max) * 100))}%"></span><b>${hodnota} / ${max}</b></div>`;
 export const znamienko = n => (n >= 0 ? '+' + n : String(n));
 
+// ---------- Obrázky (public/obrazky/<kategória>/<id>.webp|png|jpg) ----------
+// Server pošle zoznam nahraných obrázkov. Kde obrázok je, ukáže sa; kde nie je, ostáva doterajšia ikona.
+let OBR = {};
+export function nastavObrazky(zoznam) { OBR = zoznam || {}; }
+export function obrUrl(kat, id) {
+  const f = id && OBR[kat]?.[id];
+  return f ? `obrazky/${kat}/${encodeURIComponent(f)}` : null;
+}
+// Prvý existujúci obrázok z niekoľkých možností: [['tunely', 'a__b'], ['tunely', 'linka-B']].
+export const obrUrlZ = moznosti => moznosti.map(([k, i]) => obrUrl(k, i)).find(Boolean) || null;
+export function obr(kat, id, nahrada = '', trieda = '') {
+  const u = obrUrl(kat, id);
+  return u ? `<img class="obr ${trieda}" src="${u}" alt="" loading="lazy" decoding="async">` : nahrada;
+}
+// Široký obrázok na vrch karty (stanica, miesto, udalosť…). Bez obrázka nič.
+export function banner(url, trieda = '') {
+  return url ? `<div class="banner ${trieda}"><img src="${url}" alt="" loading="lazy" decoding="async"></div>` : '';
+}
+// Ikona predmetu: obrázok podľa ID definície, inak emoji. (Riadok inventára má číselné id a definíciu v 'definicia'.)
+export function ikonaPredmetu(x) {
+  const id = typeof x?.id === 'string' ? x.id : x?.definicia;
+  return `<span class="ikona">${obr('predmety', id, esc(x?.ikona || ''), 'obr-ikona')}</span>`;
+}
+
 // Portrét postavy (SVG skladané z vrstiev: tvar tváre, pleť, vlasy, brada, oči, jazva, špina).
 const PLET = ['#e9c9a8', '#d8ad86', '#b98760', '#8d5f3e', '#5f3d27'];
 const VLASY = ['#1e1a17', '#4a3324', '#7a5530', '#b08a4f', '#8a8a8a', '#d8d2c4'];
-export function portret(p = {}, velkost = 120) {
+// obrazok = ['postavy', id] alebo ['ludia', id]: ak je nahraný, ukáže sa namiesto kresleného portrétu.
+export function portret(p = {}, velkost = 120, obrazok = null) {
+  const u = obrazok ? obrUrl(obrazok[0], obrazok[1]) : null;
+  if (u) return `<img class="obr obr-portret" src="${u}" alt="Portrét" width="${velkost}" height="${velkost}" loading="lazy" decoding="async">`;
   const plet = PLET[p.plet || 0], vlasy = VLASY[p.farbaVlasov || 0];
   const tvar = [[34, 42], [36, 40], [32, 44], [38, 41]][p.tvar || 0];
   const vrstvaVlasov = [

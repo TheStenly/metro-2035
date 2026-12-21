@@ -20,3 +20,6 @@ Každý súbor má na začiatku pole `_poznamka`, ktoré vysvetľuje jeho čísl
 `id`, `nazov`, `kategoria`, `podkategoria`, `povod` (predvojnovy/povojnovy), `rarita`, `cena`, `vaha` (kg), `objem` (l),
 `ikona`, `popis`, `pribeh`, `lokality` (kde sa dá nájsť), voliteľne `slot` (kam sa nasadzuje), `stack` (stohovateľné),
 `zivotnost`, `poskodenie`, `obrana`, `nosnost`, `efekt`, `recyklacia`, `unikatny` + `maxVoSvete`, `neprenosny`.
+
+## Obrázky
+`data/obrazky.json` určuje kategórie obrázkov (rozmer, kde sa ukážu, prompt pre AI). Obrázky patria do `public/obrazky/<kategória>/<id>.webp`. Zoznam všetkého, čo treba nakresliť, vytvorí `npm run obrazky` → `docs/OBRAZKY.md` a `docs/obrazky.csv` (Excel).

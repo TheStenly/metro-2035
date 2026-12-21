@@ -1,0 +1,4 @@
+Sem patria obrázky: Udalosti prieskumu.
+Rozmer: 1024×576 (pomer 16:9). Formát: webp, png alebo jpg.
+Názov súboru = ID z hry, napr. zraneny_putnik.webp
+Úplný zoznam s promptami: docs/OBRAZKY.md a docs/obrazky.csv (vytvorí npm run obrazky).

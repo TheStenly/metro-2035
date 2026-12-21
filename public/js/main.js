@@ -1,6 +1,6 @@
 // Vstupný bod: prihlásenie -> tvorba postavy -> hra. Spodná lišta s 5 sekciami (mobil), na PC bočný panel.
 import { api, token, zmazToken } from './api.js';
-import { obsah, esc, hlaska, pruh } from './ui.js';
+import { obsah, esc, hlaska, pruh, nastavObrazky, obrUrl, obr } from './ui.js';
 import { zobrazPrihlasenie } from './obrazovky/prihlasenie.js';
 import { zobrazTvorbu } from './obrazovky/tvorba.js';
 import { zobrazStanicu } from './obrazovky/stanica.js';
@@ -33,7 +33,25 @@ export async function akcia(cesta, telo = {}, sprava) {
   } catch (e) { hlaska(e.message, true); return null; }
 }
 export function prepni(id) { sekcia = id; sessionStorage.setItem('sekcia', id); vykresli(); window.scrollTo(0, 0); }
+// Zoznam nahraných obrázkov (raz pri štarte a potom raz za pár minút – autor môže nahrávať priebežne).
+async function nacitajObrazky() {
+  try { nastavObrazky(await api('GET', '/obrazky')); upravVzhlad(); } catch { /* bez obrázkov hra beží ďalej */ }
+}
+// Celohráčske obrázky rozhrania: logo, pozadie (aj nočné), ikony spodnej lišty.
+function upravVzhlad() {
+  const logo = obrUrl('ui', 'logo'), el = document.querySelector('.logo');
+  if (logo && el && !el.querySelector('img')) el.innerHTML = `<img src="${logo}" alt="Pražské metro 2035">`;
+  const k = document.documentElement.style;
+  for (const [premenna, id] of [['--obr-pozadie', 'pozadie'], ['--obr-pozadie-noc', 'pozadie-noc'], ['--obr-karta', 'karta'], ['--obr-prihlasenie', 'prihlasenie']]) {
+    const u = obrUrl('ui', id);
+    if (u) k.setProperty(premenna, `url("${u}")`); else k.removeProperty(premenna);
+  }
+}
+setInterval(nacitajObrazky, 5 * 60 * 1000);
+let obrazkyNacitane = false;
+
 export async function obnov() {
+  if (!obrazkyNacitane) { obrazkyNacitane = true; await nacitajObrazky(); }
   if (!token()) { stav = null; return vykresli(); }
   try { stav = await api('GET', '/stav'); }
   catch (e) { if (e.status === 401) { zmazToken(); stav = null; } else hlaska(e.message, true); }
@@ -83,7 +101,7 @@ function lista() {
     return '';
   };
   el.hidden = false;
-  el.innerHTML = SEKCIE.map(s => `<button data-sekcia="${s.id}" class="${sekcia === s.id ? 'aktivna' : ''}"><span>${s.ikona}</span>${esc(s.nazov)}${odznak(s.id)}</button>`).join('');
+  el.innerHTML = SEKCIE.map(s => `<button data-sekcia="${s.id}" class="${sekcia === s.id ? 'aktivna' : ''}"><span>${obr('ui', `lista-${s.id}`, s.ikona, 'obr-lista')}</span>${esc(s.nazov)}${odznak(s.id)}</button>`).join('');
   el.querySelectorAll('[data-sekcia]').forEach(b => { b.onclick = () => prepni(b.dataset.sekcia); });
 }
 

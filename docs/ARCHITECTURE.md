@@ -57,5 +57,11 @@ Stav: 2026-12-21, etapa 1 + looting systém. Jednoduchý monolit: jeden Node.js 
 ## Správa staníc – ako pridať obsah
 Všetko je v `data/sprava/`: nový zákon = nová možnosť v `zakony.json`, nová stavba v `stavby.json`, nová udalosť v `udalosti.json`, nová stanica v `stanice.json`. Server pri štarte skontroluje názvy hodnôt, efektov, predmetov a zákonov.
 
+## Obrázky – ako pridať
+- Nastavenie kategórií: `data/obrazky.json`, logika `server/logika/obrazky.js`, API `GET /api/obrazky` (zoznam nahraných).
+- Súbor `public/obrazky/<kategória>/<id>.webp|png|jpg` sa v hre ukáže sám, bez reštartu (zoznam sa obnovuje každých 5 min, server ho číta raz za minútu).
+- V rozhraní: `ikonaPredmetu(x)`, `obr(kat, id, náhrada)`, `banner(url)`, `portret(p, veľkosť, [kat, id])` v `public/js/ui.js`. Keď obrázok chýba, ukáže sa náhrada.
+- `npm run obrazky` vytvorí priečinky, `docs/OBRAZKY.md` a `docs/obrazky.csv` (čo chýba, rozmery, prompty).
+
 ## Multiplayer
 Spoločný server a účty. Zdieľané sú už vyčerpanie miest prieskumu, nasýtenie trhu, limit unikátov a kronika vzácnych nálezov. Spoločné systémy (obchod medzi hráčmi, skupiny, frakcie, PvP) prídu v etapách 3, 6, 8 a 10.

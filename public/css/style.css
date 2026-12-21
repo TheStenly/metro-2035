@@ -318,3 +318,21 @@ details.frakcia { border-left: 3px solid var(--f); padding: 6px 10px; margin: 6p
 details.frakcia summary { cursor: pointer; }
 details.frakcia p { margin: 6px 0; }
 .frakcia-znak { display: inline-block; width: 1.4em; text-align: center; }
+
+/* ---------- Obrázky (public/obrazky) – kým nie sú nahrané, platí doterajší vzhľad ---------- */
+body { background-image: var(--obr-pozadie, radial-gradient(circle at 50% -10%, #2c241d 0, transparent 60%)), repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0 2px, transparent 2px 4px); background-size: 512px auto, auto; }
+body.noc { background-image: var(--obr-pozadie-noc, var(--obr-pozadie, none)); }
+.karta { background-image: var(--obr-karta, linear-gradient(180deg, var(--karta2), var(--karta))); }
+body.prihlasenie { background: #0e0b09 var(--obr-prihlasenie, none) center top / cover no-repeat; }
+.logo img { height: 28px; width: auto; display: block; }
+img.obr { display: block; }
+.ikona img.obr-ikona { width: 2.4rem; height: 2.4rem; object-fit: contain; border-radius: 4px; margin: 0 auto; }
+img.obr-portret { object-fit: cover; border-radius: 8px; background: #1a1512; }
+img.obr-lista { width: 26px; height: 26px; object-fit: contain; margin: 0 auto; }
+.banner { margin: -0.85rem -0.85rem 0.7rem; border-radius: 8px 8px 0 0; overflow: hidden; aspect-ratio: 16 / 9; background: #120e0b; }
+.banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.banner.nizky { aspect-ratio: 21 / 9; }
+.miesto .miesto-obr { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 4px; }
+.znak img.obr { width: 1.4em; height: 1.4em; display: inline-block; vertical-align: middle; object-fit: contain; }
+.nepriatel .ikona img.obr-ikona { width: 3.2rem; height: 3.2rem; border-radius: 8px; }
+.boj { background-image: var(--obr-boj, none); background-size: cover; background-position: center; }

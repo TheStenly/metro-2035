@@ -95,6 +95,8 @@ function stav(hracId) {
     kvality: data.kvality,
   };
 }
+// Zoznam nahraných obrázkov (verejný – aj pre prihlasovaciu obrazovku).
+r.get('/obrazky', (req, res) => res.json(require('../logika/obrazky').nahrane()));
 r.get('/stav', vyzadujPrihlasenie, (req, res) => res.json(stav(req.hracId)));
 r.get('/frakcie', vyzadujPrihlasenie, (req, res) => res.json(require('../logika/frakcie').prehlad(req.hracId)));
 

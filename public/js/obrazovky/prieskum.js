@@ -1,5 +1,5 @@
 // Prieskum okolia stanice: výber dĺžky, odpočet, udalosť s voľbou (k20), výsledok.
-import { obsah, esc, formatCasu } from '../ui.js';
+import { obsah, esc, formatCasu, obrUrl, obrUrlZ, banner } from '../ui.js';
 import { akcia } from '../main.js';
 
 let odpocet;
@@ -13,11 +13,11 @@ export function zobrazPrieskum(s) {
   let hlavna = '';
   if (pr.udalost) {
     const u = pr.udalost;
-    hlavna = `<section class="karta udalost"><h3>📜 ${esc(u.nazov)}</h3><p class="pribeh">${esc(u.text)}</p>
+    hlavna = `<section class="karta udalost">${banner(obrUrl('udalosti', u.id))}<h3>📜 ${esc(u.nazov)}</h3><p class="pribeh">${esc(u.text)}</p>
       <div class="volby">${u.volby.map(v => `<button class="volba ${v.skill ? '' : 'vedlajsie'}" data-volba="${v.index}"><span>${esc(v.text)}</span>
         ${v.skill ? `<small>🎲 ${esc(v.skill)} · DC ${v.dc} · tvoj bonus ${v.bonus >= 0 ? '+' : ''}${v.bonus} · úspech ${v.sance.uspech} %</small>` : ''}</button>`).join('')}</div></section>`;
   } else if (a?.stav === 'prebieha') {
-    hlavna = `<section class="karta prieskum-bezi"><h3>🔦 ${esc(pr.zona.nazov)}</h3>
+    hlavna = `<section class="karta prieskum-bezi">${banner(obrUrl('ui', 'prieskum-bezi'))}<h3>🔦 ${esc(pr.zona.nazov)}</h3>
       <p>Prechádzaš ${esc(pr.zona.nazov.toLowerCase())}. Môžeš zatvoriť hru, prieskum beží ďalej na serveri.</p>
       <div class="odpocet" id="odpocet"></div>
       <button class="hlavne" id="vyhodnot" hidden>Vrátiť sa a pozrieť korisť</button></section>`;
@@ -27,7 +27,7 @@ export function zobrazPrieskum(s) {
     const miesta = `<div class="miesta">
       <button class="miesto ${zvoleneMiesto === '' ? 'aktivne' : ''}" data-miesto=""><b>🎲 Kamkoľvek</b><span></span><small>Pôjdeš, kam ťa nohy zanesú.</small></button>
       ${z.miesta.map(m => `<button class="miesto ${zvoleneMiesto === String(m.i) ? 'aktivne' : ''}" data-miesto="${m.i}">
-        <b>${m.skryte ? '🔍 ' : ''}${m.zamok ? '🔐 ' : ''}${esc(m.nazov)}</b><span class="slabe">${m.vynos} %</span>
+        ${obrUrl('miesta', m.typId) ? `<img class="miesto-obr" src="${obrUrl('miesta', m.typId)}" alt="" loading="lazy">` : ''}<b>${m.skryte ? '🔍 ' : ''}${m.zamok ? '🔐 ' : ''}${esc(m.nazov)}</b><span class="slabe">${m.vynos} %</span>
         <small>${esc(m.typ)} – ${esc(m.popisTypu)}${m.zamok ? ` · ${esc(m.zamok.popis)}: ${esc(m.zamok.skill)} DC ${m.zamok.dc}, šanca ${m.zamok.sance.ciastocny} %` : ''}</small></button>`).join('')}
     </div>
     ${z.skrytych ? `<p class="slabe"><small>🔍 Okolie skrýva ešte ${z.skrytych === 1 ? 'jedno miesto' : z.skrytych + ' miesta'}. Dobrý hod na prieskum ho môže odhaliť.</small></p>` : ''}`;
@@ -41,7 +41,9 @@ export function zobrazPrieskum(s) {
   }
   const v = pr.posledny;
   const vysledok = v && !a ? `<section class="karta vysledok">
-    <h3>Výsledok prieskumu</h3>
+    ${banner(obrUrlZ([   // najdôležitejšia chvíľa výpravy: prehra, nová úroveň, vzácny nález, inak miesto
+      ...(v.boj?.koniec === 'prehra' ? [['ui', 'porazka']] : []), ...(v.novaUroven ? [['ui', 'nova-uroven']] : []),
+      ...((v.vzacne || []).length ? [['ui', 'vzacny-nalez']] : []), ...(v.miesto ? [['miesta', v.miesto.typId]] : [])]))}<h3>Výsledok prieskumu</h3>
     ${v.miesto ? `<p><b>📍 ${esc(v.miesto.nazov)}</b> <small class="slabe">${esc(v.miesto.typ)}</small></p>` : ''}
     ${(v.sprava || []).map(t => `<p><small>${esc(t)}</small></p>`).join('')}
     ${(v.vzacne || []).map(x => `<p class="vzacny-nalez" style="--q:${x.rarita.farba}">✨ <b>Vzácny nález:</b> ${x.ikona} ${esc(x.nazov)} <small style="color:${x.rarita.farba}">${esc(x.rarita.nazov)}</small></p>`).join('')}

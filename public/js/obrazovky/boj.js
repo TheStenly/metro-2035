@@ -1,5 +1,5 @@
 // Ťahový boj: nepriatelia v pásmach (blízko/stredne/ďaleko), 2 akčné body, krytie, schopnosti, automatický boj.
-import { obsah, esc, pruh } from '../ui.js';
+import { obsah, esc, pruh, ikonaPredmetu, obr, obrUrl, obrUrlZ, banner } from '../ui.js';
 import { akcia, prepni } from '../main.js';
 
 const PASMA = ['Blízko', 'Stredne', 'Ďaleko'];
@@ -15,13 +15,13 @@ export function zobrazBoj(s) {
   const strelba = b.strelna && c && mod !== null;
   const tl = (typ, text, podmienka, cena, extra = '') => `<button class="akcia" data-akcia="${typ}" ${extra} ${podmienka && ab(cena) ? '' : 'disabled'}><span>${text}</span><small>${cena} AB</small></button>`;
   obsah().innerHTML = `
-    <section class="karta boj">
+    <section class="karta boj" ${obrUrl('ui', 'boj') ? `style="--obr-boj:url('${obrUrl('ui', 'boj')}')"` : ''}>
       <div class="boj-hore"><h2>⚔ Boj – kolo ${b.kolo}</h2><span class="ab">${'●'.repeat(b.ab)}${'○'.repeat(Math.max(0, b.maxAb - b.ab))}</span></div>
       ${b.tma ? '<small class="slabe">🌑 Tma: streľba na ďaleko bez baterky má postih.</small>' : ''}
       <div class="bojisko">
         ${[2, 1, 0].map(pasmo => `<div class="pasmo"><small>${PASMA[pasmo]}</small><div class="nepriatelia">${b.nepriatelia.filter(n => n.pasmo === pasmo).map(n => `
           <button class="nepriatel ${n.hp <= 0 ? 'mrtvy' : ''} ${n.uid === ciel ? 'ciel' : ''}" data-ciel="${n.uid}" ${n.hp <= 0 ? 'disabled' : ''}>
-            <span class="ikona">${esc(n.ikona)}</span><b>${esc(n.nazov)}</b>${pruh(Math.max(0, n.hp), n.max, 'hp maly')}
+            <span class="ikona">${obr('nepriatelia', n.id, esc(n.ikona), 'obr-ikona')}</span><b>${esc(n.nazov)}</b>${pruh(Math.max(0, n.hp), n.max, 'hp maly')}
             <small>obrana ${n.obrana}${n.potlaceny ? ' · potlačený' : ''}${n.typ === 'strelec' ? ' · strelec' : ''}</small></button>`).join('') || '<span class="prazdne">—</span>'}</div></div>`).join('')}
         <div class="pasmo ja"><small>Ty</small><div class="ja-panel">
           ${pruh(b.zivoty, b.maxZivoty, 'hp')}

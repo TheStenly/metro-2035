@@ -1,7 +1,7 @@
 // Správa stanice: vláda, zákony, hodnoty, obyvatelia, ekonomika, investície, bezpečnosť, udalosti, diplomacia, história.
 // Všetko počíta server. Táto obrazovka len zobrazuje a posiela požiadavky. Pri každom rozhodnutí ukazuje
 // cenu, kto ho smie urobiť, výhody aj nevýhody.
-import { obsah, esc } from '../ui.js';
+import { obsah, esc, ikonaPredmetu, obr, obrUrl, banner } from '../ui.js';
 import { akcia } from '../main.js';
 import { api } from '../api.js';
 
@@ -158,7 +158,7 @@ function ekonomika(d) {
       ${j.tuSom ? `<div class="dar"><input type="number" min="1" id="darNaboje" placeholder="Počet nábojov"><button class="maly" data-dar>Darovať</button></div>` : '<p class="slabe"><small>Darovať môžeš, keď si na stanici.</small></p>'}</section>
     <section class="karta"><h3>Zásoby</h3>${d.zasoby.map(z => `<p><small>${ZASOBA[z.id][0]} ${ZASOBA[z.id][1]}: ${z.mnozstvo} (spotreba ${z.spotreba}/deň, vydrží ${z.dni} dní)</small></p>`).join('')}</section>
     <section class="karta"><h3>📦 Sklad surovín na stavby</h3>${d.sklad.length ? d.sklad.map(x => `<small class="sklad">${esc(x.ikona)} ${esc(x.nazov)} ×${x.n}</small>`).join('') : '<p class="slabe"><small>Prázdny.</small></p>'}
-      ${j.tuSom && j.darovatelne.length ? `<h4>Darovať zo svojich vecí</h4>${j.darovatelne.map(x => `<div class="riadok-predmetu"><span class="ikona">${esc(x.ikona)}</span><div><b>${esc(x.nazov)}</b> ×${x.n}</div><button class="maly" data-dar-sur="${x.id}" data-n="${x.n}">Darovať</button></div>`).join('')}` : ''}</section>
+      ${j.tuSom && j.darovatelne.length ? `<h4>Darovať zo svojich vecí</h4>${j.darovatelne.map(x => `<div class="riadok-predmetu">${ikonaPredmetu(x)}<div><b>${esc(x.nazov)}</b> ×${x.n}</div><button class="maly" data-dar-sur="${x.id}" data-n="${x.n}">Darovať</button></div>`).join('')}` : ''}</section>
     <section class="karta"><h3>Čo platí na stanici</h3>${zoznam(d.efekty)}${d.docasne.length ? `<h4>Dočasné opatrenia</h4>${d.docasne.map(x => `<p><small>${esc(x.nazov)} (ešte ${trvanie(x.do - Date.now())}): ${esc(x.popis.join(', '))}</small></p>`).join('')}` : ''}
       <details><summary><small>Odkiaľ to je</small></summary>${d.zdroje.map(z => `<small>${esc(z.odkial)}: ${esc(z.popis.join(', '))}</small>`).join('')}</details></section>
     ${d.zakony.filter(z => ['praca', 'jedlo', 'obchod', 'vlastnictvo', 'prispevky', 'rodiny'].includes(z.id)).map(z => zakonKarta(z, d)).join('')}`;
@@ -167,7 +167,7 @@ function ekonomika(d) {
 function investicie(d) {
   const smie = d.ja.prava.includes('stavba');
   return `<p class="slabe"><small>Stavby platí pokladnica stanice. Suroviny sa berú zo skladu, chýbajúce sa dajú dokúpiť od karaván za dvojnásobok. Počas stavby chýbajú pracovníci vo výrobe.</small></p>${kto(d.opravnenia.stavba)}
-  ${d.stavby.map(s => `<section class="karta stavba"><b>${esc(s.ikona)} ${esc(s.nazov)}</b> <small class="slabe">úroveň ${s.uroven}/${s.max}</small><p><small>${esc(s.popis)}</small></p>
+  ${d.stavby.map(s => `<section class="karta stavba"><b><span class="znak">${obr('stavby', s.id, esc(s.ikona))}</span> ${esc(s.nazov)}</b> <small class="slabe">úroveň ${s.uroven}/${s.max}</small><p><small>${esc(s.popis)}</small></p>
     ${s.staviaDo ? `<p><small>🏗️ Stavia sa, hotové o ${trvanie(s.staviaDo - Date.now())}.</small></p>` : ''}
     ${s.dalsia && !s.staviaDo ? `<small>Ďalšia úroveň: 💰 ${s.dalsia.naboje} · ${s.dalsia.hodin} h · ${s.dalsia.pracovnici} pracovníkov</small>
       <small>Suroviny: ${s.dalsia.suroviny.map(x => `<span class="${x.mame >= x.n ? 'ok' : 'chyba'}">${esc(x.nazov)} ${x.mame}/${x.n}</span>`).join(', ')}</small>
@@ -188,7 +188,7 @@ function bezpecnost(d) {
 
 function udalosti(d) {
   if (!d.udalosti.length) return '<section class="karta"><p class="slabe"><small>Na stanici je pokoj. Keď niečo príde (hlad, štrajk, utečenci…), rozhodne sa tu.</small></p></section>';
-  return d.udalosti.map(u => `<section class="karta udalost"><h3>${esc(u.nazov)}</h3><p>${esc(u.text)}</p>
+  return d.udalosti.map(u => `<section class="karta udalost">${banner(obrUrl('udalosti-stanice', u.typ))}<h3>${esc(u.nazov)}</h3><p>${esc(u.text)}</p>
     <small class="slabe">Ak nikto s právomocou nerozhodne do ${trvanie(u.lehota - Date.now())}, rozhodne rada podľa svojich hodnôt. ${esc(kto(u.kto).replace(/<[^>]+>/g, ''))}</small>
     ${u.moznosti.map(m => `<div class="moznost"><b>${esc(m.text)}</b>${zoznam(m.dosledky)}
       ${d.mozemRozhodnut[u.id] ? `<button class="maly" data-udalost="${u.id}" data-volba="${m.id}" ${m.mozne ? '' : 'disabled'}>${m.mozne ? 'Rozhodnúť' : 'Pokladnica nestačí'}</button>` : ''}</div>`).join('')}</section>`).join('');

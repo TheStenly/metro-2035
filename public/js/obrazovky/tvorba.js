@@ -1,5 +1,6 @@
 // Tvorba postavy po krokoch (GAME_DESIGN §2.1). Rozpracované voľby sa pamätajú v sessionStorage.
-import { obsah, esc, hlaska, portret, PORTRET_VOLBY } from '../ui.js';
+import { obsah, esc, hlaska, portret, PORTRET_VOLBY, obrUrl } from '../ui.js';
+const obrKarty = (kat, id) => (obrUrl(kat, id) ? `<img class="miesto-obr" src="${obrUrl(kat, id)}" alt="" loading="lazy">` : '');
 import { api } from '../api.js';
 
 let D = null;
@@ -29,7 +30,7 @@ export async function zobrazTvorbu(obnov) {
   } else if (k === 'zivot') {
     html = `<h2>Život pred vojnou</h2><p class="slabe">Čím si bol v roku 2013? Dostaneš +1 k atribútu, skúsenosti a jednu vec.</p>
       <div class="karty">${T.zivoty.map(z => `<button class="vyber ${v.zivot === z.id ? 'zvolena' : ''}" data-zivot="${z.id}">
-        <b>${esc(z.nazov)}</b><small>${esc(z.popis)}</small>
+        ${obrKarty('zivoty', z.id)}<b>${esc(z.nazov)}</b><small>${esc(z.popis)}</small>
         <small class="stitky">+1 ${esc(A.atributy.find(a => a.id === z.atribut).nazov)} · ${Object.entries(z.skilly).map(([s, n]) => `${esc(D.skilly.find(x => x.id === s).nazov)} +${n}`).join(' · ')} · ${esc(D.predmety[z.predmet]?.ikona || '')} ${esc(D.predmety[z.predmet]?.nazov || '')}</small></button>`).join('')}</div>`;
   } else if (k.startsWith('rok:')) {
     const u = T.prveRoky.find(x => x.id === k.slice(4));
@@ -41,7 +42,7 @@ export async function zobrazTvorbu(obnov) {
   } else if (k === 'povolanie') {
     html = `<h2>Povolanie</h2><p class="slabe">Určí, v čom budeš najlepší. Robiť môžeš všetko, ale v svojom odbore lepšie. Za každú úroveň dostaneš bod do stromu schopností.</p>
       <div class="karty">${D.povolania.map(p => `<button class="vyber ${v.povolanie === p.id ? 'zvolena' : ''}" data-povolanie="${p.id}">
-        <b>${p.ikona} ${esc(p.nazov)}</b><small>${esc(p.popis)}</small><small class="stitky">✦ ${esc(p.pasivnePopis)}</small>
+        ${obrKarty('povolania', p.id)}<b>${p.ikona} ${esc(p.nazov)}</b><small>${esc(p.popis)}</small><small class="stitky">✦ ${esc(p.pasivnePopis)}</small>
         <small class="slabe">${p.vetvy.map(x => esc(x.nazov)).join(' · ')}</small></button>`).join('')}</div>`;
   } else if (k === 'atributy') {
     const zivot = T.zivoty.find(z => z.id === v.zivot);

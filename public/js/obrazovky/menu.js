@@ -1,12 +1,13 @@
 // Menu: denník, bestiár, pravidlá v skratke, odhlásenie.
 import { obsah, esc } from '../ui.js';
 import { odhlas } from '../main.js';
+import { obr, obrUrl } from '../ui.js';
 import { api } from '../api.js';
 
 // Frakcie podzemia: načítajú sa zvlášť (je to veľa textu). Čo hráč vidí, závisí od jeho reputácie.
 function frakcieHtml(F) {
   const zoz = x => (x || []).map(t => `<small>• ${esc(t)}</small>`).join('<br>');
-  const karta = f => `<details class="frakcia" style="--f:${esc(f.hud.farba)}"><summary><span class="frakcia-znak">${esc(f.hud.ikona)}</span> <b>${esc(f.nazov)}</b>
+  const karta = f => `<details class="frakcia" style="--f:${esc(f.hud.farba)}"><summary><span class="frakcia-znak znak">${obr('frakcie', f.id, esc(f.hud.ikona))}</span> <b>${esc(f.nazov)}</b>
       <small class="slabe">${esc(f.reputacia.nazov)} (${f.reputacia.hodnota > 0 ? '+' : ''}${f.reputacia.hodnota})</small></summary>
     ${f.celyNazov ? `<p><small class="slabe">${esc(f.celyNazov)} · znak: ${esc(f.hud.znak)}</small></p>` : `<p><small class="slabe">Znak: ${esc(f.hud.znak)}</small></p>`}
     ${f.typ === 'mensia' ? `<p><small>${esc(f.kto)} ${esc(f.zivi)} ${esc(f.chce)}</small></p>` : `
@@ -28,7 +29,7 @@ function frakcieHtml(F) {
     <p class="slabe"><small>Čím vyššia reputácia, tým viac o frakcii vieš: od úrovne „${esc(F.urovne.find(u => u.od === F.priatelOd)?.nazov || '')}“ jej vnútorné problémy a nástupcu, od ${F.tajomstvoOd} jej tajomstvo a tajné dohody.</small></p>
     <h4>Veľké frakcie</h4>${F.frakcie.filter(f => f.typ === 'hlavna').map(karta).join('')}
     <h4>Menšie frakcie</h4>${F.frakcie.filter(f => f.typ === 'mensia').map(karta).join('')}</section>
-    <section class="karta"><h3>☠️ Hrozby v tuneloch</h3>${F.hrozby.map(h => `<p><b>${esc(h.nazov)}</b> <small class="slabe">nebezpečenstvo: ${esc(h.nebezpecenstvo)}</small><br><small>${esc(h.popis)}</small><br><small class="slabe">Čo z nich: ${esc(h.zdroj)}</small></p>`).join('')}</section>`;
+    <section class="karta"><h3>☠️ Hrozby v tuneloch</h3>${F.hrozby.map(h => `<p>${obrUrl('hrozby', h.id) ? `<img class="obr miesto-obr" src="${obrUrl('hrozby', h.id)}" alt="" loading="lazy">` : ''}<b>${esc(h.nazov)}</b> <small class="slabe">nebezpečenstvo: ${esc(h.nebezpecenstvo)}</small><br><small>${esc(h.popis)}</small><br><small class="slabe">Čo z nich: ${esc(h.zdroj)}</small></p>`).join('')}</section>`;
 }
 async function nacitajFrakcie() {
   const el = document.getElementById('frakcie');
@@ -44,7 +45,7 @@ export function zobrazMenu(s) {
       ${s.kronika.map(n => `<p class="vzacny-nalez" style="--q:${n.rarita.farba}">${esc(n.ikona || '')} <b>${esc(n.predmet || '?')}</b> <small style="color:${n.rarita.farba}">${esc(n.rarita.nazov)}</small><br>
         <small class="slabe">${esc(n.hrac || 'niekto')} · ${esc(n.stanica || '')}${n.miesto ? `, ${esc(n.miesto)}` : ''} · ${new Date(n.cas).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}</small></p>`).join('') || '<p class="slabe">Zatiaľ nikto nič vzácne nenašiel.</p>'}</section>
     <div id="frakcie"><section class="karta"><h3>🏴 Frakcie podzemia</h3><p class="slabe"><small>Načítavam…</small></p></section></div>
-    <section class="karta"><h3>🐀 Bestiár</h3>${s.bestiar.map(n => `<p><b>${esc(n.ikona)} ${esc(n.nazov)}</b> <small class="slabe">úroveň ${n.uroven}</small><br><small>${esc(n.popis)}</small></p>`).join('')}</section>
+    <section class="karta"><h3>🐀 Bestiár</h3>${s.bestiar.map(n => `<p><b><span class="znak">${obr('nepriatelia', n.id, esc(n.ikona))}</span> ${esc(n.nazov)}</b> <small class="slabe">úroveň ${n.uroven}</small><br><small>${esc(n.popis)}</small></p>`).join('')}</section>
     <section class="karta"><h3>❓ Ako sa hrá</h3>
       <p><small><b>Prieskum</b> okolia stanice: vyber miesto (lekáreň dáva lieky, dielňa náradie, bunker vzácne veci). Zamknuté miesta treba otvoriť hodom, skryté najprv objaviť. Miesta sa vyplienia pre všetkých a pomaly obnovujú.</small></p>
       <p><small><b>Predmety</b> majú raritu (ako často sa vyskytujú), stav (zachovalosť) a pôvod. Predvojnové veci sú lepšie, ale staré. Poškodené jedlo môže otráviť, poškodená zbraň sa zasekáva.</small></p>

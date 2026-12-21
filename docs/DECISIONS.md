@@ -64,6 +64,8 @@
 - 2026-12-21 – **Zástupné Frakcia 1–3 boli v skutočnosti komunity staníc** (Anděl, Florenc a Kačerov, Hlavné nádražie). Ich odmeny v úlohách sa zmenili na vplyv na danej stanici. Stanice zatiaľ nepatria žiadnej frakcii a postavy sú členmi frakcií len tam, kde to sedí s ich povahou (napr. Fanda a Viktor sú v Cechu, Klára a Šárka v Jarnej konfederácii).
 - 2026-12-21 – **Fašistická frakcia je zobrazená ako záporák.** Jej „čistota“ sa týka ožiarených a zmutovaných ľudí v hre, nie skutočných skupín. Tajomstvo ju usvedčuje z pokrytectva.
 
+- 2026-12-21 – **Obrázky sa pridávajú bez zásahu do kódu.** Súbor `public/obrazky/<kategória>/<id>.webp|png|jpg` sa ukáže sám (server pošle zoznam nahraných obrázkov). Kým obrázok chýba, ostáva doterajšia ikona alebo kreslený portrét. Zoznam všetkého potrebného aj s promptmi pre AI vytvára `npm run obrazky` z dát, takže nový predmet či postava sa do zoznamu dostane automaticky. Bežní ľudia nemajú každý vlastný obrázok: majú zásobu portrétov podľa pohlavia a veku a každý človek dostane stále ten istý.
+
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).
 - Územia frakcií (ktoré stanice a linky komu patria) a či sú mená a vodcovia z návrhu konečné.

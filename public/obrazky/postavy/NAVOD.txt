@@ -1,0 +1,4 @@
+Sem patria obrázky: Hlavné postavy (NPC).
+Rozmer: 640×800 (pomer 4:5). Formát: webp, png alebo jpg.
+Názov súboru = ID z hry, napr. pepa_hrdlicka.webp
+Úplný zoznam s promptami: docs/OBRAZKY.md a docs/obrazky.csv (vytvorí npm run obrazky).

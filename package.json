@@ -14,7 +14,8 @@
     "korist": "node nastroje/korist.js",
     "npc": "node nastroje/npc.js",
     "stanice": "node nastroje/stanice.js",
-    "frakcie": "node nastroje/frakcie.js"
+    "frakcie": "node nastroje/frakcie.js",
+    "obrazky": "node nastroje/obrazky.js"
   },
   "engines": {
     "node": ">=22.13"

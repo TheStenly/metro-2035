@@ -1,6 +1,6 @@
 // Unikátne postavy (NPC): katalóg s podsekciami, profil postavy (len to, čo hráč objavil) a akcie:
 // rozhovor, dar, osobná úloha, verbovanie, pridelenie práce. Všetko rozhoduje server.
-import { obsah, esc, portret } from '../ui.js';
+import { obsah, esc, portret, ikonaPredmetu, obr, obrUrl, banner } from '../ui.js';
 import { akcia } from '../main.js';
 import { api } from '../api.js';
 import { vybavaHtml, napojVybavu } from './npcVybava.js';
@@ -47,7 +47,7 @@ function rozvrhHtml(r) {
 
 function karticka(n) {
   return `<button class="npc-karta" data-npc="${n.id}">
-    <span class="npc-portret">${portret(n.portret, 52)}</span>
+    <span class="npc-portret">${portret(n.portret, 52, ['postavy', n.id])}</span>
     <span class="npc-info"><b>${esc(n.meno)}</b> ${STAV[n.stav] ? `<small class="chyba">${STAV[n.stav]}</small>` : ''}
       <small>${esc(n.povolanie)} · ${esc(n.stanica)}${n.vzdialeny ? ' (mimo staníc)' : ''}</small>
       <small><span style="color:${farbaVztahu(n.vztah.hodnota)}">${esc(n.vztah.nazov)}${n.pozna === 'stretnuta' ? ` (${n.vztah.hodnota})` : ''}</span>
@@ -65,7 +65,7 @@ function zoznamObrazovka(s) {
       <div class="zoznam">${zoznam.map(karticka).join('') || '<p class="slabe">Nikto.</p>'}</div>
     </section>
     ${podsekcia === 'tu' ? `<section class="karta"><h3>Ďalší obyvatelia stanice</h3><p class="slabe"><small>Bežní ľudia. Pracujú, vychovávajú deti a snažia sa prežiť.</small></p>
-      ${s.obyvatelia.length ? s.obyvatelia.map(o => `<div class="riadok-predmetu obyvatel"><span class="npc-portret">${portret(o.portret, 40)}</span><div><b>${esc(o.meno)}</b> <small>${o.vek} r., ${esc(o.povolanie)}${o.funkciaNazov ? ` · <b>${esc(o.funkciaNazov)}</b>` : ''}</small>${o.veta ? `<small class="popis">„${esc(o.veta)}“</small>` : ''}
+      ${s.obyvatelia.length ? s.obyvatelia.map(o => `<div class="riadok-predmetu obyvatel"><span class="npc-portret">${portret(o.portret, 40, ['ludia', o.obr])}</span><div><b>${esc(o.meno)}</b> <small>${o.vek} r., ${esc(o.povolanie)}${o.funkciaNazov ? ` · <b>${esc(o.funkciaNazov)}</b>` : ''}</small>${o.veta ? `<small class="popis">„${esc(o.veta)}“</small>` : ''}
         <details><summary><small>Príbeh${o.tajomstvo ? ' · 🤫 poznáš tajomstvo' : ''}</small></summary><small>${esc(o.pribeh)}</small>${o.zaznamy.length ? `<p><small class="slabe">Odvtedy:</small> ${o.zaznamy.map(z => `<small>• ${esc(z)}</small>`).join('')}</p>` : ''}${o.tajomstvo ? `<p><small class="slabe">Z klebiet vieš:</small> <small>${esc(o.tajomstvo)}</small></p>` : ''}</details></div></div>`).join('')
         : '<p class="slabe"><small>Na opustenej stanici nikto nežije.</small></p>'}
       <p class="slabe"><small>Tajomstvá obyvateľov sa dozvieš z klebiet na stanici.</small></p></section>` : ''}
@@ -92,7 +92,7 @@ function profilObrazovka(s, n) {
   const nal = n.nalada;
   obsah().innerHTML = `
     <section class="karta"><button class="maly vedlajsie" id="spat">← Späť na zoznam</button>
-      <div class="npc-hlavicka"><span class="npc-portret velky">${portret(n.portret, 96)}</span>
+      <div class="npc-hlavicka"><span class="npc-portret velky">${portret(n.portret, 96, ['postavy', n.id])}</span>
         <div><h2>${esc(n.meno)}</h2>
           <small>${n.vek ? `${n.vek} r. · ` : ''}${esc(n.povolanie)}${n.povolanieKedysi ? ` (kedysi ${esc(n.povolanieKedysi)})` : ''}</small><br>
           <small>${esc(n.stanica)}${n.frakcia ? ` · <span style="color:${esc(n.frakcia.hud.farba)}">${esc(n.frakcia.hud.ikona)} ${esc(n.frakcia.nazov)}</span>` : ''}${STAV[n.stav] ? ` · <span class="chyba">${STAV[n.stav]}</span>` : ''}</small><br>
@@ -105,7 +105,7 @@ function profilObrazovka(s, n) {
         <button class="maly vedlajsie" id="darBtn">🎁 Darovať</button>
         ${n.verbovanie ? '<button class="maly vedlajsie" id="verbuj">🤝 Naverbovať</button>' : ''}</div>` : n.vzdialeny ? `<p class="slabe"><small>Žije mimo staníc (${esc(n.stanica)}). Stretneš ho, keď príde na niektorú stanicu, alebo pri prieskume okolia jeho domova.</small></p>` : n.stav === 'zivy' ? '<p class="slabe"><small>Teraz nie je na tvojej stanici.</small></p>' : ''}
       ${n.rozvrh ? rozvrhHtml(n.rozvrh) : ''}
-      ${darOtvoreny ? `<div class="zoznam">${batoh.length ? batoh.map(x => `<button class="riadok-predmetu" data-dar="${x.id}"><span class="ikona">${esc(x.ikona)}</span><div><b>${esc(x.nazov)}</b><small>${esc(x.rarita.nazov)}${x.stav ? ` · ${esc(x.stav.nazov)}` : ''} · 💰 ${x.hodnoty.obchodna}</small></div></button>`).join('') : '<p class="slabe">Nemáš čo darovať.</p>'}</div>` : ''}
+      ${darOtvoreny ? `<div class="zoznam">${batoh.length ? batoh.map(x => `<button class="riadok-predmetu" data-dar="${x.id}">${ikonaPredmetu(x)}<div><b>${esc(x.nazov)}</b><small>${esc(x.rarita.nazov)}${x.stav ? ` · ${esc(x.stav.nazov)}` : ''} · 💰 ${x.hodnoty.obchodna}</small></div></button>`).join('') : '<p class="slabe">Nemáš čo darovať.</p>'}</div>` : ''}
       ${n.verbovanie ? `<p><small class="slabe">Verbovanie:</small> <small>${esc(n.verbovanie.podmienka)}${n.verbovanie.mzda ? ` Mzda ${n.verbovanie.mzda} 💰/deň.` : ''}</small>${n.verbovanie.chyby.length ? `<br><small class="chyba">Ešte treba: ${n.verbovanie.chyby.map(esc).join(', ')}</small>` : ''}</p>` : ''}
       ${n.spolocnik?.moj ? `<h4>🤝 Pracuje pre teba</h4><div class="cipy">${['odpocinok', 'sprievod', ...n.prace.map(x => x.id)].map(id => `<button class="cip ${n.spolocnik.praca === id ? 'aktivny' : ''}" data-praca="${id}">${esc(PRACE[id])}</button>`).join('')}<button class="cip" data-praca="prepustit">Prepustiť</button></div>
         ${n.specializacia ? `<p><small>${esc(n.specializacia.nazov)} – na prieskume: ${esc(n.specializacia.popis)}</small></p>` : ''}` : n.spolocnik ? '<p class="slabe"><small>Pracuje pre iného hráča.</small></p>' : ''}
