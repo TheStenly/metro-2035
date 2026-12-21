@@ -58,6 +58,8 @@ Stav: ✅ hotové · 🟡 čiastočne · ⏳ čaká
 | Politicky | ✅ | Prevrat vodcu ríše na cudzej stanici ju pripojí so správcom z rady. Prevrat proti správcovi = stanica sa odtrhne. |
 | Silou | ✅ | Útok ohlásený 12 h vopred (100 💰), obrana sa dá pripraviť, pakt o neútočení a aliancia útok bránia. Výhra: stanica obsadená, ľudia nahnevaní, vzťahy so všetkými horšie. |
 | Bremeno veľkosti | ✅ | −3 dôvera za stanicu navyše všade, +25 % žiadostí, 12 💰/deň správa za stanicu, odvod znižuje životnú úroveň a lojalitu. |
+| Úplná kontrola | ✅ | Nová stanica ríše prevezme zákony a ústavu hlavnej stanice. Zmena zákona v hlavnej stanici platí v celej ríši. Na členských staniciach sa zákony ani ústava nenavrhujú a diplomaciu vedie hlavná stanica (jej dohody platia aj tam). Občania ríše nie sú na jej staniciach cudzinci a neplatia vstupné. Vodca presúva peniaze medzi pokladnicami ríše. |
+| Osídlenie | ✅ | Opustenú stanicu obsadí vodca (pripojí sa k ríši) aj bežný hráč s naverbovanými osadníkmi (stane sa jej vodcom). Pozri docs/STANICE.md. |
 | Odtrhnutie | ✅ | Nelojálny NPC správca nespokojnej stanice; hráč správca kedykoľvek (zrada). |
 | NPC ríše | ⏳ | NPC vodcovia zatiaľ sami nedobývajú (príde s frakciami). |
 

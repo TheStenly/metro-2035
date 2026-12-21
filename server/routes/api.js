@@ -70,13 +70,16 @@ function stav(hracId) {
     povolanie: data.povolaniaPodlaId[p.povolanie],
     schopnostiData: data.boj.schopnosti,
     skilly: data.skilly.skilly, atributy: data.atributy.atributy,
-    stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: data.frakciePodlaId[s.frakcia], obcan: p.obcan === s.id, domov: data.stanicePodlaId[p.obcan]?.nazov || null },
+    stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: data.frakciePodlaId[s.frakcia], obcan: p.obcan === s.id,
+      // Kto stanicu vedie (pri osídlených staniciach bez frakcie), prípadne ku ktorej ríši patrí.
+      vodca: sprava.konfig(s.id) ? sprava.menoKto(sprava.vodcaStanice(s.id)) : null, risa: (h => h && h !== s.id ? data.stanicePodlaId[h].nazov : null)(require('../logika/rise').hlavnaPre(s.id)), domov: data.stanicePodlaId[p.obcan]?.nazov || null },
     inventar: inventar.prehlad(hracId),
     obchod: obchod.prehlad(p),
     vyroba: vyroba.prehlad(p),
     cesta: cesta.prehlad(p),
     ludia: npc.katalog(p),
     rekruti: rekruti.prehlad(p),
+    osadnici: require('../logika/obsadenie').verbovaniePrehlad(p),
     obyvatelia: require('../logika/obyvatelia').obyvatelia(p.stanica),
     kronika: loot.posledneNalezy(10).map(n => ({ cas: n.cas, hrac: n.meno, predmet: data.predmetyPodlaId[n.definicia]?.nazov, ikona: data.predmetyPodlaId[n.definicia]?.ikona,
       rarita: data.raritaPodlaId[n.rarita], stanica: n.stanica, miesto: n.miesto })),
@@ -180,6 +183,9 @@ r.post('/rise/odvod', vyzadujPrihlasenie, akcia((p, b) => rise.nastavOdvod(p, b.
 r.post('/rise/kontrola', vyzadujPrihlasenie, akcia((p, b) => rise.kontrola(p, b.stanica)));
 r.post('/rise/prepust', vyzadujPrihlasenie, akcia((p, b) => rise.prepust(p, b.stanica)));
 r.post('/rise/odtrhnut', vyzadujPrihlasenie, akcia(p => rise.odtrhniSa(p)));
+r.post('/osadnici/verbuj', vyzadujPrihlasenie, akcia(naStanici((p, b) => require('../logika/obsadenie').verbuj(p, b.pocet))));
+r.post('/osadnici/prepust', vyzadujPrihlasenie, akcia(p => require('../logika/obsadenie').prepustOsadnikov(p)));
+r.post('/rise/pokladnica', vyzadujPrihlasenie, akcia((p, b) => rise.presunPokladnice(p, b.z, b.kam, b.naboje)));
 r.post('/stanica/obsadit', vyzadujPrihlasenie, akcia(naStanici(p => require('../logika/obsadenie').obsad(p))));
 r.post('/sprava/obcianstvo', vyzadujPrihlasenie, spr(naStanici(p => sprava.zmenObcianstvo(p))));
 r.post('/sprava/rada/vstup', vyzadujPrihlasenie, spr(p => sprava.vstupDoRady(p)));

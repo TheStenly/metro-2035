@@ -58,7 +58,43 @@ function pripoj(hlavna, stanica, sposob, t = cas.teraz()) {
   db.prepare('INSERT INTO rise_stanice (stanica, hlavna, sposob, od, odvod, lojalita, poctivost, den) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
     .run(stanica, hlavna, sposob, t, RI().odvod.predvolene, v.lojalita, v.poctivost, Math.floor(t / (24 * HODINA())));
   for (const s of [hlavna, stanica]) sprava.historia(s, 'rise', null, `${nazov(stanica)} je súčasťou ríše stanice ${nazov(hlavna)} (${{ pripojenie: 'dohodou', prevzatie: 'bez boja', obsadenie: 'obsadená silou', politika: 'politicky', osidlenie: 'osídlená' }[sposob]}). Správca: ${sprava.menoKto(sprava.vodcaStanice(stanica))}.`, t);
+  prevezmiZakony(hlavna, stanica, t);
   return true;
+}
+// Nová stanica ríše automaticky preberie zákony a ústavu hlavnej stanice (hlavná stanica nad ňou má úplnú kontrolu).
+// Rozbehnuté hlasovania na nej sa zrušia – o zákonoch rozhoduje hlavná stanica.
+function prevezmiZakony(hlavna, stanica, t = cas.teraz()) {
+  sprava.aktualizuj(stanica);
+  for (const [oblast, zakon] of Object.entries(sprava.zakonyStanice(hlavna)))
+    db.prepare('INSERT INTO sprava_zakony VALUES (?, ?, ?, ?) ON CONFLICT (stanica, oblast) DO UPDATE SET zakon = excluded.zakon, od = excluded.od').run(stanica, oblast, zakon, t);
+  const forma = sprava.nacitajRiadok(hlavna).forma;
+  db.prepare('UPDATE sprava_stanice SET forma = ? WHERE stanica = ?').run(forma, stanica);
+  db.prepare("UPDATE sprava_navrhy SET stav = 'neplatny', vysledok = ? WHERE stanica = ? AND stav = 'hlasuje'").run(JSON.stringify({ dovod: 'stanica prešla pod hlavnú stanicu ríše' }), stanica);
+  sprava.historia(stanica, 'zakon', null, `Stanica prevzala zákony a ústavu hlavnej stanice ${nazov(hlavna)}.`, t);
+}
+// Zmena zákona alebo ústavy v hlavnej stanici platí aj na všetkých staniciach ríše.
+function rozsirZakon(hlavna, oblast, zakon, forma, t = cas.teraz()) {
+  if (hlavnaPre(hlavna) !== hlavna) return;
+  for (const s of staniceRise(hlavna).slice(1)) {
+    if (oblast) db.prepare('UPDATE sprava_zakony SET zakon = ?, od = ? WHERE stanica = ? AND oblast = ?').run(zakon, t, s, oblast);
+    if (forma) db.prepare('UPDATE sprava_stanice SET forma = ? WHERE stanica = ?').run(forma, s);
+    sprava.historia(s, 'zakon', null, `Hlavná stanica ${nazov(hlavna)} zmenila ${forma ? 'ústavu' : 'zákon'} – platí aj tu.`, t);
+  }
+}
+// Vodca ríše presúva náboje medzi pokladnicami svojich staníc (úplná kontrola).
+function presunPokladnice(p, z, kam, n) {
+  const o = overVodcu(p); if (o.chyba) return o;
+  n = Math.floor(Number(n));
+  const moje = staniceRise(o.h);
+  if (!moje.includes(z) || !moje.includes(kam) || z === kam) return { chyba: 'Presúvať môžeš len medzi stanicami svojej ríše.' };
+  if (!(n > 0)) return { chyba: 'Zadaj počet nábojov.' };
+  return db.transakcia(() => {
+    sprava.aktualizuj(z); sprava.aktualizuj(kam);
+    if (!db.prepare('UPDATE sprava_stanice SET rozpocet = rozpocet - ? WHERE stanica = ? AND rozpocet >= ?').run(n, z, n).changes) return { chyba: `Pokladnica stanice ${nazov(z)} toľko nemá.` };
+    db.prepare('UPDATE sprava_stanice SET rozpocet = rozpocet + ? WHERE stanica = ?').run(n, kam);
+    for (const s of [z, kam]) sprava.historia(s, 'rise', sprava.ktoHrac(p.hrac_id), `${p.meno} presunul ${n} 💰 z ${nazov(z)} na ${nazov(kam)}.`);
+    return { ok: true, sprava: `Presunuté ${n} 💰.` };
+  });
 }
 function odtrhni(stanica, dovod, t = cas.teraz()) {
   const c = clenstvo(stanica);
@@ -328,7 +364,7 @@ function prehlad(p, stanica) {
   if (moja) {
     const sila = silaRise(moja);
     out.vediem = {
-      hlavna: nazov(moja), sila, pocet: staniceRise(moja).length,
+      hlavna: nazov(moja), hlavnaId: moja, sila, pocet: staniceRise(moja).length,
       clenovia: db.prepare('SELECT * FROM rise_stanice WHERE hlavna = ? ORDER BY od').all(moja).map(c => ({
         id: c.stanica, nazov: nazov(c.stanica), sposob: c.sposob, odvod: c.odvod, lojalita: Math.round(c.lojalita),
         spravca: sprava.menoKto(sprava.vodcaStanice(c.stanica)), spravcaKto: sprava.vodcaStanice(c.stanica),
@@ -347,5 +383,5 @@ function prehlad(p, stanica) {
   return out;
 }
 
-module.exports = { hlavnaPre, staniceRise, clenstvo, vediemRisu, hodnotyRise, efektyRise, nasobokUdalosti, denne, pripoj, odtrhni, ponukniPripojenie, odpovedzNaPripojenie,
+module.exports = { prevezmiZakony, rozsirZakon, presunPokladnice, hlavnaPre, staniceRise, clenstvo, vediemRisu, hodnotyRise, efektyRise, nasobokUdalosti, denne, pripoj, odtrhni, ponukniPripojenie, odpovedzNaPripojenie,
   prevezmi, mozePrevziat, ohlasUtok, pripravObranu, spracujUtoky, menujSpravcu, nastavOdvod, kontrola, prepust, odtrhniSa, prehlad, silaRise, obranaCiela, ochota, mojaHlavna, vlastnostiSpravcu };

@@ -45,6 +45,9 @@
 | 2026-12-21 | Cestovanie len medzi susednými stanicami na linkách (predtým priame skratky medzi štartovacími stanicami). Predvolený úsek 3 min, DC 10. | Keď sú v hre všetky stanice, skratky cez ne by nedávali zmysel. |
 | 2026-12-21 | Predmety NPC sú v tej istej tabuľke ako hráčove (vlastník npc:/rekrut:). Osobný predmet unikátnej postavy sa nedá vziať. | Jeden systém pre hráča aj NPC (pravidlo 8). |
 
+- 2026-12-21 – **Opustenú stanicu obsadí aj hráč bez stanice.** Hráč naverbuje osadníkov (3 💰/osoba, ľudia odídu zo stanice, denný limit, osadníci čakajú 5 dní), zaplatí 200 💰 sám a stane sa vodcom novej samostatnej stanice. Dôvod: endgame cieľ pre samotára, ktorý nemusí najprv ovládnuť existujúcu stanicu politikou.
+- 2026-12-21 – **Hlavná stanica má nad stanicami ríše úplnú kontrolu.** Pri pripojení akýmkoľvek spôsobom stanica prevezme zákony a ústavu hlavnej stanice. Zmeny zákonov hlavnej stanice platia v celej ríši. Členské stanice zákony nenavrhujú a diplomaciu vedie hlavná stanica. Vodca ríše presúva peniaze medzi pokladnicami. Správca stanicu len spravuje (investície, udalosti, funkcie). Pri odtrhnutí si stanica ponechá zákony, ktoré práve platia, a ďalej ich mení sama.
+
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).
 - Mená, ideológie a história frakcií (zatiaľ Frakcia 1–3).

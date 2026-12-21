@@ -79,6 +79,16 @@ function rekruti(s) {
       <small>${skilly(r)}</small><small class="slabe">Na výprave: ${esc(r.specializacia)} · ${loj(r)}</small><small><i>${esc(r.oSebe.zvlastnost)}</i></small></div>
       <button class="maly" data-najmi="${r.id}" ${s.postava.naboje >= r.cena && R.moji.length < R.max ? '' : 'disabled'}>💰 ${r.cena}<small>+${r.plat}/deň</small></button></div>`).join('') : '<p class="slabe"><small>Teraz tu nikto prácu nehľadá.</small></p>'}</section>`;
 }
+// Verbovanie osadníkov na osídlenie novej stanice (aj pre hráča bez vlastnej stanice).
+function osadnici(s) {
+  const O = s.osadnici;
+  if (!O || (!O.mozne && !O.osadnici)) return '';
+  return `<section class="karta"><h3>🏕 Osadníci (${O.osadnici}/${O.max})</h3>
+    <p class="slabe"><small>Presvedč ľudí, aby s tebou osídlili opustenú stanicu. Kto obsadí stanicu so svojimi osadníkmi, stane sa jej vodcom. Na nespokojnej stanici je verbovanie lacnejšie. Osadníci čakajú ${O.dniCakania || 5} dní, potom začnú odchádzať.</small></p>
+    ${O.mozne ? `<div class="dar"><input type="number" min="1" max="${O.volni}" value="${Math.min(10, O.volni)}" id="verbuj-n" ${O.volni ? '' : 'disabled'}><button class="maly" data-verbuj ${O.volni ? '' : 'disabled'}>Naverbovať (${O.cena} 💰/osoba)</button></div>
+      <small class="slabe">${O.volni ? `Dnes tu presvedčíš najviac ${O.volni} ľudí.` : 'Dnes tu už nikto ďalší odísť nechce.'}</small>` : ''}
+    ${O.osadnici ? '<button class="maly vedlajsie" data-osadnici-prepust>Rozpustiť osadníkov</button>' : ''}</section>`;
+}
 function ludiaNaStanici(s) {
   const tu = s.ludia.postavy.filter(n => n.tu);
   if (!tu.length) return '';
@@ -110,7 +120,7 @@ export function zobrazStanicu(s) {
     <section class="karta stanica-hlavicka">
       <div class="stanica-nazov"><h2>${esc(st.nazov)}</h2><span class="linka">Linka ${esc(st.linka)}</span></div>
       <p>${esc(st.popis)}</p>
-      <small class="slabe">Vládne: <span class="farba" style="background:${esc(st.frakcia?.farba)}"></span> ${esc(st.frakcia?.nazov || '—')}${st.obcan ? ' · si tu občan' : st.domov ? ` · tvoj domov: ${esc(st.domov)}` : ''}</small>
+      <small class="slabe">Vládne: <span class="farba" style="background:${esc(st.frakcia?.farba)}"></span> ${esc(st.frakcia?.nazov || st.vodca || '—')}${st.risa ? ` · ríša ${esc(st.risa)}` : ''}${st.obcan ? ' · si tu občan' : st.domov ? ` · tvoj domov: ${esc(st.domov)}` : ''}</small>
       <div class="prepinac">${[['zivot', '🏚 Život'], ['sprava', '🏛️ Správa']].map(([id, n]) => `<button data-pohlad="${id}" class="${pohlad === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
     </section>`;
   const napojPohlad = () => obsah().querySelectorAll('[data-pohlad]').forEach(b => { b.onclick = () => { pohlad = b.dataset.pohlad; sessionStorage.setItem('stanicaPohlad', pohlad); zobrazStanicu(s); window.scrollTo(0, 0); }; });
@@ -164,6 +174,7 @@ export function zobrazStanicu(s) {
     ${o ? obchodSekcia() : OPUSTENA}
     ${dielna(s)}
     ${rekruti(s)}
+    ${osadnici(s)}
     ${cestovanie(s)}
     ${o ? osetrovnaSekcia() : ''}`;
   napojPohlad();
@@ -177,6 +188,8 @@ export function zobrazStanicu(s) {
   q('[data-cesta]').forEach(b => { b.onclick = () => akcia('/cesta/zacni', { ciel: b.dataset.cesta }, r => r.sprava); });
   q('[data-rekrut-detail]').forEach(d => { d.ontoggle = () => { const id = Number(d.dataset.rekrutDetail); d.open ? otvoreny.add(id) : otvoreny.delete(id); }; });
   q('[data-rozhovor]').forEach(b => { b.onclick = () => akcia('/rekruti/rozhovor', { id: Number(b.dataset.rozhovor) }, r => r.sprava); });
+  q('[data-verbuj]').forEach(b => { b.onclick = () => akcia('/osadnici/verbuj', { pocet: Number(document.getElementById('verbuj-n').value) }, r => r.sprava); });
+  q('[data-osadnici-prepust]').forEach(b => { b.onclick = () => { if (confirm('Rozpustiť všetkých osadníkov? Peniaze sa nevrátia.')) akcia('/osadnici/prepust', {}, r => r.sprava); }; });
   q('[data-klebety]').forEach(b => { b.onclick = () => akcia('/klebety', {}, r => r.sprava); });
   napojVybavu(obsah());
   q('[data-najmi]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/rekruti/najmi', { id: Number(b.dataset.najmi) }, r => r.sprava); }; });

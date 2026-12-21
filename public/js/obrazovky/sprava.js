@@ -44,12 +44,17 @@ export function zobrazSpravu(s, obnovit = true, hlavicka = '') {
   if (d.chyba) { el.innerHTML = `<section class="karta"><p class="chyba">${esc(d.chyba)}</p></section>`; return; }
   if (d.divoka) {   // neobsadená stanica: podmienky obsadenia
     const mozem = d.podmienky.length && d.podmienky.every(x => x.splnene);
+    const risa = d.cesta === 'risa';
     el.innerHTML = `<section class="karta"><h3>🏚 ${esc(d.nazov)} – ${d.obsadena ? 'osídlená' : 'neobsadená stanica'}</h3>
-      ${d.obsadena ? `<p><small>Stanicu osídlila ríša stanice ${esc(d.obsadena.hlavna)}.</small></p>` : `<p><small>Nikto tu nevládne. Kto stanicu pozná a má ľudí aj zásoby, môže ju osídliť – stane sa súčasťou jeho ríše.</small></p>
+      ${d.obsadena ? `<p><small>Stanicu osídlil ${esc(d.obsadena.hlavna)}.</small></p>` : `<p><small>Nikto tu nevládne. Kto stanicu pozná a privedie ľudí, môže ju osídliť.
+        ${risa ? `Vedieš stanicu ${esc(d.hlavna)}, takže nová stanica sa pripojí k tvojej ríši, prevezme jej zákony a ústavu a riadiš ju ako svoju.` : 'Stane sa tvojou vlastnou stanicou a ty jej vodcom. Osadníkov naverbuješ na obývaných staniciach (Stanica → Život → Osadníci).'}</small></p>
       <ul class="drobny podmienky">${d.podmienky.map(x => `<li class="${x.splnene ? 'ok' : 'chyba'}">${x.splnene ? '✅' : '❌'} ${esc(x.text)}</li>`).join('')}</ul>
       <button class="maly" data-obsadit ${mozem ? '' : 'disabled'}>Obsadiť stanicu</button>`}</section>`;
     const b = el.querySelector('[data-obsadit]');
-    if (b) b.onclick = () => { if (confirm(`Vyslať ${d.obsadenie.osadnici} osadníkov a zaplatiť ${d.obsadenie.cena} 💰 z pokladnice?`)) urob('/stanica/obsadit', {}, s); };
+    const otazka = risa
+      ? `Zaplatiť ${d.obsadenie.cena} 💰 z pokladnice a vyslať ${d.osadnici >= d.obsadenie.osadnici ? `svojich ${d.osadnici}` : d.obsadenie.osadnici} osadníkov?`
+      : `Zaplatiť ${d.obsadenie.cenaSamostatne} 💰 a usadiť tu svojich ${d.osadnici} osadníkov? Staneš sa občanom a vodcom tejto stanice.`;
+    if (b) b.onclick = () => { if (confirm(otazka)) urob('/stanica/obsadit', {}, s); };
     return;
   }
   const cipy = `<div class="cipy">${PODSEKCIE.map(([id, n]) => `<button class="cip ${podsekcia === id ? 'aktivny' : ''}" data-pod="${id}">${n}${id === 'udalosti' && d.udalosti.length ? ' ❗' : ''}${id === 'moc' && d.moc.mojeRozhodnutia.length ? ' ⚖️' : ''}${id === 'risa' && (d.rise.hrozby.length || d.rise.ponuky.length) ? ' ⚠️' : ''}${id === 'vlada' && d.navrhy.some(n2 => n2.mozemHlasovat) ? ' 🗳️' : ''}</button>`).join('')}</div>`;
@@ -116,7 +121,7 @@ function vlada(d) {
       ${smieNavrh ? `<h4>Navrhnúť</h4>
         <label><small>Zmena ústavy (forma vlády)</small><select id="forma">${d.formy.filter(x => x.id !== f.id).map(x => `<option value="${x.id}">${esc(x.nazov)}</option>`).join('')}</select></label>
         <button class="maly" data-navrh-ustava>Navrhnúť zmenu ústavy</button>
-        <small class="slabe">Zákony navrhuješ v záložke Zákony.</small>` : `<p class="slabe"><small>Návrhy podávajú: ${esc(d.opravnenia.navrh.join(', '))}.</small></p>`}</section>
+        <small class="slabe">Zákony navrhuješ v záložke Zákony.</small>` : d.podRisou ? `<p class="slabe"><small>Stanica patrí do ríše – zákony a ústavu určuje hlavná stanica ${esc(d.podRisou)}.</small></p>` : `<p class="slabe"><small>Návrhy podávajú: ${esc(d.opravnenia.navrh.join(', '))}.</small></p>`}</section>
     <section class="karta"><h3>Výsledky hlasovaní</h3>${d.hlasovania.length ? d.hlasovania.map(navrhKarta).join('') : '<p class="slabe"><small>Zatiaľ nič.</small></p>'}</section>
     <section class="karta"><h3>Formy vlády</h3>${d.formy.map(x => `<details><summary>${esc(x.nazov)}${x.id === f.id ? ' (platí)' : ''}</summary><small>${esc(x.popis)}</small></details>`).join('')}</section>`;
 }
@@ -131,7 +136,7 @@ function zakonKarta(z, d) {
       <div class="plusy-minusy">${zoznam(m.plusy, 'plus')}${zoznam(m.minusy, 'minus')}</div>
       <small class="slabe">${esc([...m.hodnoty, ...m.efekty].join(' · '))}</small>
       ${m.id !== z.platny && smie && !z.hlasuje ? `<button class="maly" data-navrh-zakon="${z.id}" data-zakon="${m.id}">Navrhnúť</button>` : ''}</div>`).join('')}
-      ${smie ? '' : `<small class="slabe">Navrhujú členovia rady, hlasuje podľa ústavy.</small>`}` : ''}</section>`;
+      ${smie ? '' : d.podRisou ? `<small class="slabe">Zákony tejto stanice určuje hlavná stanica ríše ${esc(d.podRisou)}.</small>` : `<small class="slabe">Navrhujú členovia rady, hlasuje podľa ústavy.</small>`}` : ''}</section>`;
 }
 const zakony = d => `<p class="slabe"><small>Každý zákon má výhody aj nevýhody. Zmena prejde len hlasovaním (${esc(d.forma.nazov)}).</small></p>${d.zakony.map(z => zakonKarta(z, d)).join('')}`;
 
@@ -191,7 +196,7 @@ function udalosti(d) {
 
 function diplomacia(d) {
   const smie = d.ja.prava.includes('diplomacia'), D = d.diplomacia;
-  return `${kto(d.opravnenia.diplomacia)}
+  return `${d.podRisou ? `<section class="karta"><p><small>Diplomaciu vedie hlavná stanica ríše ${esc(d.podRisou)}. Jej dohody platia aj tu.</small></p></section>` : kto(d.opravnenia.diplomacia)}
     ${D.ponuky.length ? `<section class="karta"><h3>📨 Ponuky</h3>${D.ponuky.map(x => `<p><small>${esc(x.od)} → ${esc(x.pre)}: ${esc(x.nazov)}</small>${x.prichadzajuca && smie ? `<span class="tlacidla"><button class="maly" data-odpoved="${x.id}" data-prijat="1">Prijať</button><button class="maly vedlajsie" data-odpoved="${x.id}" data-prijat="0">Odmietnuť</button></span>` : ''}</p>`).join('')}</section>` : ''}
     ${D.stanice.map(s => `<section class="karta"><b>${esc(s.nazov)}</b> <small class="slabe">vzťah ${s.vztah > 0 ? '+' : ''}${s.vztah} · ${esc(s.forma)} · vedie ${esc(s.vodca)}</small>
       ${s.dohody.length ? `<p>${s.dohody.map(x => `<small class="dohoda">${esc(x.ikona)} ${esc(x.nazov)}${x.smer === 'my' ? ' (naša)' : x.smer === 'oni' ? ' (ich)' : ''}${smie && x.smer !== 'oni' ? ` <button class="mini" data-zrus="${x.id}">zrušiť</button>` : ''}</small>`).join('')}</p>` : '<p class="slabe"><small>Bez dohôd.</small></p>'}
@@ -244,6 +249,12 @@ function risa(d) {
   if (!V) return h + `<section class="karta"><p><small>Ríšu vedie vodca svojej stanice. Ako vodca môžeš získavať ďalšie stanice: dohodou, bez boja (stanica v núdzi prijme ochranu), politicky (prevrat na cudzej stanici) alebo silou (útok ohlásený ${P.ohlasenie} h vopred). Vodca ríše je vždy jeden, ostatné stanice vedú správcovia.</small></p>
     <p class="slabe"><small>Väčšia ríša = väčšie bremeno: dôvera ${P.bremenoDovera} za každú stanicu navyše na všetkých staniciach, o ${P.bremenoUdalosti} % viac žiadostí, ${P.spravaZaStanicu} 💰 denne na správu za stanicu.</small></p></section>`;
   h += `<section class="karta"><h3>👑 Vedieš ríšu (${V.pocet} ${V.pocet === 1 ? 'stanica' : 'stanice'})</h3><p><small>Vojenská sila ríše: ${V.sila}. Väčšia ríša = väčšie bremeno: dôvera ${P.bremenoDovera} za každú stanicu navyše, o ${P.bremenoUdalosti} % viac žiadostí, ${P.spravaZaStanicu} 💰 denne na správu za stanicu.</small></p></section>`;
+  if (V.clenovia.length) {
+    const moznosti = [{ id: V.hlavnaId, nazov: V.hlavna }, ...V.clenovia].map(c => `<option value="${c.id}">${esc(c.nazov)}</option>`).join('');
+    h += `<section class="karta"><h3>💰 Pokladnice ríše</h3><p><small>Všetky stanice ríše riadiš ako svoje: platia na nich zákony hlavnej stanice a peniaze môžeš presúvať.</small></p>
+      <div class="dar"><select id="pokl-z">${moznosti}</select> → <select id="pokl-kam">${moznosti}</select></div>
+      <div class="dar"><input type="number" min="1" value="50" id="pokl-n"><button class="maly" data-pokladnica>Presunúť</button></div></section>`;
+  }
   h += V.clenovia.map(c => `<section class="karta"><b>${esc(c.nazov)}</b> <small class="slabe">${esc({ pripojenie: 'dohodou', prevzatie: 'bez boja', obsadenie: 'obsadená', politika: 'politicky' }[c.sposob])} · spokojnosť ${c.spokojnost} · lojalita správcu ${c.lojalita}</small>
     <small>Správca: ${esc(c.spravca)}${c.poctivost !== null ? ` · poctivosť ${c.poctivost} · ukradol ${c.ukradnute} 💰` : ' · poctivosť neznáma'}</small>
     <select data-spravca="${c.id}">${c.kandidati.map(k => `<option value="${esc(k.kto)}" ${k.kto === c.spravcaKto ? 'selected' : ''}>${esc(k.meno)}</option>`).join('')}</select>
@@ -293,6 +304,7 @@ function napoj(el, d, s) {
   q('[data-obrana]').forEach(b => { b.onclick = () => urob('/rise/obrana', { id: Number(b.dataset.obrana) }, s); });
   q('[data-pripojenie]').forEach(b => { b.onclick = () => urob('/rise/pripojenie/odpoved', { id: Number(b.dataset.pripojenie), prijat: b.dataset.prijat === '1' }, s); });
   q('[data-odtrhnut]').forEach(b => { b.onclick = () => { if (confirm('Vyhlásiť nezávislosť? Ríša to môže pomstiť.')) urob('/rise/odtrhnut', {}, s); }; });
+  q('[data-pokladnica]').forEach(b => { b.onclick = () => urob('/rise/pokladnica', { z: document.getElementById('pokl-z').value, kam: document.getElementById('pokl-kam').value, naboje: Number(document.getElementById('pokl-n').value) }, s); });
   q('[data-spravca]').forEach(sel => { sel.onchange = () => urob('/rise/spravca', { stanica: sel.dataset.spravca, kto: sel.value }, s); });
   q('[data-odvod]').forEach(b => { b.onclick = () => urob('/rise/odvod', { stanica: b.dataset.odvod, odvod: Number(document.getElementById('odvod-' + b.dataset.odvod).value) }, s); });
   q('[data-kontrola]').forEach(b => { b.onclick = () => urob('/rise/kontrola', { stanica: b.dataset.kontrola }, s); });

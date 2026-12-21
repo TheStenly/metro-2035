@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 9;
+const VERZIA = 10;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -510,6 +510,15 @@ db.exec(`
     hrac_id INTEGER REFERENCES hraci(id) ON DELETE SET NULL,
     hlavna  TEXT NOT NULL,
     cas     INTEGER NOT NULL
+  );
+`);
+db.exec(`
+  -- Naverbovaní osadníci hráča (verzia 10): čakajú, kým s nimi osídli stanicu.
+  CREATE TABLE IF NOT EXISTS hrac_osadnici (
+    hrac_id INTEGER PRIMARY KEY REFERENCES hraci(id) ON DELETE CASCADE,
+    pocet   INTEGER NOT NULL DEFAULT 0 CHECK (pocet >= 0),
+    od      INTEGER NOT NULL,                 -- odkedy čakajú (po dniCakania začnú odchádzať)
+    cas     INTEGER NOT NULL                  -- posledný prepočet odchodov
   );
 `);
 db.exec(`PRAGMA user_version = ${VERZIA}`);

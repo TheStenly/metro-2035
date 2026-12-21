@@ -24,14 +24,29 @@ a Florenc (B/C). Cestuje sa len medzi susednými stanicami na linke.
 4. `npm test` – testy overia, že všetky stanice sú na linkách a majú spojenia.
 
 ## Obsadenie opustenej stanice
-Podmienky (predvolené v `sablona.json → obsadenie`, každá kostra ich môže zmeniť):
-- hráč je **vodca stanice** – obsadená stanica sa pripojí k jeho ríši (vodca je vždy jeden),
-- dokončil na stanici aspoň **3 prieskumy**,
-- pokladnica jeho hlavnej stanice zaplatí **150 💰**,
-- hlavná stanica má aspoň **250 obyvateľov** a **40** z nich sa presťahuje.
+Podmienky sú predvolené v `sablona.json → obsadenie` a každá kostra ich môže zmeniť. Obsadenie robí server (`server/logika/obsadenie.js`).
+Stanicu môže obsadiť **ktokoľvek**, dvoma cestami:
 
-Po obsadení má stanica vlastnú správu (hodnoty, zásoby, zákony) podľa `sablona.json → sprava` a vedie ju vodca ríše,
-kým nevymenuje správcu (Správa → Ríša). Obsadenie robí server (`server/logika/obsadenie.js`).
+**1. Bežný hráč (bez vlastnej stanice) – endgame cieľ samotára**
+- naverbuje aspoň **40 osadníkov** (Stanica → Život → Osadníci) na obývaných staniciach,
+- dokončí na stanici **3 prieskumy**,
+- zaplatí **200 💰** zo svojich nábojov.
+
+Stanica je potom **jeho vlastná samostatná stanica**: stane sa jej občanom a vodcom (z predošlej stanice odchádza z funkcií).
+Odtiaľ môže budovať ríšu ako ktorýkoľvek vodca.
+
+**2. Vodca stanice (alebo ríše)**
+- **3 prieskumy**, pokladnica hlavnej stanice zaplatí **150 💰**,
+- osadníkov dá hlavná stanica (aspoň **250 obyvateľov**, odíde **40**), alebo vodca privedie vlastných naverbovaných.
+
+Stanica sa pripojí k jeho ríši. **Automaticky prevezme zákony a ústavu hlavnej stanice** a rozbehnuté hlasovania na nej sa zrušia.
+
+**Verbovanie osadníkov** (`sablona.json → verbovanie`):
+- **3 💰 za človeka.** Na spokojnej stanici je to drahšie, na nespokojnej lacnejšie. Ak stanica vyžaduje povolenky na odchod, platí sa príplatok.
+- Ľudia naozaj odídu z tej stanice.
+- Stanica neklesne pod 60 % svojej pôvodnej populácie.
+- Na jednej stanici presvedčíš najviac 25 ľudí za deň a naraz môžeš mať najviac 150 osadníkov.
+- Po 5 dňoch čakania osadníci začnú odchádzať (10 % denne).
 
 ### Linka A (17 staníc)
 

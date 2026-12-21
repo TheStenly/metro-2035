@@ -530,6 +530,8 @@ function hlasNpc(stanica, npcId, navrh) {
 function navrhni(p, b) {
   const stanica = p.obcan;
   if (!stanica || !smie(p, stanica, 'navrh')) return { chyba: 'Návrhy podávajú len členovia rady.' };
+  const clen = require('./rise').clenstvo(stanica);
+  if (clen && ['zakon', 'ustava'].includes(b.typ)) return { chyba: `Zákony tejto stanice určuje hlavná stanica ríše (${nazovStanice(clen.hlavna)}).` };
   aktualizuj(stanica);
   const st = nacitajRiadok(stanica), k = ktoHrac(p.hrac_id);
   let typ = b.typ, obsah, text;
@@ -610,6 +612,9 @@ function uzavri(navrhId, casVyprsal, stHotovy) {
   if (stav === 'prijaty') {
     if (n.typ === 'zakon') db.prepare('UPDATE sprava_zakony SET zakon = ?, od = ? WHERE stanica = ? AND oblast = ?').run(obsah.zakon, t, n.stanica, obsah.oblast);
     if (n.typ === 'ustava') { st.forma = obsah.forma; if (!stHotovy) uloz(st); }
+    // Zákony hlavnej stanice platia v celej ríši.
+    if (n.typ === 'zakon') require('./rise').rozsirZakon(n.stanica, obsah.oblast, obsah.zakon, null, t);
+    if (n.typ === 'ustava') require('./rise').rozsirZakon(n.stanica, null, null, obsah.forma, t);
     if (n.typ === 'vodca') nastavVodcu(n.stanica, obsah.kandidat, t);
     // Hlasujúcim hráčom, ktorí boli na víťaznej strane, pribudne vplyv.
     for (const h of hlasy) if (h.volic.startsWith('hrac:') && h.hlas === 1) pridajVplyv(Number(h.volic.slice(5)), n.stanica, P().vplyv.zaRozhodnutie);
@@ -749,6 +754,7 @@ function navrhniDohodu(p, ciel, typ) {
   if (!stanica || !smie(p, stanica, 'diplomacia')) return { chyba: 'Diplomaciu vedie vodca, zástupca alebo minister diplomacie.' };
   const d = S().dohodyPodlaId[typ];
   if (!d) return { chyba: 'Neznámy druh dohody.' };
+  if (require('./rise').clenstvo(stanica)) return { chyba: 'Diplomaciu ríše vedie hlavná stanica.' };
   if (!konfig(ciel) || ciel === stanica) return { chyba: 'Neznáma stanica.' };
   zaloz(ciel);
   const plati = dohodyMedzi(stanica, ciel);
@@ -813,8 +819,10 @@ function efektyPre(p, stanica = p.stanica) {
   if (!konfig(stanica)) return { e: {}, cudzinec: false, dohody: [] };
   const st = aktualizuj(stanica) || nacitajRiadok(stanica);
   const { e } = zlozEfekty(st);
-  const cudzinec = p.obcan !== stanica;
-  const dohody = cudzinec && p.obcan ? dohodyMedzi(stanica, p.obcan) : [];
+  const rise = require('./rise'), h = rise.hlavnaPre(stanica);
+  const cudzinec = p.obcan !== stanica && !(h && p.obcan && rise.hlavnaPre(p.obcan) === h);   // občan ríše nie je cudzinec
+  // Dohody ríše (embargo, clo…) uzaviera hlavná stanica a platia na všetkých jej staniciach.
+  const dohody = cudzinec && p.obcan ? [...dohodyMedzi(stanica, p.obcan), ...(h && h !== stanica ? dohodyMedzi(h, p.obcan).map(d => ({ ...d, od: d.od === h ? stanica : d.od })) : [])] : [];
   return { e, cudzinec, dohody, st };
 }
 function obchodPre(p, kategoria) {
@@ -864,6 +872,8 @@ function poplatokOdchod(p, ciel) {
 }
 function vstupne(p, ciel) {
   if (!konfig(ciel) || p.obcan === ciel) return 0;
+  const h = require('./rise').hlavnaPre(ciel);
+  if (h && p.obcan && require('./rise').hlavnaPre(p.obcan) === h) return 0;   // vlastná ríša
   const { e } = efektyPre({ ...p, stanica: ciel }, ciel);
   if (!e.vstupne) return 0;
   if (p.obcan && dohodyMedzi(ciel, p.obcan).some(d => d.typ === 'volny_pohyb')) return 0;
@@ -910,7 +920,9 @@ function prehlad(p, stanica = p.stanica) {
   const forma = S().formyPodlaId[st.forma], vodca = vodcaStanice(stanica), k = ktoHrac(p.hrac_id);
   const rada = clenoviaRady(stanica);
   const funkcie = db.prepare('SELECT * FROM sprava_funkcie WHERE stanica = ?').all(stanica);
-  const prava = pravaHraca(p, stanica);
+  // Stanica v ríši: zákony, ústavu a diplomaciu určuje hlavná stanica – tu sa nenavrhujú.
+  const podRisou = require('./rise').clenstvo(stanica);
+  const prava = pravaHraca(p, stanica).filter(x => !podRisou || !['navrh', 'diplomacia'].includes(x));
   const otvoreneNavrhy = db.prepare("SELECT * FROM sprava_navrhy WHERE stanica = ? AND stav = 'hlasuje' ORDER BY id DESC").all(stanica);
   const navrhPre = n => {
     const obsah = JSON.parse(n.obsah), vol = volici(stanica, st.forma);
@@ -979,6 +991,7 @@ function prehlad(p, stanica = p.stanica) {
     },
     moc: require('./moc').prehlad(p, stanica),
     rise: require('./rise').prehlad(p, stanica),
+    podRisou: podRisou ? nazovStanice(podRisou.hlavna) : null,
     opravnenia: {
       navrh: vysvetliPravo('navrh'), stavba: vysvetliPravo('stavba'), udalost: vysvetliPravo('udalost'), diplomacia: vysvetliPravo('diplomacia'), menovanie: vysvetliPravo('menovanie'),
     },
