@@ -30,10 +30,11 @@ Stav: 2026-12-21, etapa 1 + looting systém. Jednoduchý monolit: jeden Node.js 
 | `boj.js` | ťahový boj: pásma, krytie, akčné body, schopnosti, AI nepriateľov, automatický boj, korisť |
 | `npc.js` | unikátne NPC: vzťahy, nálada, rozhovory, dary, osobné úlohy, verbovanie a práca, smrť a následky, profil (len objavené informácie) |
 | `obyvatelia.js` | generátor bežných obyvateľov stanice (semienko podľa stanice, bez duplicít) |
+| `sprava.js` | správa stanice: hodnoty, zásoby, obyvatelia, zákony a hlasovanie, rada a funkcie, stavby, udalosti, diplomacia; účinky na obchod, cesty a dane (podrobne `docs/SPRAVA.md`) |
 | `cesta.js` | cestovanie medzi stanicami: časovaná aktivita, hod na prežitie, príchod len raz |
 
 ## Databáza (SQLite, `hra.db`)
-`hraci`, `relacie`, `postavy` (atribúty, skilly, schopnosti ako JSON), `predmety`, `reputacia`, `aktivity` (prieskum: stav prebieha → udalost → boj → hotova), `miesta` (vyčerpanie miest – spoločné pre všetkých), `objavy` (skryté miesta, ktoré hráč pozná), `unikaty` (počet unikátov vo svete), `nalezy` (kronika vzácnych nálezov), `trh` (nasýtenie trhu na stanici), `recepty` (naučené plány), `zony` (stará tabuľka z verzie 1, už sa nepoužíva), `boje` (stav boja ako JSON), `hody` (log k20), `dennik`, NPC: `npc_stav` (spoločné pre svet), `npc_vztahy`, `npc_tajomstva`, `npc_ulohy` (každý hráč vlastné), `npc_spolocnici`, `svet_historia`. Podrobne v `docs/NPC.md`.
+`hraci`, `relacie`, `postavy` (atribúty, skilly, schopnosti ako JSON), `predmety`, `reputacia`, `aktivity` (prieskum: stav prebieha → udalost → boj → hotova), `miesta` (vyčerpanie miest – spoločné pre všetkých), `objavy` (skryté miesta, ktoré hráč pozná), `unikaty` (počet unikátov vo svete), `nalezy` (kronika vzácnych nálezov), `trh` (nasýtenie trhu na stanici), `recepty` (naučené plány), `zony` (stará tabuľka z verzie 1, už sa nepoužíva), `boje` (stav boja ako JSON), `hody` (log k20), `dennik`, NPC: `npc_stav` (spoločné pre svet), `npc_vztahy`, `npc_tajomstva`, `npc_ulohy` (každý hráč vlastné), `npc_spolocnici`, `svet_historia`. Podrobne v `docs/NPC.md`. Správa staníc (verzia 4): `sprava_stanice`, `sprava_zakony`, `sprava_funkcie`, `sprava_rada`, `sprava_navrhy`, `sprava_hlasy`, `sprava_stavby`, `sprava_udalosti`, `sprava_historia`, `sprava_vztahy`, `sprava_dohody`, `sprava_vplyv`; `postavy.obcan` = domovská stanica.
 
 ## Pravidlá, ktoré platia všade
 - **Server je sudca.** Klient posiela len „čo chcem urobiť“. Hody, boj, korisť, ceny a čas počíta server.
@@ -52,6 +53,9 @@ Stav: 2026-12-21, etapa 1 + looting systém. Jednoduchý monolit: jeden Node.js 
 - **Nová unikátna postava:** dopíš ju do `data/npc/postavy.json` (vzor: ktorákoľvek existujúca). Server pri štarte skontroluje odkazy (stanica, predmety, iné postavy, úlohy) a duplicitné mená.
 - **Bežní obyvatelia:** mená, povolania, povahy a vety v `data/npc/generator.json`.
 - **Pravidlá** (vzťahy, dary, nálada, práce): `data/npc/pravidla.json`.
+
+## Správa staníc – ako pridať obsah
+Všetko je v `data/sprava/`: nový zákon = nová možnosť v `zakony.json`, nová stavba v `stavby.json`, nová udalosť v `udalosti.json`, nová stanica v `stanice.json`. Server pri štarte skontroluje názvy hodnôt, efektov, predmetov a zákonov.
 
 ## Multiplayer
 Spoločný server a účty. Zdieľané sú už vyčerpanie miest prieskumu, nasýtenie trhu, limit unikátov a kronika vzácnych nálezov. Spoločné systémy (obchod medzi hráčmi, skupiny, frakcie, PvP) prídu v etapách 3, 6, 8 a 10.

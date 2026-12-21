@@ -1,0 +1,130 @@
+{
+  "_poznamka": "Skupiny obyvateľov. Spokojnosť skupiny = 50 + Σ (hodnota − 50) × váha + postihy za nedostatok zásob. podiel = zastúpenie v populácii podľa typu stanice. Pod hranicou 'protest' skupina protestuje, pod 'strajk' štrajkuje (účinok v poli strajk).",
+  "skupiny": [
+    {
+      "id": "robotnici",
+      "nazov": "Robotníci",
+      "ikona": "⛏️",
+      "vahy": {
+        "rovnost": 0.35,
+        "zivotnaUroven": 0.4,
+        "sloboda": 0.15,
+        "disciplina": -0.1
+      },
+      "protest": 40,
+      "strajk": 25,
+      "strajk_efekt": {
+        "produkcia": -30
+      },
+      "popis": "Pracujú na farmách, v dielňach a na údržbe tunelov."
+    },
+    {
+      "id": "obchodnici",
+      "nazov": "Obchodníci",
+      "ikona": "💱",
+      "vahy": {
+        "obchod": 0.5,
+        "sloboda": 0.2,
+        "bezpecnost": 0.2,
+        "rovnost": -0.15
+      },
+      "protest": 40,
+      "strajk": 25,
+      "strajk_efekt": {
+        "cenaNakup": 15
+      },
+      "popis": "Stánkari, karavánnici, pašeráci."
+    },
+    {
+      "id": "vojaci",
+      "nazov": "Strážcovia a vojaci",
+      "ikona": "🎖️",
+      "vahy": {
+        "militarizacia": 0.4,
+        "disciplina": 0.3,
+        "dovera": 0.2,
+        "sloboda": -0.1
+      },
+      "protest": 40,
+      "strajk": 25,
+      "strajk_efekt": {
+        "bezpecnost": -15
+      },
+      "popis": "Hliadky, strážcovia brán, sprievody karaván."
+    },
+    {
+      "id": "lekari",
+      "nazov": "Lekári a remeselníci",
+      "ikona": "🩺",
+      "vahy": {
+        "solidarita": 0.35,
+        "zivotnaUroven": 0.25,
+        "sloboda": 0.2,
+        "ideologia": -0.15
+      },
+      "protest": 40,
+      "strajk": 25,
+      "strajk_efekt": {
+        "lekarCena": 40
+      },
+      "popis": "Ošetrovňa, škola, dielne. Vzdelaní ľudia, ktorých si stanica musí udržať."
+    },
+    {
+      "id": "rodiny",
+      "nazov": "Rodiny",
+      "ikona": "👪",
+      "vahy": {
+        "bezpecnost": 0.35,
+        "zivotnaUroven": 0.35,
+        "solidarita": 0.25,
+        "militarizacia": -0.1
+      },
+      "protest": 35,
+      "strajk": 20,
+      "strajk_efekt": {},
+      "popis": "Deti, starí, tí, čo nemôžu pracovať. Odchádzajú ako prví."
+    }
+  ],
+  "podielPodlaTypu": {
+    "obytna": {
+      "robotnici": 0.3,
+      "obchodnici": 0.1,
+      "vojaci": 0.12,
+      "lekari": 0.1,
+      "rodiny": 0.38
+    },
+    "obchodna": {
+      "robotnici": 0.2,
+      "obchodnici": 0.35,
+      "vojaci": 0.15,
+      "lekari": 0.08,
+      "rodiny": 0.22
+    },
+    "slum": {
+      "robotnici": 0.4,
+      "obchodnici": 0.15,
+      "vojaci": 0.1,
+      "lekari": 0.03,
+      "rodiny": 0.32
+    },
+    "technicka": {
+      "robotnici": 0.4,
+      "obchodnici": 0.08,
+      "vojaci": 0.12,
+      "lekari": 0.15,
+      "rodiny": 0.25
+    }
+  },
+  "nedostatok": {
+    "_poznamka": "postih spokojnosti všetkých skupín, keď zásoba klesne na nulu / pod 1 deň spotreby",
+    "nula": -25,
+    "maloZasob": -8
+  },
+  "migracia": {
+    "_poznamka": "percento obyvateľov za herný deň",
+    "odchodPod": 30,
+    "odchod": 3,
+    "prichodNad": 65,
+    "prichod": 2
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "_poznamka": "Formy vlády (ústava). volici: 'rada' = hlasujú členovia rady, 'obcania' = všetci hráči s občianstvom + NPC rada. vacsina = podiel hlasov ZA z odovzdaných. kvorum = koľko oprávnených musí hlasovať (ak hlasovanie skončí časom). veto = vodca môže zamietnuť prijatý návrh. vodcaRozhoduje = návrh prejde len so súhlasom vodcu (rada len radí). zmenaVodcu / zmenaUstavy = potrebná väčšina. hodnoty = trvalý vplyv na cieľ hodnôt.",
+  "formy": [
+    {
+      "id": "rada",
+      "nazov": "Rada stanice",
+      "popis": "Rozhodujú zvolení členovia rady väčšinou hlasov. Pomalé, ale ľudia mu veria.",
+      "volici": "rada",
+      "vacsina": 0.5,
+      "kvorum": 0.5,
+      "veto": false,
+      "vodcaRozhoduje": false,
+      "zmenaVodcu": 0.5,
+      "zmenaUstavy": 0.67,
+      "hodnoty": {
+        "dovera": 5,
+        "sloboda": 3
+      }
+    },
+    {
+      "id": "demokracia",
+      "nazov": "Priama demokracia",
+      "popis": "O zákonoch hlasujú všetci občania. Najvyššia dôvera, ale rozhodnutia trvajú a dajú sa ľahko zvrátiť.",
+      "volici": "obcania",
+      "vacsina": 0.5,
+      "kvorum": 0.3,
+      "veto": false,
+      "vodcaRozhoduje": false,
+      "zmenaVodcu": 0.5,
+      "zmenaUstavy": 0.67,
+      "hodnoty": {
+        "sloboda": 10,
+        "dovera": 8,
+        "disciplina": -8
+      }
+    },
+    {
+      "id": "obchodna_republika",
+      "nazov": "Obchodná republika",
+      "popis": "Rada obchodníkov. Obchod kvitne, chudobní majú malý hlas.",
+      "volici": "rada",
+      "vacsina": 0.5,
+      "kvorum": 0.5,
+      "veto": false,
+      "vodcaRozhoduje": false,
+      "zmenaVodcu": 0.5,
+      "zmenaUstavy": 0.67,
+      "hodnoty": {
+        "obchod": 12,
+        "rovnost": -10,
+        "zivotnaUroven": 3
+      },
+      "efekty": {
+        "cenaNakup": -5
+      }
+    },
+    {
+      "id": "technokracia",
+      "nazov": "Technokracia",
+      "popis": "Rozhodujú odborníci. Vodca môže vetovať nerozumné zákony. Efektívne, ale chladné.",
+      "volici": "rada",
+      "vacsina": 0.5,
+      "kvorum": 0.5,
+      "veto": true,
+      "vodcaRozhoduje": false,
+      "zmenaVodcu": 0.6,
+      "zmenaUstavy": 0.67,
+      "hodnoty": {
+        "disciplina": 6,
+        "ideologia": -8,
+        "solidarita": -4
+      },
+      "efekty": {
+        "produkcia": 10
+      }
+    },
+    {
+      "id": "vojenska_rada",
+      "nazov": "Vojenská rada",
+      "popis": "Veliteľ a dôstojníci. Bezpečnosť na prvom mieste, sloboda na poslednom.",
+      "volici": "rada",
+      "vacsina": 0.5,
+      "kvorum": 0.5,
+      "veto": true,
+      "vodcaRozhoduje": false,
+      "zmenaVodcu": 0.67,
+      "zmenaUstavy": 0.75,
+      "hodnoty": {
+        "militarizacia": 15,
+        "bezpecnost": 10,
+        "sloboda": -15,
+        "disciplina": 10
+      }
+    },
+    {
+      "id": "autokracia",
+      "nazov": "Autokracia",
+      "popis": "Jeden vodca rozhoduje o všetkom. Rýchle rozhodnutia, nízka dôvera, vysoké riziko povstania.",
+      "volici": "rada",
+      "vacsina": 0.5,
+      "kvorum": 0.5,
+      "veto": true,
+      "vodcaRozhoduje": true,
+      "zmenaVodcu": 0.75,
+      "zmenaUstavy": 0.75,
+      "hodnoty": {
+        "dovera": -12,
+        "sloboda": -15,
+        "disciplina": 12,
+        "bezpecnost": 5
+      }
+    }
+  ]
+}

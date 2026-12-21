@@ -1,0 +1,110 @@
+{
+  "_poznamka": "Funkcie, právomoci a pravidlá správy stanice. Všetko kontroluje server. 'prava' = čo funkcia smie. Člen rady = každý s funkciou + bežní členovia rady.",
+  "funkcie": [
+    {
+      "id": "vodca",
+      "nazov": "Vodca stanice",
+      "prava": [
+        "navrh",
+        "menovanie",
+        "stavba",
+        "udalost",
+        "diplomacia",
+        "odvolanie"
+      ]
+    },
+    {
+      "id": "zastupca",
+      "nazov": "Zástupca",
+      "prava": [
+        "navrh",
+        "stavba",
+        "udalost",
+        "diplomacia"
+      ]
+    },
+    {
+      "id": "hospodarstvo",
+      "nazov": "Správca ekonomiky",
+      "prava": [
+        "navrh",
+        "stavba",
+        "udalost:hospodarstvo"
+      ]
+    },
+    {
+      "id": "obrana",
+      "nazov": "Veliteľ obrany",
+      "prava": [
+        "navrh",
+        "udalost:bezpecnost"
+      ]
+    },
+    {
+      "id": "diplomacia",
+      "nazov": "Minister diplomacie",
+      "prava": [
+        "navrh",
+        "diplomacia",
+        "udalost:diplomacia"
+      ]
+    },
+    {
+      "id": "vnutro",
+      "nazov": "Minister vnútra",
+      "prava": [
+        "navrh",
+        "udalost:vnutro",
+        "udalost:zdravie",
+        "udalost:spolocnost"
+      ]
+    },
+    {
+      "id": "rada",
+      "nazov": "Člen rady",
+      "prava": [
+        "navrh"
+      ]
+    }
+  ],
+  "rada": {
+    "maxClenov": 9,
+    "vplyvNaVstup": 40,
+    "maxNavrhovHraca": 2
+  },
+  "hlasovanie": {
+    "hodin": 12
+  },
+  "obcianstvo": {
+    "zmenaKazdychHodin": 72
+  },
+  "vplyv": {
+    "_poznamka": "Ako hráč získava vplyv na stanici, kde je občanom: dary nábojov a surovín (denný strop maxZaDen), splnené úlohy obyvateľov stanice (bez stropu), hlasovanie na víťaznej strane a rozhodnutia.",
+    "zaNaboje": 0.5,
+    "zaSurovinu": 0.1,
+    "maxZaDen": 25,
+    "zaRozhodnutie": 1,
+    "zaUlohu": 15
+  },
+  "zasoby": {
+    "_poznamka": "Spotreba za hodinu na 100 obyvateľov. max = koľko dní spotreby sa zmestí do skladu.",
+    "spotreba": {
+      "jedlo": 2,
+      "voda": 2,
+      "energia": 1
+    },
+    "maxDni": 10
+  },
+  "tick": {
+    "maxHodin": 240
+  },
+  "npcHlasovanie": {
+    "_poznamka": "NPC člen rady hlasuje podľa súčtu (zmena hodnoty × jeho preferencia) + postoj k vodcovi (ak navrhol vodca) + vzťah k navrhovateľovi / 25. Nad prahom ZA, pod −prahom PROTI, inak sa zdrží.",
+    "prah": 2
+  },
+  "ekonomika": {
+    "_poznamka": "Príjmy stanice za deň na 100 obyvateľov: zakladnyPrijem (drobné poplatky, výmenný obchod NPC) + obratObchodu × daň z obchodu (zákon) / 100. Výdavky a príspevky určujú zákony.",
+    "zakladnyPrijem": 15,
+    "obratObchodu": 40
+  }
+}

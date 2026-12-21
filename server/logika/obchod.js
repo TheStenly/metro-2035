@@ -10,6 +10,7 @@ const inventar = require('./inventar');
 const postava = require('./postava');
 
 const loot = require('./loot');
+const sprava = require('./sprava');   // zákony, dohody a dane stanice
 const cas = require('./cas');
 
 const stanica = p => data.stanicePodlaId[p.stanica];
@@ -50,13 +51,13 @@ function trh(stanicaId, id) {
 
 function cenaNakup(p, id) {
   const o = stanica(p).obchodnik, b = postava.bonusy(p), d = inventar.def(id);
-  return zaokruhli(d.cena * o.prirazka * nasobokObchodu(p, 'prirazka') * dopyt(p.stanica, d.kategoria) * trh(p.stanica, id) * (1 - (b.cenaNakup || 0) / 100));
+  return zaokruhli(d.cena * o.prirazka * nasobokObchodu(p, 'prirazka') * sprava.obchodPre(p, d.kategoria).nakup * dopyt(p.stanica, d.kategoria) * trh(p.stanica, id) * (1 - (b.cenaNakup || 0) / 100));
 }
 function cenaVykup(p, r) {
   const d = inventar.def(r.definicia), o = stanica(p).obchodnik, b = postava.bonusy(p);
   const q = d.stack ? 1 : data.kvalityPodlaId[r.kvalita]?.nasobokCeny || 1;
   const st = loot.stavRiadku(r);
-  return Math.max(1, Math.floor(d.cena * q * o.vykupnaCena * nasobokObchodu(p, 'vykup') * (st ? st.cena : 1) * dopyt(p.stanica, d.kategoria) * trh(p.stanica, r.definicia) * (1 + (b.cenaPredaj || 0) / 100)));
+  return Math.max(1, Math.floor(d.cena * q * o.vykupnaCena * nasobokObchodu(p, 'vykup') * sprava.obchodPre(p, d.kategoria).vykup * (st ? st.cena : 1) * dopyt(p.stanica, d.kategoria) * trh(p.stanica, r.definicia) * (1 + (b.cenaPredaj || 0) / 100)));
 }
 // Zberateľ: platí zberateľskú hodnotu × stav × jeho násobok (+ bonus vyjednávania z povolania).
 function cenaZberatel(p, r) {
@@ -70,13 +71,15 @@ function cenaOpravy(p, r) {
   const chyba = 1 - r.zivotnost / d.zivotnost;
   if (chyba <= 0) return 0;
   const q = data.kvalityPodlaId[r.kvalita]?.nasobokCeny || 1;
-  return zaokruhli(d.cena * q * chyba * 0.5 * (o.opravaNasobok || 1) * nasobokObchodu(p, 'oprava') * Math.max(0.1, 1 - (b.oprava || 0) / 100));
+  return zaokruhli(d.cena * q * chyba * 0.5 * (o.opravaNasobok || 1) * nasobokObchodu(p, 'oprava') * sprava.nasobokSluzby(p, 'opravaCena') * Math.max(0.1, 1 - (b.oprava || 0) / 100));
 }
 const vykupuje = (p, id) => stanica(p).obchodnik.vykupuje.includes(inventar.def(id).kategoria);
 
 function kup(p, id, n = 1) {
   const o = stanica(p).obchodnik;
   if (!o.ponuka.includes(id)) return { chyba: 'Toto obchodník nepredáva.' };
+  const zakaz = sprava.obchodPre(p, inventar.def(id).kategoria).zakaz;
+  if (zakaz) return { chyba: zakaz };
   n = Math.max(1, Math.min(99, Math.floor(Number(n) || 1)));
   const spolu = cenaNakup(p, id) * n;
   if (p.naboje < spolu) return { chyba: `Nemáš dosť nábojov (treba ${spolu}).` };
@@ -89,6 +92,7 @@ function kup(p, id, n = 1) {
     inventar.pridaj(p.hrac_id, id, zmesti, 'batoh');
     inventar.pridaj(p.hrac_id, id, n - zmesti, 'sklad');
     zmenTrh(p.stanica, id, -n);
+    sprava.priNakupe(p, spolu, inventar.def(id).kategoria);   // daň / clo do pokladnice stanice
     return { ok: true, cena: spolu, doSkladu: n - zmesti };
   });
 }
@@ -97,6 +101,8 @@ function predaj(p, predmetId, n = 1) {
   const r = inventar.kusDb(p.hrac_id, predmetId);
   if (!r || r.miesto === 'vybava') return { chyba: 'Taký predmet nemáš (nasadené veci najprv zlož).' };
   if (!vykupuje(p, r.definicia)) return { chyba: 'Toto obchodník nekupuje.' };
+  const zakaz = sprava.obchodPre(p, inventar.def(r.definicia).kategoria).zakaz;
+  if (zakaz) return { chyba: zakaz };
   n = Math.max(1, Math.min(r.mnozstvo, Math.floor(Number(n) || 1)));
   const spolu = cenaVykup(p, r) * n;
   return db.transakcia(() => {
@@ -116,6 +122,8 @@ function predajZberatelovi(p, predmetId, n = 1) {
   if (!r || r.miesto === 'vybava') return { chyba: 'Taký predmet nemáš (nasadené veci najprv zlož).' };
   const cena = cenaZberatel(p, r);
   if (!cena) return { chyba: 'O toto zberateľ nemá záujem.' };
+  const zakaz = sprava.obchodPre(p, inventar.def(r.definicia).kategoria).zakaz;
+  if (zakaz) return { chyba: zakaz };
   n = Math.max(1, Math.min(r.mnozstvo, Math.floor(Number(n) || 1)));
   return db.transakcia(() => {
     inventar.odoberRiadok(r, n);
@@ -144,7 +152,8 @@ function oprav(p, predmetId) {
 function cenaLiecenia(p, st) {
   const l = stanica(p).lekar, nasobok = chybajuci(p.stanica, 'lekar') ? NAHR().lekar.cena : 1;
   const chyba = Math.max(0, st.maxZivoty - p.zivoty);
-  return chyba <= 0 && !st.zraneny ? 0 : Math.max(1, Math.round(chyba * l.cenaZaZivot * nasobok)) + (st.zraneny ? 10 : 0);
+  const zakon = sprava.nasobokSluzby(p, 'lekarCena');   // nemocnica, štrajk lekárov
+  return chyba <= 0 && !st.zraneny ? 0 : Math.max(1, Math.round(chyba * l.cenaZaZivot * nasobok * zakon)) + (st.zraneny ? 10 : 0);
 }
 function liecenie(p) {
   const st = postava.statistiky(p), l = stanica(p).lekar;
@@ -167,6 +176,7 @@ function prehlad(p) {
     vykup: moje.filter(r => vykupuje(p, r.definicia)).map(r => ({ id: r.id, cena: cenaVykup(p, r) })),
     zberatel: s.zberatel && !chybajuci(p.stanica, 'zberatel') ? { meno: s.zberatel.meno, popis: s.zberatel.popis,
       vykup: moje.map(r => ({ id: r.id, cena: cenaZberatel(p, r) })).filter(x => x.cena > 0) } : null,
+    zakony: (() => { const o = sprava.obchodPre(p); return { zakaz: o.zakaz, clo: o.clo, dan: o.dan, nakup: Math.round((o.nakup - 1) * 100), vykup: Math.round((o.vykup - 1) * 100) }; })(),
     dopyt: Object.entries(s.dopyt || {}).filter(([, v]) => v > 1).map(([k]) => k),
     opravy: inventar.riadky(p.hrac_id).filter(r => r.zivotnost !== null && cenaOpravy(p, r) > 0).map(r => ({ id: r.id, cena: cenaOpravy(p, r) })),
     lekar: { meno: chybajuci(p.stanica, 'lekar') ? NAHR().lekar.meno : s.lekar.meno, cena: cenaLiecenia(p, st) },

@@ -28,6 +28,11 @@
 | 2026-12-21 | Smrť unikátneho NPC je trvalá, oživiť môže len správca hry. Po smrti obchodníka/lekára službu vedie náhradník (+25 % ceny, −20 % výkup, ošetrenie +50 %), zberateľ zmizne. | Zadanie NPC §13: strata služieb, ale hra sa nezasekne. |
 | 2026-12-21 | Cestovanie medzi štartovacími stanicami bez mapy (úseky s časom a hodom na prežitie). | Bez neho by sa nedalo stretnúť NPC z iných staníc; mapa ostáva skrytá do etapy 5. |
 | 2026-12-21 | Dialógy pražských postáv sú po česky, ostatné po slovensky (podľa pôvodu postavy). | Zadanie NPC §17. |
+| 2026-12-21 | Politika začína na úrovni STANICE (zadanie Station governance). Frakcie budú neskôr združovať stanice. | Stanica je najmenšia spoločnosť, ktorú hráč vidí a ovplyvní. Politický master prompt sa naň napojí. |
+| 2026-12-21 | Na začiatku vedie každú stanicu NPC rada z existujúcich postáv. Hráč: občan → vplyv (dary, úlohy obyvateľov, hlasovanie) → vstup do rady (vplyv 40) → voľba vodcu hlasovaním. | Hra funguje aj bez hráčov a moc sa nedá kúpiť za jeden deň (denný strop vplyvu z darov). |
+| 2026-12-21 | Zákony a ústava sa menia len hlasovaním; NPC hlasujú podľa svojich hodnôt a vysvetlia prečo. Návrh sa po podaní nedá upraviť, jeden hlas na voliča, jeden otvorený návrh na oblasť, história sa nedá meniť. | Ochrana proti zneužitiu moci a manipulácii (zadanie §8). |
+| 2026-12-21 | Stanica sa prepočíta po hodinách, keď sa na ňu niekto pozrie (max. 10 dní dozadu). Udalosti bez rozhodnutia po 12 h rozhodne rada podľa hodnôt vodcu. NPC vodca raz denne investuje (pri nedostatku zásob prednostne zdroje). | Lacné, bez plánovača; stanica žije aj bez hráčov. |
+| 2026-12-21 | Chýbajúce suroviny na stavbu sa dajú dokúpiť od karaván za 2× cenu z pokladnice. | Inak by stanice bez darujúcich hráčov nikdy nestavali. |
 
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).

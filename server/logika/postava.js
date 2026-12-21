@@ -52,6 +52,7 @@ const bodySchopnosti = p => uroven(p.xp) * U().bodySchopnostiZaUroven - Object.v
 function pridajXp(hracId, n) {
   if (!(n > 0)) return null;
   const p = nacitaj(hracId);
+  n = n * (1 + require('./sprava').bonusObcana(p, 'xp') / 100);   // škola na domovskej stanici
   const pred = uroven(p.xp);
   db.prepare('UPDATE postavy SET xp = xp + ? WHERE hrac_id = ?').run(Math.round(n), hracId);
   const po = uroven(p.xp + Math.round(n));
@@ -98,7 +99,7 @@ function bonusHodu(p, skill, ine = 0) {
   const casti = {
     atribut: mod(p.atributy[s.atribut]),
     skill: Math.floor((p.skilly[skill] || 0) / 10),
-    bonus: st.bonusy.kocka?.[skill] || 0,
+    bonus: (st.bonusy.kocka?.[skill] || 0) + (skill === 'vyroba' ? require('./sprava').bonusObcana(p, 'vyrobaBonus') : 0),
     zranenie: st.zraneny ? -data.kocky.zranenyPostih : 0,
     ine,
   };
@@ -186,10 +187,10 @@ function vytvor(hracId, v) {
   const r = vypocitaj(v);
   const T = data.tvorba;
   db.transakcia(() => {
-    db.prepare(`INSERT INTO postavy (hrac_id, meno, portret, volby, rys, povolanie, atributy, skilly, naboje, stanica, zivoty, zivoty_cas, vytvorene)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`)
+    db.prepare(`INSERT INTO postavy (hrac_id, meno, portret, volby, rys, povolanie, atributy, skilly, naboje, stanica, obcan, zivoty, zivoty_cas, vytvorene)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`)
       .run(hracId, v.meno.trim(), JSON.stringify(cistyPortret(v.portret)), JSON.stringify({ zivot: v.zivot, prveRoky: v.prveRoky }), r.rys,
-           v.povolanie, JSON.stringify(r.atributy), JSON.stringify(r.skilly), r.naboje, r.stanica, cas.teraz(), cas.teraz());
+           v.povolanie, JSON.stringify(r.atributy), JSON.stringify(r.skilly), r.naboje, r.stanica, r.stanica, cas.teraz(), cas.teraz());
     for (const [slot, id] of Object.entries(T.startVybava)) {
       inventar.pridaj(hracId, id, 1, 'vybava');
       db.prepare("UPDATE predmety SET slot = ? WHERE hrac_id = ? AND definicia = ? AND miesto = 'vybava' AND slot IS NULL").run(slot, hracId, id);

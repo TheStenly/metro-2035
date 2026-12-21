@@ -1,0 +1,97 @@
+{
+  "_poznamka": "Dohody a opatrenia medzi stanicami. obojstranna = druhá stanica musí súhlasiť (NPC vodca súhlasí, ak vzťah ≥ minVztah). efekty platia pre občanov partnerskej/cieľovej stanice. vztah = jednorazová zmena vzťahu. vylucuje = s ktorými dohodami nemôže platiť naraz.",
+  "dohody": [
+    {
+      "id": "obchodna_dohoda",
+      "nazov": "Obchodná dohoda",
+      "ikona": "🤝",
+      "popis": "Občania oboch staníc nakupujú lacnejšie a predávajú drahšie.",
+      "obojstranna": true,
+      "minVztah": 0,
+      "vztah": 10,
+      "efekty": {
+        "cenaNakup": -10,
+        "cenaVykup": 5
+      },
+      "vylucuje": [
+        "embargo"
+      ]
+    },
+    {
+      "id": "volny_pohyb",
+      "nazov": "Voľný pohyb",
+      "ikona": "🚪",
+      "popis": "Občania partnera neplatia vstupné ani poplatok za odchod.",
+      "obojstranna": true,
+      "minVztah": 10,
+      "vztah": 5,
+      "efekty": {
+        "bezVstupneho": true
+      },
+      "vylucuje": [
+        "embargo"
+      ]
+    },
+    {
+      "id": "neutocenie",
+      "nazov": "Pakt o neútočení",
+      "ikona": "🕊️",
+      "popis": "Stanice sa zaväzujú nenapadnúť. Vzťah sa nezhorší pod −20.",
+      "obojstranna": true,
+      "minVztah": -30,
+      "vztah": 10,
+      "efekty": {
+        "minVztah": -20
+      },
+      "vylucuje": []
+    },
+    {
+      "id": "aliancia",
+      "nazov": "Aliancia a spoločná obrana",
+      "ikona": "🛡️",
+      "popis": "Spoločná obrana: +5 bezpečnosť oboch staníc, bezpečnejšie cesty medzi nimi.",
+      "obojstranna": true,
+      "minVztah": 40,
+      "vztah": 15,
+      "efekty": {
+        "bezpecnost": 5,
+        "cestaDc": -2
+      },
+      "vylucuje": [
+        "embargo"
+      ]
+    },
+    {
+      "id": "embargo",
+      "nazov": "Obchodné embargo",
+      "ikona": "⛔",
+      "popis": "Občania cieľovej stanice nesmú k nášmu obchodníkovi. Vzťah prudko klesne.",
+      "obojstranna": false,
+      "minVztah": -100,
+      "vztah": -30,
+      "efekty": {
+        "zakazObchodu": true
+      },
+      "vylucuje": [
+        "obchodna_dohoda",
+        "volny_pohyb",
+        "aliancia"
+      ]
+    },
+    {
+      "id": "clo",
+      "nazov": "Clo",
+      "ikona": "💸",
+      "popis": "Občania cieľovej stanice platia u nás o 20 % viac, rozdiel ide do pokladnice.",
+      "obojstranna": false,
+      "minVztah": -100,
+      "vztah": -10,
+      "efekty": {
+        "clo": 20
+      },
+      "vylucuje": [
+        "obchodna_dohoda"
+      ]
+    }
+  ]
+}

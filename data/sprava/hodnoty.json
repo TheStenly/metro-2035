@@ -1,0 +1,73 @@
+{
+  "_poznamka": "Základné hodnoty stanice (0–100). Každá hodnota sa každú hodinu posunie o 'krok' smerom k cieľu. Cieľ = základ stanice + zákony + stavby + forma vlády (+ dočasné opatrenia). Udalosti hodnotu zmenia hneď (šok) a tá sa potom pomaly vráti k cieľu. Spokojnosť sa nepočíta zo základu, ale zo spokojnosti skupín obyvateľov (skupiny.json).",
+  "krok": 1,
+  "hodnoty": [
+    {
+      "id": "sloboda",
+      "nazov": "Sloboda",
+      "ikona": "🕊️",
+      "popis": "Ako slobodne môžu ľudia hovoriť, chodiť a rozhodovať o sebe."
+    },
+    {
+      "id": "bezpecnost",
+      "nazov": "Bezpečnosť",
+      "ikona": "🛡️",
+      "popis": "Ochrana pred zločinom, banditmi a tým, čo príde z tunela."
+    },
+    {
+      "id": "rovnost",
+      "nazov": "Rovnosť",
+      "ikona": "⚖️",
+      "popis": "Či majú všetci rovnaký prídel a rovnaké práva."
+    },
+    {
+      "id": "disciplina",
+      "nazov": "Disciplína",
+      "ikona": "📏",
+      "popis": "Poriadok, pracovná morálka a poslušnosť pravidiel."
+    },
+    {
+      "id": "solidarita",
+      "nazov": "Solidarita",
+      "ikona": "🤝",
+      "popis": "Ako si ľudia pomáhajú a starajú sa o slabších."
+    },
+    {
+      "id": "obchod",
+      "nazov": "Obchodná sloboda",
+      "ikona": "💱",
+      "popis": "Voľnosť obchodu, súkromných stánkov a karaván."
+    },
+    {
+      "id": "militarizacia",
+      "nazov": "Militarizácia",
+      "ikona": "🎖️",
+      "popis": "Koľko ľudí a zdrojov ide na zbrane a hliadky."
+    },
+    {
+      "id": "ideologia",
+      "nazov": "Ideologický vplyv",
+      "ikona": "📢",
+      "popis": "Sila jednej viery alebo ideológie nad životmi ľudí."
+    },
+    {
+      "id": "dovera",
+      "nazov": "Dôvera v autority",
+      "ikona": "🏛️",
+      "popis": "Či ľudia veria vedeniu stanice a jeho rozhodnutiam."
+    },
+    {
+      "id": "zivotnaUroven",
+      "nazov": "Životná úroveň",
+      "ikona": "🏠",
+      "popis": "Jedlo, teplo, svetlo, miesto na spanie."
+    },
+    {
+      "id": "spokojnost",
+      "nazov": "Spokojnosť",
+      "ikona": "🙂",
+      "popis": "Celková spokojnosť obyvateľstva. Počíta sa zo spokojnosti skupín.",
+      "odvodena": true
+    }
+  ]
+}

@@ -12,7 +12,8 @@
     "test": "node --test \"test/**/*.test.js\"",
     "simulacia": "node nastroje/simulacia.js",
     "korist": "node nastroje/korist.js",
-    "npc": "node nastroje/npc.js"
+    "npc": "node nastroje/npc.js",
+    "stanice": "node nastroje/stanice.js"
   },
   "engines": {
     "node": ">=22.13"

@@ -16,6 +16,7 @@ const vyroba = require('../logika/vyroba');
 const loot = require('../logika/loot');
 const npc = require('../logika/npc');
 const cesta = require('../logika/cesta');
+const sprava = require('../logika/sprava');
 
 const r = express.Router();
 
@@ -65,7 +66,7 @@ function stav(hracId) {
     povolanie: data.povolaniaPodlaId[p.povolanie],
     schopnostiData: data.boj.schopnosti,
     skilly: data.skilly.skilly, atributy: data.atributy.atributy,
-    stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: data.frakciePodlaId[s.frakcia] },
+    stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: data.frakciePodlaId[s.frakcia], obcan: p.obcan === s.id, domov: data.stanicePodlaId[p.obcan]?.nazov || null },
     inventar: inventar.prehlad(hracId),
     obchod: obchod.prehlad(p),
     vyroba: vyroba.prehlad(p),
@@ -131,6 +132,27 @@ r.post('/npc/uloha/prijmi', vyzadujPrihlasenie, akcia(naStanici((p, b) => npc.pr
 r.post('/npc/uloha/pokracuj', vyzadujPrihlasenie, akcia(naStanici((p, b) => npc.pokracujUlohu(p, b.npc, b.volba))));
 r.post('/npc/naverbuj', vyzadujPrihlasenie, akcia(naStanici((p, b) => npc.naverbuj(p, b.npc))));
 r.post('/npc/prirad', vyzadujPrihlasenie, akcia(naStanici((p, b) => npc.prirad(p, b.npc, b.praca))));
+// Správa stanice: prehľad sa načíta zvlášť (je veľký). Akcie sú v transakcii, oprávnenia kontroluje logika.
+r.get('/sprava', vyzadujPrihlasenie, (req, res) => {
+  const p = postava.nacitaj(req.hracId);
+  if (!p) return res.status(400).json({ chyba: 'Najprv si vytvor postavu.' });
+  const v = sprava.prehlad(p, typeof req.query.stanica === 'string' ? req.query.stanica : p.stanica);
+  return v.chyba ? res.status(400).json(v) : res.json(v);
+});
+const spr = fn => akcia((p, b) => db.transakcia(() => fn(p, b)));
+r.post('/sprava/obcianstvo', vyzadujPrihlasenie, spr(naStanici(p => sprava.zmenObcianstvo(p))));
+r.post('/sprava/rada/vstup', vyzadujPrihlasenie, spr(p => sprava.vstupDoRady(p)));
+r.post('/sprava/rada/odstup', vyzadujPrihlasenie, spr(p => sprava.odstupZRady(p)));
+r.post('/sprava/navrh', vyzadujPrihlasenie, spr((p, b) => sprava.navrhni(p, { typ: b.typ, oblast: b.oblast, zakon: b.zakon, forma: b.forma, kandidat: b.kandidat })));
+r.post('/sprava/hlas', vyzadujPrihlasenie, spr((p, b) => sprava.hlasuj(p, b.navrh, b.hlas)));
+r.post('/sprava/menuj', vyzadujPrihlasenie, spr((p, b) => sprava.menuj(p, b.funkcia, b.kto)));
+r.post('/sprava/stavba', vyzadujPrihlasenie, spr((p, b) => sprava.stavba(p, b.stavba, b.dokupit)));
+r.post('/sprava/udalost', vyzadujPrihlasenie, spr((p, b) => sprava.rozhodni(p, b.udalost, b.volba)));
+r.post('/sprava/dar', vyzadujPrihlasenie, spr(naStanici((p, b) => sprava.daruj(p, b.naboje))));
+r.post('/sprava/dar-surovin', vyzadujPrihlasenie, spr(naStanici((p, b) => sprava.darujSuroviny(p, b.predmet, b.mnozstvo))));
+r.post('/sprava/dohoda', vyzadujPrihlasenie, spr((p, b) => sprava.navrhniDohodu(p, b.ciel, b.typ)));
+r.post('/sprava/dohoda/odpoved', vyzadujPrihlasenie, spr((p, b) => sprava.prijmiDohodu(p, b.id, b.prijat)));
+r.post('/sprava/dohoda/zrus', vyzadujPrihlasenie, spr((p, b) => sprava.zrusDohodu(p, b.id)));
 r.post('/obchod/oprav', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.oprav(p, b.predmet))));
 r.post('/osetrovna', vyzadujPrihlasenie, akcia(naStanici(p => obchod.liecenie(p))));
 

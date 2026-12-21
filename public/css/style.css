@@ -247,3 +247,33 @@ p.ok { color: #8fbf6a; } p.chyba, small.chyba { color: #d07a3a; }
 .npc-mini svg { border-radius: 50%; border: 2px solid var(--okraj); background: rgba(0,0,0,0.3); }
 .npc-mini small { font-size: 0.7rem; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .npc-mini .odznak { position: absolute; top: 0; right: 6px; }
+
+/* ---------- Správa stanice ---------- */
+.sprava-ja { display: flex; gap: 0.6rem; align-items: center; justify-content: space-between; }
+.sprava-ja p { margin: 0.2rem 0 0; }
+.sprava-cisla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin: 0.6rem 0; text-align: center; }
+.sprava-cisla div { background: rgba(0,0,0,0.25); border: 1px solid var(--okraj); border-radius: 6px; padding: 0.4rem 0.2rem; display: flex; flex-direction: column; gap: 0.1rem; }
+.sprava-cisla small { color: var(--slabe); font-size: 0.7rem; }
+.hodnota-riadok { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.5rem; align-items: center; margin: 0.3rem 0; font-size: 0.85rem; }
+.pruh i.ciel { position: absolute; top: -1px; bottom: -1px; width: 2px; background: #fff; opacity: 0.7; }
+.dovody small, .navrh small, .clen small, .skupina small, .stavba small, details small { display: block; }
+details summary { cursor: pointer; color: var(--slabe); }
+.navrh, .clen, .skupina, .moznost { border-top: 1px solid var(--okraj); padding: 0.5rem 0; }
+.navrh .hlas { color: var(--slabe); }
+.zakon-hlava { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.zakon-hlava small { display: block; color: var(--slabe); }
+.moznost.platna { border-left: 3px solid var(--zlato); padding-left: 0.5rem; }
+.moznost small { display: block; }
+.plusy-minusy { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+ul.drobny { margin: 0.25rem 0; padding-left: 1.1rem; font-size: 0.8rem; }
+ul.plus li, .plus { color: #9cc07a; } ul.minus li, .minus { color: #d8826f; }
+.upozornenie { border-color: var(--zlato); }
+.historia-riadok { margin: 0.25rem 0; }
+.dar { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.4rem; }
+.dar input, .dar select { margin: 0; flex: 1; }
+select { font: inherit; background: #120e0b; color: var(--text); border: 1px solid var(--okraj); border-radius: 6px; min-height: 40px; padding: 0.3rem; width: 100%; margin: 0.25rem 0; }
+.sklad { display: inline-block; margin: 0.15rem 0.4rem 0.15rem 0; }
+.dohoda { display: inline-block; margin-right: 0.6rem; }
+button.mini { min-height: 0; padding: 0.1rem 0.4rem; font-size: 0.7rem; background: transparent; border-color: var(--okraj); }
+.ok { color: #9cc07a; }
+p.chyba { color: #d07a3a; }

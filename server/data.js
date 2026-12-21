@@ -27,6 +27,18 @@ const data = {
   npc: nacitaj('npc/postavy.json').postavy,
   npcPravidla: nacitaj('npc/pravidla.json'),
   spojenia: nacitaj('stanice/spojenia.json').spojenia,
+  // Správa staníc (politika, zákony, stavby, udalosti, diplomacia).
+  sprava: {
+    hodnoty: nacitaj('sprava/hodnoty.json'),
+    skupiny: nacitaj('sprava/skupiny.json'),
+    formy: nacitaj('sprava/formy.json').formy,
+    zakony: nacitaj('sprava/zakony.json').oblasti,
+    stavby: nacitaj('sprava/stavby.json').stavby,
+    udalosti: nacitaj('sprava/udalosti.json'),
+    pravidla: nacitaj('sprava/pravidla.json'),
+    stanice: nacitaj('sprava/stanice.json'),
+    dohody: nacitaj('sprava/diplomacia.json').dohody,
+  },
   kvality: nacitaj('pravidla/kvalita.json').kvality,
   kocky: nacitaj('pravidla/kocky.json'),
   urovne: nacitaj('pravidla/urovne.json'),
@@ -207,6 +219,60 @@ for (const u of data.udalosti) for (const v of u.volby) {
     }
   }
   for (const sp of data.spojenia) for (const s of [sp.z, sp.do]) if (!data.stanicePodlaId[s]) chyby.push(`stanice/spojenia.json: neznáma stanica "${s}"`);
+}
+
+// ---------- Správa staníc ----------
+{
+  const S = data.sprava, HOD = S.hodnoty.hodnoty.map(h => h.id);
+  S.formyPodlaId = podlaId(S.formy); S.stavbyPodlaId = podlaId(S.stavby); S.zakonyPodlaId = podlaId(S.zakony);
+  S.udalostiPodlaId = podlaId(S.udalosti.udalosti); S.dohodyPodlaId = podlaId(S.dohody);
+  S.staniceSpravaPodlaId = podlaId(S.stanice.stanice);
+  S.funkciePodlaId = podlaId(S.pravidla.funkcie);
+  // Oblasť "ustava" má za možnosti formy vlády.
+  S.zakonyPodlaId.ustava.moznosti = S.formy.map(f => ({ id: f.id, nazov: f.nazov, popis: f.popis, hodnoty: f.hodnoty, efekty: f.efekty || {} }));
+  const EF = ['cenaNakup', 'cenaVykup', 'lekarCena', 'opravaCena', 'danZKoristi', 'danZObchodu', 'vstupne', 'cudzinciObchod', 'poplatokOdchod',
+    'produkcia', 'spotrebaJedla', 'spotrebaVody', 'spotrebaEnergie', 'prispevky', 'vydavky', 'rast', 'cenaZbrani', 'cestaDc', 'cestaCas',
+    'kapacita', 'xp', 'vyrobaBonus', 'strajkPovoleny', 'povstanieRiziko', 'bezpecnost'];
+  const overH = (kde, h) => Object.keys(h || {}).forEach(k => { if (!HOD.includes(k)) chyby.push(`${kde}: neznáma hodnota "${k}"`); });
+  const overE = (kde, e) => Object.keys(e || {}).forEach(k => { if (!EF.includes(k)) chyby.push(`${kde}: neznámy efekt "${k}"`); });
+  for (const f of S.formy) { overH(`sprava/formy.json ${f.id}`, f.hodnoty); overE(`sprava/formy.json ${f.id}`, f.efekty); }
+  for (const o of S.zakony) for (const m of o.moznosti) { overH(`sprava/zakony.json ${o.id}.${m.id}`, m.hodnoty); overE(`sprava/zakony.json ${o.id}.${m.id}`, m.efekty); }
+  for (const st of S.stavby) st.urovne.forEach((u, i) => {
+    const kde = `sprava/stavby.json ${st.id} úroveň ${i + 1}`;
+    overH(kde, u.hodnoty); overE(kde, u.efekty);
+    Object.keys(u.suroviny).forEach(id => overPredmet(kde, id));
+    Object.keys(u.produkcia).forEach(z => { if (!['jedlo', 'voda', 'energia'].includes(z)) chyby.push(`${kde}: neznáma zásoba "${z}"`); });
+  });
+  for (const sk of S.skupiny.skupiny) overH(`sprava/skupiny.json ${sk.id}`, sk.vahy);
+  for (const u of S.udalosti.udalosti) {
+    const kde = `sprava/udalosti.json ${u.id}`;
+    const p = u.podmienky;
+    overH(kde, p.hodnotaPod); overH(kde, p.hodnotaNad);
+    for (const [o, z] of Object.entries(p.zakon || {})) if (!S.zakonyPodlaId[o]?.moznosti.some(m => m.id === z)) chyby.push(`${kde}: neznámy zákon ${o}.${z}`);
+    for (const g of Object.keys(p.skupinaPod || {})) if (!S.skupiny.skupiny.some(x => x.id === g)) chyby.push(`${kde}: neznáma skupina "${g}"`);
+    for (const v of u.moznosti) {
+      overH(`${kde}.${v.id}`, v.dosledky.hodnoty);
+      if (v.dosledky.docasne) overE(`${kde}.${v.id}`, v.dosledky.docasne.efekty);
+      if (v.dosledky.nasleduje && !S.udalosti.udalosti.some(x => x.id === v.dosledky.nasleduje.udalost)) chyby.push(`${kde}.${v.id}: neznáma udalosť "${v.dosledky.nasleduje.udalost}"`);
+    }
+  }
+  for (const d of S.dohody) overE(`sprava/diplomacia.json ${d.id}`, Object.fromEntries(Object.entries(d.efekty).filter(([k]) => !['bezVstupneho', 'minVztah', 'zakazObchodu', 'clo'].includes(k))));
+  for (const st of data.stanice) if (!S.staniceSpravaPodlaId[st.id]) chyby.push(`sprava/stanice.json: chýba stanica "${st.id}"`);
+  for (const s of S.stanice.stanice) {
+    const kde = `sprava/stanice.json ${s.id}`;
+    if (!data.stanicePodlaId[s.id]) chyby.push(`${kde}: neznáma stanica`);
+    if (!S.formyPodlaId[s.forma]) chyby.push(`${kde}: neznáma forma "${s.forma}"`);
+    overH(kde, s.zaklad);
+    for (const h of HOD) if (h !== 'spokojnost' && !(h in s.zaklad)) chyby.push(`${kde}: chýba základ hodnoty "${h}"`);
+    for (const o of S.zakony) if (o.id !== 'ustava' && !o.moznosti.some(m => m.id === s.zakony[o.id])) chyby.push(`${kde}: chýba alebo neznámy zákon v oblasti "${o.id}"`);
+    for (const [st2, u] of Object.entries(s.stavby)) if (!S.stavbyPodlaId[st2] || u > S.stavbyPodlaId[st2].urovne.length) chyby.push(`${kde}: stavba "${st2}"`);
+    if (!s.rada.some(r => r.npc === s.vodca)) chyby.push(`${kde}: vodca musí byť v rade`);
+    for (const r of s.rada) { if (data.npcPodlaId[r.npc]?.stanica !== s.id) chyby.push(`${kde}: člen rady "${r.npc}" nie je postava z tejto stanice`); overH(kde, r.preferencie); }
+  }
+  for (const v of S.stanice.vztahy.zoznam) {
+    for (const x of [v.a, v.b]) if (!data.stanicePodlaId[x]) chyby.push(`sprava/stanice.json vztahy: neznáma stanica "${x}"`);
+    for (const d of v.dohody) if (!S.dohodyPodlaId[d]?.obojstranna) chyby.push(`sprava/stanice.json vztahy: dohoda "${d}" musí byť obojstranná`);
+  }
 }
 
 if (chyby.length) {

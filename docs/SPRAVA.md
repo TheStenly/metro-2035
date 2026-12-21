@@ -1,0 +1,51 @@
+# Správa staníc – politický a rozhodovací systém
+
+Každá stanica je samostatná spoločnosť. Hráči ju môžu viesť a ich rozhodnutia majú dlhodobé následky.
+Politika začína tu, na úrovni stanice. Frakcie (spojenie viacerých staníc) na to nadviažu.
+
+Stav: ✅ hotové · 🟡 čiastočne · ⏳ čaká
+
+## Ako to funguje
+
+1. **Stanica žije sama.** Každú hernú hodinu sa vyrobia a spotrebujú zásoby (jedlo, voda, energia), hodnoty sa posunú
+   o 1 bod k cieľu, ľudia prichádzajú alebo odchádzajú, dokončia sa stavby a uzavrú hlasovania. Prepočet sa
+   dobehne vtedy, keď sa niekto na stanicu pozrie. Nič nebeží na pozadí.
+2. **Cieľ hodnôt** = základ stanice + forma vlády + zákony + stavby (+ dočasné opatrenia a aliancie).
+   V záložke Hodnoty je pri každej hodnote vidno, odkiaľ sa jej cieľ berie.
+3. **Spokojnosť** sa počíta z piatich skupín obyvateľov (robotníci, obchodníci, vojaci, lekári a remeselníci, rodiny).
+   Každej skupine záleží na iných hodnotách. Pod hranicou skupina protestuje, ešte nižšie štrajkuje (a to má účinok).
+4. **Hráč:** občan stanice → vplyv (dary nábojov a surovín, splnené úlohy obyvateľov, hlasovanie) → vstup do rady
+   (vplyv 40) → môže navrhovať zákony a hlasovať → rada ho môže zvoliť za vodcu → vodca menuje ministrov.
+5. **NPC rada:** na začiatku vedú stanice postavy z `data/npc/postavy.json`. Hlasujú podľa svojich hodnôt, postoja
+   k vedeniu a vzťahu k hráčovi a vždy povedia prečo. Udalosť, o ktorej nikto nerozhodne do 12 h, rozhodne rada.
+   NPC vodca raz denne investuje.
+
+## Stav častí zadania
+
+| § | Časť | Stav | Poznámka |
+|---|---|---|---|
+| 1 | Vláda, zákony, ústava, hodnoty, rozpočet, zásoby, bezpečnosť, ekonomika, obyvatelia | ✅ | 4 stanice, každá iná: Anděl rada, Florenc obchodná republika, Hlavní nádraží autokracia, Kačerov technokracia. |
+| 2 | 11 hodnôt | ✅ | Ovplyvňujú skupiny obyvateľov, udalosti, migráciu a náladu NPC. |
+| 3 | Zákony | ✅ | 12 oblastí, 31 zákonov, každý s plusmi aj mínusmi. Herné účinky: ceny, výkup, daň z obchodu a koristi, vstupné, povolenky, cena ošetrenia a opráv, produkcia, spotreba, výdavky, ceny zbraní, cesty, štrajky. |
+| 3 | Ústava | ✅ | 6 foriem vlády (rada, priama demokracia, obchodná republika, technokracia, vojenská rada, autokracia) s rôznymi pravidlami hlasovania, vetom a hodnotami. |
+| 4 | Investície | ✅ | 12 stavieb × 3 úrovne: cena, suroviny (dary hráčov alebo dokúpenie), čas, pracovníci, efekty. |
+| 5 | Diplomacia | 🟡 | Obchodná dohoda, voľný pohyb, pakt o neútočení, aliancia, embargo, clo; vzťahy staníc. ⏳ Vojna a mier, územné spory, podpora opozície inde. |
+| 6 | Rozhodovacie udalosti | ✅ | 17 udalostí s podmienkami podľa stavu stanice, voľby s následkami, dočasné opatrenia, reťazenie (napr. ututlaná korupcia → škandál). |
+| 7 | Obyvatelia a NPC | 🟡 | Skupiny podporujú, protestujú, štrajkujú, odchádzajú; povstanie môže zosadiť vodcu. Nálada stanice ovplyvňuje NPC. ⏳ NPC vstupujúce do politických skupín, organizované povstanie NPC postavami. |
+| 8 | Oprávnenia a ochrana | ✅ | Vodca, zástupca, správca ekonomiky, veliteľ obrany, minister diplomacie, minister vnútra, rada, občania. Server kontroluje každé právo. Návrh sa nedá upraviť, jeden hlas na voliča, jedna stavba daného druhu naraz, história sa nedá meniť. |
+| 9 | Panel STANICA | ✅ | Záložka Správa: Prehľad, Vláda, Zákony, Hodnoty, Obyvatelia, Ekonomika, Investície, Bezpečnosť, Udalosti, Diplomacia, Vzťahy, História. |
+| 10 | Prepojenie | 🟡 | Hotové: NPC, obchod, výroba (výskum), XP (škola), cesty, korisť, ošetrovňa. ⏳ Frakcie, vojna, zásobovanie karavánami. |
+
+## Ako pridať obsah
+- Zákon: `data/sprava/zakony.json` (hodnoty + efekty, plusy a mínusy).
+- Stavba: `data/sprava/stavby.json`. Udalosť: `data/sprava/udalosti.json`. Forma vlády: `data/sprava/formy.json`.
+- Stanica: `data/sprava/stanice.json` (základ hodnôt, zákony, rada a jej hodnoty).
+- Funkcie a práva, vplyv, hlasovanie, príjmy: `data/sprava/pravidla.json`.
+
+Správca hry: `npm run stanice` vypíše stav všetkých staníc.
+
+## Ďalšie kroky
+1. Frakcie ako spojenie staníc (politický master prompt): založenie, identita, frakčná vláda.
+2. Vojna a mier medzi stanicami s ochranami (ohlásenie, časové okná).
+3. Politické skupiny a strany NPC, organizovaná opozícia, podpora opozície v iných staniciach.
+4. Voľby s kampaňou namiesto hlasovania v rade (pri demokracii).

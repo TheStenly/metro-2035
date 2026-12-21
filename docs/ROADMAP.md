@@ -95,16 +95,16 @@ Stav 2026-12-21: **hotové** (overené testami, simuláciou a prechodom v prehli
 
 ## Etapa 7 – Stanice
 
-- [ ] Budovy s úrovňami a údržbou, zdroje stanice, obyvatelia, spokojnosť a jej následky.
+- [x] Správa stanice (2026-12-21, `docs/SPRAVA.md`): hodnoty, zásoby, rozpočet, obyvatelia v skupinách, migrácia, 12 stavieb po 3 úrovniach, rozhodovacie udalosti, rada a vodca, zákony s hlasovaním, ústava, diplomacia medzi stanicami, história.
 - [ ] Prenájom priestoru pre hráča bez frakcie.
-- [ ] Dynamické udalosti a Spravodajstvo.
+- [~] Dynamické udalosti (17 udalostí stanice) – Spravodajstvo zatiaľ nie.
 - [ ] Ďalšie povolania: Obchodník, Lovec.
 
 ## Etapa 8 – Frakcie
 
 - [ ] Slide FRAKCIE: založenie, znak, ideológia, hodnosti a práva, pokladnica.
 - [ ] NPC frakcie s jednoduchou AI.
-- [ ] Diplomacia, zmluvy, zákony, hlasovanie.
+- [~] Diplomacia, zmluvy, zákony, hlasovanie – hotové na úrovni staníc; frakcie (viac staníc) na to nadviažu.
 - [ ] Frakčné vojny s pravidlami (ohlásenie, časové okná, ochrana), obliehanie, dobývanie staníc.
 - [ ] Ďalšie povolania: Veliteľ, Infiltrátor (špionáž, sabotáž).
 

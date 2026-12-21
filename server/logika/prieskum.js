@@ -250,6 +250,9 @@ function dokonci(hracId, a) {
     }
   }
   v.nalezy = [];
+  // Daň z koristi podľa zákonov domovskej stanice (platia len jej občania).
+  const dan = require('./sprava').danZKoristi(hracId, a.stanica, v.naboje);
+  if (dan) { v.naboje -= dan; (v.sprava = v.sprava || []).push(`Daň stanici: −${dan} 💰.`); }
   db.prepare('UPDATE postavy SET naboje = naboje + ? WHERE hrac_id = ?').run(v.naboje, hracId);
   v.novaUroven = postava.pridajXp(hracId, v.xp);
   // Úlohy NPC („preskúmaj miesto“) a nálada spoločníka.

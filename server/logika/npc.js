@@ -50,6 +50,9 @@ function zakladNalady(n) {
   if (typ === 'slum') { z.stres += 15; z.strach += 10; z.spokojnost -= 10; }
   if (typ === 'obytna') { z.spokojnost += 5; z.stres -= 5; }
   if (n.osobnost.some(o => /zlomen|vyčerpan/.test(o))) { z.stres += 20; z.moral -= 15; }
+  // Nálada stanice: spokojnosť a bezpečnosť obyvateľstva sa prenesie aj na postavy.
+  const h = n.stanica && require('./sprava').hodnotyBezPrepoctu(n.stanica);
+  if (h) { z.spokojnost += Math.round((h.spokojnost - 50) / 4); if (h.bezpecnost < 40) { z.strach += 8; z.stres += 5; } }
   if (n.osobnost.some(o => /optimist|nadšen|dobrosrd/.test(o))) z.moral += 10;
   return z;
 }
@@ -292,8 +295,14 @@ function dokonciUlohu(hracId, id, efekty, koniec) {
   const n = def(id);
   const ch = db.prepare("UPDATE npc_ulohy SET stav = 'hotova', koniec = ? WHERE hrac_id = ? AND npc = ? AND stav = 'aktivna'").run(koniec, hracId, id).changes;
   if (!ch) return null;
-  const sprava = aplikujEfekty(hracId, id, efekty);
+  let sprava = aplikujEfekty(hracId, id, efekty);
   postava.zapisDennik(hracId, `Úloha splnená: ${n.uloha.nazov} (${n.meno}).`);
+  // Pomoc obyvateľovi domovskej stanice zvyšuje vplyv v jej správe.
+  const p = postava.nacitaj(hracId), V = data.sprava.pravidla.vplyv;
+  if (n.stanica && p.obcan === n.stanica && koniec !== 'zly') {
+    require('./sprava').pridajVplyv(hracId, n.stanica, V.zaUlohu, true);
+    sprava = [sprava, `vplyv na stanici +${V.zaUlohu}`].filter(Boolean).join(', ');
+  }
   return sprava;
 }
 // Následky: vzťahy, náboje, predmety, XP, reputácia, odomknuté tajomstvá, smrť a zmiznutie (pre celý svet), história.

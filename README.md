@@ -20,6 +20,7 @@ Survival, hody kockou k20, ťahový boj, prieskum v štýle Shakes & Fidget, pov
 | `npm run simulacia` | simulácia prieskumov na kontrolu vyváženia |
 | `npm run korist -- report` | čo a ako často padá v lokalitách (aj `csv`, `unikaty`, `nalezy`, `daj`, `obnov`) |
 | `npm run npc -- zoznam` | stav unikátnych postáv (aj `historia`, `ozivit ID`, `zabit ID`) |
+| `npm run stanice` | stav správy staníc (vodca, zákony, zásoby, spokojnosť) |
 
 ## Práca na dvoch počítačoch
 - Pred prácou: `git pull`, potom `npm install`.

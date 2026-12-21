@@ -1,0 +1,696 @@
+{
+  "_poznamka": "Zákony po oblastiach. Na stanici platí v každej oblasti práve jedna možnosť. Každá má plusy aj mínusy, žiadna nie je najlepšia vo všetkom. hodnoty = vplyv na cieľ hodnôt stanice, efekty = herné účinky (zoznam v docs/SPRAVA.md). Oblasť 'ustava' má možnosti = formy vlády (formy.json).",
+  "oblasti": [
+    {
+      "id": "ustava",
+      "nazov": "Ústava a forma vlády",
+      "popis": "Kto rozhoduje a ako. Zmena ústavy vyžaduje kvalifikovanú väčšinu.",
+      "moznosti": []
+    },
+    {
+      "id": "praca",
+      "nazov": "Práca",
+      "popis": "Kto musí pracovať a za čo.",
+      "moznosti": [
+        {
+          "id": "dobrovolna",
+          "nazov": "Dobrovoľná práca",
+          "popis": "Kto chce, pracuje za prídel alebo náboje.",
+          "plusy": [
+            "vyššia sloboda",
+            "spokojnejší robotníci"
+          ],
+          "minusy": [
+            "nižšia produkcia"
+          ],
+          "hodnoty": {
+            "sloboda": 6
+          },
+          "efekty": {
+            "produkcia": -10
+          }
+        },
+        {
+          "id": "povinna_sluzba",
+          "nazov": "Povinná pracovná služba",
+          "popis": "Každý dospelý odpracuje svoje zmeny pre stanicu.",
+          "plusy": [
+            "+20 % produkcia zásob",
+            "disciplína"
+          ],
+          "minusy": [
+            "nižšia sloboda",
+            "robotníci sú nespokojní"
+          ],
+          "hodnoty": {
+            "disciplina": 10,
+            "sloboda": -12,
+            "zivotnaUroven": -3
+          },
+          "efekty": {
+            "produkcia": 20
+          }
+        },
+        {
+          "id": "pracovne_body",
+          "nazov": "Pracovné body",
+          "popis": "Za odpracované zmeny dostáva človek body na prídel navyše.",
+          "plusy": [
+            "+10 % produkcia",
+            "nižšia spotreba jedla"
+          ],
+          "minusy": [
+            "nižšia rovnosť a solidarita"
+          ],
+          "hodnoty": {
+            "disciplina": 5,
+            "rovnost": -8,
+            "solidarita": -5
+          },
+          "efekty": {
+            "produkcia": 10,
+            "spotrebaJedla": -5
+          }
+        }
+      ]
+    },
+    {
+      "id": "jedlo",
+      "nazov": "Rozdeľovanie jedla",
+      "popis": "Ako sa delí to, čo stanica vypestuje.",
+      "moznosti": [
+        {
+          "id": "volny_predaj",
+          "nazov": "Voľný predaj",
+          "popis": "Jedlo sa predáva na trhu za náboje.",
+          "plusy": [
+            "obchod",
+            "bohatší žijú lepšie"
+          ],
+          "minusy": [
+            "nižšia rovnosť",
+            "chudobní hladujú pri nedostatku"
+          ],
+          "hodnoty": {
+            "obchod": 6,
+            "rovnost": -8,
+            "zivotnaUroven": 3
+          },
+          "efekty": {}
+        },
+        {
+          "id": "pridely",
+          "nazov": "Prídelový systém",
+          "popis": "Každý dostane rovnaký prídel na lístok.",
+          "plusy": [
+            "rovnosť",
+            "−15 % spotreba jedla"
+          ],
+          "minusy": [
+            "obchodníci strácajú",
+            "nižšia životná úroveň"
+          ],
+          "hodnoty": {
+            "rovnost": 12,
+            "solidarita": 5,
+            "obchod": -8,
+            "zivotnaUroven": -4
+          },
+          "efekty": {
+            "spotrebaJedla": -15
+          }
+        },
+        {
+          "id": "pridely_deti",
+          "nazov": "Prídely prednostne deťom a chorým",
+          "popis": "Najslabší jedia prví, ostatní čo zostane.",
+          "plusy": [
+            "solidarita, rodiny sú spokojné"
+          ],
+          "minusy": [
+            "robotníci a vojaci reptajú",
+            "+5 % spotreba"
+          ],
+          "hodnoty": {
+            "solidarita": 12,
+            "rovnost": 4,
+            "disciplina": -4
+          },
+          "efekty": {
+            "spotrebaJedla": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "obchod",
+      "nazov": "Obchod",
+      "popis": "Kto smie obchodovať a koľko si stanica berie.",
+      "moznosti": [
+        {
+          "id": "volny_obchod",
+          "nazov": "Voľný obchod",
+          "popis": "Každý môže mať stánok, stanica neberie nič.",
+          "plusy": [
+            "−5 % ceny u obchodníka",
+            "spokojní obchodníci"
+          ],
+          "minusy": [
+            "rozpočet z obchodu nič nemá",
+            "nižšia bezpečnosť"
+          ],
+          "hodnoty": {
+            "obchod": 12,
+            "bezpecnost": -3
+          },
+          "efekty": {
+            "cenaNakup": -5
+          }
+        },
+        {
+          "id": "trhovy_poplatok",
+          "nazov": "Trhový poplatok",
+          "popis": "Z každého nákupu ide 10 % do pokladnice stanice.",
+          "plusy": [
+            "príjem do rozpočtu"
+          ],
+          "minusy": [
+            "+5 % ceny"
+          ],
+          "hodnoty": {
+            "obchod": -3
+          },
+          "efekty": {
+            "danZObchodu": 10,
+            "cenaNakup": 5
+          }
+        },
+        {
+          "id": "statny_monopol",
+          "nazov": "Štátny monopol",
+          "popis": "Obchod riadi stanica. Zisk ide do spoločnej pokladnice.",
+          "plusy": [
+            "25 % z nákupov do rozpočtu",
+            "rovnosť"
+          ],
+          "minusy": [
+            "+15 % ceny, −10 % výkup",
+            "obchodníci zúria"
+          ],
+          "hodnoty": {
+            "obchod": -20,
+            "rovnost": 6,
+            "dovera": -3
+          },
+          "efekty": {
+            "danZObchodu": 25,
+            "cenaNakup": 15,
+            "cenaVykup": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "armada",
+      "nazov": "Obrana",
+      "popis": "Kto bráni stanicu.",
+      "moznosti": [
+        {
+          "id": "dobrovolnici",
+          "nazov": "Dobrovoľníci",
+          "popis": "Hliadky z tých, čo chcú.",
+          "plusy": [
+            "sloboda",
+            "vyššia produkcia"
+          ],
+          "minusy": [
+            "nižšia bezpečnosť"
+          ],
+          "hodnoty": {
+            "militarizacia": -6,
+            "bezpecnost": -5,
+            "sloboda": 4
+          },
+          "efekty": {}
+        },
+        {
+          "id": "profesionalna_straz",
+          "nazov": "Platená stráž",
+          "popis": "Stanica platí stálu stráž z rozpočtu.",
+          "plusy": [
+            "bezpečnosť bez branej povinnosti"
+          ],
+          "minusy": [
+            "výdavky 6 💰 na 100 obyv. denne"
+          ],
+          "hodnoty": {
+            "bezpecnost": 8,
+            "militarizacia": 5
+          },
+          "efekty": {
+            "vydavky": 6
+          }
+        },
+        {
+          "id": "povinna_vojenska",
+          "nazov": "Povinná vojenská služba",
+          "popis": "Každý dospelý slúži na hliadkach.",
+          "plusy": [
+            "vysoká bezpečnosť",
+            "bezpečnejšie cesty (DC −1)"
+          ],
+          "minusy": [
+            "−10 % produkcia",
+            "nižšia sloboda"
+          ],
+          "hodnoty": {
+            "militarizacia": 18,
+            "bezpecnost": 12,
+            "sloboda": -10,
+            "disciplina": 6
+          },
+          "efekty": {
+            "produkcia": -10,
+            "cestaDc": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "vlastnictvo",
+      "nazov": "Vlastníctvo",
+      "popis": "Patrí to, čo nájdeš, tebe, alebo stanici?",
+      "moznosti": [
+        {
+          "id": "sukromne",
+          "nazov": "Súkromné vlastníctvo",
+          "popis": "Čo si nájdeš alebo vyrobíš, je tvoje.",
+          "plusy": [
+            "obchod, životná úroveň"
+          ],
+          "minusy": [
+            "nižšia rovnosť a solidarita"
+          ],
+          "hodnoty": {
+            "obchod": 8,
+            "zivotnaUroven": 4,
+            "rovnost": -8,
+            "solidarita": -4
+          },
+          "efekty": {}
+        },
+        {
+          "id": "spolocne",
+          "nazov": "Spoločné vlastníctvo",
+          "popis": "Väčšie nálezy patria stanici, každý dostane podiel.",
+          "plusy": [
+            "rovnosť, solidarita",
+            "5 % koristi do rozpočtu"
+          ],
+          "minusy": [
+            "−10 % výkup",
+            "obchodníci odchádzajú"
+          ],
+          "hodnoty": {
+            "rovnost": 14,
+            "solidarita": 8,
+            "obchod": -14,
+            "sloboda": -5
+          },
+          "efekty": {
+            "danZKoristi": 5,
+            "cenaVykup": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "zbrane",
+      "nazov": "Zbrane",
+      "popis": "Kto smie nosiť zbraň na stanici.",
+      "moznosti": [
+        {
+          "id": "volne_zbrane",
+          "nazov": "Voľné nosenie zbraní",
+          "popis": "Každý si nosí, čo má.",
+          "plusy": [
+            "sloboda, −10 % ceny zbraní"
+          ],
+          "minusy": [
+            "nižšia bezpečnosť"
+          ],
+          "hodnoty": {
+            "sloboda": 6,
+            "bezpecnost": -8
+          },
+          "efekty": {
+            "cenaZbrani": -10
+          }
+        },
+        {
+          "id": "registracia",
+          "nazov": "Registrácia zbraní",
+          "popis": "Zbraň áno, ale zapísaná u stráže.",
+          "plusy": [
+            "poriadok"
+          ],
+          "minusy": [
+            "trochu menej slobody"
+          ],
+          "hodnoty": {
+            "disciplina": 5,
+            "bezpecnost": 3,
+            "sloboda": -2
+          },
+          "efekty": {}
+        },
+        {
+          "id": "zakaz_zbrani",
+          "nazov": "Zákaz zbraní na nástupišti",
+          "popis": "Zbrane sa odovzdávajú pri bráne.",
+          "plusy": [
+            "bezpečnosť"
+          ],
+          "minusy": [
+            "nižšia sloboda, +25 % ceny zbraní"
+          ],
+          "hodnoty": {
+            "bezpecnost": 10,
+            "sloboda": -10,
+            "militarizacia": -6
+          },
+          "efekty": {
+            "cenaZbrani": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "cudzinci",
+      "nazov": "Cudzinci",
+      "popis": "Kto smie na stanicu prísť.",
+      "moznosti": [
+        {
+          "id": "otvorena_stanica",
+          "nazov": "Otvorená stanica",
+          "popis": "Brána je otvorená každému.",
+          "plusy": [
+            "obchod, nové tváre"
+          ],
+          "minusy": [
+            "nižšia bezpečnosť"
+          ],
+          "hodnoty": {
+            "obchod": 6,
+            "bezpecnost": -4,
+            "solidarita": 3
+          },
+          "efekty": {}
+        },
+        {
+          "id": "vstupne",
+          "nazov": "Vstupné",
+          "popis": "Kto nie je občan, platí pri bráne 5 nábojov.",
+          "plusy": [
+            "príjem do rozpočtu"
+          ],
+          "minusy": [
+            "menej návštevníkov"
+          ],
+          "hodnoty": {
+            "obchod": -2
+          },
+          "efekty": {
+            "vstupne": 5
+          }
+        },
+        {
+          "id": "uzavreta",
+          "nazov": "Uzavretá stanica",
+          "popis": "Cudzinci nesmú k obchodníkovi ani do dielne.",
+          "plusy": [
+            "bezpečnosť"
+          ],
+          "minusy": [
+            "obchod upadá, susedia sa urazia"
+          ],
+          "hodnoty": {
+            "bezpecnost": 10,
+            "obchod": -18,
+            "solidarita": -6
+          },
+          "efekty": {
+            "cudzinciObchod": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "pohyb",
+      "nazov": "Pohyb medzi stanicami",
+      "popis": "Môžu občania voľne odchádzať?",
+      "moznosti": [
+        {
+          "id": "volny_pohyb",
+          "nazov": "Voľný pohyb",
+          "popis": "Ktokoľvek môže kedykoľvek odísť.",
+          "plusy": [
+            "sloboda"
+          ],
+          "minusy": [
+            "ľahšie odchádzajú nespokojní"
+          ],
+          "hodnoty": {
+            "sloboda": 5
+          },
+          "efekty": {
+            "rast": -1
+          }
+        },
+        {
+          "id": "povolenky",
+          "nazov": "Povolenky na odchod",
+          "popis": "Odchod z brány stojí 3 náboje a zápis.",
+          "plusy": [
+            "disciplína, menej odchodov",
+            "poplatok do rozpočtu"
+          ],
+          "minusy": [
+            "nižšia sloboda"
+          ],
+          "hodnoty": {
+            "sloboda": -8,
+            "disciplina": 5
+          },
+          "efekty": {
+            "poplatokOdchod": 3,
+            "rast": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tresty",
+      "nazov": "Tresty",
+      "popis": "Ako stanica trestá zločin.",
+      "moznosti": [
+        {
+          "id": "mierne",
+          "nazov": "Mierne tresty",
+          "popis": "Pokuty a verejné práce.",
+          "plusy": [
+            "dôvera, sloboda"
+          ],
+          "minusy": [
+            "nižšia bezpečnosť"
+          ],
+          "hodnoty": {
+            "sloboda": 4,
+            "dovera": 4,
+            "bezpecnost": -5
+          },
+          "efekty": {}
+        },
+        {
+          "id": "prisne",
+          "nazov": "Prísne tresty",
+          "popis": "Väzenie v technickej miestnosti, vyhnanie.",
+          "plusy": [
+            "bezpečnosť, disciplína"
+          ],
+          "minusy": [
+            "strach"
+          ],
+          "hodnoty": {
+            "bezpecnost": 8,
+            "disciplina": 8,
+            "sloboda": -6
+          },
+          "efekty": {}
+        },
+        {
+          "id": "verejne",
+          "nazov": "Verejné tresty",
+          "popis": "Tresty na nástupišti pred všetkými.",
+          "plusy": [
+            "vysoká disciplína a bezpečnosť"
+          ],
+          "minusy": [
+            "strach, nízka dôvera, ideológia"
+          ],
+          "hodnoty": {
+            "bezpecnost": 12,
+            "disciplina": 14,
+            "dovera": -10,
+            "ideologia": 6,
+            "sloboda": -10
+          },
+          "efekty": {}
+        }
+      ]
+    },
+    {
+      "id": "rodiny",
+      "nazov": "Podpora rodín",
+      "popis": "Pomáha stanica rodinám s deťmi?",
+      "moznosti": [
+        {
+          "id": "bez_podpory",
+          "nazov": "Bez podpory",
+          "popis": "Každý sa stará o seba.",
+          "plusy": [
+            "žiadne výdavky"
+          ],
+          "minusy": [
+            "nižšia solidarita"
+          ],
+          "hodnoty": {
+            "solidarita": -5
+          },
+          "efekty": {}
+        },
+        {
+          "id": "podpora_rodin",
+          "nazov": "Podpora rodín",
+          "popis": "Prídel navyše pre deti a starých.",
+          "plusy": [
+            "solidarita, rodiny spokojné, ľudia prichádzajú"
+          ],
+          "minusy": [
+            "výdavky 4 💰 na 100 obyv. denne"
+          ],
+          "hodnoty": {
+            "solidarita": 10,
+            "zivotnaUroven": 4
+          },
+          "efekty": {
+            "vydavky": 4,
+            "rast": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "prispevky",
+      "nazov": "Príspevky na obranu",
+      "popis": "Odvádzajú občania časť koristi?",
+      "moznosti": [
+        {
+          "id": "ziadne",
+          "nazov": "Bez príspevkov",
+          "popis": "Korisť patrí tomu, kto ju priniesol.",
+          "plusy": [
+            "spokojnosť"
+          ],
+          "minusy": [
+            "rozpočet sa plní len z darov"
+          ],
+          "hodnoty": {},
+          "efekty": {}
+        },
+        {
+          "id": "obranna_dan",
+          "nazov": "Obranná daň",
+          "popis": "10 % nábojov z prieskumu občanov ide do pokladnice.",
+          "plusy": [
+            "stály príjem"
+          ],
+          "minusy": [
+            "občania prídu o časť koristi"
+          ],
+          "hodnoty": {
+            "militarizacia": 3,
+            "zivotnaUroven": -2
+          },
+          "efekty": {
+            "danZKoristi": 10
+          }
+        },
+        {
+          "id": "vysoka_dan",
+          "nazov": "Vysoká daň",
+          "popis": "20 % nábojov z prieskumu a príspevky obyvateľov.",
+          "plusy": [
+            "veľký rozpočet"
+          ],
+          "minusy": [
+            "nespokojnosť, nižšia dôvera"
+          ],
+          "hodnoty": {
+            "zivotnaUroven": -6,
+            "dovera": -6
+          },
+          "efekty": {
+            "danZKoristi": 20,
+            "prispevky": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "protest",
+      "nazov": "Právo na protest a štrajk",
+      "popis": "Smú ľudia verejne protestovať?",
+      "moznosti": [
+        {
+          "id": "povolene",
+          "nazov": "Protesty povolené",
+          "popis": "Ľudia môžu protestovať aj štrajkovať.",
+          "plusy": [
+            "sloboda, dôvera, nespokojnosť sa ukáže skôr"
+          ],
+          "minusy": [
+            "štrajky môžu zastaviť prácu"
+          ],
+          "hodnoty": {
+            "sloboda": 8,
+            "dovera": 5
+          },
+          "efekty": {
+            "strajkPovoleny": true
+          }
+        },
+        {
+          "id": "zakazane",
+          "nazov": "Protesty zakázané",
+          "popis": "Zhromaždenia sú zakázané, štrajk je zrada.",
+          "plusy": [
+            "štrajky sú zriedkavé"
+          ],
+          "minusy": [
+            "sloboda klesá, hnev sa hromadí (riziko povstania)"
+          ],
+          "hodnoty": {
+            "sloboda": -12,
+            "disciplina": 8,
+            "dovera": -4
+          },
+          "efekty": {
+            "strajkPovoleny": false,
+            "povstanieRiziko": 15
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,9 @@
 import { obsah, esc, portret, formatCasu } from '../ui.js';
 import { akcia, prepni } from '../main.js';
 import { otvorPostavu } from './ludia.js';
+import { zobrazSpravu } from './sprava.js';
+
+let pohlad = sessionStorage.getItem('stanicaPohlad') || 'zivot';   // život na stanici / správa stanice
 
 let zalozka = 'kupit';
 let dielnaOtvorena = false;
@@ -49,7 +52,7 @@ function cestovanie(s) {
   return `<section class="karta"><h3>🚇 Cestovanie</h3>
     <p class="slabe"><small>Cesta tunelom trvá a môže byť nebezpečná (hod na prežitie). Sklad ostáva na stanici, kde si ho nechal.</small></p>
     <div class="miesta">${c.spojenia.map(x => `<button class="miesto" data-cesta="${x.ciel}"><b>${esc(x.nazov)}</b><span class="slabe">${formatCasu(x.trvanieMs)}</span>
-      <small>Linka ${esc(x.linka)} · ${esc(x.popis)} · bezpečne prejdeš na ${x.sanca} %</small></button>`).join('')}</div></section>`;
+      <small>Linka ${esc(x.linka)} · ${esc(x.popis)} · bezpečne prejdeš na ${x.sanca} %${x.poplatok ? ` · povolenka ${x.poplatok} 💰` : ''}${x.vstupne ? ` · vstupné ${x.vstupne} 💰` : ''}</small></button>`).join('')}</div></section>`;
 }
 function ludiaNaStanici(s) {
   const tu = s.ludia.postavy.filter(n => n.tu);
@@ -78,6 +81,19 @@ export function zobrazStanicu(s) {
   const st = s.stanica, o = s.obchod, inv = s.inventar;
   const vsetky = [...inv.batoh, ...inv.sklad, ...Object.values(inv.vybava)];
   const podlaId = Object.fromEntries(vsetky.map(x => [x.id, x]));
+  const hlavicka = `
+    <section class="karta stanica-hlavicka">
+      <div class="stanica-nazov"><h2>${esc(st.nazov)}</h2><span class="linka">Linka ${esc(st.linka)}</span></div>
+      <p>${esc(st.popis)}</p>
+      <small class="slabe">Vládne: <span class="farba" style="background:${esc(st.frakcia?.farba)}"></span> ${esc(st.frakcia?.nazov || '—')}${st.obcan ? ' · si tu občan' : st.domov ? ` · tvoj domov: ${esc(st.domov)}` : ''}</small>
+      <div class="prepinac">${[['zivot', '🏚 Život'], ['sprava', '🏛️ Správa']].map(([id, n]) => `<button data-pohlad="${id}" class="${pohlad === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
+    </section>`;
+  const napojPohlad = () => obsah().querySelectorAll('[data-pohlad]').forEach(b => { b.onclick = () => { pohlad = b.dataset.pohlad; sessionStorage.setItem('stanicaPohlad', pohlad); zobrazStanicu(s); window.scrollTo(0, 0); }; });
+  if (pohlad === 'sprava') {
+    obsah().innerHTML = hlavicka + '<div id="sprava"></div>';
+    napojPohlad();
+    return zobrazSpravu(s);
+  }
   const [radaText, radaCiel, radaTlacidlo] = rada(s);
   let tovar = '';
   if (zalozka === 'kupit') {
@@ -101,15 +117,13 @@ export function zobrazStanicu(s) {
       : '<p class="slabe">Všetko je v poriadku, nič netreba opravovať.</p>';
   }
   obsah().innerHTML = `
-    <section class="karta stanica-hlavicka">
-      <div class="stanica-nazov"><h2>${esc(st.nazov)}</h2><span class="linka">Linka ${esc(st.linka)}</span></div>
-      <p>${esc(st.popis)}</p>
-      <small class="slabe">Vládne: <span class="farba" style="background:${esc(st.frakcia?.farba)}"></span> ${esc(st.frakcia?.nazov || '—')}</small>
-    </section>
+    ${hlavicka}
     ${ludiaNaStanici(s)}
     <section class="karta rada"><b>🧭 Čo teraz?</b><p>${esc(radaText)}</p>${radaCiel ? `<button class="maly" data-ides="${radaCiel}">${esc(radaTlacidlo)}</button>` : ''}</section>
     <section class="karta">
       <h3>🛒 ${esc(o.obchodnik.meno)}</h3><p class="slabe"><small>${esc(o.obchodnik.popis)}</small></p>
+      ${o.zakony.zakaz ? `<p class="chyba"><small>${esc(o.zakony.zakaz)}</small></p>` : ''}
+      ${o.zakony.nakup || o.zakony.vykup || o.zakony.dan ? `<p class="slabe"><small>Zákony stanice: ceny ${o.zakony.nakup >= 0 ? '+' : ''}${o.zakony.nakup} %, výkup ${o.zakony.vykup >= 0 ? '+' : ''}${o.zakony.vykup} %${o.zakony.clo ? ` (clo ${o.zakony.clo} %)` : ''}${o.zakony.dan ? ` · ${o.zakony.dan} % z nákupu ide do pokladnice` : ''}.</small></p>` : ''}
       ${o.dopyt.length ? `<p class="slabe"><small>Stanica teraz potrebuje: ${o.dopyt.map(k => KAT[k] || k).join(', ')} – platí za to viac.</small></p>` : ''}
       <div class="prepinac">${[['kupit', 'Kúpiť'], ['predat', 'Predať'], ['opravit', 'Opraviť'], ...(o.zberatel ? [['zberatel', 'Zberateľ']] : [])].map(([id, n]) => `<button data-zal="${id}" class="${zalozka === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
       <div class="zoznam">${tovar}</div>
@@ -122,6 +136,7 @@ export function zobrazStanicu(s) {
       <p class="slabe"><small>Na stanici sa životy dopĺňajú samé (pomaly). Lekár ťa dá dokopy hneď${s.postava.zraneny ? ' a vylieči aj ťažké zranenie' : ''}.</small></p>
       <button ${o.lekar.cena > 0 && s.postava.naboje >= o.lekar.cena ? '' : 'disabled'} id="osetrit">${o.lekar.cena > 0 ? `Ošetriť za 💰 ${o.lekar.cena}` : 'Si zdravý'}</button>
     </section>`;
+  napojPohlad();
   const q = sel => obsah().querySelectorAll(sel);
   q('[data-zal]').forEach(b => { b.onclick = () => { zalozka = b.dataset.zal; zobrazStanicu(s); }; });
   q('[data-ides]').forEach(b => { b.onclick = () => prepni(b.dataset.ides); });

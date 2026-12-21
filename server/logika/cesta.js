@@ -21,10 +21,20 @@ function zacni(p, ciel) {
   const st = postava.statistiky(p);
   if (p.zivoty < st.maxZivoty * 0.25) return { chyba: 'Si príliš zranený na cestu.' };
   if (require('./inventar').nesena(p.hrac_id) > st.nosnost) return { chyba: 'Nesieš priveľa. Daj niečo do skladu.' };
-  const t = cas.teraz();
-  db.prepare("INSERT INTO aktivity (hrac_id, typ, stanica, data, zaciatok, koniec, stav) VALUES (?, 'cesta', ?, ?, ?, ?, 'prebieha')")
-    .run(p.hrac_id, p.stanica, JSON.stringify({ ciel, dc: s.dc }), t, t + cas.minut(s.minuty));
-  return { ok: true, sprava: `Vyrážaš na stanicu ${data.stanicePodlaId[ciel].nazov}.` };
+  // Zákony a stavby staníc: poplatok za odchod, náročnosť a dĺžka cesty.
+  const sprava = require('./sprava');
+  const poplatok = sprava.poplatokOdchod(p, ciel), u = sprava.cestaUprava(p.stanica, ciel);
+  if (p.naboje < poplatok) return { chyba: `Odchod zo stanice stojí ${poplatok} 💰 (povolenka).` };
+  return db.transakcia(() => {
+    if (poplatok) {
+      db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ? AND naboje >= ?').run(poplatok, p.hrac_id, poplatok);
+      sprava.pripisNaboje(p.stanica, poplatok);
+    }
+    const t = cas.teraz();
+    db.prepare("INSERT INTO aktivity (hrac_id, typ, stanica, data, zaciatok, koniec, stav) VALUES (?, 'cesta', ?, ?, ?, ?, 'prebieha')")
+      .run(p.hrac_id, p.stanica, JSON.stringify({ ciel, dc: s.dc + u.dc }), t, t + cas.minut(s.minuty * u.cas));
+    return { ok: true, sprava: `Vyrážaš na stanicu ${data.stanicePodlaId[ciel].nazov}.${poplatok ? ` Povolenka: −${poplatok} 💰.` : ''}` };
+  });
 }
 
 function dorazit(p) {
@@ -46,6 +56,13 @@ function dorazit(p) {
         casti.push(`prepadli ťa a vzali ${strata} 💰`);
       }
     } else casti.push(h.vysledok === 'ciastocny' ? 'cesta bola únavná, ale prešiel si' : 'cesta prebehla bez problémov');
+    // Vstupné pre cudzincov (podľa zákonov cieľovej stanice). Kto nemá dosť, zaplatí, čo má.
+    const vstup = Math.min(require('./sprava').vstupne(p, d.ciel), postava.nacitaj(p.hrac_id).naboje);
+    if (vstup > 0) {
+      db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ?').run(vstup, p.hrac_id);
+      require('./sprava').pripisNaboje(d.ciel, vstup);
+      casti.push(`vstupné ${vstup} 💰`);
+    }
     db.prepare('UPDATE postavy SET stanica = ?, zivoty_cas = ? WHERE hrac_id = ?').run(d.ciel, cas.teraz(), p.hrac_id);
     db.prepare("UPDATE aktivity SET stav = 'hotova', vysledok = ? WHERE id = ?").run(JSON.stringify({ text: casti.join(', ') }), a.id);
     postava.zapisDennik(p.hrac_id, `Dorazil si na stanicu ${data.stanicePodlaId[d.ciel].nazov}.`);
@@ -57,8 +74,11 @@ function dorazit(p) {
 function prehlad(p) {
   const a = aktivna(p.hrac_id);
   return {
-    spojenia: spojenia(p.stanica).map(s => ({ ciel: s.ciel, nazov: data.stanicePodlaId[s.ciel].nazov, linka: data.stanicePodlaId[s.ciel].linka, minuty: s.minuty, trvanieMs: cas.minut(s.minuty), dc: s.dc, popis: s.popis,
-      sanca: kocky.sance(postava.bonusHodu(p, 'prezitie').spolu, s.dc).ciastocny })),
+    spojenia: spojenia(p.stanica).map(s => {
+      const sp = require('./sprava'), u = sp.cestaUprava(p.stanica, s.ciel), dc = s.dc + u.dc;
+      return { ciel: s.ciel, nazov: data.stanicePodlaId[s.ciel].nazov, linka: data.stanicePodlaId[s.ciel].linka, minuty: Math.round(s.minuty * u.cas), trvanieMs: cas.minut(s.minuty * u.cas), dc, popis: s.popis,
+        sanca: kocky.sance(postava.bonusHodu(p, 'prezitie').spolu, dc).ciastocny, poplatok: sp.poplatokOdchod(p, s.ciel), vstupne: sp.vstupne(p, s.ciel) };
+    }),
     aktivna: a ? { ciel: JSON.parse(a.data).ciel, nazov: data.stanicePodlaId[JSON.parse(a.data).ciel].nazov, zaciatok: a.zaciatok, koniec: a.koniec } : null,
   };
 }

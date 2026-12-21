@@ -1,0 +1,915 @@
+{
+  "_poznamka": "Rozhodovacie udalosti stanice (v štýle Frostpunku). Systém každú hodinu zváži novú udalosť, ak stanica žiadnu nemá. podmienky: zasobyPod (zásoba na menej ako N dní spotreby), hodnotaPod/hodnotaNad, skupinaPod (spokojnosť skupiny), zakon (platí zákon), rozpocetNad, nahoda (len náhodne, nižšia šanca), len_nasledok (len ako následok inej). dosledky: hodnoty (šok), zasoby, rozpocet, obyvatelia, docasne (dočasné opatrenie), nasleduje (iná udalosť so šancou), zosadVodcu. Keď nikto s právomocou nerozhodne do 'lehota' hodín, rozhodne rada podľa svojich hodnôt (delegovanie).",
+  "lehota": 12,
+  "sancaZaHodinu": 0.08,
+  "udalosti": [
+    {
+      "id": "nedostatok_jedla",
+      "nazov": "Hladné nástupište",
+      "text": "Zásoby jedla sú takmer preč. Pred skladom stojí rad ľudí a niekto už vyvalil dvere.",
+      "oblast": "hospodarstvo",
+      "podmienky": {
+        "zasobyPod": {
+          "jedlo": 1
+        }
+      },
+      "vaha": 40,
+      "moznosti": [
+        {
+          "id": "prisne_pridely",
+          "text": "Zaviesť núdzové prídely na polovicu",
+          "dosledky": {
+            "hodnoty": {
+              "spokojnost": -8,
+              "rovnost": 5,
+              "disciplina": 3
+            },
+            "docasne": {
+              "hodin": 48,
+              "efekty": {
+                "spotrebaJedla": -40
+              },
+              "nazov": "Núdzové prídely"
+            }
+          }
+        },
+        {
+          "id": "kupit_jedlo",
+          "text": "Kúpiť jedlo od karavány (60 💰)",
+          "dosledky": {
+            "rozpocet": -60,
+            "zasoby": {
+              "jedlo": 120
+            },
+            "hodnoty": {
+              "dovera": 4
+            }
+          },
+          "vyzaduje": {
+            "rozpocet": 60
+          }
+        },
+        {
+          "id": "poslat_zberacov",
+          "text": "Poslať ľudí zbierať huby do starých tunelov",
+          "dosledky": {
+            "zasoby": {
+              "jedlo": 50
+            },
+            "obyvatelia": -3,
+            "hodnoty": {
+              "spokojnost": -3,
+              "solidarita": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nedostatok_vody",
+      "nazov": "Suché kohútiky",
+      "text": "Filtre sú upchaté a voda dochádza. Ľudia pijú zo zatopeného tunela.",
+      "oblast": "hospodarstvo",
+      "podmienky": {
+        "zasobyPod": {
+          "voda": 1
+        }
+      },
+      "vaha": 40,
+      "moznosti": [
+        {
+          "id": "opravit_filtre",
+          "text": "Okamžite opraviť filtre (40 💰)",
+          "dosledky": {
+            "rozpocet": -40,
+            "zasoby": {
+              "voda": 100
+            }
+          },
+          "vyzaduje": {
+            "rozpocet": 40
+          }
+        },
+        {
+          "id": "nefiltrovana",
+          "text": "Povoliť nefiltrovanú vodu",
+          "dosledky": {
+            "zasoby": {
+              "voda": 80
+            },
+            "hodnoty": {
+              "zivotnaUroven": -10,
+              "spokojnost": -6
+            },
+            "nasleduje": {
+              "udalost": "epidemia",
+              "sanca": 50
+            }
+          }
+        },
+        {
+          "id": "pridely_vody",
+          "text": "Prídely vody na hrnčeky",
+          "dosledky": {
+            "hodnoty": {
+              "spokojnost": -10,
+              "disciplina": 4
+            },
+            "docasne": {
+              "hodin": 24,
+              "efekty": {
+                "spotrebaVody": -50
+              },
+              "nazov": "Prídely vody"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vypadok_prudu",
+      "nazov": "Tma na nástupišti",
+      "text": "Hlavný generátor vypadol. V tme sa ľudia boja a kradne sa.",
+      "oblast": "hospodarstvo",
+      "podmienky": {
+        "zasobyPod": {
+          "energia": 1
+        }
+      },
+      "vaha": 35,
+      "moznosti": [
+        {
+          "id": "palivo_kupit",
+          "text": "Kúpiť palivo a súčiastky (50 💰)",
+          "dosledky": {
+            "rozpocet": -50,
+            "zasoby": {
+              "energia": 100
+            }
+          },
+          "vyzaduje": {
+            "rozpocet": 50
+          }
+        },
+        {
+          "id": "svieckova",
+          "text": "Svetlo len pre farmy a ošetrovňu",
+          "dosledky": {
+            "hodnoty": {
+              "zivotnaUroven": -8,
+              "bezpecnost": -6
+            },
+            "docasne": {
+              "hodin": 24,
+              "efekty": {
+                "spotrebaEnergie": -50
+              },
+              "nazov": "Šetrenie elektrinou"
+            }
+          }
+        },
+        {
+          "id": "dynama",
+          "text": "Ľudia budú točiť dynamá (povinne)",
+          "dosledky": {
+            "zasoby": {
+              "energia": 40
+            },
+            "hodnoty": {
+              "disciplina": 5,
+              "spokojnost": -6,
+              "sloboda": -4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "epidemia",
+      "nazov": "Kašeľ v podchode",
+      "text": "Ľudia kašlú krv. Lekári hovoria o nákaze z vody a tesných priestorov.",
+      "oblast": "zdravie",
+      "podmienky": {
+        "nahoda": true
+      },
+      "vaha": 6,
+      "moznosti": [
+        {
+          "id": "karantena",
+          "text": "Karanténa – uzavrieť časť nástupišťa",
+          "dosledky": {
+            "hodnoty": {
+              "sloboda": -8,
+              "spokojnost": -5,
+              "bezpecnost": 3
+            },
+            "obyvatelia": -2
+          }
+        },
+        {
+          "id": "lieky",
+          "text": "Rozdať lieky z rozpočtu (80 💰)",
+          "dosledky": {
+            "rozpocet": -80,
+            "hodnoty": {
+              "dovera": 6,
+              "solidarita": 5
+            }
+          },
+          "vyzaduje": {
+            "rozpocet": 80
+          }
+        },
+        {
+          "id": "nic",
+          "text": "Nechať to tak a dúfať",
+          "dosledky": {
+            "obyvatelia": -12,
+            "hodnoty": {
+              "dovera": -10,
+              "spokojnost": -10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "konflikt_vedenie",
+      "nazov": "Krik pred kanceláriou správy",
+      "text": "Dav pred kanceláriou žiada odpovede. Niekto hodil kameň.",
+      "oblast": "vnutro",
+      "podmienky": {
+        "hodnotaPod": {
+          "dovera": 40,
+          "spokojnost": 45
+        }
+      },
+      "vaha": 25,
+      "moznosti": [
+        {
+          "id": "verejne_zhromazdenie",
+          "text": "Zvolať verejné zhromaždenie a vypočuť ich",
+          "dosledky": {
+            "hodnoty": {
+              "dovera": 8,
+              "sloboda": 3,
+              "disciplina": -3
+            }
+          }
+        },
+        {
+          "id": "rozohnat",
+          "text": "Rozohnať dav strážou",
+          "dosledky": {
+            "hodnoty": {
+              "dovera": -8,
+              "bezpecnost": 4,
+              "spokojnost": -6,
+              "disciplina": 5
+            }
+          }
+        },
+        {
+          "id": "ustupok",
+          "text": "Dať im prídel navyše (40 💰)",
+          "dosledky": {
+            "rozpocet": -40,
+            "zasoby": {
+              "jedlo": -20
+            },
+            "hodnoty": {
+              "spokojnost": 8,
+              "dovera": 3
+            }
+          },
+          "vyzaduje": {
+            "rozpocet": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "strajk",
+      "nazov": "Štrajk na farmách",
+      "text": "Robotníci odhodili náradie. Bez nich sa farmy zastavia.",
+      "oblast": "vnutro",
+      "podmienky": {
+        "skupinaPod": {
+          "robotnici": 35
+        },
+        "zakon": {
+          "protest": "povolene"
+        }
+      },
+      "vaha": 30,
+      "moznosti": [
+        {
+          "id": "vyjednat",
+          "text": "Vyjednať – vyššie prídely robotníkom",
+          "dosledky": {
+            "zasoby": {
+              "jedlo": -30
+            },
+            "hodnoty": {
+              "spokojnost": 6,
+              "rovnost": 3
+            }
+          }
+        },
+        {
+          "id": "pockat",
+          "text": "Počkať, kým ich hlad prinúti vrátiť sa",
+          "dosledky": {
+            "hodnoty": {
+              "dovera": -5
+            },
+            "docasne": {
+              "hodin": 24,
+              "efekty": {
+                "produkcia": -40
+              },
+              "nazov": "Štrajk"
+            }
+          }
+        },
+        {
+          "id": "nahradit",
+          "text": "Nahradiť ich vojakmi",
+          "dosledky": {
+            "hodnoty": {
+              "militarizacia": 4,
+              "dovera": -8,
+              "sloboda": -5
+            },
+            "docasne": {
+              "hodin": 24,
+              "efekty": {
+                "produkcia": -15
+              },
+              "nazov": "Vojaci na farmách"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tajny_odpor",
+      "nazov": "Letáky v noci",
+      "text": "Na stenách sa objavujú letáky proti vedeniu. Zákaz protestov hnev len skryl.",
+      "oblast": "vnutro",
+      "podmienky": {
+        "skupinaPod": {
+          "robotnici": 35
+        },
+        "zakon": {
+          "protest": "zakazane"
+        }
+      },
+      "vaha": 25,
+      "moznosti": [
+        {
+          "id": "patrat",
+          "text": "Vypátrať autorov",
+          "dosledky": {
+            "hodnoty": {
+              "bezpecnost": 4,
+              "dovera": -6,
+              "sloboda": -4
+            }
+          }
+        },
+        {
+          "id": "povolit",
+          "text": "Povoliť jeden verejný protest",
+          "dosledky": {
+            "hodnoty": {
+              "dovera": 6,
+              "sloboda": 4,
+              "disciplina": -4
+            }
+          }
+        },
+        {
+          "id": "ignorovat",
+          "text": "Ignorovať",
+          "dosledky": {
+            "hodnoty": {
+              "dovera": -3
+            },
+            "nasleduje": {
+              "udalost": "povstanie",
+              "sanca": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "korupcia",
+      "nazov": "Chýbajúce náboje",
+      "text": "Pri kontrole pokladnice chýba časť nábojov. Stopy vedú k niekomu z vedenia.",
+      "oblast": "vnutro",
+      "podmienky": {
+        "rozpocetNad": 300
+      },
+      "vaha": 15,
+      "moznosti": [
+        {
+          "id": "vysetrit",
+          "text": "Verejné vyšetrovanie",
+          "dosledky": {
+            "rozpocet": -30,
+            "hodnoty": {
+              "dovera": 6,
+              "disciplina": 3
+            }
+          }
+        },
+        {
+          "id": "utajit",
+          "text": "Ututlať to",
+          "dosledky": {
+            "rozpocet": -60,
+            "hodnoty": {
+              "dovera": -4
+            },
+            "nasleduje": {
+              "udalost": "korupcia_odhalena",
+              "sanca": 40
+            }
+          }
+        },
+        {
+          "id": "obvinit",
+          "text": "Obviniť obchodníkov",
+          "dosledky": {
+            "hodnoty": {
+              "obchod": -6,
+              "dovera": 2,
+              "rovnost": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "korupcia_odhalena",
+      "nazov": "Škandál!",
+      "text": "Ututlaná krádež z pokladnice prenikla na verejnosť. Ľudia sa cítia oklamaní.",
+      "oblast": "vnutro",
+      "podmienky": {
+        "len_nasledok": true
+      },
+      "vaha": 0,
+      "moznosti": [
+        {
+          "id": "ospravedlnit",
+          "text": "Verejne sa ospravedlniť a vrátiť náboje (50 💰)",
+          "dosledky": {
+            "rozpocet": -50,
+            "hodnoty": {
+              "dovera": -4
+            }
+          },
+          "vyzaduje": {
+            "rozpocet": 50
+          }
+        },
+        {
+          "id": "poprieť",
+          "text": "Poprieť všetko",
+          "dosledky": {
+            "hodnoty": {
+              "dovera": -14,
+              "spokojnost": -6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "poziadavka_prav",
+      "nazov": "Petícia za práva",
+      "text": "Skupina obyvateľov podala petíciu: chcú slobodu slova a hlas pri rozhodovaní.",
+      "oblast": "vnutro",
+      "podmienky": {
+        "hodnotaPod": {
+          "sloboda": 40
+        }
+      },
+      "vaha": 20,
+      "moznosti": [
+        {
+          "id": "vyhoviet",
+          "text": "Sľúbiť zmeny a pozvať ich do rady na diskusiu",
+          "dosledky": {
+            "hodnoty": {
+              "sloboda": 6,
+              "dovera": 5,
+              "disciplina": -3
+            }
+          }
+        },
+        {
+          "id": "odmietnut",
+          "text": "Odmietnuť petíciu",
+          "dosledky": {
+            "hodnoty": {
+              "dovera": -6,
+              "spokojnost": -4,
+              "disciplina": 3
+            }
+          }
+        },
+        {
+          "id": "zatknut",
+          "text": "Zatknúť organizátorov",
+          "dosledky": {
+            "hodnoty": {
+              "sloboda": -6,
+              "dovera": -10,
+              "bezpecnost": 3
+            },
+            "nasleduje": {
+              "udalost": "povstanie",
+              "sanca": 20
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "utecenci",
+      "nazov": "Utečenci pri bráne",
+      "text": "Pri bráne stojí tridsať ľudí z vyplienenej stanice. Hladní, niektorí ranení.",
+      "oblast": "diplomacia",
+      "podmienky": {
+        "nahoda": true
+      },
+      "vaha": 10,
+      "moznosti": [
+        {
+          "id": "prijat",
+          "text": "Prijať všetkých",
+          "dosledky": {
+            "obyvatelia": 30,
+            "zasoby": {
+              "jedlo": -20
+            },
+            "hodnoty": {
+              "solidarita": 8,
+              "bezpecnost": -4
+            }
+          }
+        },
+        {
+          "id": "prijat_zdravych",
+          "text": "Prijať len zdravých a schopných práce",
+          "dosledky": {
+            "obyvatelia": 18,
+            "hodnoty": {
+              "solidarita": -2,
+              "disciplina": 2
+            }
+          }
+        },
+        {
+          "id": "odmietnut",
+          "text": "Zavrieť bránu",
+          "dosledky": {
+            "hodnoty": {
+              "solidarita": -8,
+              "bezpecnost": 3,
+              "dovera": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sabotaz",
+      "nazov": "Sabotáž",
+      "text": "Niekto prerezal káble k farmám. Stopy vedú do tunela.",
+      "oblast": "bezpecnost",
+      "podmienky": {
+        "hodnotaPod": {
+          "bezpecnost": 40
+        }
+      },
+      "vaha": 20,
+      "moznosti": [
+        {
+          "id": "opravit",
+          "text": "Opraviť a posilniť stráže (40 💰)",
+          "dosledky": {
+            "rozpocet": -40,
+            "hodnoty": {
+              "bezpecnost": 6,
+              "militarizacia": 2
+            }
+          },
+          "vyzaduje": {
+            "rozpocet": 40
+          }
+        },
+        {
+          "id": "vypocuvat",
+          "text": "Vypočúvať podozrivých",
+          "dosledky": {
+            "hodnoty": {
+              "bezpecnost": 4,
+              "dovera": -5,
+              "sloboda": -4
+            }
+          }
+        },
+        {
+          "id": "nic",
+          "text": "Nechať to tak",
+          "dosledky": {
+            "zasoby": {
+              "jedlo": -40,
+              "energia": -40
+            },
+            "hodnoty": {
+              "bezpecnost": -5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "obchodna_kriza",
+      "nazov": "Karavány neprišli",
+      "text": "Tri karavány za sebou neprišli. Ceny letia hore a obchodníci zatvárajú stánky.",
+      "oblast": "hospodarstvo",
+      "podmienky": {
+        "hodnotaNad": {
+          "obchod": 55
+        },
+        "nahoda": true
+      },
+      "vaha": 10,
+      "moznosti": [
+        {
+          "id": "dotovat",
+          "text": "Dotovať obchodníkov z rozpočtu (60 💰)",
+          "dosledky": {
+            "rozpocet": -60,
+            "hodnoty": {
+              "obchod": 5
+            }
+          },
+          "vyzaduje": {
+            "rozpocet": 60
+          }
+        },
+        {
+          "id": "regulovat",
+          "text": "Zastropovať ceny",
+          "dosledky": {
+            "hodnoty": {
+              "obchod": -8,
+              "rovnost": 5
+            },
+            "docasne": {
+              "hodin": 48,
+              "efekty": {
+                "cenaNakup": -10,
+                "cenaVykup": -15
+              },
+              "nazov": "Regulované ceny"
+            }
+          }
+        },
+        {
+          "id": "pockat",
+          "text": "Nechať trh, nech sa upraví sám",
+          "dosledky": {
+            "hodnoty": {
+              "spokojnost": -5
+            },
+            "docasne": {
+              "hodin": 48,
+              "efekty": {
+                "cenaNakup": 20
+              },
+              "nazov": "Obchodná kríza"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vojenska_hrozba",
+      "nazov": "Ozbrojenci v tuneli",
+      "text": "Hliadka hlási ozbrojenú skupinu dvesto metrov od brány. Žiadajú „poplatok za ochranu“.",
+      "oblast": "bezpecnost",
+      "podmienky": {
+        "hodnotaPod": {
+          "militarizacia": 45
+        },
+        "nahoda": true
+      },
+      "vaha": 10,
+      "moznosti": [
+        {
+          "id": "zaplatit",
+          "text": "Zaplatiť (70 💰)",
+          "dosledky": {
+            "rozpocet": -70,
+            "hodnoty": {
+              "dovera": -4,
+              "bezpecnost": -2
+            }
+          },
+          "vyzaduje": {
+            "rozpocet": 70
+          }
+        },
+        {
+          "id": "brana",
+          "text": "Zavrieť bránu a čakať",
+          "dosledky": {
+            "hodnoty": {
+              "obchod": -6,
+              "bezpecnost": 2
+            },
+            "docasne": {
+              "hodin": 24,
+              "efekty": {
+                "cudzinciObchod": false
+              },
+              "nazov": "Uzavretá brána"
+            }
+          }
+        },
+        {
+          "id": "utok",
+          "text": "Vyraziť proti nim",
+          "dosledky": {
+            "obyvatelia": -5,
+            "hodnoty": {
+              "militarizacia": 6,
+              "bezpecnost": 8,
+              "dovera": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "spor_o_zasoby",
+      "nazov": "Spor o sklad",
+      "text": "Robotníci tvrdia, že vojaci a obchodníci dostávajú viac. Pri sklade sa bijú.",
+      "oblast": "vnutro",
+      "podmienky": {
+        "hodnotaPod": {
+          "rovnost": 40
+        }
+      },
+      "vaha": 20,
+      "moznosti": [
+        {
+          "id": "rovnako",
+          "text": "Rozdeliť sklad rovnakým dielom",
+          "dosledky": {
+            "hodnoty": {
+              "rovnost": 8,
+              "obchod": -4,
+              "militarizacia": -2
+            }
+          }
+        },
+        {
+          "id": "podla_prace",
+          "text": "Deliť podľa odvedenej práce",
+          "dosledky": {
+            "hodnoty": {
+              "disciplina": 5,
+              "rovnost": -3,
+              "spokojnost": -2
+            }
+          }
+        },
+        {
+          "id": "vojaci_prvi",
+          "text": "Vojaci majú prednosť – bránia nás",
+          "dosledky": {
+            "hodnoty": {
+              "militarizacia": 4,
+              "rovnost": -6,
+              "spokojnost": -5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "povstanie",
+      "nazov": "Povstanie!",
+      "text": "Nástupište je v plameňoch. Ozbrojený dav žiada odstúpenie vedenia.",
+      "oblast": "vnutro",
+      "podmienky": {
+        "hodnotaPod": {
+          "spokojnost": 25,
+          "dovera": 30
+        }
+      },
+      "vaha": 50,
+      "moznosti": [
+        {
+          "id": "odstupit",
+          "text": "Vodca odstúpi, rada zvolí nového",
+          "dosledky": {
+            "hodnoty": {
+              "dovera": 12,
+              "spokojnost": 8
+            },
+            "zosadVodcu": true
+          }
+        },
+        {
+          "id": "potlacit",
+          "text": "Potlačiť povstanie silou",
+          "dosledky": {
+            "obyvatelia": -15,
+            "hodnoty": {
+              "dovera": -15,
+              "bezpecnost": -5,
+              "sloboda": -10,
+              "disciplina": 10,
+              "militarizacia": 5
+            }
+          }
+        },
+        {
+          "id": "ustupky",
+          "text": "Veľké ústupky: dvojnásobné prídely na týždeň (100 💰)",
+          "dosledky": {
+            "rozpocet": -100,
+            "zasoby": {
+              "jedlo": -60
+            },
+            "hodnoty": {
+              "spokojnost": 15,
+              "dovera": 4
+            }
+          },
+          "vyzaduje": {
+            "rozpocet": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "dar_od_karavany",
+      "nazov": "Bohatá karavána",
+      "text": "Karavána z Můstku ponúka výhodný obchod: zásoby za podiel z pokladnice.",
+      "oblast": "diplomacia",
+      "podmienky": {
+        "nahoda": true
+      },
+      "vaha": 8,
+      "moznosti": [
+        {
+          "id": "kupit",
+          "text": "Kúpiť zásoby (50 💰)",
+          "dosledky": {
+            "rozpocet": -50,
+            "zasoby": {
+              "jedlo": 60,
+              "voda": 40
+            }
+          },
+          "vyzaduje": {
+            "rozpocet": 50
+          }
+        },
+        {
+          "id": "clo",
+          "text": "Vybrať od nich clo",
+          "dosledky": {
+            "rozpocet": 30,
+            "hodnoty": {
+              "obchod": -3
+            }
+          }
+        },
+        {
+          "id": "pohostit",
+          "text": "Pohostiť ich a nadviazať vzťahy",
+          "dosledky": {
+            "zasoby": {
+              "jedlo": -15
+            },
+            "hodnoty": {
+              "obchod": 4,
+              "solidarita": 2
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

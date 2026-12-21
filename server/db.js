@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 3;
+const VERZIA = 4;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -234,6 +234,110 @@ db.exec(`
     text    TEXT NOT NULL
   );
 `);
+db.exec(`
+  -- ---------- Správa staníc (verzia 4) ----------
+  -- Stav stanice ako spoločnosti. Kto = 'npc:<id>' alebo 'hrac:<id>'.
+  CREATE TABLE IF NOT EXISTS sprava_stanice (
+    stanica    TEXT PRIMARY KEY,
+    forma      TEXT NOT NULL,
+    hodnoty    TEXT NOT NULL,                 -- JSON aktuálne hodnoty 0–100
+    zasoby     TEXT NOT NULL,                 -- JSON { jedlo, voda, energia }
+    sklad      TEXT NOT NULL DEFAULT '{}',    -- suroviny na stavby { definicia: počet }
+    rozpocet   INTEGER NOT NULL CHECK (rozpocet >= 0),
+    obyvatelia INTEGER NOT NULL,
+    docasne    TEXT NOT NULL DEFAULT '[]',    -- dočasné opatrenia [{ nazov, efekty, do }]
+    zvysok     TEXT NOT NULL DEFAULT '{}',    -- zlomky (obyvatelia, rozpočet), ktoré sa ešte nesčítali
+    cas        INTEGER NOT NULL               -- čas posledného prepočtu (celé herné hodiny)
+  );
+  CREATE TABLE IF NOT EXISTS sprava_zakony (
+    stanica TEXT NOT NULL, oblast TEXT NOT NULL, zakon TEXT NOT NULL, od INTEGER NOT NULL,
+    PRIMARY KEY (stanica, oblast)
+  );
+  -- Funkcie (vodca, zástupca, ministri). Jedna funkcia = jeden človek.
+  CREATE TABLE IF NOT EXISTS sprava_funkcie (
+    stanica TEXT NOT NULL, funkcia TEXT NOT NULL, kto TEXT NOT NULL, od INTEGER NOT NULL,
+    PRIMARY KEY (stanica, funkcia)
+  );
+  CREATE TABLE IF NOT EXISTS sprava_rada (
+    stanica TEXT NOT NULL, kto TEXT NOT NULL, od INTEGER NOT NULL,
+    PRIMARY KEY (stanica, kto)
+  );
+  -- Návrhy (zákon, ústava, vodca). Obsah sa po podaní nedá zmeniť. Stav ide len dopredu.
+  CREATE TABLE IF NOT EXISTS sprava_navrhy (
+    id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    stanica  TEXT NOT NULL,
+    typ      TEXT NOT NULL CHECK (typ IN ('zakon', 'ustava', 'vodca')),
+    obsah    TEXT NOT NULL,
+    navrhol  TEXT NOT NULL,
+    cas      INTEGER NOT NULL,
+    koniec   INTEGER NOT NULL,
+    stav     TEXT NOT NULL DEFAULT 'hlasuje' CHECK (stav IN ('hlasuje', 'prijaty', 'zamietnuty', 'vetovany', 'neplatny')),
+    vysledok TEXT
+  );
+  -- Jeden volič = jeden hlas (primárny kľúč).
+  CREATE TABLE IF NOT EXISTS sprava_hlasy (
+    navrh INTEGER NOT NULL REFERENCES sprava_navrhy(id),
+    volic TEXT NOT NULL,
+    hlas  INTEGER NOT NULL CHECK (hlas IN (-1, 0, 1)),
+    dovod TEXT,
+    cas   INTEGER NOT NULL,
+    PRIMARY KEY (navrh, volic)
+  );
+  CREATE TABLE IF NOT EXISTS sprava_stavby (
+    stanica TEXT NOT NULL, stavba TEXT NOT NULL,
+    uroven  INTEGER NOT NULL DEFAULT 0,
+    stavia_do INTEGER NOT NULL DEFAULT 0,     -- 0 = nestavia sa; inak kedy bude hotová ďalšia úroveň
+    PRIMARY KEY (stanica, stavba)
+  );
+  CREATE TABLE IF NOT EXISTS sprava_udalosti (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    stanica TEXT NOT NULL,
+    udalost TEXT NOT NULL,
+    vznik   INTEGER NOT NULL,
+    lehota  INTEGER NOT NULL,
+    stav    TEXT NOT NULL DEFAULT 'otvorena' CHECK (stav IN ('otvorena', 'vyriesena')),
+    volba   TEXT,
+    rozhodol TEXT
+  );
+  -- História rozhodnutí. Nedá sa meniť ani mazať (žiadna funkcia na to neexistuje).
+  CREATE TABLE IF NOT EXISTS sprava_historia (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    stanica TEXT NOT NULL,
+    cas     INTEGER NOT NULL,
+    typ     TEXT NOT NULL,
+    kto     TEXT,
+    text    TEXT NOT NULL
+  );
+  -- Vzťahy medzi stanicami (a < b abecedne) a dohody.
+  CREATE TABLE IF NOT EXISTS sprava_vztahy (
+    a TEXT NOT NULL, b TEXT NOT NULL, hodnota INTEGER NOT NULL,
+    PRIMARY KEY (a, b)
+  );
+  CREATE TABLE IF NOT EXISTS sprava_dohody (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    od      TEXT NOT NULL,                    -- stanica, ktorá navrhla / uvalila
+    pre     TEXT NOT NULL,                    -- druhá stanica
+    typ     TEXT NOT NULL,
+    stav    TEXT NOT NULL CHECK (stav IN ('ponuka', 'plati', 'odmietnuta', 'zrusena')),
+    cas     INTEGER NOT NULL,
+    navrhol TEXT
+  );
+  -- Vplyv hráča na stanici (kde je občanom). dnes = koľko vplyvu získal v deň 'den' (denný strop).
+  CREATE TABLE IF NOT EXISTS sprava_vplyv (
+    hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    stanica TEXT NOT NULL,
+    hodnota REAL NOT NULL DEFAULT 0,
+    den     TEXT NOT NULL DEFAULT '',
+    dnes    REAL NOT NULL DEFAULT 0,
+    PRIMARY KEY (hrac_id, stanica)
+  );
+`);
+// Občianstvo: domovská stanica hráča (môže byť iná, než kde práve je). Existujúcim postavám = kde sú.
+if (!stlpce('postavy').includes('obcan')) {
+  db.exec('ALTER TABLE postavy ADD COLUMN obcan TEXT');
+  db.exec('ALTER TABLE postavy ADD COLUMN obcan_cas INTEGER NOT NULL DEFAULT 0');
+  db.exec('UPDATE postavy SET obcan = stanica');
+}
 db.exec(`PRAGMA user_version = ${VERZIA}`);
 
 // Transakcia: buď sa uloží všetko, alebo nič. Vnorená transakcia sa pridá k vonkajšej.

@@ -1,0 +1,738 @@
+{
+  "_poznamka": "Investície do stanice. Každá úroveň: cena v nábojoch z rozpočtu stanice, suroviny zo skladu stanice (darujú ich hráči), čas výstavby (herné hodiny), pracovníci (koľko obyvateľov je počas stavby mimo práce: −produkcia), hodnoty a efekty (sčítajú sa za postavené úrovne), produkcia zásob za hodinu, energia = spotreba energie za hodinu. Naraz sa stavia len jedna stavba daného druhu.",
+  "stavby": [
+    {
+      "id": "opevnenie",
+      "nazov": "Opevnenie a brány",
+      "ikona": "🧱",
+      "popis": "Pancierové brány, strieľne, zátarasy v tuneli.",
+      "urovne": [
+        {
+          "naboje": 120,
+          "suroviny": {
+            "zelezo": 10,
+            "drevo": 6
+          },
+          "hodin": 6,
+          "pracovnici": 10,
+          "hodnoty": {
+            "bezpecnost": 5,
+            "militarizacia": 2
+          },
+          "efekty": {
+            "cestaDc": -1
+          },
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 250,
+          "suroviny": {
+            "ocel": 10,
+            "zelezo": 10
+          },
+          "hodin": 12,
+          "pracovnici": 15,
+          "hodnoty": {
+            "bezpecnost": 5,
+            "militarizacia": 3
+          },
+          "efekty": {},
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 450,
+          "suroviny": {
+            "ocel": 20,
+            "spojovaci": 10
+          },
+          "hodin": 24,
+          "pracovnici": 20,
+          "hodnoty": {
+            "bezpecnost": 6,
+            "militarizacia": 3
+          },
+          "efekty": {
+            "cestaDc": -1
+          },
+          "produkcia": {},
+          "energia": 0
+        }
+      ]
+    },
+    {
+      "id": "farmy",
+      "nazov": "Hubové farmy",
+      "ikona": "🍄",
+      "popis": "Nové lôžka na huby a chov ošípaných.",
+      "urovne": [
+        {
+          "naboje": 100,
+          "suroviny": {
+            "drevo": 8,
+            "plast": 4
+          },
+          "hodin": 6,
+          "pracovnici": 15,
+          "hodnoty": {
+            "zivotnaUroven": 2
+          },
+          "efekty": {},
+          "produkcia": {
+            "jedlo": 4
+          },
+          "energia": 1
+        },
+        {
+          "naboje": 200,
+          "suroviny": {
+            "drevo": 10,
+            "plast": 6,
+            "sklo": 4
+          },
+          "hodin": 12,
+          "pracovnici": 20,
+          "hodnoty": {
+            "zivotnaUroven": 2
+          },
+          "efekty": {},
+          "produkcia": {
+            "jedlo": 5
+          },
+          "energia": 1
+        },
+        {
+          "naboje": 380,
+          "suroviny": {
+            "drevo": 12,
+            "plast": 8,
+            "kabel": 4
+          },
+          "hodin": 24,
+          "pracovnici": 25,
+          "hodnoty": {
+            "zivotnaUroven": 3
+          },
+          "efekty": {},
+          "produkcia": {
+            "jedlo": 6
+          },
+          "energia": 2
+        }
+      ]
+    },
+    {
+      "id": "vodne_filtre",
+      "nazov": "Vodné filtre",
+      "ikona": "💧",
+      "popis": "Pieskové a uhlíkové filtre, nádrže, čerpadlá.",
+      "urovne": [
+        {
+          "naboje": 110,
+          "suroviny": {
+            "plast": 6,
+            "filtracne_uhlie": 4
+          },
+          "hodin": 6,
+          "pracovnici": 8,
+          "hodnoty": {
+            "zivotnaUroven": 2
+          },
+          "efekty": {},
+          "produkcia": {
+            "voda": 4
+          },
+          "energia": 1
+        },
+        {
+          "naboje": 220,
+          "suroviny": {
+            "vodny_filter": 1,
+            "plast": 6,
+            "tesnenia": 4
+          },
+          "hodin": 12,
+          "pracovnici": 10,
+          "hodnoty": {
+            "zivotnaUroven": 2
+          },
+          "efekty": {},
+          "produkcia": {
+            "voda": 5
+          },
+          "energia": 1
+        },
+        {
+          "naboje": 400,
+          "suroviny": {
+            "vodny_filter": 2,
+            "cerpadlo_diely": 2
+          },
+          "hodin": 24,
+          "pracovnici": 12,
+          "hodnoty": {
+            "zivotnaUroven": 3
+          },
+          "efekty": {},
+          "produkcia": {
+            "voda": 6
+          },
+          "energia": 2
+        }
+      ]
+    },
+    {
+      "id": "generator",
+      "nazov": "Elektrina a generátory",
+      "ikona": "🔌",
+      "popis": "Generátory, rozvody, batérie.",
+      "urovne": [
+        {
+          "naboje": 150,
+          "suroviny": {
+            "kabel": 6,
+            "med": 4
+          },
+          "hodin": 8,
+          "pracovnici": 8,
+          "hodnoty": {
+            "zivotnaUroven": 3
+          },
+          "efekty": {},
+          "produkcia": {
+            "energia": 6
+          },
+          "energia": 0
+        },
+        {
+          "naboje": 300,
+          "suroviny": {
+            "sucastky_generator": 1,
+            "kabel": 8,
+            "med": 6
+          },
+          "hodin": 16,
+          "pracovnici": 10,
+          "hodnoty": {
+            "zivotnaUroven": 3
+          },
+          "efekty": {},
+          "produkcia": {
+            "energia": 7
+          },
+          "energia": 0
+        },
+        {
+          "naboje": 550,
+          "suroviny": {
+            "sucastky_generator": 2,
+            "palivo": 4
+          },
+          "hodin": 30,
+          "pracovnici": 14,
+          "hodnoty": {
+            "zivotnaUroven": 3
+          },
+          "efekty": {},
+          "produkcia": {
+            "energia": 8
+          },
+          "energia": 0
+        }
+      ]
+    },
+    {
+      "id": "dielne",
+      "nazov": "Dielne a výroba",
+      "ikona": "🛠️",
+      "popis": "Ponky, náradie, sklad materiálu.",
+      "urovne": [
+        {
+          "naboje": 120,
+          "suroviny": {
+            "spojovaci": 6,
+            "drevo": 6
+          },
+          "hodin": 8,
+          "pracovnici": 8,
+          "hodnoty": {
+            "zivotnaUroven": 1
+          },
+          "efekty": {
+            "opravaCena": -10
+          },
+          "produkcia": {},
+          "energia": 1
+        },
+        {
+          "naboje": 240,
+          "suroviny": {
+            "ocel": 6,
+            "spojovaci": 6
+          },
+          "hodin": 16,
+          "pracovnici": 10,
+          "hodnoty": {
+            "zivotnaUroven": 2
+          },
+          "efekty": {
+            "opravaCena": -10,
+            "produkcia": 5
+          },
+          "produkcia": {},
+          "energia": 1
+        },
+        {
+          "naboje": 420,
+          "suroviny": {
+            "ocel": 10,
+            "elektronika": 4
+          },
+          "hodin": 24,
+          "pracovnici": 12,
+          "hodnoty": {
+            "zivotnaUroven": 2
+          },
+          "efekty": {
+            "opravaCena": -10,
+            "produkcia": 5
+          },
+          "produkcia": {},
+          "energia": 2
+        }
+      ]
+    },
+    {
+      "id": "nemocnica",
+      "nazov": "Nemocnica",
+      "ikona": "🏥",
+      "popis": "Lôžka, sterilizácia, sklad liekov.",
+      "urovne": [
+        {
+          "naboje": 140,
+          "suroviny": {
+            "textil": 8,
+            "plast": 4
+          },
+          "hodin": 8,
+          "pracovnici": 6,
+          "hodnoty": {
+            "zivotnaUroven": 2,
+            "solidarita": 2
+          },
+          "efekty": {
+            "lekarCena": -15
+          },
+          "produkcia": {},
+          "energia": 1
+        },
+        {
+          "naboje": 280,
+          "suroviny": {
+            "textil": 10,
+            "chemikalie": 4
+          },
+          "hodin": 16,
+          "pracovnici": 8,
+          "hodnoty": {
+            "zivotnaUroven": 3,
+            "solidarita": 2
+          },
+          "efekty": {
+            "lekarCena": -15
+          },
+          "produkcia": {},
+          "energia": 1
+        },
+        {
+          "naboje": 500,
+          "suroviny": {
+            "medicinske_suroviny": 3,
+            "elektronika": 3
+          },
+          "hodin": 30,
+          "pracovnici": 10,
+          "hodnoty": {
+            "zivotnaUroven": 3,
+            "solidarita": 2
+          },
+          "efekty": {
+            "lekarCena": -15
+          },
+          "produkcia": {},
+          "energia": 2
+        }
+      ]
+    },
+    {
+      "id": "trhovisko",
+      "nazov": "Trhovisko",
+      "ikona": "🏪",
+      "popis": "Stánky, váhy, osvetlenie, strážený sklad.",
+      "urovne": [
+        {
+          "naboje": 100,
+          "suroviny": {
+            "drevo": 8,
+            "textil": 4
+          },
+          "hodin": 6,
+          "pracovnici": 6,
+          "hodnoty": {
+            "obchod": 4
+          },
+          "efekty": {
+            "cenaNakup": -3
+          },
+          "produkcia": {},
+          "energia": 1
+        },
+        {
+          "naboje": 220,
+          "suroviny": {
+            "drevo": 10,
+            "kabel": 4
+          },
+          "hodin": 12,
+          "pracovnici": 8,
+          "hodnoty": {
+            "obchod": 4
+          },
+          "efekty": {
+            "cenaNakup": -3,
+            "cenaVykup": 3
+          },
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 400,
+          "suroviny": {
+            "ocel": 6,
+            "elektronika": 2
+          },
+          "hodin": 24,
+          "pracovnici": 10,
+          "hodnoty": {
+            "obchod": 5
+          },
+          "efekty": {
+            "cenaNakup": -3,
+            "cenaVykup": 3
+          },
+          "produkcia": {},
+          "energia": 1
+        }
+      ]
+    },
+    {
+      "id": "ubytovanie",
+      "nazov": "Ubytovanie",
+      "ikona": "🛏️",
+      "popis": "Vagóny prerobené na byty, priečky, matrace.",
+      "urovne": [
+        {
+          "naboje": 110,
+          "suroviny": {
+            "drevo": 10,
+            "textil": 6
+          },
+          "hodin": 8,
+          "pracovnici": 10,
+          "hodnoty": {
+            "zivotnaUroven": 4
+          },
+          "efekty": {
+            "kapacita": 60
+          },
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 230,
+          "suroviny": {
+            "drevo": 12,
+            "zelezo": 6
+          },
+          "hodin": 16,
+          "pracovnici": 12,
+          "hodnoty": {
+            "zivotnaUroven": 4
+          },
+          "efekty": {
+            "kapacita": 80
+          },
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 420,
+          "suroviny": {
+            "zelezo": 10,
+            "izolacia": 8
+          },
+          "hodin": 30,
+          "pracovnici": 15,
+          "hodnoty": {
+            "zivotnaUroven": 4
+          },
+          "efekty": {
+            "kapacita": 100
+          },
+          "produkcia": {},
+          "energia": 1
+        }
+      ]
+    },
+    {
+      "id": "skola",
+      "nazov": "Škola a vzdelávanie",
+      "ikona": "📚",
+      "popis": "Trieda v kancelárii výpravcu, učebnice, tabuľa.",
+      "urovne": [
+        {
+          "naboje": 90,
+          "suroviny": {
+            "drevo": 4,
+            "textil": 2
+          },
+          "hodin": 6,
+          "pracovnici": 4,
+          "hodnoty": {
+            "dovera": 3,
+            "ideologia": -2,
+            "zivotnaUroven": 1
+          },
+          "efekty": {
+            "xp": 5
+          },
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 200,
+          "suroviny": {
+            "kniha": 3,
+            "drevo": 6
+          },
+          "hodin": 12,
+          "pracovnici": 6,
+          "hodnoty": {
+            "dovera": 3,
+            "ideologia": -2,
+            "zivotnaUroven": 1
+          },
+          "efekty": {
+            "xp": 5
+          },
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 360,
+          "suroviny": {
+            "ucebnica": 2,
+            "elektronika": 2
+          },
+          "hodin": 24,
+          "pracovnici": 8,
+          "hodnoty": {
+            "dovera": 3,
+            "ideologia": -3,
+            "zivotnaUroven": 2
+          },
+          "efekty": {
+            "xp": 5
+          },
+          "produkcia": {},
+          "energia": 1
+        }
+      ]
+    },
+    {
+      "id": "vyskum",
+      "nazov": "Výskum",
+      "ikona": "🔬",
+      "popis": "Laboratórium, merače, archív technických plánov.",
+      "urovne": [
+        {
+          "naboje": 180,
+          "suroviny": {
+            "elektronika": 4,
+            "sklo": 6
+          },
+          "hodin": 12,
+          "pracovnici": 5,
+          "hodnoty": {
+            "ideologia": -2
+          },
+          "efekty": {
+            "vyrobaBonus": 1
+          },
+          "produkcia": {},
+          "energia": 1
+        },
+        {
+          "naboje": 360,
+          "suroviny": {
+            "chemikalie": 6,
+            "elektronika": 6
+          },
+          "hodin": 24,
+          "pracovnici": 7,
+          "hodnoty": {
+            "ideologia": -2
+          },
+          "efekty": {
+            "vyrobaBonus": 1
+          },
+          "produkcia": {},
+          "energia": 1
+        },
+        {
+          "naboje": 650,
+          "suroviny": {
+            "optika": 2,
+            "radiove_sucastky": 2
+          },
+          "hodin": 36,
+          "pracovnici": 9,
+          "hodnoty": {
+            "ideologia": -3
+          },
+          "efekty": {
+            "vyrobaBonus": 1
+          },
+          "produkcia": {},
+          "energia": 2
+        }
+      ]
+    },
+    {
+      "id": "tunely",
+      "nazov": "Tunely a doprava",
+      "ikona": "🚂",
+      "popis": "Vyčistené úseky, osvetlenie, ručné drezíny.",
+      "urovne": [
+        {
+          "naboje": 150,
+          "suroviny": {
+            "zelezo": 8,
+            "kabel": 4
+          },
+          "hodin": 10,
+          "pracovnici": 12,
+          "hodnoty": {
+            "obchod": 2
+          },
+          "efekty": {
+            "cestaCas": -15
+          },
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 300,
+          "suroviny": {
+            "zelezo": 12,
+            "spojovaci": 8
+          },
+          "hodin": 20,
+          "pracovnici": 15,
+          "hodnoty": {
+            "obchod": 3
+          },
+          "efekty": {
+            "cestaCas": -15,
+            "cestaDc": -1
+          },
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 520,
+          "suroviny": {
+            "ocel": 10,
+            "motor_elektricky": 1
+          },
+          "hodin": 36,
+          "pracovnici": 18,
+          "hodnoty": {
+            "obchod": 3
+          },
+          "efekty": {
+            "cestaCas": -15
+          },
+          "produkcia": {},
+          "energia": 1
+        }
+      ]
+    },
+    {
+      "id": "policia",
+      "nazov": "Bezpečnosť a polícia",
+      "ikona": "👮",
+      "popis": "Strážnica, cela, svetlá na nástupišti.",
+      "urovne": [
+        {
+          "naboje": 100,
+          "suroviny": {
+            "zelezo": 4,
+            "drevo": 4
+          },
+          "hodin": 6,
+          "pracovnici": 6,
+          "hodnoty": {
+            "bezpecnost": 5,
+            "disciplina": 3,
+            "sloboda": -2
+          },
+          "efekty": {
+            "vydavky": 1
+          },
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 220,
+          "suroviny": {
+            "ocel": 4,
+            "baterie": 3
+          },
+          "hodin": 12,
+          "pracovnici": 8,
+          "hodnoty": {
+            "bezpecnost": 5,
+            "disciplina": 3,
+            "sloboda": -2
+          },
+          "efekty": {
+            "vydavky": 1
+          },
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 400,
+          "suroviny": {
+            "ocel": 6,
+            "radio_vreckove": 1
+          },
+          "hodin": 24,
+          "pracovnici": 10,
+          "hodnoty": {
+            "bezpecnost": 6,
+            "disciplina": 3,
+            "sloboda": -3
+          },
+          "efekty": {
+            "vydavky": 2
+          },
+          "produkcia": {},
+          "energia": 1
+        }
+      ]
+    }
+  ]
+}
