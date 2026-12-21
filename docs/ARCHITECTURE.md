@@ -1,6 +1,6 @@
 # Architektúra
 
-Stav: 2026-12-21, koniec etapy 1. Jednoduchý monolit: jeden Node.js server, jedna SQLite databáza, statický klient.
+Stav: 2026-12-21, etapa 1 + looting systém. Jednoduchý monolit: jeden Node.js server, jedna SQLite databáza, statický klient.
 
 ## Priečinky
 | Kde | Čo |
@@ -21,13 +21,16 @@ Stav: 2026-12-21, koniec etapy 1. Jednoduchý monolit: jeden Node.js server, jed
 | `cas.js` | herný čas a zrýchlenie (`METRO_RYCHLOST`) |
 | `kocky.js` | k20 (crypto), 5 výsledkov, šance, log hodov |
 | `postava.js` | tvorba postavy, atribúty a modifikátory, bonusy (povolanie + rys + výbava), odvodené štatistiky, úrovne, skilly, regenerácia |
-| `inventar.js` | predmety (stohovateľné / kusy s kvalitou a životnosťou), batoh, sklad, výbava, nosnosť |
-| `obchod.js` | nákup, predaj, opravy, ošetrovňa |
-| `prieskum.js` | časovaný prieskum, korisť, udalosti s voľbou, napojenie na boj, idempotentné dokončenie |
+| `inventar.js` | predmety (stohovateľné po stavoch / kusy s kvalitou a životnosťou), batoh (váha + objem), sklad, výbava, hodnoty predmetu |
+| `loot.js` | generátor koristi podľa lokality, rarity, pôvodu a vyčerpania; stav predmetu; limit unikátov; kronika vzácnych nálezov |
+| `pouzitie.js` | jedlo a lieky: účinnosť podľa stavu, riziko otravy |
+| `obchod.js` | nákup, predaj, dopyt stanice a frakcie, nasýtenie trhu, zberateľ, opravy, ošetrovňa |
+| `vyroba.js` | recepty (náradie, dielňa, hod k20), technické plány, rozoberanie na suroviny, vlastné opravy |
+| `prieskum.js` | časovaný prieskum: miesta (skryté, zamknuté), spoločné vyčerpanie, korisť z generátora, udalosti, boj, idempotentné dokončenie |
 | `boj.js` | ťahový boj: pásma, krytie, akčné body, schopnosti, AI nepriateľov, automatický boj, korisť |
 
 ## Databáza (SQLite, `hra.db`)
-`hraci`, `relacie`, `postavy` (atribúty, skilly, schopnosti ako JSON), `predmety`, `reputacia`, `aktivity` (prieskum: stav prebieha → udalost → boj → hotova), `zony` (vyčerpanie), `boje` (stav boja ako JSON), `hody` (log k20), `dennik`.
+`hraci`, `relacie`, `postavy` (atribúty, skilly, schopnosti ako JSON), `predmety`, `reputacia`, `aktivity` (prieskum: stav prebieha → udalost → boj → hotova), `miesta` (vyčerpanie miest – spoločné pre všetkých), `objavy` (skryté miesta, ktoré hráč pozná), `unikaty` (počet unikátov vo svete), `nalezy` (kronika vzácnych nálezov), `trh` (nasýtenie trhu na stanici), `recepty` (naučené plány), `zony` (stará tabuľka z verzie 1, už sa nepoužíva), `boje` (stav boja ako JSON), `hody` (log k20), `dennik`.
 
 ## Pravidlá, ktoré platia všade
 - **Server je sudca.** Klient posiela len „čo chcem urobiť“. Hody, boj, korisť, ceny a čas počíta server.
@@ -35,5 +38,12 @@ Stav: 2026-12-21, koniec etapy 1. Jednoduchý monolit: jeden Node.js server, jed
 - **Obsah v dátach.** Nový predmet, nepriateľ, udalosť alebo stanica = úprava JSON, nie kódu.
 - **Čas beží aj bez hráča.** Prieskum má čas konca uložený v DB, regenerácia sa dopočíta pri ďalšom načítaní.
 
+## Looting – ako pridať obsah
+- **Nový predmet:** dopíš ho do súboru v `data/predmety/` (alebo vytvor nový súbor – načíta sa sám). Povinné: `id, nazov, kategoria, povod, rarita, cena, vaha, objem`, pre nestohovateľné `zivotnost`. Pole `lokality` určuje, kde padá častejšie (`lenLokality: true` = len tam). Nič iné netreba meniť – generátor ho začne dávať.
+- **Nová lokalita:** `data/lokality.json` (váhy kategórií, rarít, pôvodu, počet nálezov, náboje). Miesto pri stanici: `stanice.json → prieskum.miesta` (`typ`, `vaha`, voliteľne `pristup` a `skryte`).
+- **Recept:** `data/recepty.json`. Plán = dokument s poľom `plan`.
+- **Kontrola:** `npm run korist -- report` ukáže, čo a ako často padá v každej lokalite. `npm run korist -- csv` exportuje predmety do Excelu.
+- **Admin:** `npm run korist -- unikaty | nalezy | daj MENO PREDMET [POCET] | obnov`.
+
 ## Multiplayer
-Zatiaľ len spoločný server a účty (každý hráč hrá vo svojom svete). Spoločné systémy (obchod medzi hráčmi, skupiny, frakcie, PvP) prídu v etapách 3, 6, 8 a 10.
+Spoločný server a účty. Zdieľané sú už vyčerpanie miest prieskumu, nasýtenie trhu, limit unikátov a kronika vzácnych nálezov. Spoločné systémy (obchod medzi hráčmi, skupiny, frakcie, PvP) prídu v etapách 3, 6, 8 a 10.

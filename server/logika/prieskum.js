@@ -1,6 +1,7 @@
 // Prieskum okolia stanice (GAME_DESIGN §10.1): časovaná aktivita.
-//  1. zacni   – hráč vyberie dĺžku, beží časovač (server pozná koniec, hráč môže odísť z hry),
-//  2. vyhodnot – po skončení server raz vyhodnotí korisť, prípadnú udalosť s voľbou a stretnutie (boj),
+//  1. zacni   – hráč vyberie dĺžku a miesto (alebo „kamkoľvek“), beží časovač (hráč môže odísť z hry),
+//  2. vyhodnot – po skončení server raz vyhodnotí: objavenie skrytého miesta, zámok (hod k20),
+//                korisť z generátora podľa typu miesta (loot.js), udalosť s voľbou a stretnutie (boj),
 //  3. udalost  – hráč si vyberie možnosť, server hodí k20,
 //  4. boj      – ak treba (pozri boj.js), po boji sa vráti sem cez poBoji,
 //  5. hotovo   – korisť ide do batohu (čo sa nezmestí, ostane ležať), XP a vyčerpanie zóny.
@@ -13,6 +14,7 @@ const cas = require('./cas');
 const inventar = require('./inventar');
 const postava = require('./postava');
 const boj = require('./boj');
+const loot = require('./loot');
 
 const P = () => data.prieskum;
 const zona = p => data.stanicePodlaId[p.stanica].prieskum;
@@ -21,22 +23,34 @@ const posledna = hracId => db.prepare("SELECT * FROM aktivity WHERE hrac_id = ? 
 const rozbal = a => a && { ...a, data: JSON.parse(a.data), vysledok: JSON.parse(a.vysledok) };
 const ulozAktivitu = (a, stav) => db.prepare('UPDATE aktivity SET stav = ?, data = ?, vysledok = ? WHERE id = ?').run(stav, JSON.stringify(a.data), JSON.stringify(a.vysledok), a.id);
 
-// Vyčerpanie zóny: koľko % výnosu chýba (obnovuje sa v čase).
-function vycerpanie(hracId, stanica) {
-  const r = db.prepare('SELECT * FROM zony WHERE hrac_id = ? AND stanica = ?').get(hracId, stanica);
+// ---------- Miesta a ich vyčerpanie (spoločné pre všetkých hráčov) ----------
+function vycerpanieMiesta(stanica, i) {
+  const r = db.prepare('SELECT * FROM miesta WHERE stanica = ? AND miesto = ?').get(stanica, i);
   if (!r) return 0;
   return Math.max(0, r.vycerpanie - cas.uplynuloMinut(cas.teraz() - r.cas) * P().vycerpanie.obnovaZaMinutu);
 }
-function vycerpaj(hracId, stanica) {
+function vycerpajMiesto(stanica, i) {
   const V = P().vycerpanie;
-  const n = Math.min(100 - V.minimum, vycerpanie(hracId, stanica) + V.zaPrieskum);
-  db.prepare(`INSERT INTO zony (hrac_id, stanica, vycerpanie, cas) VALUES (?, ?, ?, ?)
-              ON CONFLICT (hrac_id, stanica) DO UPDATE SET vycerpanie = excluded.vycerpanie, cas = excluded.cas`).run(hracId, stanica, n, cas.teraz());
+  const n = Math.min(100 - V.minimum, vycerpanieMiesta(stanica, i) + V.zaPrieskum);
+  db.prepare(`INSERT INTO miesta (stanica, miesto, vycerpanie, cas) VALUES (?, ?, ?, ?)
+              ON CONFLICT (stanica, miesto) DO UPDATE SET vycerpanie = excluded.vycerpanie, cas = excluded.cas`).run(stanica, i, n, cas.teraz());
 }
+const objavene = (hracId, stanica) => new Set(db.prepare('SELECT miesto FROM objavy WHERE hrac_id = ? AND stanica = ?').all(hracId, stanica).map(r => r.miesto));
+// Miesta, kam hráč môže ísť (skryté len po objavení).
+function dostupneMiesta(hracId, stanica) {
+  const ob = objavene(hracId, stanica);
+  return data.stanicePodlaId[stanica].prieskum.miesta.map((m, i) => ({ ...m, i })).filter(m => !m.skryte || ob.has(m.i));
+}
+// Priemerné vyčerpanie (pre starý ukazovateľ „výnos zóny“).
+const vycerpanie = (hracId, stanica) => {
+  const mm = dostupneMiesta(hracId, stanica);
+  return mm.reduce((s, m) => s + vycerpanieMiesta(stanica, m.i), 0) / Math.max(1, mm.length);
+};
 
-function zacni(p, dlzkaId) {
+function zacni(p, dlzkaId, miesto = null) {
   const d = P().dlzky.find(x => x.id === dlzkaId);
   if (!d) return { chyba: 'Vyber dĺžku prieskumu.' };
+  if (miesto !== null && miesto !== undefined && miesto !== '' && !dostupneMiesta(p.hrac_id, p.stanica).some(m => m.i === Number(miesto))) return { chyba: 'Toto miesto nepoznáš.' };
   if (aktivna(p.hrac_id)) return { chyba: 'Už si na prieskume.' };
   if (boj.nacitaj(p.hrac_id)) return { chyba: 'Práve bojuješ.' };
   const st = postava.statistiky(p);
@@ -44,7 +58,7 @@ function zacni(p, dlzkaId) {
   if (inventar.nesena(p.hrac_id) > st.nosnost) return { chyba: 'Nesieš priveľa. Daj niečo do skladu.' };
   const t = cas.teraz();
   db.prepare("INSERT INTO aktivity (hrac_id, typ, stanica, data, zaciatok, koniec, stav) VALUES (?, 'prieskum', ?, ?, ?, ?, 'prebieha')")
-    .run(p.hrac_id, p.stanica, JSON.stringify({ dlzka: d.id }), t, t + cas.minut(d.minuty));
+    .run(p.hrac_id, p.stanica, JSON.stringify({ dlzka: d.id, miesto: miesto === null || miesto === undefined || miesto === '' ? null : Number(miesto) }), t, t + cas.minut(d.minuty));
   return { ok: true };
 }
 
@@ -56,26 +70,72 @@ function vyhodnot(p) {
     if (a.stav !== 'prebieha') return { ok: true };            // už vyhodnotené (napr. druhé ťuknutie)
     if (cas.teraz() < a.koniec) return { chyba: 'Prieskum ešte nie je hotový.' };
     const d = P().dlzky.find(x => x.id === a.data.dlzka), z = zona(p), b = postava.bonusy(p);
-    const vynos = (100 - vycerpanie(p.hrac_id, a.stanica)) / 100;
-    vycerpaj(p.hrac_id, a.stanica);
+    const st = data.stanicePodlaId[a.stanica];
+    const v = { korist: {}, nalezy: [], naboje: 0, xp: d.xp, sprava: [] };
 
-    // Hod na prieskum: úspech = jeden hod koristi navyše, kritický = dva.
+    // Hod na prieskum: úspech = nález navyše, kritický = skrytá priehradka. Môže odhaliť aj skryté miesto.
     const h = postava.hodNaSkill(p, 'prieskum', 'bezna', 'prieskum');
-    const hodov = d.hody + (h.vysledok === 'kritickyUspech' ? 2 : kocky.uspel(h.vysledok) ? 1 : 0);
-    const v = { korist: {}, naboje: 0, xp: d.xp, sprava: [], hod: h, vynos: Math.round(vynos * 100) };
-    v.sprava.push(`🎲 Prieskum: ${h.k20}${h.bonus >= 0 ? '+' : ''}${h.bonus}=${h.spolu} vs ${h.dc} – ${hodov > d.hody ? 'našiel si niečo navyše.' : 'nič navyše.'}`);
-    if (vynos < 0.99) v.sprava.push(`Zóna je vyčerpaná, výnos ${Math.round(vynos * 100)} %. Časom sa obnoví.`);
+    v.hod = h;
+    v.sprava.push(`🎲 Prieskum: ${h.k20}${h.bonus >= 0 ? '+' : ''}${h.bonus}=${h.spolu} vs ${h.dc}.`);
+    const ob = objavene(p.hrac_id, a.stanica);
+    let miesto = null;
+    const skryte = z.miesta.map((m, i) => ({ ...m, i })).filter(m => m.skryte && !ob.has(m.i));
+    for (const m of skryte) {
+      if (h.k20 === 20 || h.spolu >= m.pristup.dc) {
+        db.prepare('INSERT OR IGNORE INTO objavy (hrac_id, stanica, miesto) VALUES (?, ?, ?)').run(p.hrac_id, a.stanica, m.i);
+        v.sprava.push(`🔍 Objavil si skryté miesto: ${m.nazov}! Môžeš sa sem vracať.`);
+        postava.zapisDennik(p.hrac_id, `Objavil si skryté miesto pri stanici ${st.nazov}: ${m.nazov}.`);
+        miesto = m;
+        break;
+      }
+    }
+    if (!miesto) {
+      const mm = dostupneMiesta(p.hrac_id, a.stanica);
+      miesto = a.data.miesto !== null && a.data.miesto !== undefined ? mm.find(m => m.i === a.data.miesto) : null;
+      miesto = miesto || vyberVahou(mm, m => m.vaha);
+    }
+    v.miesto = { nazov: miesto.nazov, typ: data.lokalityPodlaId[miesto.typ].nazov };
+    let extraStretnutie = 0;
+
+    // Zamknuté miesto: hod na skill (páčidlo, multimeter... pridávajú bonus cez výbavu).
+    let lokalita = miesto.typ, vnutri = true;
+    if (miesto.pristup) {
+      const z2 = postava.hodNaSkill(p, miesto.pristup.skill, miesto.pristup.dc, 'zamok:' + miesto.nazov);
+      v.zamok = { popis: miesto.pristup.popis, hod: z2 };
+      const text = `🔐 ${miesto.pristup.popis}: ${z2.k20}${z2.bonus >= 0 ? '+' : ''}${z2.bonus}=${z2.spolu} vs ${z2.dc}`;
+      if (kocky.aspoňCiastocne(z2.vysledok)) {
+        v.sprava.push(`${text} – dnu si sa dostal${z2.vysledok === 'ciastocny' ? ', ale s hlukom' : ''}.`);
+        if (z2.vysledok === 'ciastocny') extraStretnutie = 0.2;
+      } else {
+        vnutri = false;
+        v.sprava.push(`${text} – nepodarilo sa. Prehľadal si aspoň okolie.`);
+        lokalita = 'tunel';
+      }
+    }
+    const vynos = (100 - vycerpanieMiesta(a.stanica, miesto.i)) / 100;
+    if (vnutri) vycerpajMiesto(a.stanica, miesto.i);
+    v.vynos = Math.round(vynos * 100);
+    if (vynos < 0.99) v.sprava.push(`Miesto je čiastočne vyplienené (výnos ${v.vynos} %). Časom sa obnoví.`);
+
+    // Korisť z generátora. Bonus „korist“ z výbavy a povolania zvyšuje šancu na vzácne veci.
+    const hodov = d.hody + (h.vysledok === 'kritickyUspech' ? 1 : kocky.uspel(h.vysledok) ? 1 : 0);
+    const L = data.lokalityPodlaId[lokalita];
+    const nalez = { kde: miesto.nazov, stanica: st.nazov, cas: cas.teraz() };
     for (let i = 0; i < hodov; i++) {
-      const r = boj.hodKoristi(z.korist, b.korist || 0, vynos);
+      const r = loot.generuj(lokalita, { vynos: vnutri ? vynos : 1, sancaRarity: b.korist || 0, pocet: i === 0 ? null : kocky.medzi([1, Math.max(1, L.pocet[1] - 1)]), kvalitaFn: inventar.nahodnaKvalita });
       v.naboje += r.naboje;
-      for (const [id, n] of Object.entries(r.predmety)) v.korist[id] = (v.korist[id] || 0) + n;
-      if (r.dvojita) v.sprava.push('🍀 Šťastný nález – dvojitá korisť!');
+      r.polozky.forEach(k => v.nalezy.push({ ...k, nalez }));
+    }
+    if (h.vysledok === 'kritickyUspech') {
+      const r = loot.generuj(lokalita, { vynos: 1, sancaRarity: 150 + (b.korist || 0), pocet: 1, kvalitaFn: inventar.nahodnaKvalita });
+      r.polozky.forEach(k => v.nalezy.push({ ...k, nalez: { ...nalez, skryte: true } }));
+      if (r.polozky.length) v.sprava.push('🍀 Kritický úspech: našiel si skrytú priehradku!');
     }
     a.vysledok = v;
     // Udalosť a stretnutie sa rozhodnú hneď (aby sa nedalo "prehadzovať").
     const kandidati = data.udalosti.filter(u => u.prostredie.includes(z.prostredie) || u.prostredie.includes('vsade'));
     if (kandidati.length && kocky.sanca(d.udalost)) a.data.udalost = vyberVahou(kandidati, u => u.vaha || 1).id;
-    if (kocky.sanca(d.stretnutie)) {
+    if (kocky.sanca(d.stretnutie + extraStretnutie)) {
       const st = vyberVahou(z.stretnutia, s => s.vaha);
       a.data.stretnutie = { nepriatel: st.nepriatel, pocet: kocky.medzi(st.pocet) };
     }
@@ -144,11 +204,16 @@ function poBoji(hracId, aktivitaId, b) {
   const v = a.vysledok;
   if (b.koniec === 'vyhra') {
     for (const [id, n] of Object.entries(b.korist)) v.korist[id] = (v.korist[id] || 0) + n;
+    (v.nalezy = v.nalezy || []).push(...(b.nalezy || []));
     v.naboje += b.naboje;
     v.xp += b.xp;
   } else if (b.koniec === 'prehra') {
     // Porážka: polovica nazbieranej koristi zostane v tuneli.
     for (const id of Object.keys(v.korist)) v.korist[id] = Math.floor(v.korist[id] / 2);
+    v.nalezy = v.nalezy || [];
+    const nechane = v.nalezy.filter((_, i) => i % 2 === 1);
+    v.nalezy = v.nalezy.filter((_, i) => i % 2 === 0);
+    nechane.forEach(k => { if (inventar.def(k.definicia).unikatny) loot.uvolniUnikat(k.definicia); });
     v.naboje = Math.floor(v.naboje / 2);
     v.xp = Math.floor(v.xp / 2);
   }
@@ -159,16 +224,29 @@ function poBoji(hracId, aktivitaId, b) {
 // Korisť do batohu (koľko sa zmestí), náboje, XP. Aktivita je hotová.
 function dokonci(hracId, a) {
   const p = postava.nacitaj(hracId), v = a.vysledok;
-  const nosnost = postava.statistiky(p).nosnost;
-  v.ziskane = {}; v.nezmestilo = {};
-  for (const [id, n] of Object.entries(v.korist)) {
-    if (n <= 0) continue;
-    const d = inventar.def(id);
-    const ok = inventar.kolkoSaZmesti(hracId, nosnost, id, n);
-    if (ok > 0) inventar.pridaj(hracId, id, ok, 'batoh', d.stack ? null : inventar.nahodnaKvalita());
-    if (ok) v.ziskane[id] = ok;
-    if (ok < n) v.nezmestilo[id] = n - ok;
+  const sts = postava.statistiky(p), limity = { nosnost: sts.nosnost, objem: sts.objem };
+  v.ziskane = {}; v.nezmestilo = {}; v.vzacne = []; v.nalezy = v.nalezy || []; v.korist = v.korist || {};
+  // Pevné odmeny (udalosti, korisť z nepriateľov) dostanú stav podľa pôvodu, ako všetko ostatné.
+  for (const [id, n] of Object.entries(v.korist)) if (n > 0) v.nalezy.push(loot.kusZDefinicie(id, n, inventar.nahodnaKvalita));
+  v.korist = {};
+  const st = data.stanicePodlaId[a.stanica];
+  for (const k of v.nalezy) {
+    const d = inventar.def(k.definicia);
+    const ok = inventar.kolkoSaZmesti(hracId, limity, k.definicia, k.n);
+    if (ok > 0) {
+      inventar.pridaj(hracId, k.definicia, ok, 'batoh', k.kvalita, { stav: k.stav, zivotnost: k.zivotnost, nalez: k.nalez });
+      v.ziskane[k.definicia] = (v.ziskane[k.definicia] || 0) + ok;
+      if (loot.zapisNalez(hracId, k, st.nazov, k.nalez?.kde)) {
+        v.vzacne.push(k.definicia);
+        postava.zapisDennik(hracId, `Vzácny nález: ${d.nazov} (${data.raritaPodlaId[d.rarita].nazov.toLowerCase()}).`);
+      }
+    }
+    if (ok < k.n) {
+      v.nezmestilo[k.definicia] = (v.nezmestilo[k.definicia] || 0) + k.n - ok;
+      if (d.unikatny) loot.uvolniUnikat(k.definicia, k.n - ok);
+    }
   }
+  v.nalezy = [];
   db.prepare('UPDATE postavy SET naboje = naboje + ? WHERE hrac_id = ?').run(v.naboje, hracId);
   v.novaUroven = postava.pridajXp(hracId, v.xp);
   if (Object.keys(v.ziskane).length) postava.trenujSkill(hracId, 'zber', true);
@@ -190,12 +268,17 @@ function prehlad(p) {
     }) };
   }
   const vysl = h && h.zaciatok > cas.teraz() - 24 * 3600 * 1000 ? {
-    ...h.vysledok, ziskane: nazvy(h.vysledok.ziskane), nezmestilo: nazvy(h.vysledok.nezmestilo),
+    ...h.vysledok, ziskane: nazvy(h.vysledok.ziskane), vzacne: (h.vysledok.vzacne || []).map(id => ({ nazov: inventar.def(id).nazov, ikona: inventar.def(id).ikona, rarita: data.raritaPodlaId[inventar.def(id).rarita] })), nezmestilo: nazvy(h.vysledok.nezmestilo),
     boj: h.vysledok.boj ? { ...h.vysledok.boj, stratene: nazvy(h.vysledok.boj.stratene) } : null, id: h.id,
   } : null;
   return {
     zona: { nazov: z.nazov, popis: z.popis, vynos: Math.round(100 - vycerpanie(p.hrac_id, p.stanica)),
-      nepriatelia: [...new Set(z.stretnutia.map(s => data.nepriateliaPodlaId[s.nepriatel].nazov))] },
+      nepriatelia: [...new Set(z.stretnutia.map(s => data.nepriateliaPodlaId[s.nepriatel].nazov))],
+      miesta: dostupneMiesta(p.hrac_id, p.stanica).map(m => ({ i: m.i, nazov: m.nazov, typ: data.lokalityPodlaId[m.typ].nazov,
+        popisTypu: data.lokalityPodlaId[m.typ].popis, vynos: Math.round(100 - vycerpanieMiesta(p.stanica, m.i)),
+        zamok: m.pristup ? { popis: m.pristup.popis, skill: data.skillyPodlaId[m.pristup.skill].nazov, dc: m.pristup.dc,
+          sance: kocky.sance(postava.bonusHodu(p, m.pristup.skill).spolu, m.pristup.dc) } : null, skryte: !!m.skryte })),
+      skrytych: z.miesta.filter(m => m.skryte).length - z.miesta.filter((m, i) => m.skryte && objavene(p.hrac_id, p.stanica).has(i)).length },
     dlzky: P().dlzky.map(d => ({ ...d, trvanieMs: cas.minut(d.minuty) })),
     aktivna: a ? { stav: a.stav, zaciatok: a.zaciatok, koniec: a.koniec, dlzka: a.data.dlzka } : null,
     udalost,
@@ -203,4 +286,4 @@ function prehlad(p) {
   };
 }
 
-module.exports = { zacni, vyhodnot, udalost, poBoji, prehlad, aktivna, vycerpanie };
+module.exports = { zacni, vyhodnot, udalost, poBoji, prehlad, aktivna, vycerpanie, vycerpanieMiesta, dostupneMiesta };

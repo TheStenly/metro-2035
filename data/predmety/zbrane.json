@@ -1,0 +1,640 @@
+{
+  "_poznamka": "Predmety: zbrane. Polia pozri data/README.md (Predmety).",
+  "predmety": [
+    {
+      "id": "noz",
+      "nazov": "Kuchynský nôž",
+      "kategoria": "zbrane",
+      "podkategoria": "chladne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "slot": "chladna",
+      "typ": "zblizka",
+      "poskodenie": [
+        2,
+        5
+      ],
+      "spolahlivost": 100,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "cena": 15,
+      "zivotnost": 80,
+      "ikona": "🔪",
+      "vyrobca": "neznámy",
+      "popis": "Kuchynský nôž s ovinutou rúčkou.",
+      "pribeh": "Kedysi krájal chlieb v paneláku na Jižnom Meste. Dnes krája iné veci.",
+      "lokality": [
+        "byt",
+        "obchod"
+      ],
+      "recyklacia": {
+        "ocel": 1
+      }
+    },
+    {
+      "id": "trubka",
+      "nazov": "Kus rúrky",
+      "kategoria": "zbrane",
+      "podkategoria": "chladne",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "chladna",
+      "typ": "zblizka",
+      "poskodenie": [
+        3,
+        7
+      ],
+      "spolahlivost": 100,
+      "vaha": 1.5,
+      "objem": 1.0,
+      "cena": 10,
+      "zivotnost": 120,
+      "ikona": "🪛",
+      "vyrobca": "tunel",
+      "popis": "Ťažká oceľová rúrka s omotanou rukoväťou.",
+      "pribeh": "Najčastejšia zbraň v metre. Nepotrebuje náboje ani údržbu, len pevnú ruku.",
+      "lokality": [
+        "tunel",
+        "technicka",
+        "servis"
+      ],
+      "recyklacia": {
+        "zelezo": 2
+      }
+    },
+    {
+      "id": "maceta",
+      "nazov": "Mačeta",
+      "kategoria": "zbrane",
+      "podkategoria": "chladne",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "slot": "chladna",
+      "typ": "zblizka",
+      "poskodenie": [
+        4,
+        9
+      ],
+      "spolahlivost": 100,
+      "vaha": 1.0,
+      "objem": 0.8,
+      "cena": 60,
+      "zivotnost": 90,
+      "ikona": "🗡️",
+      "vyrobca": "Turistické potreby Brno",
+      "popis": "Ostrá, ťažká, spoľahlivá.",
+      "pribeh": "Predávala sa v outdoorových obchodoch na sekanie konárov. V tuneloch seká iné.",
+      "lokality": [
+        "obchod",
+        "sklad",
+        "garaz"
+      ],
+      "recyklacia": {
+        "ocel": 2
+      }
+    },
+    {
+      "id": "sekera_hasicska",
+      "nazov": "Hasičská sekera",
+      "kategoria": "zbrane",
+      "podkategoria": "chladne",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "slot": "chladna",
+      "typ": "zblizka",
+      "poskodenie": [
+        5,
+        11
+      ],
+      "spolahlivost": 100,
+      "vaha": 2.2,
+      "objem": 1.5,
+      "cena": 120,
+      "zivotnost": 130,
+      "ikona": "🪓",
+      "vyrobca": "Požiarna výzbroj Ostrava",
+      "popis": "Červená rukoväť, kalená čepeľ.",
+      "pribeh": "Visela v skrinke na každej stanici metra s nápisom „Rozbiť sklo“. Sklo už nikto nerozbíja.",
+      "lokality": [
+        "stanica",
+        "technicka",
+        "vlak"
+      ],
+      "recyklacia": {
+        "ocel": 2,
+        "drevo": 1
+      }
+    },
+    {
+      "id": "palica_klince",
+      "nazov": "Palica s klincami",
+      "kategoria": "zbrane",
+      "podkategoria": "chladne",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "chladna",
+      "typ": "zblizka",
+      "poskodenie": [
+        3,
+        8
+      ],
+      "spolahlivost": 100,
+      "vaha": 1.2,
+      "objem": 1.0,
+      "cena": 14,
+      "zivotnost": 50,
+      "ikona": "🏏",
+      "vyrobca": "domáca výroba",
+      "popis": "Drevená palica pobitá klincami.",
+      "pribeh": "Prvá zbraň mnohých detí, ktoré sa narodili v metre.",
+      "lokality": [
+        "tunel",
+        "pivnica"
+      ],
+      "recyklacia": {
+        "drevo": 1,
+        "srot": 1
+      }
+    },
+    {
+      "id": "bajonet",
+      "nazov": "Vojenský bajonet vz. 58",
+      "kategoria": "zbrane",
+      "podkategoria": "chladne",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "slot": "chladna",
+      "typ": "zblizka",
+      "poskodenie": [
+        4,
+        10
+      ],
+      "spolahlivost": 100,
+      "vaha": 0.5,
+      "objem": 0.4,
+      "cena": 220,
+      "zberatelska": 320,
+      "zivotnost": 150,
+      "ikona": "🗡️",
+      "vyrobca": "armádna výroba ČSSR",
+      "popis": "Bajonet so znakom starej armády.",
+      "pribeh": "Zberatelia ich vyhľadávajú pre vyrazené čísla. Vojaci pre ostrie, ktoré drží roky.",
+      "lokality": [
+        "vojensky_sklad",
+        "bunker"
+      ],
+      "recyklacia": {
+        "ocel": 2
+      }
+    },
+    {
+      "id": "pistol_stara",
+      "nazov": "Stará služobná pištoľ",
+      "kategoria": "zbrane",
+      "podkategoria": "pistole",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "slot": "hlavna",
+      "typ": "pistol",
+      "poskodenie": [
+        4,
+        8
+      ],
+      "zasobnik": 6,
+      "strelivo": "strelivo_pistol",
+      "spolahlivost": 85,
+      "vaha": 1.0,
+      "objem": 0.6,
+      "cena": 120,
+      "zivotnost": 60,
+      "ikona": "🔫",
+      "vyrobca": "Zbrojovka Uherský Brod (staršia séria)",
+      "popis": "Služobná pištoľ. Zasekne sa, keď ju najviac potrebuješ.",
+      "pribeh": "Policajná pištoľ z deväťdesiatych rokov. Väčšina prežila v trezoroch služobní, ktoré sa nikto neodvážil otvoriť.",
+      "lokality": [
+        "kancelaria",
+        "stanica",
+        "bunker"
+      ],
+      "recyklacia": {
+        "ocel": 2,
+        "sucastky_zbrane": 1
+      }
+    },
+    {
+      "id": "revolver",
+      "nazov": "Revolver",
+      "kategoria": "zbrane",
+      "podkategoria": "pistole",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "slot": "hlavna",
+      "typ": "pistol",
+      "poskodenie": [
+        5,
+        10
+      ],
+      "zasobnik": 6,
+      "strelivo": "strelivo_pistol",
+      "spolahlivost": 97,
+      "vaha": 1.2,
+      "objem": 0.6,
+      "cena": 190,
+      "zivotnost": 90,
+      "ikona": "🔫",
+      "vyrobca": "súkromná zbierka",
+      "popis": "Starý, ale nezasekne sa.",
+      "pribeh": "Športová zbraň zo strelnice v Strašniciach. Jednoduchý mechanizmus, ktorý prežil všetko.",
+      "lokality": [
+        "byt",
+        "obchod"
+      ],
+      "recyklacia": {
+        "ocel": 2,
+        "sucastky_zbrane": 1
+      }
+    },
+    {
+      "id": "pistol_rurkova",
+      "nazov": "Rúrková pištoľ",
+      "kategoria": "zbrane",
+      "podkategoria": "pistole",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "hlavna",
+      "typ": "pistol",
+      "poskodenie": [
+        3,
+        7
+      ],
+      "zasobnik": 1,
+      "strelivo": "strelivo_pistol",
+      "spolahlivost": 70,
+      "vaha": 0.9,
+      "objem": 0.5,
+      "cena": 45,
+      "zivotnost": 35,
+      "ikona": "🔫",
+      "vyrobca": "dielňa Kačerov",
+      "popis": "Rúrka, pružina a modlitba.",
+      "pribeh": "Lacná zbraň pre tých, ktorí si nemôžu dovoliť nič lepšie. Každý tretí výstrel je prekvapenie.",
+      "lokality": [
+        "dielna",
+        "tunel"
+      ],
+      "recyklacia": {
+        "zelezo": 1,
+        "pruzina": 1
+      }
+    },
+    {
+      "id": "brokovnica_rurkova",
+      "nazov": "Rúrková brokovnica",
+      "kategoria": "zbrane",
+      "podkategoria": "brokovnice",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "hlavna",
+      "typ": "brokovnica",
+      "poskodenie": [
+        5,
+        12
+      ],
+      "zasobnik": 1,
+      "strelivo": "strelivo_broky",
+      "spolahlivost": 78,
+      "vaha": 2.5,
+      "objem": 1.8,
+      "cena": 80,
+      "zivotnost": 40,
+      "ikona": "💥",
+      "vyrobca": "dielňa Kačerov",
+      "popis": "Zváraná v dielni. Jeden výstrel, potom modlitba.",
+      "pribeh": "Zvarená z vodovodnej rúrky a pántu od dverí. Na blízko spoľahlivejšia než slová.",
+      "lokality": [
+        "dielna",
+        "garaz"
+      ],
+      "recyklacia": {
+        "zelezo": 2,
+        "pruzina": 1
+      }
+    },
+    {
+      "id": "dvojhlavnovka",
+      "nazov": "Dvojhlavňovka",
+      "kategoria": "zbrane",
+      "podkategoria": "brokovnice",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "slot": "hlavna",
+      "typ": "brokovnica",
+      "poskodenie": [
+        7,
+        15
+      ],
+      "zasobnik": 2,
+      "strelivo": "strelivo_broky",
+      "spolahlivost": 95,
+      "vaha": 3.2,
+      "objem": 2.2,
+      "cena": 300,
+      "zivotnost": 80,
+      "ikona": "💥",
+      "vyrobca": "Brnenská puškáreň",
+      "popis": "Na blízko nič lepšie nenájdeš.",
+      "pribeh": "Poľovnícka brokovnica so striebornými rytinami. Niekto ju čistil aj po vojne, ešte dlho.",
+      "lokality": [
+        "byt",
+        "obchod"
+      ],
+      "recyklacia": {
+        "ocel": 3,
+        "drevo": 1,
+        "sucastky_zbrane": 1
+      }
+    },
+    {
+      "id": "lovecka_puska",
+      "nazov": "Lovecká puška",
+      "kategoria": "zbrane",
+      "podkategoria": "pusky",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "slot": "hlavna",
+      "typ": "puska",
+      "poskodenie": [
+        8,
+        14
+      ],
+      "zasobnik": 5,
+      "strelivo": "strelivo_puska",
+      "spolahlivost": 94,
+      "vaha": 3.5,
+      "objem": 2.6,
+      "cena": 480,
+      "zivotnost": 90,
+      "ikona": "🎯",
+      "vyrobca": "Zbrojovka Brno (lovecká séria)",
+      "popis": "Presná na diaľku, v tesnom tuneli nemotorná.",
+      "pribeh": "Opakovačka s ořechovou pažbou. Presná ako hodinky, v tuneli ťažká ako hriech.",
+      "lokality": [
+        "byt",
+        "sklad"
+      ],
+      "recyklacia": {
+        "ocel": 3,
+        "drevo": 2,
+        "optika": 1
+      }
+    },
+    {
+      "id": "samopal_tunelovy",
+      "nazov": "Tunelový samopal",
+      "kategoria": "zbrane",
+      "podkategoria": "samopaly",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "slot": "hlavna",
+      "typ": "pistol",
+      "poskodenie": [
+        5,
+        9
+      ],
+      "zasobnik": 12,
+      "strelivo": "strelivo_pistol",
+      "spolahlivost": 82,
+      "vaha": 2.6,
+      "objem": 1.6,
+      "cena": 340,
+      "zivotnost": 70,
+      "ikona": "🔫",
+      "vyrobca": "zbrojnica Florenc",
+      "popis": "Rýchla paľba, rýchlo minie náboje.",
+      "pribeh": "Zvárané rámy, pružiny z matracov. Najlepšia povojnová zbraň, akú si za náboje kúpiš.",
+      "lokality": [
+        "dielna",
+        "vojensky_sklad"
+      ],
+      "recyklacia": {
+        "ocel": 2,
+        "pruzina": 2,
+        "sucastky_zbrane": 1
+      }
+    },
+    {
+      "id": "samopal_vz61",
+      "nazov": "Samopal vz. 61",
+      "kategoria": "zbrane",
+      "podkategoria": "samopaly",
+      "povod": "predvojnovy",
+      "rarita": "velmi_vzacny",
+      "slot": "hlavna",
+      "typ": "pistol",
+      "poskodenie": [
+        6,
+        11
+      ],
+      "zasobnik": 20,
+      "strelivo": "strelivo_pistol",
+      "spolahlivost": 96,
+      "vaha": 1.3,
+      "objem": 0.9,
+      "cena": 1100,
+      "zberatelska": 1500,
+      "zivotnost": 110,
+      "ikona": "🔫",
+      "vyrobca": "Česká zbrojovka (vojenská séria)",
+      "popis": "Malý, ľahký, legendárny.",
+      "pribeh": "Originál zo skladu civilnej ochrany, ešte v konzervačnom tuku. Taký nález sa nezabúda.",
+      "lokality": [
+        "vojensky_sklad",
+        "bunker",
+        "metro2"
+      ],
+      "lenLokality": true,
+      "recyklacia": {
+        "ocel": 3,
+        "sucastky_zbrane": 3
+      }
+    },
+    {
+      "id": "puska_samonabijacia",
+      "nazov": "Samonabíjacia puška vz. 52",
+      "kategoria": "zbrane",
+      "podkategoria": "pusky",
+      "povod": "predvojnovy",
+      "rarita": "velmi_vzacny",
+      "slot": "hlavna",
+      "typ": "puska",
+      "poskodenie": [
+        9,
+        16
+      ],
+      "zasobnik": 10,
+      "strelivo": "strelivo_puska",
+      "spolahlivost": 92,
+      "vaha": 4.3,
+      "objem": 3.0,
+      "cena": 1400,
+      "zberatelska": 1700,
+      "zivotnost": 120,
+      "ikona": "🎯",
+      "vyrobca": "armádna výroba ČSSR",
+      "popis": "Stará vojenská puška s pevným bajonetom.",
+      "pribeh": "Z čias, keď sa ešte pochodovalo po povrchu. Teraz pochoduje v tuneloch.",
+      "lokality": [
+        "vojensky_sklad",
+        "bunker"
+      ],
+      "lenLokality": true,
+      "recyklacia": {
+        "ocel": 4,
+        "drevo": 2,
+        "sucastky_zbrane": 2
+      }
+    },
+    {
+      "id": "vzduchovka",
+      "nazov": "Predvojnová vzduchovka",
+      "kategoria": "zbrane",
+      "podkategoria": "pusky",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "slot": "hlavna",
+      "typ": "puska",
+      "poskodenie": [
+        3,
+        6
+      ],
+      "zasobnik": 10,
+      "strelivo": "gulicky",
+      "spolahlivost": 98,
+      "vaha": 2.5,
+      "objem": 2.0,
+      "cena": 150,
+      "zivotnost": 100,
+      "ikona": "🎯",
+      "vyrobca": "Slavia (fiktívna séria)",
+      "popis": "Tichá, slabá, lacné strelivo.",
+      "pribeh": "Detská vzduchovka z pouťovej strelnice. Na potkany ideálna.",
+      "lokality": [
+        "byt",
+        "obchod",
+        "skola"
+      ],
+      "recyklacia": {
+        "ocel": 1,
+        "pruzina": 1
+      }
+    },
+    {
+      "id": "kusa_armatura",
+      "nazov": "Kuša na armatúru",
+      "kategoria": "zbrane",
+      "podkategoria": "mechanicke",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "slot": "hlavna",
+      "typ": "puska",
+      "poskodenie": [
+        6,
+        12
+      ],
+      "zasobnik": 1,
+      "strelivo": "sipky_armatura",
+      "spolahlivost": 99,
+      "vaha": 3.0,
+      "objem": 2.5,
+      "cena": 230,
+      "zivotnost": 80,
+      "ikona": "🏹",
+      "vyrobca": "remeselník z Anděla",
+      "popis": "Strieľa nabrúsené kusy armatúry. Ticho.",
+      "pribeh": "Lovci ju milujú: nehlučná, šípy sa dajú zdvihnúť a použiť znova.",
+      "lokality": [
+        "dielna"
+      ],
+      "recyklacia": {
+        "ocel": 1,
+        "drevo": 2,
+        "pruzina": 1
+      }
+    },
+    {
+      "id": "pistol_velitela",
+      "nazov": "Pištoľ veliteľa stanice",
+      "kategoria": "zbrane",
+      "podkategoria": "pistole",
+      "povod": "predvojnovy",
+      "rarita": "legendarny",
+      "slot": "hlavna",
+      "typ": "pistol",
+      "poskodenie": [
+        7,
+        12
+      ],
+      "zasobnik": 8,
+      "strelivo": "strelivo_pistol",
+      "spolahlivost": 99,
+      "vaha": 0.9,
+      "objem": 0.5,
+      "cena": 2500,
+      "zberatelska": 4000,
+      "zivotnost": 160,
+      "ikona": "🔫",
+      "vyrobca": "Česká zbrojovka, ručne upravená",
+      "popis": "Vyrytá stanica, dátum a meno.",
+      "pribeh": "Patrila prvému veliteľovi, ktorý v roku 2013 zatvoril hermetickú bránu. Je ich vo svete len pár.",
+      "lokality": [
+        "bunker",
+        "metro2"
+      ],
+      "lenLokality": true,
+      "unikatny": true,
+      "maxVoSvete": 3,
+      "recyklacia": {
+        "ocel": 3,
+        "sucastky_zbrane": 3
+      }
+    },
+    {
+      "id": "brokovnica_majstra",
+      "nazov": "Brokovnica majstra Hynka",
+      "kategoria": "zbrane",
+      "podkategoria": "brokovnice",
+      "povod": "povojnovy",
+      "rarita": "legendarny",
+      "slot": "hlavna",
+      "typ": "brokovnica",
+      "poskodenie": [
+        9,
+        17
+      ],
+      "zasobnik": 4,
+      "strelivo": "strelivo_broky",
+      "spolahlivost": 98,
+      "vaha": 3.4,
+      "objem": 2.2,
+      "cena": 2200,
+      "zberatelska": 3000,
+      "zivotnost": 150,
+      "ikona": "💥",
+      "vyrobca": "majster Hynek, Kačerov",
+      "popis": "Povojnové remeslo, ktoré prekonalo továreň.",
+      "pribeh": "Hynek ich vyrobil iba päť. Každá má na pažbe vyrezaný iný symbol. Kto ju má, má v metre meno.",
+      "lokality": [
+        "dielna",
+        "depo"
+      ],
+      "lenLokality": true,
+      "unikatny": true,
+      "maxVoSvete": 5,
+      "recyklacia": {
+        "ocel": 3,
+        "pruzina": 2,
+        "sucastky_zbrane": 2
+      }
+    }
+  ]
+}

@@ -10,7 +10,8 @@
     "rychlo": "node server/rychlo.js",
     "reset": "node server/reset.js",
     "test": "node --test \"test/**/*.test.js\"",
-    "simulacia": "node nastroje/simulacia.js"
+    "simulacia": "node nastroje/simulacia.js",
+    "korist": "node nastroje/korist.js"
   },
   "engines": {
     "node": ">=22.13"

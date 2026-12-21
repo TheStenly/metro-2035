@@ -1,0 +1,83 @@
+{
+  "_poznamka": "Stav (zachovalosť) predmetu. Pri predmetoch so životnosťou sa stav počíta z % životnosti (od = najmenej %). Pri stohovateľných (jedlo, lieky, munícia) je stav uložený priamo. cena = násobok ceny, ucinnost = násobok liečenia/jedla, otrava = + percentá rizika otravy, porucha = + percentá šance na zaseknutie zbrane, maxOprava = na koľko % sa dá opraviť. rozdelenie = šanca na stav pri náleze podľa pôvodu (predvojnové sú staré, často poškodené).",
+  "stavy": [
+    {
+      "id": "novy",
+      "nazov": "Výborný",
+      "od": 95,
+      "cena": 1.15,
+      "ucinnost": 1.0,
+      "otrava": 0,
+      "porucha": 0,
+      "maxOprava": 100
+    },
+    {
+      "id": "dobry",
+      "nazov": "Dobrý",
+      "od": 70,
+      "cena": 1.0,
+      "ucinnost": 1.0,
+      "otrava": 0,
+      "porucha": 0,
+      "maxOprava": 100
+    },
+    {
+      "id": "opotrebovany",
+      "nazov": "Opotrebovaný",
+      "od": 45,
+      "cena": 0.75,
+      "ucinnost": 0.85,
+      "otrava": 5,
+      "porucha": 5,
+      "maxOprava": 95
+    },
+    {
+      "id": "poskodeny",
+      "nazov": "Poškodený",
+      "od": 20,
+      "cena": 0.5,
+      "ucinnost": 0.65,
+      "otrava": 15,
+      "porucha": 12,
+      "maxOprava": 85
+    },
+    {
+      "id": "kriticky",
+      "nazov": "Kriticky poškodený",
+      "od": 1,
+      "cena": 0.25,
+      "ucinnost": 0.4,
+      "otrava": 30,
+      "porucha": 25,
+      "maxOprava": 70
+    },
+    {
+      "id": "nefunkcny",
+      "nazov": "Nefunkčný",
+      "od": 0,
+      "cena": 0.1,
+      "ucinnost": 0,
+      "otrava": 50,
+      "porucha": 100,
+      "maxOprava": 60
+    }
+  ],
+  "rozdelenie": {
+    "predvojnovy": {
+      "novy": 4,
+      "dobry": 20,
+      "opotrebovany": 34,
+      "poskodeny": 26,
+      "kriticky": 12,
+      "nefunkcny": 4
+    },
+    "povojnovy": {
+      "novy": 10,
+      "dobry": 40,
+      "opotrebovany": 32,
+      "poskodeny": 14,
+      "kriticky": 4,
+      "nefunkcny": 0
+    }
+  }
+}

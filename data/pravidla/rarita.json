@@ -1,0 +1,47 @@
+{
+  "_poznamka": "Rarita = ako často sa predmet vyskytuje (iné ako kvalita spracovania). vaha = základná váha pri generovaní koristi (lokality ju ešte násobia). logovat = vzácne nálezy sa zapisujú do denníka sveta (tabuľka nalezy).",
+  "rarity": [
+    {
+      "id": "bezny",
+      "nazov": "Bežný",
+      "farba": "#9a9a9a",
+      "vaha": 100,
+      "logovat": false
+    },
+    {
+      "id": "menej_bezny",
+      "nazov": "Menej bežný",
+      "farba": "#7fae5f",
+      "vaha": 40,
+      "logovat": false
+    },
+    {
+      "id": "neobvykly",
+      "nazov": "Neobvyklý",
+      "farba": "#4f8fcf",
+      "vaha": 14,
+      "logovat": false
+    },
+    {
+      "id": "vzacny",
+      "nazov": "Vzácny",
+      "farba": "#a05fd0",
+      "vaha": 4,
+      "logovat": true
+    },
+    {
+      "id": "velmi_vzacny",
+      "nazov": "Veľmi vzácny",
+      "farba": "#e0a030",
+      "vaha": 0.8,
+      "logovat": true
+    },
+    {
+      "id": "legendarny",
+      "nazov": "Legendárny",
+      "farba": "#e2603a",
+      "vaha": 0.25,
+      "logovat": true
+    }
+  ]
+}

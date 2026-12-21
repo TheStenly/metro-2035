@@ -1,5 +1,5 @@
 {
-  "_poznamka": "Nepriatelia (GAME_DESIGN §17, vlastný bestiár). typ: zblizka (priblíži sa a útočí na blízko) alebo strelec (strieľa zo stredu/diaľky). utok = bonus k hodu k20, obrana = AC, poskodenie [min,max], rychlost = o koľko pásiem sa priblíži za ťah, start = štartové pásmo. korist = id tabuľky v korist.json. krvacanie = šanca (%), že zásah spôsobí krvácanie.",
+  "_poznamka": "Nepriatelia (GAME_DESIGN §17, vlastný bestiár). typ: zblizka (priblíži sa a útočí na blízko) alebo strelec (strieľa zo stredu/diaľky). utok = bonus k hodu k20, obrana = AC, poskodenie [min,max], rychlost = o koľko pásiem sa priblíži za ťah, start = štartové pásmo. korist = id tabuľky v korist.json. krvacanie = šanca (%), že zásah spôsobí krvácanie. vybava = korisť navyše z generátora (lokalita z data/lokality.json, pocet [min,max]) – čo mal človek pri sebe.",
   "nepriatelia": [
     {
       "id": "potkan",
@@ -60,7 +60,14 @@
       "start": 1,
       "xp": 15,
       "korist": "korist_bandita",
-      "popis": "Chce tvoj batoh. A možno aj topánky."
+      "popis": "Chce tvoj batoh. A možno aj topánky.",
+      "vybava": {
+        "lokalita": "stanica",
+        "pocet": [
+          0,
+          1
+        ]
+      }
     },
     {
       "id": "bandita_pistol",
@@ -80,7 +87,14 @@
       "start": 2,
       "xp": 24,
       "korist": "korist_bandita_lepsi",
-      "popis": "Strieľa z tmy a uteká, keď to nevyjde."
+      "popis": "Strieľa z tmy a uteká, keď to nevyjde.",
+      "vybava": {
+        "lokalita": "stanica",
+        "pocet": [
+          0,
+          1
+        ]
+      }
     },
     {
       "id": "hrabak",

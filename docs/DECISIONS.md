@@ -15,6 +15,13 @@
 | 2026-12-21 | Vyváženie podľa simulácie 40 prieskumov na povolanie: úroveň 2 po 5–10 prieskumoch, ~15 nábojov za prieskum, prehra v ~5–10 % bojov. | Hrateľnosť, overiteľné príkazom `npm run simulacia`. |
 | 2026-12-21 | Spodná lišta: Stanica, Postava, Prieskum, Inventár, Menu. Mapa sa ukáže až s cestovaním (etapa 5). | Žiadne nefunkčné tlačidlá (CLAUDE.md pravidlo 3). |
 | 2026-12-21 | Štartovacie stanice: Anděl, Florenc, Hlavní nádraží, Kačerov (vyberie sa podľa volieb z prvých rokov). | GAME_DESIGN §25 – návrh, autor môže zmeniť. |
+| 2026-12-21 | Rarita (ako často) a kvalita (ako dobre spravené) sú oddelené. Stav sa pri zbraniach a oblečení počíta zo životnosti, pri jedle a liekoch je uložený. | Looting zadanie: rarita ≠ kvalita; jeden zdroj pravdy pre opotrebovanie. |
+| 2026-12-21 | Generátor vyberá z celej databázy predmetov podľa váh lokality, nie z ručných tabuliek. Staré tabuľky (`korist.json`) ostali len pre zvieratá a nepriateľov. | Nový predmet sa sám objaví na správnych miestach bez zmeny tabuliek. |
+| 2026-12-21 | Vyčerpanie miest je spoločné pre všetkých hráčov (nie osobné). | Looting §10: regióny sa vyčerpávajú, hráči súperia o miesta. |
+| 2026-12-21 | Unikát sa zarezervuje už pri vygenerovaní; ak sa nezmestí alebo prepadne pri porážke, vráti sa do sveta. | Dvaja hráči nemôžu naraz nájsť posledný kus. |
+| 2026-12-21 | Značky a výrobcovia predmetov sú vymyslené (napr. čokoláda „Pražanka“), skutočné sú len všeobecné typy (vz. 58, vz. 61). | Ochranné známky. |
+| 2026-12-21 | Výrobky z dielne idú do skladu, suroviny sa berú najprv zo skladu. Vlastná oprava len po hranicu stavu, obchodník opraví úplne. | Dielňa je na stanici; obchodník má zmysel aj keď vieš opravovať. |
+| 2026-12-21 | Trh: predaj zníži výkupnú cenu o 3 % za kus (max −50 %), nákup zvýši cenu, obnova 0,05 kusu za minútu. | Proti farmeniu jednej veci; čísla v `pravidla/ekonomika.json`. |
 
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).

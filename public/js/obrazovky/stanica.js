@@ -1,8 +1,30 @@
-// Stanica: popis, rada "Čo teraz?", obchodník (kúpa, predaj, opravy) a ošetrovňa.
+// Stanica: popis, rada "Čo teraz?", obchodník (kúpa, predaj, opravy, zberateľ), dielňa a ošetrovňa.
 import { obsah, esc } from '../ui.js';
 import { akcia, prepni } from '../main.js';
 
 let zalozka = 'kupit';
+let dielnaOtvorena = false;
+const KAT = { zbrane: 'zbrane', municia: 'munícia', brnenie: 'brnenie', oblecenie: 'oblečenie', ochrana: 'ochranu', batohy: 'batohy', naradie: 'náradie', jedlo: 'jedlo', lieky: 'lieky', suroviny: 'suroviny', dokumenty: 'dokumenty' };
+const stavText = x => [x.stav ? x.stav.nazov : '', x.kvalita && x.kvalita.id !== 'bezne' ? `<span style="color:${x.kvalita.farba}">${esc(x.kvalita.nazov)}</span>` : '', x.zivotnost !== null ? `${x.zivotnost}/${x.maxZivotnost}` : ''].filter(Boolean).join(' · ');
+
+// Dielňa: recepty (čo sa dá vyrobiť, čo chýba).
+function dielna(s) {
+  const v = s.vyroba;
+  const recepty = v.recepty.slice().sort((a, b) => Number(b.mozne) - Number(a.mozne) || a.vysledok.nazov.localeCompare(b.vysledok.nazov));
+  return `<section class="karta">
+    <h3>🛠 ${esc(v.dielnaNazov)}</h3>
+    <p class="slabe"><small>Suroviny sa berú zo skladu aj z batohu, výrobok ide do skladu. Hod k20: úspech = výrobok, kritický úspech = lepší, neúspech minie polovicu surovín.${v.zamknutych ? ` Ďalších ${v.zamknutych} receptov odomknú technické plány.` : ''}</small></p>
+    <button class="maly vedlajsie" id="dielnaPrepni">${dielnaOtvorena ? 'Skryť recepty' : `Ukázať recepty (${recepty.filter(r => r.mozne).length} môžeš vyrobiť)`}</button>
+    ${dielnaOtvorena ? `<div class="zoznam">${recepty.map(r => `<div class="riadok-predmetu recept" style="--q:${r.mozne ? 'var(--zelena)' : 'var(--okraj)'}">
+      <span class="ikona">${esc(r.vysledok.ikona)}</span>
+      <div><b>${esc(r.vysledok.nazov)}</b>${r.mnozstvo > 1 ? ` ×${r.mnozstvo}` : ''}
+        <small>🎲 ${esc(r.skill)} DC ${r.dc} · šanca ${r.sance.ciastocny} %${r.pracovisko ? ` · treba ${['', 'dielňu', 'dielňu so zváračkou'][r.pracovisko]}` : ''}</small>
+        <small class="suroviny">${r.suroviny.map(x => `<span class="${x.mas >= x.treba ? 'ok' : 'chyba'}">${esc(x.ikona)} ${esc(x.nazov)} ${x.mas}/${x.treba}</span>`).join('')}</small>
+        ${r.naradie.length ? `<small class="suroviny">${r.naradie.map(x => `<span class="${x.mas ? 'ok' : 'chyba'}">🔧 ${esc(x.nazov)}</span>`).join('')}</small>` : ''}
+      </div>
+      <button class="maly" data-vyrob="${r.id}" ${r.mozne ? '' : 'disabled'}>Vyrobiť</button></div>`).join('')}</div>` : ''}
+  </section>`;
+}
 
 // Jednoduchá rada pre nováčika (čo má zmysel urobiť ďalej).
 function rada(s) {
@@ -12,7 +34,8 @@ function rada(s) {
   if (p.zivoty < p.maxZivoty * 0.5) return ['Si zranený. Odpočiň si (životy sa na stanici dopĺňajú) alebo zájdi na ošetrovňu.', null];
   if (p.bodySchopnosti > 0 || p.bodyAtributov > 0) return ['Máš body na rozdanie. Zlepši sa v záložke Postava.', 'postava', 'Postava'];
   if (!s.inventar.vybava.hlavna) return ['Nožom ďaleko nedôjdeš. Keď našetríš, kúp si strelnú zbraň a náboje.', null];
-  if (s.inventar.batoh.some(x => x.kategoria === 'suroviny')) return ['Suroviny z prieskumu predaj obchodníkovi (záložka Predať).', null];
+  if (s.vyroba.recepty.some(r => r.mozne)) return ['Z nazbieraných surovín sa dá niečo vyrobiť. Pozri dielňu nižšie.', null];
+  if (s.inventar.batoh.some(x => x.kategoria === 'suroviny')) return ['Suroviny z prieskumu predaj obchodníkovi (záložka Predať) alebo si z nich niečo vyrob v dielni.', null];
   return ['Vyraz na prieskum okolia stanice. Nájdeš suroviny, ktoré sa dajú predať.', 'prieskum', 'Na prieskum'];
 }
 
@@ -23,14 +46,19 @@ export function zobrazStanicu(s) {
   const [radaText, radaCiel, radaTlacidlo] = rada(s);
   let tovar = '';
   if (zalozka === 'kupit') {
-    tovar = o.ponuka.map(d => `<div class="riadok-predmetu">
-      <span class="ikona">${esc(d.ikona)}</span><div><b>${esc(d.nazov)}</b><small>${esc(d.popis)}${d.poskodenie ? ` · poškodenie ${d.poskodenie[0]}–${d.poskodenie[1]}` : ''}${d.obrana ? ` · obrana +${d.obrana}` : ''} · ${d.vaha} kg</small></div>
+    tovar = o.ponuka.map(d => `<div class="riadok-predmetu" style="--q:${d.rarita.farba}">
+      <span class="ikona">${esc(d.ikona)}</span><div><b>${esc(d.nazov)}</b><small>${esc(d.popis)}${d.poskodenie ? ` · poškodenie ${d.poskodenie[0]}–${d.poskodenie[1]}` : ''}${d.obrana ? ` · obrana +${d.obrana}` : ''} · ${d.vaha} kg${d.trh > 2 ? ` · <span class="chyba">dopyt ▲${d.trh} %</span>` : d.trh < -2 ? ` · lacnejšie ▼${-d.trh} %` : ''}</small></div>
       <button class="maly" data-kup="${d.id}" ${s.postava.naboje >= d.cena ? '' : 'disabled'}>💰 ${d.cena}</button></div>`).join('');
   } else if (zalozka === 'predat') {
     tovar = o.vykup.length ? o.vykup.map(v => { const x = podlaId[v.id]; return `<div class="riadok-predmetu">
-      <span class="ikona">${esc(x.ikona)}</span><div><b>${esc(x.nazov)}</b>${x.mnozstvo > 1 ? ` ×${x.mnozstvo}` : ''}<small>${x.miesto === 'sklad' ? 'v sklade' : 'v batohu'}${x.kvalita ? ` · <span style="color:${x.kvalita.farba}">${esc(x.kvalita.nazov)}</span>` : ''}${x.zivotnost !== null ? ` · stav ${x.zivotnost}/${x.maxZivotnost}` : ''}</small></div>
+      <span class="ikona">${esc(x.ikona)}</span><div><b>${esc(x.nazov)}</b>${x.mnozstvo > 1 ? ` ×${x.mnozstvo}` : ''}<small>${x.miesto === 'sklad' ? 'v sklade' : 'v batohu'}${stavText(x) ? ` · ${stavText(x)}` : ''}</small></div>
       <div class="tlacidla"><button class="maly" data-predaj="${v.id}" data-n="1">💰 ${v.cena}</button>${x.mnozstvo > 1 ? `<button class="maly vedlajsie" data-predaj="${v.id}" data-n="${x.mnozstvo}">Všetko ${v.cena * x.mnozstvo}</button>` : ''}</div></div>`; }).join('')
       : '<p class="slabe">Nemáš nič, čo by obchodník kúpil. Nasadené veci najprv zlož.</p>';
+  } else if (zalozka === 'zberatel' && o.zberatel) {
+    tovar = `<p class="slabe"><small>${esc(o.zberatel.popis)}</small></p>` + (o.zberatel.vykup.length ? o.zberatel.vykup.map(v => { const x = podlaId[v.id]; return `<div class="riadok-predmetu" style="--q:${x.rarita.farba}">
+      <span class="ikona">${esc(x.ikona)}</span><div><b>${esc(x.nazov)}</b>${x.mnozstvo > 1 ? ` ×${x.mnozstvo}` : ''}<small>${esc(x.rarita.nazov)}${stavText(x) ? ` · ${stavText(x)}` : ''}</small></div>
+      <button class="maly" data-zberatel="${v.id}">🏺 ${v.cena}</button></div>`; }).join('')
+      : '<p class="slabe">Nemáš nič, o čo by mal zberateľ záujem. Zbiera knihy, fotky, mince, predvojnové sladkosti a vzácne veci.</p>');
   } else {
     tovar = o.opravy.length ? o.opravy.map(v => { const x = podlaId[v.id]; return `<div class="riadok-predmetu">
       <span class="ikona">${esc(x.ikona)}</span><div><b>${esc(x.nazov)}</b><small>stav ${x.zivotnost}/${x.maxZivotnost}${x.miesto === 'vybava' ? ' · nasadené' : ''}</small></div>
@@ -46,10 +74,12 @@ export function zobrazStanicu(s) {
     <section class="karta rada"><b>🧭 Čo teraz?</b><p>${esc(radaText)}</p>${radaCiel ? `<button class="maly" data-ides="${radaCiel}">${esc(radaTlacidlo)}</button>` : ''}</section>
     <section class="karta">
       <h3>🛒 ${esc(o.obchodnik.meno)}</h3><p class="slabe"><small>${esc(o.obchodnik.popis)}</small></p>
-      <div class="prepinac">${[['kupit', 'Kúpiť'], ['predat', 'Predať'], ['opravit', 'Opraviť']].map(([id, n]) => `<button data-zal="${id}" class="${zalozka === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
+      ${o.dopyt.length ? `<p class="slabe"><small>Stanica teraz potrebuje: ${o.dopyt.map(k => KAT[k] || k).join(', ')} – platí za to viac.</small></p>` : ''}
+      <div class="prepinac">${[['kupit', 'Kúpiť'], ['predat', 'Predať'], ['opravit', 'Opraviť'], ...(o.zberatel ? [['zberatel', 'Zberateľ']] : [])].map(([id, n]) => `<button data-zal="${id}" class="${zalozka === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
       <div class="zoznam">${tovar}</div>
       <p class="slabe"><small>Kúpené veci idú do batohu, a ak sa nezmestia, do skladu na stanici.</small></p>
     </section>
+    ${dielna(s)}
     <section class="karta">
       <h3>🩺 Ošetrovňa – ${esc(o.lekar.meno)}</h3>
       <p class="slabe"><small>Na stanici sa životy dopĺňajú samé (pomaly). Lekár ťa dá dokopy hneď${s.postava.zraneny ? ' a vylieči aj ťažké zranenie' : ''}.</small></p>
@@ -61,5 +91,8 @@ export function zobrazStanicu(s) {
   q('[data-kup]').forEach(b => { b.onclick = () => akcia('/obchod/kup', { predmet: b.dataset.kup }, r => `Kúpené za ${r.cena} 💰${r.doSkladu ? ' (do skladu)' : ''}`); });
   q('[data-predaj]').forEach(b => { b.onclick = () => akcia('/obchod/predaj', { predmet: Number(b.dataset.predaj), mnozstvo: Number(b.dataset.n) }, r => `Predané za ${r.cena} 💰`); });
   q('[data-oprav]').forEach(b => { b.onclick = () => akcia('/obchod/oprav', { predmet: Number(b.dataset.oprav) }, r => `Opravené za ${r.cena} 💰`); });
+  q('[data-zberatel]').forEach(b => { b.onclick = () => akcia('/obchod/zberatel', { predmet: Number(b.dataset.zberatel) }, r => r.sprava); });
+  q('[data-vyrob]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/vyroba/vyrob', { recept: b.dataset.vyrob }, r => r.sprava); }; });
+  document.getElementById('dielnaPrepni').onclick = () => { dielnaOtvorena = !dielnaOtvorena; zobrazStanicu(s); };
   document.getElementById('osetrit').onclick = () => akcia('/osetrovna', {}, r => `Ošetrený za ${r.cena} 💰`);
 }

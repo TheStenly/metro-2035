@@ -1,0 +1,137 @@
+{
+  "_poznamka": "Predmety: municia. Polia pozri data/README.md (Predmety).",
+  "predmety": [
+    {
+      "id": "strelivo_pistol",
+      "nazov": "Náboje 9 mm (prebíjané)",
+      "kategoria": "municia",
+      "podkategoria": "naboje",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "vaha": 0.02,
+      "objem": 0.01,
+      "cena": 2,
+      "ikona": "•",
+      "popis": "Prebíjané v dielni. Občas sa nevystrelí.",
+      "pribeh": "Prebíjané v dielni. Občas sa nevystrelí.",
+      "lokality": [
+        "dielna",
+        "tunel",
+        "stanica"
+      ],
+      "recyklacia": {
+        "mosadz": 0.2
+      }
+    },
+    {
+      "id": "strelivo_pistol_tovarne",
+      "nazov": "Náboje 9 mm (továrenské)",
+      "kategoria": "municia",
+      "podkategoria": "naboje",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "vaha": 0.02,
+      "objem": 0.01,
+      "cena": 5,
+      "ikona": "•",
+      "popis": "Predvojnové, zapečatené v krabičke. Spoľahlivé.",
+      "pribeh": "Predvojnové, zapečatené v krabičke. Spoľahlivé.",
+      "lokality": [
+        "vojensky_sklad",
+        "bunker",
+        "kancelaria"
+      ],
+      "recyklacia": {
+        "mosadz": 0.2
+      }
+    },
+    {
+      "id": "strelivo_broky",
+      "nazov": "Broky (plechové náboje)",
+      "kategoria": "municia",
+      "podkategoria": "naboje",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "vaha": 0.02,
+      "objem": 0.01,
+      "cena": 3,
+      "ikona": "•",
+      "popis": "Plechové náboje s olovenými brokmi.",
+      "pribeh": "Plechové náboje s olovenými brokmi.",
+      "lokality": [
+        "dielna",
+        "garaz"
+      ],
+      "recyklacia": {
+        "olovo": 0.2
+      }
+    },
+    {
+      "id": "strelivo_puska",
+      "nazov": "Náboje do pušky",
+      "kategoria": "municia",
+      "podkategoria": "naboje",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "vaha": 0.02,
+      "objem": 0.01,
+      "cena": 4,
+      "ikona": "•",
+      "popis": "Predvojnové, drahé.",
+      "pribeh": "Predvojnové, drahé.",
+      "lokality": [
+        "vojensky_sklad",
+        "byt"
+      ],
+      "recyklacia": {
+        "mosadz": 0.3
+      }
+    },
+    {
+      "id": "gulicky",
+      "nazov": "Oceľové guľôčky",
+      "kategoria": "municia",
+      "podkategoria": "naboje",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "vaha": 0.02,
+      "objem": 0.01,
+      "cena": 1,
+      "ikona": "•",
+      "popis": "Do vzduchovky. Dajú sa nazbierať aj z ložísk.",
+      "pribeh": "Do vzduchovky. Dajú sa nazbierať aj z ložísk.",
+      "lokality": [
+        "technicka",
+        "depo",
+        "obchod"
+      ],
+      "recyklacia": {}
+    },
+    {
+      "id": "sipky_armatura",
+      "nazov": "Šípy z armatúry",
+      "kategoria": "municia",
+      "podkategoria": "naboje",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "vaha": 0.02,
+      "objem": 0.01,
+      "cena": 2,
+      "ikona": "•",
+      "popis": "Nabrúsené kusy oceľovej armatúry.",
+      "pribeh": "Nabrúsené kusy oceľovej armatúry.",
+      "lokality": [
+        "dielna"
+      ],
+      "recyklacia": {
+        "ocel": 0.3
+      }
+    }
+  ]
+}

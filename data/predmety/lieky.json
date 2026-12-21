@@ -1,0 +1,433 @@
+{
+  "_poznamka": "Predmety: lieky. Polia pozri data/README.md (Predmety).",
+  "predmety": [
+    {
+      "id": "obvaz",
+      "nazov": "Obväz",
+      "kategoria": "lieky",
+      "podkategoria": "obvazy",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 8,
+      "vaha": 0.1,
+      "objem": 0.1,
+      "ikona": "🩹",
+      "popis": "Lieči 12 životov a zastaví krvácanie.",
+      "pribeh": "Pás vypranej plachty. Zastaví krv, ak ho nevymeníš za jedlo.",
+      "lokality": [
+        "stanica",
+        "lekaren",
+        "nemocnica"
+      ],
+      "liek": {
+        "ucinnost": "stredna",
+        "exspiracia": "—"
+      },
+      "pouzitie": {
+        "zivoty": 12,
+        "krvacanie": true
+      },
+      "recyklacia": {
+        "textil": 1
+      }
+    },
+    {
+      "id": "obvaz_sterilny",
+      "nazov": "Sterilný obväz (predvojnový)",
+      "kategoria": "lieky",
+      "podkategoria": "obvazy",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 25,
+      "vaha": 0.1,
+      "objem": 0.1,
+      "ikona": "🩹",
+      "popis": "Lieči 18 životov, zastaví krvácanie.",
+      "pribeh": "Zatavený v papieri s červeným krížom. Sterilný, kým ho neotvoríš.",
+      "lokality": [
+        "lekaren",
+        "nemocnica",
+        "bunker"
+      ],
+      "liek": {
+        "ucinnost": "vysoka",
+        "exspiracia": "2020"
+      },
+      "pouzitie": {
+        "zivoty": 18,
+        "krvacanie": true
+      },
+      "recyklacia": {
+        "textil": 1
+      }
+    },
+    {
+      "id": "lekarnicka",
+      "nazov": "Armádna lekárnička",
+      "kategoria": "lieky",
+      "podkategoria": "obvazy",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 90,
+      "vaha": 0.5,
+      "objem": 0.5,
+      "ikona": "🧰",
+      "popis": "Lieči 35 životov, zastaví krvácanie.",
+      "pribeh": "Olivová krabička s kompletnou výbavou. Niekomu zachránila život, len to ešte nevie.",
+      "lokality": [
+        "vojensky_sklad",
+        "bunker",
+        "nemocnica"
+      ],
+      "liek": {
+        "ucinnost": "vysoka",
+        "exspiracia": "2018"
+      },
+      "pouzitie": {
+        "zivoty": 35,
+        "krvacanie": true
+      },
+      "recyklacia": {
+        "textil": 1,
+        "plast": 1
+      }
+    },
+    {
+      "id": "lekarnicka_improv",
+      "nazov": "Improvizovaná lekárnička",
+      "kategoria": "lieky",
+      "podkategoria": "obvazy",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 30,
+      "vaha": 0.4,
+      "objem": 0.4,
+      "ikona": "🧰",
+      "popis": "Lieči 20 životov, zastaví krvácanie.",
+      "pribeh": "Krabica od topánok, obväzy, pálenka, ihla s niťou.",
+      "lokality": [
+        "stanica",
+        "dielna"
+      ],
+      "liek": {
+        "ucinnost": "stredna",
+        "exspiracia": "—"
+      },
+      "pouzitie": {
+        "zivoty": 20,
+        "krvacanie": true
+      },
+      "recyklacia": {
+        "textil": 1
+      }
+    },
+    {
+      "id": "antibiotika",
+      "nazov": "Antibiotiká",
+      "kategoria": "lieky",
+      "podkategoria": "lieky",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 70,
+      "vaha": 0.05,
+      "objem": 0.05,
+      "ikona": "💊",
+      "popis": "Liečia infekcie. Lieči 8 životov a zruší ťažké zranenie.",
+      "pribeh": "Blister s cudzím názvom. Pre metro cennejší než zbraň.",
+      "lokality": [
+        "lekaren",
+        "nemocnica"
+      ],
+      "liek": {
+        "ucinnost": "vysoka",
+        "exspiracia": "2019"
+      },
+      "pouzitie": {
+        "zivoty": 8,
+        "krvacanie": false
+      },
+      "recyklacia": {},
+      "zberatelska": 80,
+      "zrusiZranenie": true
+    },
+    {
+      "id": "analgetika",
+      "nazov": "Analgetiká",
+      "kategoria": "lieky",
+      "podkategoria": "lieky",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 30,
+      "vaha": 0.03,
+      "objem": 0.05,
+      "ikona": "💊",
+      "popis": "Proti bolesti. Lieči 10 životov.",
+      "pribeh": "Biele tabletky v hnedej fľaštičke. Bolesť nezmizne, len sa vzdiali.",
+      "lokality": [
+        "lekaren",
+        "byt",
+        "nemocnica"
+      ],
+      "liek": {
+        "ucinnost": "stredna",
+        "exspiracia": "2017"
+      },
+      "pouzitie": {
+        "zivoty": 10,
+        "krvacanie": false
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "dezinfekcia",
+      "nazov": "Dezinfekčný roztok",
+      "kategoria": "lieky",
+      "podkategoria": "obvazy",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 20,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "ikona": "🧴",
+      "popis": "Lieči 6 životov, zastaví krvácanie.",
+      "pribeh": "Pálivý roztok z lekárne. Lepšie ako pálenka. Trochu.",
+      "lokality": [
+        "lekaren",
+        "nemocnica",
+        "skola"
+      ],
+      "liek": {
+        "ucinnost": "stredna",
+        "exspiracia": "2015"
+      },
+      "pouzitie": {
+        "zivoty": 6,
+        "krvacanie": true
+      },
+      "recyklacia": {
+        "chemikalie": 1,
+        "plast": 1
+      }
+    },
+    {
+      "id": "injekcie_sterilne",
+      "nazov": "Sterilné injekčné súpravy",
+      "kategoria": "lieky",
+      "podkategoria": "nastroje_zdrav",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 55,
+      "vaha": 0.1,
+      "objem": 0.1,
+      "ikona": "💉",
+      "popis": "Surovina na výrobu liekov.",
+      "pribeh": "Zatavené striekačky. Lekári za ne vymenia čokoľvek.",
+      "lokality": [
+        "nemocnica",
+        "lekaren"
+      ],
+      "liek": {
+        "ucinnost": "—",
+        "exspiracia": "2021"
+      },
+      "pouzitie": {
+        "zivoty": 0,
+        "krvacanie": false
+      },
+      "recyklacia": {
+        "plast": 1
+      }
+    },
+    {
+      "id": "chirurgicke_nastroje",
+      "nazov": "Chirurgické nástroje",
+      "kategoria": "lieky",
+      "podkategoria": "nastroje_zdrav",
+      "povod": "predvojnovy",
+      "rarita": "velmi_vzacny",
+      "stack": false,
+      "cena": 300,
+      "vaha": 0.8,
+      "objem": 0.8,
+      "ikona": "🩺",
+      "popis": "Medik s nimi lieči lepšie (+3 k medicíne).",
+      "pribeh": "Kompletná nerezová súprava v kazete. Ošetrovne si za ňu zaplatia celú zmenu stráže.",
+      "lokality": [
+        "nemocnica"
+      ],
+      "liek": {
+        "ucinnost": "—",
+        "exspiracia": "—"
+      },
+      "pouzitie": {
+        "zivoty": 0,
+        "krvacanie": false
+      },
+      "recyklacia": {
+        "ocel": 2
+      },
+      "lenLokality": true,
+      "zivotnost": 200,
+      "slot": "nastroj",
+      "efekt": {
+        "kocka": {
+          "medicina": 3
+        }
+      }
+    },
+    {
+      "id": "protiradiacne",
+      "nazov": "Protiradiačné tabletky",
+      "kategoria": "lieky",
+      "podkategoria": "lieky",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 40,
+      "vaha": 0.02,
+      "objem": 0.05,
+      "ikona": "💊",
+      "popis": "Lieči 4 životy. Neskôr proti radiácii.",
+      "pribeh": "Jodid draselný zo zásob CO. Rozdávali sa v roku 2013. Mnohí ich nestihli.",
+      "lokality": [
+        "bunker",
+        "skola",
+        "lekaren"
+      ],
+      "liek": {
+        "ucinnost": "vysoka",
+        "exspiracia": "2025"
+      },
+      "pouzitie": {
+        "zivoty": 4,
+        "krvacanie": false
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "bylinna_mast",
+      "nazov": "Bylinná masť",
+      "kategoria": "lieky",
+      "podkategoria": "lieky",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 7,
+      "vaha": 0.1,
+      "objem": 0.1,
+      "ikona": "🫙",
+      "popis": "Lieči 6 životov.",
+      "pribeh": "Masť z hubových výťažkov a bravčovej masti. Smrdí, ale hojí.",
+      "lokality": [
+        "stanica"
+      ],
+      "liek": {
+        "ucinnost": "nizka",
+        "exspiracia": "—"
+      },
+      "pouzitie": {
+        "zivoty": 6,
+        "krvacanie": false
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "dlaha",
+      "nazov": "Ručne vyrobená dlaha",
+      "kategoria": "lieky",
+      "podkategoria": "lieky",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 15,
+      "vaha": 0.4,
+      "objem": 0.4,
+      "ikona": "🦴",
+      "popis": "Lieči 10 životov, zruší ťažké zranenie.",
+      "pribeh": "Dve laťky a remene. Zlomená noha sa zahojí krivo, ale zahojí.",
+      "lokality": [
+        "stanica",
+        "dielna"
+      ],
+      "liek": {
+        "ucinnost": "stredna",
+        "exspiracia": "—"
+      },
+      "pouzitie": {
+        "zivoty": 10,
+        "krvacanie": false
+      },
+      "recyklacia": {
+        "drevo": 1
+      },
+      "zrusiZranenie": true
+    },
+    {
+      "id": "lieky_chronicke",
+      "nazov": "Lieky na srdce",
+      "kategoria": "lieky",
+      "podkategoria": "lieky",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 45,
+      "vaha": 0.03,
+      "objem": 0.05,
+      "ikona": "💊",
+      "popis": "Pre niekoho život. Obchodná hodnota vysoká.",
+      "pribeh": "Krabička liekov na srdce. Na stanici je vždy niekto, kto by za ňu dal všetko.",
+      "lokality": [
+        "lekaren",
+        "byt"
+      ],
+      "liek": {
+        "ucinnost": "vysoka",
+        "exspiracia": "2016"
+      },
+      "pouzitie": {
+        "zivoty": 2,
+        "krvacanie": false
+      },
+      "recyklacia": {},
+      "zberatelska": 60
+    },
+    {
+      "id": "liek_pokazeny",
+      "nazov": "Rozmočené lieky",
+      "kategoria": "lieky",
+      "podkategoria": "lieky",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 2,
+      "vaha": 0.05,
+      "objem": 0.05,
+      "ikona": "💊",
+      "popis": "Nebezpečný nález. Riziko otravy.",
+      "pribeh": "Krabička nasiaknutá vodou. Kto vie, čo z toho ešte funguje.",
+      "lokality": [
+        "byt",
+        "lekaren",
+        "tunel"
+      ],
+      "liek": {
+        "ucinnost": "nizka",
+        "exspiracia": "dávno"
+      },
+      "pouzitie": {
+        "zivoty": 3,
+        "krvacanie": false
+      },
+      "recyklacia": {},
+      "otrava": 35
+    }
+  ]
+}

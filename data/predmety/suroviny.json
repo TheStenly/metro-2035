@@ -1,0 +1,853 @@
+{
+  "_poznamka": "Predmety: suroviny. Polia pozri data/README.md (Predmety).",
+  "predmety": [
+    {
+      "id": "srot",
+      "nazov": "Kovový šrot",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 1,
+      "vaha": 0.2,
+      "objem": 0.15,
+      "ikona": "🔩",
+      "popis": "Plech, skrutky, klince – zo všetkého trochu.",
+      "pribeh": "Plech, skrutky, klince – zo všetkého trochu.",
+      "lokality": [
+        "tunel",
+        "technicka",
+        "servis",
+        "vlak",
+        "depo"
+      ]
+    },
+    {
+      "id": "zelezo",
+      "nazov": "Železo",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 2,
+      "vaha": 0.4,
+      "objem": 0.1,
+      "ikona": "⛓️",
+      "popis": "Kusy železa z koľají a konštrukcií.",
+      "pribeh": "Kusy železa z koľají a konštrukcií.",
+      "lokality": [
+        "tunel",
+        "depo",
+        "technicka"
+      ]
+    },
+    {
+      "id": "ocel",
+      "nazov": "Oceľ",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 4,
+      "vaha": 0.4,
+      "objem": 0.1,
+      "ikona": "🔗",
+      "popis": "Kvalitná oceľ z nástrojov a pružín.",
+      "pribeh": "Kvalitná oceľ z nástrojov a pružín.",
+      "lokality": [
+        "dielna",
+        "depo",
+        "vlak"
+      ]
+    },
+    {
+      "id": "med",
+      "nazov": "Meď",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 8,
+      "vaha": 0.3,
+      "objem": 0.05,
+      "ikona": "🟠",
+      "popis": "Medené vinutia a rúrky. Elektrina bez nej nebeží.",
+      "pribeh": "Medené vinutia a rúrky. Elektrina bez nej nebeží.",
+      "lokality": [
+        "technicka",
+        "servis",
+        "depo"
+      ]
+    },
+    {
+      "id": "hlinik",
+      "nazov": "Hliník",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 3,
+      "vaha": 0.1,
+      "objem": 0.2,
+      "ikona": "🥫",
+      "popis": "Plechovky, rámy, profily.",
+      "pribeh": "Plechovky, rámy, profily.",
+      "lokality": [
+        "obchod",
+        "byt",
+        "vlak"
+      ]
+    },
+    {
+      "id": "mosadz",
+      "nazov": "Mosadz",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 5,
+      "vaha": 0.3,
+      "objem": 0.05,
+      "ikona": "🟡",
+      "popis": "Na nábojnice a armatúry.",
+      "pribeh": "Na nábojnice a armatúry.",
+      "lokality": [
+        "technicka",
+        "dielna"
+      ]
+    },
+    {
+      "id": "olovo",
+      "nazov": "Olovo",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 4,
+      "vaha": 0.5,
+      "objem": 0.03,
+      "ikona": "⚫",
+      "popis": "Zo starých batérií a rúr. Na broky a závažia.",
+      "pribeh": "Zo starých batérií a rúr. Na broky a závažia.",
+      "lokality": [
+        "technicka",
+        "garaz"
+      ]
+    },
+    {
+      "id": "plech",
+      "nazov": "Plech",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 1,
+      "vaha": 0.2,
+      "objem": 0.2,
+      "ikona": "🧱",
+      "popis": "Zo starých konzerv a reklamných tabúľ.",
+      "pribeh": "Zo starých konzerv a reklamných tabúľ.",
+      "lokality": [
+        "tunel",
+        "obchod",
+        "stanica"
+      ]
+    },
+    {
+      "id": "sklo",
+      "nazov": "Sklo",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 1,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "ikona": "🍶",
+      "popis": "Fľaše a črepy, na roztavenie aj na nádoby.",
+      "pribeh": "Fľaše a črepy, na roztavenie aj na nádoby.",
+      "lokality": [
+        "byt",
+        "obchod",
+        "vlak"
+      ]
+    },
+    {
+      "id": "drevo",
+      "nazov": "Drevo",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 1,
+      "vaha": 0.6,
+      "objem": 0.8,
+      "ikona": "🪵",
+      "popis": "Laťky, nábytok, podvaly.",
+      "pribeh": "Laťky, nábytok, podvaly.",
+      "lokality": [
+        "byt",
+        "skola",
+        "kancelaria",
+        "pivnica"
+      ]
+    },
+    {
+      "id": "guma",
+      "nazov": "Guma",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 3,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "ikona": "⚫",
+      "popis": "Pneumatiky, hadice, tesnenia.",
+      "pribeh": "Pneumatiky, hadice, tesnenia.",
+      "lokality": [
+        "garaz",
+        "depo",
+        "servis"
+      ]
+    },
+    {
+      "id": "koza",
+      "nazov": "Koža",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 5,
+      "vaha": 0.3,
+      "objem": 0.4,
+      "ikona": "🟫",
+      "popis": "Z farmy aj z mutantov. Na remene a brnenia.",
+      "pribeh": "Z farmy aj z mutantov. Na remene a brnenia.",
+      "lokality": [
+        "stanica"
+      ]
+    },
+    {
+      "id": "textil",
+      "nazov": "Textil",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 1,
+      "vaha": 0.2,
+      "objem": 0.5,
+      "ikona": "🧵",
+      "popis": "Látky, deky, oblečenie na rozstrihanie.",
+      "pribeh": "Látky, deky, oblečenie na rozstrihanie.",
+      "lokality": [
+        "byt",
+        "skola",
+        "obchod",
+        "vlak"
+      ]
+    },
+    {
+      "id": "plast",
+      "nazov": "Plast",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 1,
+      "vaha": 0.1,
+      "objem": 0.4,
+      "ikona": "🧴",
+      "popis": "Fľaše, obaly, krabičky.",
+      "pribeh": "Fľaše, obaly, krabičky.",
+      "lokality": [
+        "obchod",
+        "byt",
+        "kancelaria"
+      ]
+    },
+    {
+      "id": "keramika",
+      "nazov": "Keramika",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 1,
+      "vaha": 0.4,
+      "objem": 0.3,
+      "ikona": "🏺",
+      "popis": "Črepy, kachličky, izolátory.",
+      "pribeh": "Črepy, kachličky, izolátory.",
+      "lokality": [
+        "byt",
+        "stanica"
+      ]
+    },
+    {
+      "id": "drot",
+      "nazov": "Drôty",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 2,
+      "vaha": 0.1,
+      "objem": 0.1,
+      "ikona": "〰️",
+      "popis": "Medené a oceľové drôty.",
+      "pribeh": "Medené a oceľové drôty.",
+      "lokality": [
+        "technicka",
+        "servis",
+        "tunel"
+      ]
+    },
+    {
+      "id": "kabel",
+      "nazov": "Elektrický kábel",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 3,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "ikona": "🔌",
+      "popis": "Silový kábel z rozvodov metra.",
+      "pribeh": "Silový kábel z rozvodov metra.",
+      "lokality": [
+        "technicka",
+        "tunel",
+        "servis"
+      ]
+    },
+    {
+      "id": "elektronika",
+      "nazov": "Elektronické súčiastky",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 6,
+      "vaha": 0.1,
+      "objem": 0.1,
+      "ikona": "🔧",
+      "popis": "Dosky plošných spojov, tranzistory.",
+      "pribeh": "Dosky plošných spojov, tranzistory.",
+      "lokality": [
+        "kancelaria",
+        "obchod",
+        "technicka"
+      ]
+    },
+    {
+      "id": "spojovaci",
+      "nazov": "Skrutky a matice",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 1,
+      "vaha": 0.1,
+      "objem": 0.05,
+      "ikona": "🔩",
+      "popis": "Spojovací materiál v plechovke od kávy.",
+      "pribeh": "Spojovací materiál v plechovke od kávy.",
+      "lokality": [
+        "dielna",
+        "technicka",
+        "depo"
+      ]
+    },
+    {
+      "id": "pruzina",
+      "nazov": "Pružiny",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 3,
+      "vaha": 0.1,
+      "objem": 0.05,
+      "ikona": "➰",
+      "popis": "Z matracov, dverí a mechanizmov.",
+      "pribeh": "Z matracov, dverí a mechanizmov.",
+      "lokality": [
+        "byt",
+        "vlak",
+        "dielna"
+      ]
+    },
+    {
+      "id": "baterie",
+      "nazov": "Batérie a články",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 8,
+      "vaha": 0.2,
+      "objem": 0.1,
+      "ikona": "🔋",
+      "popis": "Väčšina je mŕtva. Niektoré nie.",
+      "pribeh": "Väčšina je mŕtva. Niektoré nie.",
+      "lokality": [
+        "obchod",
+        "kancelaria",
+        "byt"
+      ]
+    },
+    {
+      "id": "filtracne_uhlie",
+      "nazov": "Filtračné uhlie",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 6,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "ikona": "⚫",
+      "popis": "Aktívne uhlie na filtre. Pálené z dreva v depe.",
+      "pribeh": "Aktívne uhlie na filtre. Pálené z dreva v depe.",
+      "lokality": [
+        "dielna",
+        "stanica"
+      ]
+    },
+    {
+      "id": "filtracne_vlozky",
+      "nazov": "Filtračné vložky",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 12,
+      "vaha": 0.1,
+      "objem": 0.2,
+      "ikona": "⬜",
+      "popis": "Továrenská filtračná tkanina.",
+      "pribeh": "Továrenská filtračná tkanina.",
+      "lokality": [
+        "bunker",
+        "technicka"
+      ]
+    },
+    {
+      "id": "tesnenia",
+      "nazov": "Tesnenia",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 4,
+      "vaha": 0.05,
+      "objem": 0.05,
+      "ikona": "⭕",
+      "popis": "Gumové krúžky do ventilov a masiek.",
+      "pribeh": "Gumové krúžky do ventilov a masiek.",
+      "lokality": [
+        "technicka",
+        "servis"
+      ]
+    },
+    {
+      "id": "izolacia",
+      "nazov": "Izolačný materiál",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 2,
+      "vaha": 0.2,
+      "objem": 0.6,
+      "ikona": "🟨",
+      "popis": "Minerálna vata a peny.",
+      "pribeh": "Minerálna vata a peny.",
+      "lokality": [
+        "technicka",
+        "kancelaria"
+      ]
+    },
+    {
+      "id": "chemikalie",
+      "nazov": "Chemické suroviny",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 6,
+      "vaha": 0.4,
+      "objem": 0.3,
+      "ikona": "🧪",
+      "popis": "Fľaše s vyblednutými etiketami.",
+      "pribeh": "Fľaše s vyblednutými etiketami.",
+      "lokality": [
+        "laboratorium",
+        "skola",
+        "lekaren",
+        "technicka"
+      ]
+    },
+    {
+      "id": "mazivo",
+      "nazov": "Mazivo",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 5,
+      "vaha": 0.3,
+      "objem": 0.2,
+      "ikona": "🛢️",
+      "popis": "Na zbrane a stroje. Zbrane bez neho hrdzavejú.",
+      "pribeh": "Na zbrane a stroje. Zbrane bez neho hrdzavejú.",
+      "lokality": [
+        "depo",
+        "servis",
+        "garaz"
+      ]
+    },
+    {
+      "id": "palivo",
+      "nazov": "Palivo",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 15,
+      "vaha": 1.0,
+      "objem": 1.0,
+      "ikona": "⛽",
+      "popis": "Nafta z nádrží. Stanice ju šetria na generátory.",
+      "pribeh": "Nafta z nádrží. Stanice ju šetria na generátory.",
+      "lokality": [
+        "garaz",
+        "depo",
+        "bunker"
+      ]
+    },
+    {
+      "id": "alkohol",
+      "nazov": "Liehovina",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 4,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "ikona": "🍶",
+      "popis": "Na dezinfekciu a palivo.",
+      "pribeh": "Na dezinfekciu a palivo.",
+      "lokality": [
+        "stanica",
+        "pivnica"
+      ]
+    },
+    {
+      "id": "cistidlo",
+      "nazov": "Čistiace látky",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 3,
+      "vaha": 0.4,
+      "objem": 0.4,
+      "ikona": "🧼",
+      "popis": "Saponát, sóda, prášok.",
+      "pribeh": "Saponát, sóda, prášok.",
+      "lokality": [
+        "obchod",
+        "byt",
+        "skola"
+      ]
+    },
+    {
+      "id": "medicinske_suroviny",
+      "nazov": "Medicínske suroviny",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 20,
+      "vaha": 0.1,
+      "objem": 0.1,
+      "ikona": "⚗️",
+      "popis": "Chemikálie a výťažky na výrobu liekov.",
+      "pribeh": "Chemikálie a výťažky na výrobu liekov.",
+      "lokality": [
+        "laboratorium",
+        "nemocnica",
+        "lekaren"
+      ]
+    },
+    {
+      "id": "optika",
+      "nazov": "Optické súčiastky",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 30,
+      "vaha": 0.1,
+      "objem": 0.1,
+      "ikona": "🔍",
+      "popis": "Šošovky z ďalekohľadov a kamier.",
+      "pribeh": "Šošovky z ďalekohľadov a kamier.",
+      "lokality": [
+        "obchod",
+        "kancelaria",
+        "vojensky_sklad"
+      ]
+    },
+    {
+      "id": "radiove_sucastky",
+      "nazov": "Rádiové súčiastky",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 25,
+      "vaha": 0.1,
+      "objem": 0.1,
+      "ikona": "📡",
+      "popis": "Kryštály, cievky, elektrónky.",
+      "pribeh": "Kryštály, cievky, elektrónky.",
+      "lokality": [
+        "technicka",
+        "bunker",
+        "kancelaria"
+      ]
+    },
+    {
+      "id": "sucastky_generator",
+      "nazov": "Diely do generátora",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 40,
+      "vaha": 1.0,
+      "objem": 0.5,
+      "ikona": "⚙️",
+      "popis": "Piesty, vinutia, regulátory.",
+      "pribeh": "Piesty, vinutia, regulátory.",
+      "lokality": [
+        "depo",
+        "technicka",
+        "bunker"
+      ]
+    },
+    {
+      "id": "sucastky_ventilacia",
+      "nazov": "Diely ventilácie",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 15,
+      "vaha": 0.8,
+      "objem": 0.6,
+      "ikona": "🌀",
+      "popis": "Lopatky, klapky, motory ventilátorov.",
+      "pribeh": "Lopatky, klapky, motory ventilátorov.",
+      "lokality": [
+        "technicka",
+        "servis"
+      ]
+    },
+    {
+      "id": "vodny_filter",
+      "nazov": "Vodný filter",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 35,
+      "vaha": 0.5,
+      "objem": 0.4,
+      "ikona": "💧",
+      "popis": "Keramická filtračná sviečka.",
+      "pribeh": "Keramická filtračná sviečka.",
+      "lokality": [
+        "technicka",
+        "bunker",
+        "skola"
+      ]
+    },
+    {
+      "id": "cerpadlo_diely",
+      "nazov": "Diely čerpadla",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 18,
+      "vaha": 0.8,
+      "objem": 0.4,
+      "ikona": "🔧",
+      "popis": "Membrány, ventily, piesty.",
+      "pribeh": "Membrány, ventily, piesty.",
+      "lokality": [
+        "technicka",
+        "servis"
+      ]
+    },
+    {
+      "id": "sucastky_zbrane",
+      "nazov": "Zbraňové súčiastky",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 35,
+      "vaha": 0.2,
+      "objem": 0.1,
+      "ikona": "⚙️",
+      "popis": "Bicie mechanizmy, pružiny, hlavne.",
+      "pribeh": "Bicie mechanizmy, pružiny, hlavne.",
+      "lokality": [
+        "vojensky_sklad",
+        "dielna",
+        "bunker"
+      ]
+    },
+    {
+      "id": "kevlar",
+      "nazov": "Kevlarová tkanina",
+      "kategoria": "suroviny",
+      "podkategoria": "specialne",
+      "povod": "predvojnovy",
+      "rarita": "velmi_vzacny",
+      "stack": true,
+      "cena": 60,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "ikona": "🟫",
+      "popis": "Z nepriestrelných viest. Na najlepšie brnenia.",
+      "pribeh": "Z nepriestrelných viest. Na najlepšie brnenia.",
+      "lokality": [
+        "vojensky_sklad",
+        "kancelaria"
+      ]
+    },
+    {
+      "id": "sucastky",
+      "nazov": "Staré súčiastky",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 4,
+      "vaha": 0.2,
+      "objem": 0.1,
+      "ikona": "⚙️",
+      "popis": "Ozubené kolieska, relé, pružiny – zmes všetkého.",
+      "pribeh": "Ozubené kolieska, relé, pružiny – zmes všetkého.",
+      "lokality": [
+        "technicka",
+        "depo",
+        "servis"
+      ]
+    },
+    {
+      "id": "latka",
+      "nazov": "Látka",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 1,
+      "vaha": 0.2,
+      "objem": 0.4,
+      "ikona": "🧵",
+      "popis": "Kus plachty alebo deky.",
+      "pribeh": "Kus plachty alebo deky.",
+      "lokality": [
+        "byt",
+        "sklad"
+      ]
+    },
+    {
+      "id": "flasa",
+      "nazov": "Sklenená fľaša",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 1,
+      "vaha": 0.3,
+      "objem": 0.6,
+      "ikona": "🍾",
+      "popis": "Hodí sa na vodu aj na zápalnú fľašu.",
+      "pribeh": "Hodí sa na vodu aj na zápalnú fľašu.",
+      "lokality": [
+        "byt",
+        "obchod",
+        "tunel"
+      ]
+    },
+    {
+      "id": "koza_mutanta",
+      "nazov": "Koža mutanta",
+      "kategoria": "suroviny",
+      "podkategoria": "zakladne",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 8,
+      "vaha": 0.4,
+      "objem": 0.5,
+      "ikona": "🦴",
+      "popis": "Hrubá, smradľavá, cenná pre krajčírov.",
+      "pribeh": "Hrubá, smradľavá, cenná pre krajčírov. Získaš ju len z ulovených mutantov.",
+      "lokality": [],
+      "lenLokality": true
+    }
+  ]
+}

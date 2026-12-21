@@ -1,0 +1,369 @@
+{
+  "_poznamka": "Recepty výroby (looting §7). suroviny {id: počet} sa minú, naradie = predmety, ktoré musíš mať (batoh, sklad alebo výbava), pracovisko = úroveň dielne stanice (0 = stačí stôl, 1 = dielňa, 2 = dielňa s náradím; stanice.json 'dielna'). skill + dc = hod k20: úspech vyrobí predmet, kritický úspech lepšiu kvalitu alebo kus navyše, čiastočný horšiu kvalitu, neúspech minie polovicu surovín. plan = recept je dostupný až po prečítaní technického plánu (dokument s 'plan').",
+  "recepty": [
+    {
+      "id": "r_obvaz",
+      "vysledok": "obvaz",
+      "mnozstvo": 2,
+      "suroviny": {
+        "textil": 1
+      },
+      "skill": "medicina",
+      "dc": 7,
+      "naradie": [],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_lekarnicka",
+      "vysledok": "lekarnicka_improv",
+      "mnozstvo": 1,
+      "suroviny": {
+        "obvaz": 2,
+        "palenka_hubova": 1,
+        "textil": 1
+      },
+      "skill": "medicina",
+      "dc": 11,
+      "naradie": [],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_dlaha",
+      "vysledok": "dlaha",
+      "mnozstvo": 1,
+      "suroviny": {
+        "drevo": 1,
+        "textil": 1
+      },
+      "skill": "medicina",
+      "dc": 9,
+      "naradie": [],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_mast",
+      "vysledok": "bylinna_mast",
+      "mnozstvo": 2,
+      "suroviny": {
+        "huby_susene": 2,
+        "alkohol": 1
+      },
+      "skill": "medicina",
+      "dc": 9,
+      "naradie": [],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_dezinfekcia",
+      "vysledok": "dezinfekcia",
+      "mnozstvo": 1,
+      "suroviny": {
+        "palenka_hubova": 2,
+        "flasa": 1
+      },
+      "skill": "medicina",
+      "dc": 10,
+      "naradie": [],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_polievka",
+      "vysledok": "hubova_polievka",
+      "mnozstvo": 2,
+      "suroviny": {
+        "huby_cerstve": 2,
+        "voda_filtrovana": 1
+      },
+      "skill": "prezitie",
+      "dc": 6,
+      "naradie": [],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_huby_susene",
+      "vysledok": "huby_susene",
+      "mnozstvo": 2,
+      "suroviny": {
+        "huby_cerstve": 3
+      },
+      "skill": "prezitie",
+      "dc": 5,
+      "naradie": [],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_uhlie",
+      "vysledok": "filtracne_uhlie",
+      "mnozstvo": 2,
+      "suroviny": {
+        "drevo": 3
+      },
+      "skill": "vyroba",
+      "dc": 8,
+      "naradie": [],
+      "pracovisko": 1
+    },
+    {
+      "id": "r_filter_domaci",
+      "vysledok": "filter_domaci",
+      "mnozstvo": 2,
+      "suroviny": {
+        "plech": 1,
+        "filtracne_uhlie": 1,
+        "textil": 1
+      },
+      "skill": "technika",
+      "dc": 8,
+      "naradie": [],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_maska_domaca",
+      "vysledok": "maska_domaca",
+      "mnozstvo": 1,
+      "suroviny": {
+        "plast": 1,
+        "filtracne_uhlie": 1,
+        "guma": 1
+      },
+      "skill": "technika",
+      "dc": 9,
+      "naradie": [],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_filter",
+      "vysledok": "filter_tovarensky",
+      "mnozstvo": 1,
+      "suroviny": {
+        "filtracne_vlozky": 1,
+        "filtracne_uhlie": 1,
+        "tesnenia": 1,
+        "plast": 1
+      },
+      "skill": "technika",
+      "dc": 13,
+      "naradie": [
+        "skrutkovace"
+      ],
+      "pracovisko": 1,
+      "plan": "plan_filter"
+    },
+    {
+      "id": "r_vodny_filter",
+      "vysledok": "vodny_filter",
+      "mnozstvo": 1,
+      "suroviny": {
+        "keramika": 2,
+        "filtracne_uhlie": 2,
+        "tesnenia": 1
+      },
+      "skill": "technika",
+      "dc": 13,
+      "naradie": [
+        "klieste"
+      ],
+      "pracovisko": 1,
+      "plan": "plan_vodny_filter"
+    },
+    {
+      "id": "r_naboje_pistol",
+      "vysledok": "strelivo_pistol",
+      "mnozstvo": 10,
+      "suroviny": {
+        "mosadz": 1,
+        "chemikalie": 1,
+        "olovo": 1
+      },
+      "skill": "vyroba",
+      "dc": 10,
+      "naradie": [
+        "kladivo"
+      ],
+      "pracovisko": 1
+    },
+    {
+      "id": "r_broky",
+      "vysledok": "strelivo_broky",
+      "mnozstvo": 6,
+      "suroviny": {
+        "plech": 1,
+        "olovo": 1,
+        "chemikalie": 1
+      },
+      "skill": "vyroba",
+      "dc": 9,
+      "naradie": [
+        "kladivo"
+      ],
+      "pracovisko": 1
+    },
+    {
+      "id": "r_sipky",
+      "vysledok": "sipky_armatura",
+      "mnozstvo": 4,
+      "suroviny": {
+        "ocel": 1
+      },
+      "skill": "vyroba",
+      "dc": 8,
+      "naradie": [
+        "pila"
+      ],
+      "pracovisko": 1
+    },
+    {
+      "id": "r_trubka",
+      "vysledok": "trubka",
+      "mnozstvo": 1,
+      "suroviny": {
+        "zelezo": 2
+      },
+      "skill": "vyroba",
+      "dc": 5,
+      "naradie": [],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_palica",
+      "vysledok": "palica_klince",
+      "mnozstvo": 1,
+      "suroviny": {
+        "drevo": 1,
+        "spojovaci": 1
+      },
+      "skill": "vyroba",
+      "dc": 5,
+      "naradie": [
+        "kladivo"
+      ],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_pistol_rurkova",
+      "vysledok": "pistol_rurkova",
+      "mnozstvo": 1,
+      "suroviny": {
+        "zelezo": 2,
+        "pruzina": 1
+      },
+      "skill": "vyroba",
+      "dc": 11,
+      "naradie": [
+        "kladivo",
+        "pila"
+      ],
+      "pracovisko": 1
+    },
+    {
+      "id": "r_brokovnica",
+      "vysledok": "brokovnica_rurkova",
+      "mnozstvo": 1,
+      "suroviny": {
+        "zelezo": 3,
+        "pruzina": 1,
+        "drevo": 1
+      },
+      "skill": "vyroba",
+      "dc": 12,
+      "naradie": [
+        "kladivo",
+        "pila"
+      ],
+      "pracovisko": 1
+    },
+    {
+      "id": "r_samopal",
+      "vysledok": "samopal_tunelovy",
+      "mnozstvo": 1,
+      "suroviny": {
+        "ocel": 4,
+        "pruzina": 2,
+        "sucastky_zbrane": 1,
+        "spojovaci": 2
+      },
+      "skill": "vyroba",
+      "dc": 15,
+      "naradie": [
+        "zvarac",
+        "vrtacka_rucna"
+      ],
+      "pracovisko": 2,
+      "plan": "plan_samopal"
+    },
+    {
+      "id": "r_vesta",
+      "vysledok": "vesta_plechova",
+      "mnozstvo": 1,
+      "suroviny": {
+        "zelezo": 4,
+        "koza": 1,
+        "spojovaci": 2
+      },
+      "skill": "vyroba",
+      "dc": 12,
+      "naradie": [
+        "kladivo"
+      ],
+      "pracovisko": 1
+    },
+    {
+      "id": "r_kabat",
+      "vysledok": "kabat_presivany",
+      "mnozstvo": 1,
+      "suroviny": {
+        "textil": 4
+      },
+      "skill": "vyroba",
+      "dc": 9,
+      "naradie": [],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_oblek",
+      "vysledok": "oblek_improvizovany",
+      "mnozstvo": 1,
+      "suroviny": {
+        "plast": 2,
+        "guma": 1,
+        "textil": 1
+      },
+      "skill": "vyroba",
+      "dc": 10,
+      "naradie": [],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_karbidka",
+      "vysledok": "lampa_karbidka",
+      "mnozstvo": 1,
+      "suroviny": {
+        "mosadz": 1,
+        "plech": 1
+      },
+      "skill": "technika",
+      "dc": 9,
+      "naradie": [
+        "klieste"
+      ],
+      "pracovisko": 0
+    },
+    {
+      "id": "r_kusa",
+      "vysledok": "kusa_armatura",
+      "mnozstvo": 1,
+      "suroviny": {
+        "drevo": 2,
+        "ocel": 1,
+        "pruzina": 1
+      },
+      "skill": "vyroba",
+      "dc": 13,
+      "naradie": [
+        "pila",
+        "vrtacka_rucna"
+      ],
+      "pracovisko": 1
+    }
+  ]
+}

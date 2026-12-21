@@ -91,6 +91,13 @@ function utokHraca(hracId, s, ciel, { mierena = false, zblizka = false, extra = 
     if (mierena) utok += B().mieranaBonus;
     if (s.tma && n.pasmo === 2 && !z.svetlo) utok -= B().tmaPostih;
     s.zasobnik--;
+    // Spoľahlivosť (looting §3): podomácky vyrobené a poškodené zbrane sa zasekávajú.
+    const stav = require('./loot').stavRiadku(zbran);
+    const zasek = ((100 - (inventar.def(zbran.definicia).spolahlivost ?? 100)) + (stav?.porucha || 0)) / 2;
+    if (zasek > 0 && kocky.sanca(zasek / 100)) {
+      log(s, `⚠ ${inventar.def(zbran.definicia).nazov} sa zasekla! Náboj je preč, výstrel nevyšiel.`);
+      return null;
+    }
   }
   // Opotrebovanie zbrane.
   if (zbran && kocky.sanca(B().opotrebovanieZbrane)) {
@@ -218,11 +225,10 @@ function vykonaj(hracId, s, a) {
     case 'liek': {
       const d = inventar.def(a.predmet);
       if (!d?.pouzitie?.zivoty) return 'Tento predmet nelieči.';
-      if (!inventar.odoberStack(hracId, a.predmet, 1)) return 'Nemáš ho v batohu.';
-      const kolko = Math.round(d.pouzitie.zivoty * (1 + (postava.bonusy(p).liecenie || 0) / 100));
-      postava.zmenZivoty(hracId, kolko);
-      if (d.pouzitie.krvacanie) db.prepare('UPDATE postavy SET krvacanie = 0 WHERE hrac_id = ?').run(hracId);
-      log(s, `${d.ikona} ${d.nazov}: +${kolko} životov.`); break;
+      const pouzitie = require('./pouzitie');
+      const r = pouzitie.najlepsiVBatohu(hracId, a.predmet);
+      if (!r) return 'Nemáš ho v batohu.';
+      log(s, pouzitie.pouzi(p, r).text); break;
     }
     case 'utek': {
       const blizko = zivi(s).filter(n => n.pasmo === 0).length;
@@ -300,7 +306,7 @@ function auto(hracId, s) {
 // ---------- Koniec boja ----------
 function ukonci(hracId, s) {
   const p = postava.nacitaj(hracId);
-  const vysledok = { koniec: s.koniec, xp: 0, korist: {}, naboje: 0, log: s.log.slice(-12), stratene: {} };
+  const vysledok = { koniec: s.koniec, xp: 0, korist: {}, nalezy: [], naboje: 0, log: s.log.slice(-12), stratene: {} };
   if (s.koniec === 'vyhra') {
     const b = postava.bonusy(p);
     for (const n of s.nepriatelia) {
@@ -309,6 +315,11 @@ function ukonci(hracId, s) {
       const r = hodKoristi(m.korist, b.korist || 0);
       vysledok.naboje += r.naboje;
       for (const [id, k] of Object.entries(r.predmety)) vysledok.korist[id] = (vysledok.korist[id] || 0) + k;
+      // Ľudskí nepriatelia majú pri sebe aj náhodnú výbavu z generátora.
+      if (m.vybava) {
+        const g = require('./loot').generuj(m.vybava.lokalita, { pocet: kocky.medzi(m.vybava.pocet), kvalitaFn: inventar.nahodnaKvalita });
+        g.polozky.forEach(k => vysledok.nalezy.push({ ...k, nalez: { kde: `pri tele: ${m.nazov}`, cas: cas.teraz() } }));
+      }
     }
     postava.zapisDennik(hracId, `Vyhral si boj proti: ${s.nepriatelia.map(n => n.nazov).join(', ')}.`);
   }
@@ -320,7 +331,7 @@ function ukonci(hracId, s) {
     for (const r of db.prepare("SELECT * FROM predmety WHERE hrac_id = ? AND miesto = 'batoh'").all(hracId)) {
       if (!inventar.def(r.definicia).stack) continue;
       const n = Math.floor(r.mnozstvo * proc);
-      if (n > 0) { inventar.odoberStack(hracId, r.definicia, n); vysledok.stratene[r.definicia] = n; }
+      if (n > 0) { inventar.odoberRiadok(r, n); vysledok.stratene[r.definicia] = (vysledok.stratene[r.definicia] || 0) + n; }
     }
     db.prepare('UPDATE postavy SET zivoty = 1, krvacanie = 0, zraneny_do = ? WHERE hrac_id = ?').run(cas.teraz() + cas.minut(data.cas.zranenieMinut), hracId);
     postava.zapisDennik(hracId, 'Prehral si boj. Niekto ťa dovliekol späť na stanicu.');

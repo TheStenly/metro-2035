@@ -1,0 +1,763 @@
+{
+  "_poznamka": "Predmety: jedlo. Polia pozri data/README.md (Predmety).",
+  "predmety": [
+    {
+      "id": "konzerva",
+      "nazov": "Bravčová konzerva „Hostinec“",
+      "kategoria": "jedlo",
+      "podkategoria": "konzervy",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 15,
+      "vaha": 0.4,
+      "objem": 0.44000000000000006,
+      "ikona": "🥫",
+      "popis": "Na etikete usmiata krava. Prečo krava?",
+      "pribeh": "Predvojnová konzerva z Hodonína. Plech je hrdzavý, obsah stále jedlý. Asi.",
+      "lokality": [
+        "byt",
+        "obchod",
+        "sklad"
+      ],
+      "jedlo": {
+        "energia": 420,
+        "vyziva": 6,
+        "trvanlivost": "desaťročia",
+        "otrava": 8
+      },
+      "pouzitie": {
+        "zivoty": 8
+      },
+      "recyklacia": {
+        "plech": 1
+      }
+    },
+    {
+      "id": "konzerva_fazula",
+      "nazov": "Fazuľa v paradajkovej omáčke",
+      "kategoria": "jedlo",
+      "podkategoria": "konzervy",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 12,
+      "vaha": 0.4,
+      "objem": 0.44000000000000006,
+      "ikona": "🥫",
+      "popis": "Sýta a takmer nezničiteľná.",
+      "pribeh": "„Spotrebujte do: 2016“. Nikto sa nesťažuje.",
+      "lokality": [
+        "obchod",
+        "sklad"
+      ],
+      "jedlo": {
+        "energia": 350,
+        "vyziva": 6,
+        "trvanlivost": "desaťročia",
+        "otrava": 6
+      },
+      "pouzitie": {
+        "zivoty": 7
+      },
+      "recyklacia": {
+        "plech": 1
+      }
+    },
+    {
+      "id": "pastika",
+      "nazov": "Pečeňová paštéta „Májka“",
+      "kategoria": "jedlo",
+      "podkategoria": "konzervy",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 22,
+      "vaha": 0.1,
+      "objem": 0.11000000000000001,
+      "ikona": "🥫",
+      "popis": "Malá plechovka, veľký sviatok.",
+      "pribeh": "Detská chuť z raňajok pred vojnou. Starší ľudia pri nej plačú.",
+      "lokality": [
+        "obchod",
+        "byt"
+      ],
+      "jedlo": {
+        "energia": 200,
+        "vyziva": 5,
+        "trvanlivost": "desaťročia",
+        "otrava": 10
+      },
+      "pouzitie": {
+        "zivoty": 5
+      },
+      "recyklacia": {
+        "plech": 1
+      },
+      "zberatelska": 30
+    },
+    {
+      "id": "cokolada",
+      "nazov": "Čokoláda „Pražanka“",
+      "kategoria": "jedlo",
+      "podkategoria": "sladkosti",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 40,
+      "vaha": 0.1,
+      "objem": 0.11000000000000001,
+      "ikona": "🍫",
+      "popis": "Vzácnosť. Lieči 10 životov.",
+      "pribeh": "Originálna predvojnová čokoláda. Obal je poškodený, no výrobok zostal zachovaný. Zberatelia zaň zaplatia viac než za dennú mzdu.",
+      "lokality": [
+        "obchod",
+        "byt",
+        "sklad"
+      ],
+      "jedlo": {
+        "energia": 520,
+        "vyziva": 3,
+        "trvanlivost": "roky",
+        "otrava": 3
+      },
+      "pouzitie": {
+        "zivoty": 10
+      },
+      "recyklacia": {},
+      "zberatelska": 90
+    },
+    {
+      "id": "oblatky",
+      "nazov": "Oblátky „Kolonáda“",
+      "kategoria": "jedlo",
+      "podkategoria": "sladkosti",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 25,
+      "vaha": 0.2,
+      "objem": 0.22000000000000003,
+      "ikona": "🍪",
+      "popis": "Kúpeľné oblátky v plechovej krabici.",
+      "pribeh": "Plechová krabica s obrázkom kolonády. Oblátky sú lámavé, krabica je poklad.",
+      "lokality": [
+        "byt",
+        "obchod"
+      ],
+      "jedlo": {
+        "energia": 400,
+        "vyziva": 2,
+        "trvanlivost": "roky",
+        "otrava": 4
+      },
+      "pouzitie": {
+        "zivoty": 6
+      },
+      "recyklacia": {
+        "plech": 1
+      },
+      "zberatelska": 50
+    },
+    {
+      "id": "hasler",
+      "nazov": "Bylinkové cukríky",
+      "kategoria": "jedlo",
+      "podkategoria": "sladkosti",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 18,
+      "vaha": 0.05,
+      "objem": 0.1,
+      "ikona": "🍬",
+      "popis": "Ostré bylinky v papieriku.",
+      "pribeh": "Starí ľudia ich nosili vo vrecku na kašeľ. Dnes ich nosia na šťastie.",
+      "lokality": [
+        "byt",
+        "obchod",
+        "lekaren"
+      ],
+      "jedlo": {
+        "energia": 60,
+        "vyziva": 1,
+        "trvanlivost": "desaťročia",
+        "otrava": 0
+      },
+      "pouzitie": {
+        "zivoty": 3
+      },
+      "recyklacia": {},
+      "zberatelska": 25
+    },
+    {
+      "id": "instantne_rezance",
+      "nazov": "Instantné rezance",
+      "kategoria": "jedlo",
+      "podkategoria": "instantne",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 10,
+      "vaha": 0.1,
+      "objem": 0.11000000000000001,
+      "ikona": "🍜",
+      "popis": "Treba horúcu vodu. Alebo odvahu.",
+      "pribeh": "Ázijské rezance, ktoré prežili Prahu. Korenie v sáčku je dnes cennejšie než rezance.",
+      "lokality": [
+        "obchod",
+        "byt",
+        "skola"
+      ],
+      "jedlo": {
+        "energia": 380,
+        "vyziva": 3,
+        "trvanlivost": "roky",
+        "otrava": 5
+      },
+      "pouzitie": {
+        "zivoty": 6
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "suchare_armadne",
+      "nazov": "Armádne suchary",
+      "kategoria": "jedlo",
+      "podkategoria": "trvanlive",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 18,
+      "vaha": 0.3,
+      "objem": 0.33,
+      "ikona": "🍘",
+      "popis": "Tvrdé ako tehla, výživné ako tehla.",
+      "pribeh": "Z balíka dávok pre armádu. Vydrží viac než stavby, v ktorých ležal.",
+      "lokality": [
+        "vojensky_sklad",
+        "bunker"
+      ],
+      "jedlo": {
+        "energia": 450,
+        "vyziva": 5,
+        "trvanlivost": "desaťročia",
+        "otrava": 2
+      },
+      "pouzitie": {
+        "zivoty": 7
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "mineralka",
+      "nazov": "Minerálka „Karlovarský prameň“",
+      "kategoria": "jedlo",
+      "podkategoria": "napoje",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 20,
+      "vaha": 1.5,
+      "objem": 1.6500000000000001,
+      "ikona": "🍾",
+      "popis": "Zapečatená sklenená fľaša.",
+      "pribeh": "Fľaša, ktorú si niekto odkladal na zvláštnu príležitosť. Tá príležitosť prišla.",
+      "lokality": [
+        "obchod",
+        "byt",
+        "sklad"
+      ],
+      "jedlo": {
+        "energia": 0,
+        "vyziva": 2,
+        "trvanlivost": "roky",
+        "otrava": 1
+      },
+      "pouzitie": {
+        "zivoty": 6
+      },
+      "recyklacia": {
+        "sklo": 1
+      },
+      "zberatelska": 35
+    },
+    {
+      "id": "limonada",
+      "nazov": "Bylinková limonáda „Kofína“",
+      "kategoria": "jedlo",
+      "podkategoria": "napoje",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 30,
+      "vaha": 0.5,
+      "objem": 0.55,
+      "ikona": "🥤",
+      "popis": "Sladká, bublinková, nostalgická.",
+      "pribeh": "Fľaša tmavej limonády z bylinkového sirupu. Chuť detstva, ktoré už nikto nemal.",
+      "lokality": [
+        "obchod",
+        "byt"
+      ],
+      "jedlo": {
+        "energia": 200,
+        "vyziva": 1,
+        "trvanlivost": "roky",
+        "otrava": 3
+      },
+      "pouzitie": {
+        "zivoty": 5
+      },
+      "recyklacia": {
+        "plast": 1
+      },
+      "zberatelska": 60
+    },
+    {
+      "id": "kava_zrnkova",
+      "nazov": "Vákuovo balená káva",
+      "kategoria": "jedlo",
+      "podkategoria": "napoje",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "stack": true,
+      "cena": 60,
+      "vaha": 0.25,
+      "objem": 0.275,
+      "ikona": "☕",
+      "popis": "Najdrahšia vôňa v metre.",
+      "pribeh": "Zapečatený balíček zrnkovej kávy. Obchodníci ju merajú na gramy.",
+      "lokality": [
+        "obchod",
+        "kancelaria"
+      ],
+      "jedlo": {
+        "energia": 10,
+        "vyziva": 0,
+        "trvanlivost": "roky",
+        "otrava": 0
+      },
+      "pouzitie": {
+        "zivoty": 4
+      },
+      "recyklacia": {},
+      "zberatelska": 120
+    },
+    {
+      "id": "caj_cierny",
+      "nazov": "Čierny čaj v plechovke",
+      "kategoria": "jedlo",
+      "podkategoria": "napoje",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "cena": 25,
+      "vaha": 0.1,
+      "objem": 0.11000000000000001,
+      "ikona": "🍵",
+      "popis": "Pravý čaj, nie hubový.",
+      "pribeh": "Plechovka s anglickým erbom. Dá sa z nej uvariť sto šálok nádeje.",
+      "lokality": [
+        "byt",
+        "obchod",
+        "kancelaria"
+      ],
+      "jedlo": {
+        "energia": 5,
+        "vyziva": 0,
+        "trvanlivost": "roky",
+        "otrava": 0
+      },
+      "pouzitie": {
+        "zivoty": 3
+      },
+      "recyklacia": {
+        "plech": 1
+      },
+      "zberatelska": 40
+    },
+    {
+      "id": "balena_voda",
+      "nazov": "Balená voda",
+      "kategoria": "jedlo",
+      "podkategoria": "napoje",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 12,
+      "vaha": 1.5,
+      "objem": 1.6500000000000001,
+      "ikona": "💧",
+      "popis": "Čistá voda, zapečatená.",
+      "pribeh": "Plastová fľaša, ktorá zažila koniec sveta a zostala zatvorená.",
+      "lokality": [
+        "obchod",
+        "sklad",
+        "skola"
+      ],
+      "jedlo": {
+        "energia": 0,
+        "vyziva": 1,
+        "trvanlivost": "roky",
+        "otrava": 0
+      },
+      "pouzitie": {
+        "zivoty": 4
+      },
+      "recyklacia": {
+        "plast": 1
+      }
+    },
+    {
+      "id": "hubova_polievka",
+      "nazov": "Hubová polievka",
+      "kategoria": "jedlo",
+      "podkategoria": "polievky",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 3,
+      "vaha": 0.5,
+      "objem": 0.55,
+      "ikona": "🍲",
+      "popis": "Teplá a sivá.",
+      "pribeh": "Hlavné jedlo metra. Každá stanica tvrdí, že tá ich je najlepšia.",
+      "lokality": [
+        "stanica"
+      ],
+      "jedlo": {
+        "energia": 180,
+        "vyziva": 3,
+        "trvanlivost": "dni",
+        "otrava": 2
+      },
+      "pouzitie": {
+        "zivoty": 4
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "huby_cerstve",
+      "nazov": "Čerstvé huby z farmy",
+      "kategoria": "jedlo",
+      "podkategoria": "farma",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 2,
+      "vaha": 0.3,
+      "objem": 0.33,
+      "ikona": "🍄",
+      "popis": "Biele huby z podzemnej farmy.",
+      "pribeh": "Rastú v tme na trusu a pilinách. Nikto sa nepýta na čom presne.",
+      "lokality": [
+        "stanica",
+        "pivnica"
+      ],
+      "jedlo": {
+        "energia": 90,
+        "vyziva": 3,
+        "trvanlivost": "dni",
+        "otrava": 6
+      },
+      "pouzitie": {
+        "zivoty": 3
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "huby_susene",
+      "nazov": "Sušené huby",
+      "kategoria": "jedlo",
+      "podkategoria": "farma",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 4,
+      "vaha": 0.1,
+      "objem": 0.11000000000000001,
+      "ikona": "🍄",
+      "popis": "Ľahké, vydržia mesiace.",
+      "pribeh": "Navlečené na niti nad generátorom. Vonia ako les, ktorý už nikto nevidel.",
+      "lokality": [
+        "stanica",
+        "sklad"
+      ],
+      "jedlo": {
+        "energia": 120,
+        "vyziva": 3,
+        "trvanlivost": "mesiace",
+        "otrava": 3
+      },
+      "pouzitie": {
+        "zivoty": 3
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "zelenina_nakladana",
+      "nazov": "Nakladaná zelenina",
+      "kategoria": "jedlo",
+      "podkategoria": "zavarane",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 8,
+      "vaha": 0.6,
+      "objem": 0.66,
+      "ikona": "🫙",
+      "popis": "Kyslé uhorky a reďkovky v kyslom náleve.",
+      "pribeh": "Z podzemného skleníka pod lampami. Pohár sa vracia obchodníkovi.",
+      "lokality": [
+        "stanica",
+        "pivnica"
+      ],
+      "jedlo": {
+        "energia": 120,
+        "vyziva": 5,
+        "trvanlivost": "mesiace",
+        "otrava": 4
+      },
+      "pouzitie": {
+        "zivoty": 5
+      },
+      "recyklacia": {
+        "sklo": 1
+      }
+    },
+    {
+      "id": "konzerva_domaca",
+      "nazov": "Domáca konzerva",
+      "kategoria": "jedlo",
+      "podkategoria": "zavarane",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 6,
+      "vaha": 0.5,
+      "objem": 0.55,
+      "ikona": "🫙",
+      "popis": "Zaváranina zo stanice. Kto vie, čo v nej je.",
+      "pribeh": "Zapečatená voskom. Ak je viečko vypuklé, nejedz ju.",
+      "lokality": [
+        "stanica",
+        "sklad"
+      ],
+      "jedlo": {
+        "energia": 250,
+        "vyziva": 4,
+        "trvanlivost": "mesiace",
+        "otrava": 12
+      },
+      "pouzitie": {
+        "zivoty": 5
+      },
+      "recyklacia": {
+        "sklo": 1
+      }
+    },
+    {
+      "id": "maso_susene",
+      "nazov": "Sušené mäso",
+      "kategoria": "jedlo",
+      "podkategoria": "maso",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 10,
+      "vaha": 0.2,
+      "objem": 0.22000000000000003,
+      "ikona": "🥓",
+      "popis": "Tvrdé, slané, výživné.",
+      "pribeh": "Bravčové z farmy na Anděli. Alebo potkan. Radšej sa nepýtaj.",
+      "lokality": [
+        "stanica"
+      ],
+      "jedlo": {
+        "energia": 300,
+        "vyziva": 6,
+        "trvanlivost": "mesiace",
+        "otrava": 4
+      },
+      "pouzitie": {
+        "zivoty": 6
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "potkan_pecony",
+      "nazov": "Potkan na paličke",
+      "kategoria": "jedlo",
+      "podkategoria": "maso",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 2,
+      "vaha": 0.3,
+      "objem": 0.33,
+      "ikona": "🍢",
+      "popis": "Pouličné jedlo metra.",
+      "pribeh": "Pečený nad ohňom priamo na nástupišti. Lacný, teplý, niekedy chutný.",
+      "lokality": [
+        "tunel",
+        "stanica"
+      ],
+      "jedlo": {
+        "energia": 150,
+        "vyziva": 4,
+        "trvanlivost": "dni",
+        "otrava": 10
+      },
+      "pouzitie": {
+        "zivoty": 3
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "chlieb_hubovy",
+      "nazov": "Hubový chlieb",
+      "kategoria": "jedlo",
+      "podkategoria": "pecivo",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 5,
+      "vaha": 0.4,
+      "objem": 0.44000000000000006,
+      "ikona": "🍞",
+      "popis": "Tmavý chlieb z hubovej múky.",
+      "pribeh": "Pečený v peci z kotla. Drží pohromade len silou vôle.",
+      "lokality": [
+        "stanica"
+      ],
+      "jedlo": {
+        "energia": 260,
+        "vyziva": 4,
+        "trvanlivost": "dni",
+        "otrava": 2
+      },
+      "pouzitie": {
+        "zivoty": 5
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "fermentovana_kapusta",
+      "nazov": "Kvasená kapusta",
+      "kategoria": "jedlo",
+      "podkategoria": "zavarane",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 4,
+      "vaha": 0.5,
+      "objem": 0.55,
+      "ikona": "🥬",
+      "popis": "Vitamíny v kyslom.",
+      "pribeh": "Sudy kapusty v technických miestnostiach. Vďaka nim metro nemá skorbut.",
+      "lokality": [
+        "stanica",
+        "pivnica"
+      ],
+      "jedlo": {
+        "energia": 80,
+        "vyziva": 6,
+        "trvanlivost": "mesiace",
+        "otrava": 3
+      },
+      "pouzitie": {
+        "zivoty": 3
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "nahradka_kavy",
+      "nazov": "Náhradka kávy z cigórie",
+      "kategoria": "jedlo",
+      "podkategoria": "napoje",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 3,
+      "vaha": 0.1,
+      "objem": 0.11000000000000001,
+      "ikona": "☕",
+      "popis": "Horká, hnedá, skoro káva.",
+      "pribeh": "Pražené korene a žaluďové múčky. Chuť si nepamätá nikto, tak sa nesťažujú.",
+      "lokality": [
+        "stanica"
+      ],
+      "jedlo": {
+        "energia": 10,
+        "vyziva": 0,
+        "trvanlivost": "mesiace",
+        "otrava": 0
+      },
+      "pouzitie": {
+        "zivoty": 1
+      },
+      "recyklacia": {}
+    },
+    {
+      "id": "palenka_hubova",
+      "nazov": "Hubová pálenka",
+      "kategoria": "jedlo",
+      "podkategoria": "alkohol",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "stack": true,
+      "cena": 8,
+      "vaha": 0.5,
+      "objem": 0.55,
+      "ikona": "🍶",
+      "popis": "Dezinfekcia aj útecha.",
+      "pribeh": "Pálená v kotle za depom. Robí sa z nej aj liek, aj problém.",
+      "lokality": [
+        "stanica",
+        "pivnica"
+      ],
+      "jedlo": {
+        "energia": 250,
+        "vyziva": 0,
+        "trvanlivost": "roky",
+        "otrava": 6
+      },
+      "pouzitie": {
+        "zivoty": 2
+      },
+      "recyklacia": {
+        "alkohol": 1,
+        "sklo": 1
+      }
+    },
+    {
+      "id": "voda_filtrovana",
+      "nazov": "Prefiltrovaná voda",
+      "kategoria": "jedlo",
+      "podkategoria": "napoje",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "cena": 2,
+      "vaha": 1.0,
+      "objem": 1.1,
+      "ikona": "💧",
+      "popis": "Voda z filtrov stanice.",
+      "pribeh": "Prešla pieskom, uhlím a modlitbou.",
+      "lokality": [
+        "stanica"
+      ],
+      "jedlo": {
+        "energia": 0,
+        "vyziva": 1,
+        "trvanlivost": "dni",
+        "otrava": 2
+      },
+      "pouzitie": {
+        "zivoty": 2
+      },
+      "recyklacia": {}
+    }
+  ]
+}

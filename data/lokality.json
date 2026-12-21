@@ -1,0 +1,680 @@
+{
+  "_poznamka": "Typy lokalít a ich loot tabuľky (GAME_DESIGN §10, looting §4). Generátor vyberie z VŠETKÝCH predmetov, váha = rarita.vaha × lokalita.rarita[rarita] × lokalita.kategorie[kategória] × lokalita.povod[pôvod] × 3 (ak má predmet túto lokalitu v 'lokality'). Predmety s 'lenLokality' padajú len vo svojich lokalitách. Kategória s váhou 0 alebo chýbajúca = nepadá. pocet = koľko nálezov [min,max], naboje = armádne náboje [min,max]. Nový predmet stačí pridať do data/predmety a dať mu 'lokality' – sám sa objaví v správnych miestach.",
+  "lokality": [
+    {
+      "id": "tunel",
+      "nazov": "Tunel",
+      "popis": "Bežné tunely: šrot, drôty a čo kto stratil.",
+      "kategorie": {
+        "suroviny": 6,
+        "municia": 1,
+        "jedlo": 1,
+        "zbrane": 0.4,
+        "dokumenty": 0.6,
+        "lieky": 0.4,
+        "naradie": 0.3,
+        "oblecenie": 0.3
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 0.8,
+        "vzacny": 0.4,
+        "velmi_vzacny": 0.1,
+        "legendarny": 0.0
+      },
+      "povod": {
+        "predvojnovy": 0.5,
+        "povojnovy": 1.5
+      },
+      "pocet": [
+        1,
+        3
+      ],
+      "naboje": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "servis",
+      "nazov": "Servisná chodba",
+      "popis": "Servisné priestory a káblové kanály.",
+      "kategorie": {
+        "suroviny": 5,
+        "naradie": 2,
+        "oblecenie": 1,
+        "municia": 0.5,
+        "dokumenty": 0.3
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 0.8,
+        "vzacny": 0.4,
+        "velmi_vzacny": 0.1,
+        "legendarny": 0.0
+      },
+      "povod": {
+        "predvojnovy": 1,
+        "povojnovy": 1
+      },
+      "pocet": [
+        1,
+        3
+      ],
+      "naboje": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "technicka",
+      "nazov": "Technická miestnosť",
+      "popis": "Rozvodne, vzduchotechnika, čerpadlá.",
+      "kategorie": {
+        "suroviny": 5,
+        "naradie": 3,
+        "oblecenie": 0.6,
+        "ochrana": 0.6,
+        "dokumenty": 0.5,
+        "brnenie": 0.3
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 1,
+        "vzacny": 0.8,
+        "velmi_vzacny": 0.4,
+        "legendarny": 0.15
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        2,
+        3
+      ],
+      "naboje": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "stanica",
+      "nazov": "Opustená stanica",
+      "popis": "Nástupištia, pokladne, sklady staničných obchodov.",
+      "kategorie": {
+        "suroviny": 3,
+        "jedlo": 2,
+        "oblecenie": 1,
+        "lieky": 1,
+        "dokumenty": 1.2,
+        "zbrane": 0.6,
+        "municia": 1,
+        "ochrana": 0.8,
+        "brnenie": 0.5,
+        "naradie": 0.6,
+        "batohy": 0.4
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 1,
+        "vzacny": 0.8,
+        "velmi_vzacny": 0.4,
+        "legendarny": 0.15
+      },
+      "povod": {
+        "predvojnovy": 1,
+        "povojnovy": 1
+      },
+      "pocet": [
+        2,
+        4
+      ],
+      "naboje": [
+        2,
+        8
+      ]
+    },
+    {
+      "id": "vlak",
+      "nazov": "Odstavený vlak",
+      "popis": "Vagóny plné vecí, ktoré ľudia nechali pri úteku.",
+      "kategorie": {
+        "suroviny": 3,
+        "dokumenty": 2,
+        "oblecenie": 1.5,
+        "batohy": 1,
+        "jedlo": 1.2,
+        "lieky": 0.6,
+        "zbrane": 0.4
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 1,
+        "vzacny": 0.8,
+        "velmi_vzacny": 0.4,
+        "legendarny": 0.15
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        2,
+        4
+      ],
+      "naboje": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "byt",
+      "nazov": "Opustený byt (pivnice a vchody)",
+      "popis": "Pivnice a zasypané vchody panelákov.",
+      "kategorie": {
+        "jedlo": 2.5,
+        "oblecenie": 2,
+        "dokumenty": 2,
+        "suroviny": 2,
+        "lieky": 1,
+        "naradie": 1,
+        "batohy": 0.6,
+        "zbrane": 0.4,
+        "brnenie": 0.3
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 1,
+        "vzacny": 0.8,
+        "velmi_vzacny": 0.4,
+        "legendarny": 0.15
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        2,
+        4
+      ],
+      "naboje": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "pivnica",
+      "nazov": "Pivnica",
+      "popis": "Staré pivnice s policami zaváranín.",
+      "kategorie": {
+        "jedlo": 2,
+        "suroviny": 3,
+        "naradie": 1.2,
+        "dokumenty": 0.8,
+        "oblecenie": 0.6,
+        "zbrane": 0.3
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 0.8,
+        "vzacny": 0.4,
+        "velmi_vzacny": 0.1,
+        "legendarny": 0.0
+      },
+      "povod": {
+        "predvojnovy": 1,
+        "povojnovy": 1
+      },
+      "pocet": [
+        1,
+        3
+      ],
+      "naboje": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "obchod",
+      "nazov": "Obchod",
+      "popis": "Zvyšky tovaru, obaly a regály.",
+      "kategorie": {
+        "jedlo": 4,
+        "suroviny": 1.5,
+        "oblecenie": 1.5,
+        "batohy": 1,
+        "naradie": 1,
+        "dokumenty": 0.8,
+        "lieky": 0.6,
+        "zbrane": 0.3
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 1,
+        "vzacny": 0.8,
+        "velmi_vzacny": 0.4,
+        "legendarny": 0.15
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        2,
+        4
+      ],
+      "naboje": [
+        2,
+        8
+      ]
+    },
+    {
+      "id": "lekaren",
+      "nazov": "Lekáreň",
+      "popis": "Lekárne pri staniciach. Väčšinou vyrabované, ale nie úplne.",
+      "kategorie": {
+        "lieky": 6,
+        "suroviny": 1,
+        "jedlo": 0.6,
+        "dokumenty": 0.4
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 1,
+        "vzacny": 0.8,
+        "velmi_vzacny": 0.4,
+        "legendarny": 0.15
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        1,
+        3
+      ],
+      "naboje": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "nemocnica",
+      "nazov": "Nemocnica",
+      "popis": "Oddelenia, sklady liekov, operačné sály.",
+      "kategorie": {
+        "lieky": 6,
+        "suroviny": 1.5,
+        "naradie": 0.8,
+        "oblecenie": 0.6,
+        "dokumenty": 0.6
+      },
+      "rarita": {
+        "bezny": 0.6,
+        "menej_bezny": 1,
+        "neobvykly": 1.4,
+        "vzacny": 1.8,
+        "velmi_vzacny": 1.5,
+        "legendarny": 0.8
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        2,
+        4
+      ],
+      "naboje": [
+        2,
+        8
+      ]
+    },
+    {
+      "id": "skola",
+      "nazov": "Škola",
+      "popis": "Učebne, kabinety, kryt civilnej ochrany v suteréne.",
+      "kategorie": {
+        "dokumenty": 3,
+        "suroviny": 2,
+        "lieky": 1,
+        "jedlo": 1,
+        "batohy": 1,
+        "ochrana": 0.8,
+        "naradie": 0.5
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 1,
+        "vzacny": 0.8,
+        "velmi_vzacny": 0.4,
+        "legendarny": 0.15
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        2,
+        3
+      ],
+      "naboje": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "kancelaria",
+      "nazov": "Kancelária",
+      "popis": "Úrady, trezory, šuplíky plné papierov.",
+      "kategorie": {
+        "dokumenty": 3.5,
+        "suroviny": 1.5,
+        "naradie": 0.6,
+        "jedlo": 0.6,
+        "zbrane": 0.4,
+        "brnenie": 0.4
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 1,
+        "vzacny": 0.8,
+        "velmi_vzacny": 0.4,
+        "legendarny": 0.15
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        2,
+        3
+      ],
+      "naboje": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "sklad",
+      "nazov": "Sklad",
+      "popis": "Regály, debny, paletové sklady.",
+      "kategorie": {
+        "suroviny": 3,
+        "jedlo": 2.5,
+        "oblecenie": 1.5,
+        "batohy": 1,
+        "naradie": 1.2,
+        "municia": 0.8,
+        "zbrane": 0.5
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 1,
+        "vzacny": 0.8,
+        "velmi_vzacny": 0.4,
+        "legendarny": 0.15
+      },
+      "povod": {
+        "predvojnovy": 1,
+        "povojnovy": 1
+      },
+      "pocet": [
+        2,
+        5
+      ],
+      "naboje": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "dielna",
+      "nazov": "Dielňa",
+      "popis": "Ponky, zverák, krabice so súčiastkami.",
+      "kategorie": {
+        "suroviny": 4,
+        "naradie": 3,
+        "zbrane": 1.2,
+        "municia": 1.2,
+        "brnenie": 0.8,
+        "dokumenty": 0.5
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 1,
+        "vzacny": 0.8,
+        "velmi_vzacny": 0.4,
+        "legendarny": 0.15
+      },
+      "povod": {
+        "predvojnovy": 0.5,
+        "povojnovy": 1.5
+      },
+      "pocet": [
+        2,
+        4
+      ],
+      "naboje": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "garaz",
+      "nazov": "Garáž",
+      "popis": "Autobusové garáže, pneumatiky, olej.",
+      "kategorie": {
+        "suroviny": 5,
+        "naradie": 2,
+        "oblecenie": 0.6,
+        "zbrane": 0.3
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 0.8,
+        "vzacny": 0.4,
+        "velmi_vzacny": 0.1,
+        "legendarny": 0.0
+      },
+      "povod": {
+        "predvojnovy": 1,
+        "povojnovy": 1
+      },
+      "pocet": [
+        2,
+        4
+      ],
+      "naboje": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "depo",
+      "nazov": "Depo metra",
+      "popis": "Haly depa, odstavné koľaje, dielne údržby.",
+      "kategorie": {
+        "suroviny": 5,
+        "naradie": 2.5,
+        "oblecenie": 1,
+        "dokumenty": 0.6,
+        "municia": 0.4
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 1,
+        "vzacny": 0.8,
+        "velmi_vzacny": 0.4,
+        "legendarny": 0.15
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        2,
+        4
+      ],
+      "naboje": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "bunker",
+      "nazov": "Bunker civilnej ochrany",
+      "popis": "Zapečatené kryty so zásobami z roku 2013.",
+      "kategorie": {
+        "jedlo": 2,
+        "lieky": 2,
+        "ochrana": 2.5,
+        "municia": 1.5,
+        "zbrane": 1,
+        "dokumenty": 1.5,
+        "suroviny": 1.5,
+        "brnenie": 1,
+        "batohy": 0.6,
+        "naradie": 0.6
+      },
+      "rarita": {
+        "bezny": 0.6,
+        "menej_bezny": 1,
+        "neobvykly": 1.4,
+        "vzacny": 1.8,
+        "velmi_vzacny": 1.5,
+        "legendarny": 0.8
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        3,
+        5
+      ],
+      "naboje": [
+        5,
+        20
+      ]
+    },
+    {
+      "id": "vojensky_sklad",
+      "nazov": "Vojenský sklad",
+      "popis": "Armádne zásoby. Nebezpečné a strážené.",
+      "kategorie": {
+        "zbrane": 3,
+        "municia": 3,
+        "brnenie": 2,
+        "ochrana": 2,
+        "jedlo": 1.5,
+        "lieky": 1.2,
+        "batohy": 1,
+        "suroviny": 1.5,
+        "oblecenie": 1
+      },
+      "rarita": {
+        "bezny": 0.3,
+        "menej_bezny": 0.8,
+        "neobvykly": 1.5,
+        "vzacny": 2.5,
+        "velmi_vzacny": 3,
+        "legendarny": 2
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        3,
+        5
+      ],
+      "naboje": [
+        10,
+        30
+      ]
+    },
+    {
+      "id": "laboratorium",
+      "nazov": "Laboratórium",
+      "popis": "Výskumné pracoviská. Chemikálie, lieky, záhady.",
+      "kategorie": {
+        "suroviny": 4,
+        "lieky": 3,
+        "dokumenty": 2,
+        "naradie": 1
+      },
+      "rarita": {
+        "bezny": 0.3,
+        "menej_bezny": 0.8,
+        "neobvykly": 1.5,
+        "vzacny": 2.5,
+        "velmi_vzacny": 3,
+        "legendarny": 2
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        2,
+        4
+      ],
+      "naboje": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "metro2",
+      "nazov": "Metro 2",
+      "popis": "Tajná sieť pod metrom. Takmer nedotknutá.",
+      "kategorie": {
+        "zbrane": 2,
+        "dokumenty": 3,
+        "ochrana": 2,
+        "municia": 2,
+        "naradie": 2,
+        "lieky": 2,
+        "suroviny": 2,
+        "brnenie": 1.5
+      },
+      "rarita": {
+        "bezny": 0.1,
+        "menej_bezny": 0.4,
+        "neobvykly": 1,
+        "vzacny": 3,
+        "velmi_vzacny": 5,
+        "legendarny": 6
+      },
+      "povod": {
+        "predvojnovy": 1.6,
+        "povojnovy": 0.4
+      },
+      "pocet": [
+        3,
+        6
+      ],
+      "naboje": [
+        20,
+        60
+      ]
+    }
+  ]
+}

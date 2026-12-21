@@ -1,0 +1,616 @@
+{
+  "_poznamka": "Predmety: odev. Polia pozri data/README.md (Predmety).",
+  "predmety": [
+    {
+      "id": "mikina",
+      "nazov": "Mikina",
+      "kategoria": "oblecenie",
+      "podkategoria": "civilne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "slot": "telo",
+      "obrana": 0,
+      "vaha": 0.6,
+      "objem": 1.5,
+      "cena": 8,
+      "zivotnost": 60,
+      "ikona": "👕",
+      "popis": "Kedysi mala farbu.",
+      "pribeh": "Mikina s logom hokejového klubu, ktorý už neexistuje. Ani hokej.",
+      "lokality": [
+        "byt",
+        "obchod"
+      ],
+      "recyklacia": {
+        "textil": 2
+      }
+    },
+    {
+      "id": "monterky",
+      "nazov": "Pracovné montérky",
+      "kategoria": "oblecenie",
+      "podkategoria": "pracovne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "slot": "telo",
+      "obrana": 0,
+      "vaha": 1.2,
+      "objem": 1.8,
+      "cena": 20,
+      "zivotnost": 90,
+      "ikona": "👖",
+      "popis": "+1 k opravám (veľa vreciek na náradie).",
+      "efekt": {
+        "kocka": {
+          "opravy": 1
+        }
+      },
+      "pribeh": "Modré montérky dopravného podniku. Po vojne najrozšírenejší odev v depe.",
+      "lokality": [
+        "depo",
+        "technicka",
+        "servis",
+        "dielna"
+      ],
+      "recyklacia": {
+        "textil": 3
+      }
+    },
+    {
+      "id": "kabat_presivany",
+      "nazov": "Prešívaný kabát",
+      "kategoria": "oblecenie",
+      "podkategoria": "povojnove",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "slot": "telo",
+      "obrana": 1,
+      "vaha": 2.0,
+      "objem": 2.5,
+      "cena": 70,
+      "zivotnost": 80,
+      "ikona": "🧥",
+      "popis": "Hrubé vrstvy látky. Teplý a trochu chráni.",
+      "pribeh": "Ušitý z dek a plachiet. Každá stanica má vlastný strih.",
+      "lokality": [
+        "stanica",
+        "sklad"
+      ],
+      "recyklacia": {
+        "textil": 4
+      }
+    },
+    {
+      "id": "bunda_kozena",
+      "nazov": "Kožená bunda",
+      "kategoria": "brnenie",
+      "podkategoria": "civilne",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "slot": "brnenie",
+      "obrana": 1,
+      "vaha": 2.5,
+      "objem": 2.5,
+      "cena": 110,
+      "zivotnost": 100,
+      "ikona": "🧥",
+      "popis": "Odolá nožu aj pazúrom.",
+      "pribeh": "Motorkárska bunda. Niekto si na chrbát dopísal „Ešte žijem“.",
+      "lokality": [
+        "byt",
+        "obchod"
+      ],
+      "recyklacia": {
+        "koza": 2
+      }
+    },
+    {
+      "id": "vesta_plechova",
+      "nazov": "Plechová vesta",
+      "kategoria": "brnenie",
+      "podkategoria": "povojnove",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "slot": "brnenie",
+      "obrana": 2,
+      "vaha": 6.0,
+      "objem": 4.0,
+      "cena": 220,
+      "zivotnost": 120,
+      "ikona": "🦺",
+      "popis": "Pláty zo starých dopravných značiek. −1 iniciatíva (ťažká).",
+      "efekt": {
+        "iniciativa": -1
+      },
+      "pribeh": "Na hrudi sa dá ešte prečítať „ZÁKAZ VSTUPU“. Ironické.",
+      "lokality": [
+        "dielna"
+      ],
+      "recyklacia": {
+        "zelezo": 4,
+        "koza": 1
+      }
+    },
+    {
+      "id": "vesta_policajna",
+      "nazov": "Policajná nepriestrelná vesta",
+      "kategoria": "brnenie",
+      "podkategoria": "vojenske",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "slot": "brnenie",
+      "obrana": 3,
+      "vaha": 4.0,
+      "objem": 3.5,
+      "cena": 520,
+      "zivotnost": 150,
+      "ikona": "🦺",
+      "popis": "Kevlarové pláty, predvojnové.",
+      "pribeh": "Z vozidla zásahovej jednotky, ktoré dodnes stojí pri vstupe do Muzea.",
+      "lokality": [
+        "kancelaria",
+        "vojensky_sklad",
+        "stanica"
+      ],
+      "recyklacia": {
+        "textil": 3,
+        "kevlar": 2
+      }
+    },
+    {
+      "id": "oblek_ochranny",
+      "nazov": "Ochranný oblek civilnej ochrany",
+      "kategoria": "ochrana",
+      "podkategoria": "ochranne_obleky",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "slot": "telo",
+      "obrana": 1,
+      "vaha": 3.0,
+      "objem": 4.0,
+      "cena": 480,
+      "zivotnost": 80,
+      "ikona": "🥼",
+      "popis": "Gumovaný oblek proti chemikáliám a prachu.",
+      "pribeh": "Balený vo vákuu v sklade CO. Keď ho otvoríš, ešte cítiť gumu z roku 1985.",
+      "lokality": [
+        "bunker",
+        "vojensky_sklad",
+        "stanica"
+      ],
+      "recyklacia": {
+        "guma": 3,
+        "textil": 2
+      }
+    },
+    {
+      "id": "oblek_improvizovany",
+      "nazov": "Improvizovaný ochranný oblek",
+      "kategoria": "ochrana",
+      "podkategoria": "ochranne_obleky",
+      "povod": "povojnovy",
+      "rarita": "menej_bezny",
+      "slot": "telo",
+      "obrana": 0,
+      "vaha": 2.5,
+      "objem": 3.5,
+      "cena": 150,
+      "zivotnost": 45,
+      "ikona": "🥼",
+      "popis": "Pláštenka, lepiaca páska, gumáky.",
+      "pribeh": "Lepší než nič. Na povrchu vydrží pár hodín. Možno.",
+      "lokality": [
+        "dielna",
+        "stanica"
+      ],
+      "recyklacia": {
+        "guma": 1,
+        "plast": 2
+      }
+    },
+    {
+      "id": "helma_hasicska",
+      "nazov": "Hasičská prilba",
+      "kategoria": "brnenie",
+      "podkategoria": "prilby",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "slot": "hlava",
+      "obrana": 1,
+      "vaha": 1.2,
+      "objem": 2.0,
+      "cena": 90,
+      "zivotnost": 100,
+      "ikona": "⛑️",
+      "popis": "Pamätá si požiare, ktoré už nikto nehasí.",
+      "pribeh": "Zo stanice hasičov na Florenci. Na boku vyškrabané mená celej jednotky.",
+      "lokality": [
+        "stanica",
+        "technicka"
+      ],
+      "recyklacia": {
+        "plast": 2
+      }
+    },
+    {
+      "id": "prilba_vojenska",
+      "nazov": "Vojenská prilba",
+      "kategoria": "brnenie",
+      "podkategoria": "prilby",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "slot": "hlava",
+      "obrana": 2,
+      "vaha": 1.5,
+      "objem": 2.0,
+      "cena": 260,
+      "zivotnost": 140,
+      "ikona": "🪖",
+      "popis": "Oceľová armádna prilba.",
+      "pribeh": "Ešte s pôvodným podšívkovým remienkom. Niekto ju držal ako vázu na huby.",
+      "lokality": [
+        "vojensky_sklad",
+        "bunker"
+      ],
+      "recyklacia": {
+        "ocel": 2
+      }
+    },
+    {
+      "id": "prilba_hrniec",
+      "nazov": "Prilba z hrnca",
+      "kategoria": "brnenie",
+      "podkategoria": "prilby",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "hlava",
+      "obrana": 1,
+      "vaha": 1.0,
+      "objem": 2.0,
+      "cena": 20,
+      "zivotnost": 40,
+      "ikona": "🍲",
+      "popis": "Hrniec s remienkom. Funguje. Trochu.",
+      "pribeh": "Smiešne vyzerá, kým to niekomu nezachráni život.",
+      "lokality": [
+        "byt",
+        "stanica"
+      ],
+      "recyklacia": {
+        "hlinik": 1
+      }
+    },
+    {
+      "id": "maska_stara",
+      "nazov": "Plynová maska M10",
+      "kategoria": "ochrana",
+      "podkategoria": "masky",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "slot": "maska",
+      "obrana": 0,
+      "vaha": 0.8,
+      "objem": 1.0,
+      "cena": 80,
+      "zivotnost": 60,
+      "ikona": "😷",
+      "popis": "Bez filtra je to len maska.",
+      "pribeh": "Armádna maska zo zásob CO. Guma stvrdla, ale tesní.",
+      "lokality": [
+        "bunker",
+        "skola",
+        "stanica"
+      ],
+      "recyklacia": {
+        "guma": 1,
+        "sklo": 1
+      }
+    },
+    {
+      "id": "maska_domaca",
+      "nazov": "Domáca maska",
+      "kategoria": "ochrana",
+      "podkategoria": "masky",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "maska",
+      "obrana": 0,
+      "vaha": 0.5,
+      "objem": 1.0,
+      "cena": 25,
+      "zivotnost": 30,
+      "ikona": "😷",
+      "popis": "Fľaša, gumička, vrstva uhlia.",
+      "pribeh": "Tú si vyrába každý, kto nemá na skutočnú.",
+      "lokality": [
+        "stanica",
+        "dielna"
+      ],
+      "recyklacia": {
+        "plast": 1
+      }
+    },
+    {
+      "id": "filter_tovarensky",
+      "nazov": "Filter do masky (továrenský)",
+      "kategoria": "ochrana",
+      "podkategoria": "filtre",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "stack": true,
+      "vaha": 0.3,
+      "objem": 0.4,
+      "cena": 45,
+      "ikona": "🧯",
+      "popis": "Zapečatený predvojnový filter.",
+      "pribeh": "Na plechu dátum výroby z roku 2011. Ak je zapečatený, ešte funguje.",
+      "lokality": [
+        "bunker",
+        "vojensky_sklad",
+        "skola"
+      ],
+      "recyklacia": {
+        "filtracne_uhlie": 1
+      }
+    },
+    {
+      "id": "filter_domaci",
+      "nazov": "Domáci filter",
+      "kategoria": "ochrana",
+      "podkategoria": "filtre",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "stack": true,
+      "vaha": 0.2,
+      "objem": 0.3,
+      "cena": 12,
+      "ikona": "🧯",
+      "popis": "Plechovka s uhlím a vatou.",
+      "pribeh": "Vydrží chvíľu. Tá chvíľa niekedy stačí.",
+      "lokality": [
+        "dielna",
+        "stanica"
+      ],
+      "recyklacia": {}
+    },
+    {
+      "id": "rukavice_pracovne",
+      "nazov": "Pracovné rukavice",
+      "kategoria": "oblecenie",
+      "podkategoria": "pracovne",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "slot": "ruky",
+      "obrana": 0,
+      "vaha": 0.2,
+      "objem": 0.3,
+      "cena": 12,
+      "zivotnost": 60,
+      "ikona": "🧤",
+      "popis": "+1 k opravám (pevný úchop).",
+      "efekt": {
+        "kocka": {
+          "opravy": 1
+        }
+      },
+      "pribeh": "Kožené dlane, látkový chrbát. Klasika zo stavebnín.",
+      "lokality": [
+        "dielna",
+        "sklad",
+        "technicka"
+      ],
+      "recyklacia": {
+        "textil": 1
+      }
+    },
+    {
+      "id": "rukavice_takticke",
+      "nazov": "Taktické rukavice",
+      "kategoria": "oblecenie",
+      "podkategoria": "vojenske",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "slot": "ruky",
+      "obrana": 0,
+      "vaha": 0.2,
+      "objem": 0.3,
+      "cena": 60,
+      "zivotnost": 90,
+      "ikona": "🧤",
+      "popis": "+1 k útoku strelnými zbraňami (lepší úchop).",
+      "efekt": {
+        "utokStrelny": 1
+      },
+      "pribeh": "Z výbavy mestskej polície. Sedia ako druhá koža.",
+      "lokality": [
+        "kancelaria",
+        "vojensky_sklad"
+      ],
+      "recyklacia": {
+        "textil": 1,
+        "koza": 1
+      }
+    },
+    {
+      "id": "bagandze",
+      "nazov": "Vojenské bagandže",
+      "kategoria": "oblecenie",
+      "podkategoria": "obuv",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "slot": "nohy",
+      "obrana": 0,
+      "vaha": 1.4,
+      "objem": 2.0,
+      "cena": 80,
+      "zivotnost": 120,
+      "ikona": "🥾",
+      "popis": "+1 iniciatíva.",
+      "efekt": {
+        "iniciativa": 1
+      },
+      "pribeh": "Kožené, okované, nezničiteľné. Vojaci ich nosili desať rokov.",
+      "lokality": [
+        "vojensky_sklad",
+        "sklad"
+      ],
+      "recyklacia": {
+        "koza": 2,
+        "guma": 1
+      }
+    },
+    {
+      "id": "gumaky",
+      "nazov": "Gumáky",
+      "kategoria": "oblecenie",
+      "podkategoria": "obuv",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "slot": "nohy",
+      "obrana": 0,
+      "vaha": 1.6,
+      "objem": 2.5,
+      "cena": 15,
+      "zivotnost": 70,
+      "ikona": "🥾",
+      "popis": "Do zatopených tunelov ideálne.",
+      "pribeh": "Zelené gumáky s vyblednutou nálepkou záhradníctva z Modřan.",
+      "lokality": [
+        "byt",
+        "sklad",
+        "pivnica"
+      ],
+      "recyklacia": {
+        "guma": 2
+      }
+    },
+    {
+      "id": "vrece",
+      "nazov": "Vrece cez plece",
+      "kategoria": "batohy",
+      "podkategoria": "batohy",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "batoh",
+      "nosnost": 5,
+      "kapacita": 15,
+      "vaha": 0.3,
+      "objem": 0.5,
+      "cena": 10,
+      "zivotnost": 60,
+      "ikona": "👝",
+      "popis": "+5 kg nosnosť, 15 l objem.",
+      "pribeh": "Jutové vrece od zemiakov, ktoré už nikto nepestuje.",
+      "lokality": [
+        "sklad",
+        "stanica"
+      ],
+      "recyklacia": {
+        "textil": 1
+      }
+    },
+    {
+      "id": "batoh_skolsky",
+      "nazov": "Školská taška",
+      "kategoria": "batohy",
+      "podkategoria": "batohy",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "slot": "batoh",
+      "nosnost": 7,
+      "kapacita": 20,
+      "vaha": 0.6,
+      "objem": 0.8,
+      "cena": 35,
+      "zivotnost": 70,
+      "ikona": "🎒",
+      "popis": "+7 kg nosnosť, 20 l objem.",
+      "pribeh": "Na nej ešte visí kľúčenka a meno: Klárka, 3.B.",
+      "lokality": [
+        "skola",
+        "byt"
+      ],
+      "recyklacia": {
+        "textil": 1,
+        "plast": 1
+      }
+    },
+    {
+      "id": "batoh_turisticky",
+      "nazov": "Turistický batoh",
+      "kategoria": "batohy",
+      "podkategoria": "batohy",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "slot": "batoh",
+      "nosnost": 12,
+      "kapacita": 40,
+      "vaha": 1.0,
+      "objem": 1.2,
+      "cena": 150,
+      "zivotnost": 100,
+      "ikona": "🎒",
+      "popis": "+12 kg nosnosť, 40 l objem.",
+      "pribeh": "Predvojnový turistický batoh, pamätá si Krkonoše.",
+      "lokality": [
+        "byt",
+        "obchod"
+      ],
+      "recyklacia": {
+        "textil": 3
+      }
+    },
+    {
+      "id": "batoh_vojensky",
+      "nazov": "Vojenský ruksak",
+      "kategoria": "batohy",
+      "podkategoria": "batohy",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "slot": "batoh",
+      "nosnost": 20,
+      "kapacita": 60,
+      "vaha": 1.6,
+      "objem": 1.5,
+      "cena": 400,
+      "zivotnost": 140,
+      "ikona": "🎒",
+      "popis": "+20 kg nosnosť, 60 l objem.",
+      "pribeh": "Armádny ruksak s rámom. Zohne ťa, ale unesieš celý sklad.",
+      "lokality": [
+        "vojensky_sklad",
+        "bunker"
+      ],
+      "recyklacia": {
+        "textil": 3,
+        "hlinik": 1
+      }
+    },
+    {
+      "id": "opasok_takticky",
+      "nazov": "Taktický opasok",
+      "kategoria": "oblecenie",
+      "podkategoria": "opasky",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "slot": "batoh",
+      "nosnost": 6,
+      "kapacita": 10,
+      "vaha": 0.5,
+      "objem": 0.5,
+      "cena": 70,
+      "zivotnost": 100,
+      "ikona": "🎗️",
+      "popis": "+6 kg nosnosť, 10 l. Nahrádza batoh – ľahký, ale malý.",
+      "pribeh": "Sumky na zásobníky, lekárničku a nôž. Pre tých, čo chodia na ľahko.",
+      "lokality": [
+        "vojensky_sklad",
+        "kancelaria"
+      ],
+      "recyklacia": {
+        "textil": 1,
+        "koza": 1
+      }
+    }
+  ]
+}

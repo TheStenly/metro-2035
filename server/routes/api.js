@@ -11,6 +11,9 @@ const obchod = require('../logika/obchod');
 const prieskum = require('../logika/prieskum');
 const boj = require('../logika/boj');
 const cas = require('../logika/cas');
+const pouzitie = require('../logika/pouzitie');
+const vyroba = require('../logika/vyroba');
+const loot = require('../logika/loot');
 
 const r = express.Router();
 
@@ -63,6 +66,9 @@ function stav(hracId) {
     stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: data.frakciePodlaId[s.frakcia] },
     inventar: inventar.prehlad(hracId),
     obchod: obchod.prehlad(p),
+    vyroba: vyroba.prehlad(p),
+    kronika: loot.posledneNalezy(10).map(n => ({ cas: n.cas, hrac: n.meno, predmet: data.predmetyPodlaId[n.definicia]?.nazov, ikona: data.predmetyPodlaId[n.definicia]?.ikona,
+      rarita: data.raritaPodlaId[n.rarita], stanica: n.stanica, miesto: n.miesto })),
     prieskum: prieskum.prehlad(p),
     boj: boj.prehlad(hracId),
     reputacia: db.prepare('SELECT frakcia, hodnota FROM reputacia WHERE hrac_id = ?').all(hracId).map(x => ({ ...data.frakciePodlaId[x.frakcia], hodnota: x.hodnota })),
@@ -93,21 +99,22 @@ r.post('/inventar/zloz', vyzadujPrihlasenie, akcia(naStanici((p, b) => inventar.
 r.post('/inventar/presun', vyzadujPrihlasenie, akcia(naStanici((p, b) => inventar.presun(p.hrac_id, b.predmet, b.kam, b.mnozstvo, postava.statistiky(p).nosnost))));
 r.post('/inventar/pouzi', vyzadujPrihlasenie, akcia(naStanici((p, b) => {
   const row = inventar.kusDb(p.hrac_id, b.predmet);
-  const d = row && inventar.def(row.definicia);
-  if (!d?.pouzitie?.zivoty) return { chyba: 'Tento predmet sa nedá použiť.' };
-  if (!inventar.odoberStack(p.hrac_id, row.definicia, 1, row.miesto)) return { chyba: 'Nemáš ho.' };
-  const kolko = Math.round(d.pouzitie.zivoty * (1 + (postava.bonusy(p).liecenie || 0) / 100));
-  postava.zmenZivoty(p.hrac_id, kolko);
-  if (d.pouzitie.krvacanie) db.prepare('UPDATE postavy SET krvacanie = 0 WHERE hrac_id = ?').run(p.hrac_id);
-  return { ok: true, sprava: `+${kolko} životov` };
+  if (!row || row.miesto === 'vybava') return { chyba: 'Taký predmet nemáš.' };
+  const v = pouzitie.pouzi(p, row);
+  return v.chyba ? v : { ok: true, sprava: v.text };
 })));
 
 r.post('/obchod/kup', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.kup(p, b.predmet, b.mnozstvo))));
 r.post('/obchod/predaj', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.predaj(p, b.predmet, b.mnozstvo))));
+r.post('/obchod/zberatel', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.predajZberatelovi(p, b.predmet, b.mnozstvo))));
+r.post('/vyroba/vyrob', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.vyrob(p, b.recept))));
+r.post('/vyroba/rozober', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.rozober(p, b.predmet))));
+r.post('/vyroba/oprav', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.opravSam(p, b.predmet))));
+r.post('/vyroba/plan', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.naucPlan(p, b.predmet))));
 r.post('/obchod/oprav', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.oprav(p, b.predmet))));
 r.post('/osetrovna', vyzadujPrihlasenie, akcia(naStanici(p => obchod.liecenie(p))));
 
-r.post('/prieskum/zacni', vyzadujPrihlasenie, akcia((p, b) => prieskum.zacni(p, b.dlzka)));
+r.post('/prieskum/zacni', vyzadujPrihlasenie, akcia((p, b) => prieskum.zacni(p, b.dlzka, b.miesto)));
 r.post('/prieskum/vyhodnot', vyzadujPrihlasenie, akcia(p => prieskum.vyhodnot(p)));
 r.post('/prieskum/udalost', vyzadujPrihlasenie, akcia((p, b) => prieskum.udalost(p, b.volba)));
 

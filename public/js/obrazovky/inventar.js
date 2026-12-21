@@ -1,37 +1,99 @@
-// Inventár: nasadená výbava (sloty), batoh (váha/nosnosť), sklad na stanici. Ťuknutím na vec sa otvoria akcie.
+// Inventár (looting §12): výbava (sloty), batoh (váha a objem), sklad na stanici.
+// Filtre: kategória, pôvod, rarita, stav. Ťuknutím na vec sa otvorí karta s príbehom, hodnotami a akciami.
 import { obsah, esc, pruh } from '../ui.js';
 import { akcia } from '../main.js';
 
 const SLOTY = { hlavna: 'Strelná zbraň', chladna: 'Chladná zbraň', hlava: 'Hlava', maska: 'Maska', telo: 'Telo', brnenie: 'Brnenie', ruky: 'Ruky', nohy: 'Nohy', batoh: 'Batoh', nastroj: 'Nástroj' };
+const KATEGORIE = { zbrane: 'Zbrane', municia: 'Munícia', brnenie: 'Brnenie', oblecenie: 'Oblečenie', ochrana: 'Ochrana', batohy: 'Batohy', naradie: 'Náradie', jedlo: 'Jedlo', lieky: 'Lieky', suroviny: 'Suroviny', dokumenty: 'Dokumenty' };
+const POVOD = { predvojnovy: 'Predvojnové', povojnovy: 'Povojnové' };
 let vybrany = null;
+const filter = { kategoria: '', povod: '', rarita: '', stav: '' };
 
-const detail = x => [
-  x.kvalita ? `<span style="color:${x.kvalita.farba}">${esc(x.kvalita.nazov)}</span>` : '',
-  x.zbran ? `poškodenie ${x.zbran.poskodenie[0]}–${x.zbran.poskodenie[1]}${x.zbran.zasobnik ? ` · zásobník ${x.zbran.zasobnik} · ${esc(x.zbran.strelivo)}` : ''}` : '',
-  x.obrana ? `obrana +${x.obrana}` : '', x.nosnost ? `+${x.nosnost} kg` : '',
-  x.zivotnost !== null ? `stav ${x.zivotnost}/${x.maxZivotnost}${x.zivotnost <= 0 ? ' ⚠ zničené' : ''}` : '',
+const farbaStavu = id => ({ novy: '#7fc06a', dobry: '#a8b88a', opotrebovany: '#c9a24a', poskodeny: '#d07a3a', kriticky: '#c84a3a', nefunkcny: '#7a5a5a' }[id] || 'var(--slabe)');
+
+// Krátky riadok pod názvom.
+const kratko = x => [
+  `<span style="color:${x.rarita.farba}">${esc(x.rarita.nazov)}</span>`,
+  x.stav ? `<span style="color:${farbaStavu(x.stav.id)}">${esc(x.stav.nazov)}</span>` : '',
+  x.kvalita && x.kvalita.id !== 'bezne' ? `<span style="color:${x.kvalita.farba}">${esc(x.kvalita.nazov)}</span>` : '',
+  x.zbran ? `${x.zbran.poskodenie[0]}–${x.zbran.poskodenie[1]} dmg` : '',
+  x.obrana ? `obrana +${x.obrana}` : '',
   `${x.vaha} kg`,
 ].filter(Boolean).join(' · ');
 
+// Karta predmetu s príbehom (otvorí sa po ťuknutí).
+function karta(x) {
+  const h = x.hodnoty;
+  const vlastnosti = [
+    x.zbran && `Poškodenie ${x.zbran.poskodenie[0]}–${x.zbran.poskodenie[1]}${x.zbran.zasobnik ? ` · zásobník ${x.zbran.zasobnik} (${esc(x.zbran.strelivo)})` : ''} · spoľahlivosť ${x.zbran.spolahlivost} %`,
+    x.obrana && `Obrana +${x.obrana}`,
+    (x.nosnost || x.kapacita) && `Batoh: +${x.nosnost} kg, ${x.kapacita} l`,
+    x.zivotnost !== null && `Životnosť ${x.zivotnost}/${x.maxZivotnost}`,
+    x.jedlo && `Energia ${x.jedlo.energia} · výživa ${x.jedlo.vyziva}/10 · trvanlivosť: ${esc(x.jedlo.trvanlivost)}${x.jedlo.otrava ? ` · riziko otravy ${x.jedlo.otrava} %` : ''}`,
+    x.liek && `Účinnosť: ${esc(x.liek.ucinnost)}${x.liek.exspiracia && x.liek.exspiracia !== '—' ? ` · exspirácia ${esc(x.liek.exspiracia)}` : ''}`,
+    x.plan && `📐 Naučí výrobu: ${esc(x.plan)}`,
+    `${x.vaha} kg · ${x.objem} l`,
+  ].filter(Boolean);
+  const nalez = x.nalez ? `Nájdené: ${esc(x.nalez.kde || '')}${x.nalez.stanica ? ` (${esc(x.nalez.stanica)})` : ''}${x.nalez.skryte ? ' – skrytá priehradka' : ''}` : '';
+  const tl = [];
+  if (x.slot && x.miesto !== 'vybava') tl.push(`<button class="maly" data-nasad="${x.id}">Nasadiť</button>`);
+  if (x.miesto === 'vybava') tl.push(`<button class="maly vedlajsie" data-zloz="${x.vybavaSlot}">Zložiť</button>`);
+  if (x.pouzitie && x.miesto !== 'vybava' && (x.pouzitie.zivoty || x.pouzitie.krvacanie)) tl.push(`<button class="maly" data-pouzi="${x.id}">Použiť${x.pouzitie.zivoty ? ` (+${x.pouzitie.zivoty} ❤)` : ''}</button>`);
+  if (x.plan && x.miesto !== 'vybava') tl.push(`<button class="maly" data-plan="${x.id}">📐 Naštudovať</button>`);
+  if (x.miesto === 'batoh') tl.push(`<button class="maly vedlajsie" data-presun="${x.id}" data-kam="sklad">Do skladu</button>`);
+  if (x.miesto === 'sklad') tl.push(`<button class="maly vedlajsie" data-presun="${x.id}" data-kam="batoh">Do batohu</button>`);
+  if (x.zivotnost !== null && x.zivotnost < x.maxZivotnost) tl.push(`<button class="maly vedlajsie" data-opravsam="${x.id}">🔧 Opraviť sám</button>`);
+  if (x.recyklacia && x.miesto !== 'vybava' && !x.unikatny) tl.push(`<button class="maly vedlajsie" data-rozober="${x.id}">♻ Rozobrať</button>`);
+  return `<div class="karta-predmetu">
+    <div class="stitky"><span class="stitok" style="border-color:${x.rarita.farba};color:${x.rarita.farba}">${esc(x.rarita.nazov)}${x.unikatny ? ' · unikát' : ''}</span>
+      <span class="stitok">${esc(POVOD[x.povod])}</span><span class="stitok">${esc(KATEGORIE[x.kategoria] || x.kategoria)}</span>
+      ${x.stav ? `<span class="stitok" style="color:${farbaStavu(x.stav.id)}">${esc(x.stav.nazov)}</span>` : ''}</div>
+    <p class="pribeh">${esc(x.pribeh || x.popis)}</p>
+    ${x.pribeh && x.popis !== x.pribeh ? `<small>${esc(x.popis)}</small>` : ''}
+    ${x.vyrobca ? `<small>Výrobca: ${esc(x.vyrobca)}</small>` : ''}
+    ${nalez ? `<small>${nalez}</small>` : ''}
+    ${vlastnosti.map(v => `<small>${v}</small>`).join('')}
+    <div class="hodnoty">
+      <span title="Obchodná hodnota">💰 ${h.obchodna}</span>
+      ${h.zberatelska ? `<span title="Zberateľská hodnota">🏺 ${h.zberatelska}</span>` : ''}
+      ${h.vyrobna ? `<span title="Hodnota surovín pri rozobratí">♻ ${h.vyrobna}</span>` : ''}
+      <span title="Strategická hodnota (0–5)">⭐ ${'●'.repeat(h.strategicka)}${'○'.repeat(5 - h.strategicka)}</span>
+    </div>
+    ${x.recyklacia ? `<small>Rozobratím: ${x.recyklacia.map(r => `${r.n}× ${esc(r.nazov)}`).join(', ')}</small>` : ''}
+    <div class="tlacidla">${tl.join('')}</div></div>`;
+}
+
 function riadok(x) {
   const otvoreny = vybrany === x.id;
-  const tlacidla = [];
-  if (x.slot && x.miesto !== 'vybava') tlacidla.push(`<button class="maly" data-nasad="${x.id}">Nasadiť</button>`);
-  if (x.miesto === 'vybava') tlacidla.push(`<button class="maly vedlajsie" data-zloz="${x.vybavaSlot}">Zložiť</button>`);
-  if (x.pouzitie?.zivoty && x.miesto !== 'vybava') tlacidla.push(`<button class="maly" data-pouzi="${x.id}">Použiť (+${x.pouzitie.zivoty} ❤)</button>`);
-  if (x.miesto === 'batoh') tlacidla.push(`<button class="maly vedlajsie" data-presun="${x.id}" data-kam="sklad">Do skladu</button>`);
-  if (x.miesto === 'sklad') tlacidla.push(`<button class="maly vedlajsie" data-presun="${x.id}" data-kam="batoh">Do batohu</button>`);
-  return `<div class="riadok-predmetu ${otvoreny ? 'otvoreny' : ''}" data-vyber="${x.id}" ${x.kvalita ? `style="--q:${x.kvalita.farba}"` : ''}>
+  return `<div class="riadok-predmetu ${otvoreny ? 'otvoreny' : ''}" data-vyber="${x.id}" style="--q:${x.rarita.farba}">
     <span class="ikona">${esc(x.ikona)}</span>
-    <div><b>${esc(x.nazov)}</b>${x.mnozstvo > 1 ? ` <span class="pocet">×${x.mnozstvo}</span>` : ''}<small>${detail(x)}</small>
-      ${otvoreny ? `<small class="popis">${esc(x.popis)}</small><div class="tlacidla">${tlacidla.join('')}</div>` : ''}</div></div>`;
+    <div><b>${esc(x.nazov)}</b>${x.mnozstvo > 1 ? ` <span class="pocet">×${x.mnozstvo}</span>` : ''}<small>${kratko(x)}</small>
+      ${otvoreny ? karta(x) : ''}</div></div>`;
+}
+
+const prejdeFiltrom = x => (!filter.kategoria || x.kategoria === filter.kategoria) && (!filter.povod || x.povod === filter.povod)
+  && (!filter.rarita || x.rarita.id === filter.rarita) && (!filter.stav || x.stav?.id === filter.stav);
+
+function filtre(inv) {
+  const vsetko = [...inv.batoh, ...inv.sklad];
+  const select = (id, nazov, moznosti) => `<label class="filter"><small>${nazov}</small><select data-filter="${id}">
+    <option value="">Všetko</option>${moznosti.map(([v, n]) => `<option value="${esc(v)}" ${filter[id] === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+  const kat = inv.filtre.kategorie.filter(k => vsetko.some(x => x.kategoria === k)).map(k => [k, `${KATEGORIE[k] || k} (${vsetko.filter(x => x.kategoria === k).length})`]);
+  return `<div class="filtre">
+    ${select('kategoria', 'Kategória', kat)}
+    ${select('povod', 'Pôvod', Object.entries(POVOD))}
+    ${select('rarita', 'Rarita', inv.filtre.rarity.map(r => [r.id, r.nazov]))}
+    ${select('stav', 'Stav', inv.filtre.stavy.map(r => [r.id, r.nazov]))}
+  </div>`;
 }
 
 export function zobrazInventar(s) {
   const inv = s.inventar, p = s.postava;
+  const aktivny = Object.values(filter).some(Boolean);
   const skupiny = zoznam => {
-    if (!zoznam.length) return '<p class="slabe">Prázdne.</p>';
-    return zoznam.slice().sort((a, b) => a.kategoria.localeCompare(b.kategoria) || a.nazov.localeCompare(b.nazov)).map(riadok).join('');
+    const z = zoznam.filter(prejdeFiltrom);
+    if (!z.length) return `<p class="slabe">${zoznam.length ? 'Nič nevyhovuje filtru.' : 'Prázdne.'}</p>`;
+    return z.slice().sort((a, b) => a.kategoria.localeCompare(b.kategoria) || a.nazov.localeCompare(b.nazov)).map(riadok).join('');
   };
   obsah().innerHTML = `
     <section class="karta">
@@ -44,17 +106,29 @@ export function zobrazInventar(s) {
     <section class="karta">
       <h3>Batoh</h3>
       <div class="stat-riadok"><span>Váha</span>${pruh(inv.nesene, p.nosnost, inv.nesene > p.nosnost ? 'pretazeny' : 'vaha')}</div>
+      <div class="stat-riadok"><span>Objem</span>${pruh(inv.objem, inv.kapacita, inv.objem > inv.kapacita ? 'pretazeny' : 'vaha')}</div>
       ${inv.nesene > p.nosnost ? '<p class="varovanie">Si preťažený. Na prieskum nepôjdeš, kým niečo neodložíš do skladu.</p>' : ''}
+      ${filtre(inv)}${aktivny ? '<button class="maly vedlajsie" id="zrusFilter">Zrušiť filtre</button>' : ''}
       <div class="zoznam">${skupiny(inv.batoh)}</div>
     </section>
     <section class="karta">
-      <h3>Sklad na stanici</h3><p class="slabe"><small>Bez limitu. Na prieskum sa z neho nič neberie.</small></p>
+      <h3>Sklad na stanici</h3><p class="slabe"><small>Bez limitu. Na prieskum sa z neho nič neberie. Sem idú aj výrobky z dielne.</small></p>
       <div class="zoznam">${skupiny(inv.sklad)}</div>
     </section>`;
   const q = sel => obsah().querySelectorAll(sel);
-  q('[data-vyber]').forEach(el => { el.onclick = e => { if (e.target.closest('button')) return; vybrany = vybrany === Number(el.dataset.vyber) ? null : Number(el.dataset.vyber); zobrazInventar(s); }; });
+  q('[data-vyber]').forEach(el => { el.onclick = e => { if (e.target.closest('button, select')) return; vybrany = vybrany === Number(el.dataset.vyber) ? null : Number(el.dataset.vyber); zobrazInventar(s); }; });
+  q('[data-filter]').forEach(el => { el.onchange = () => { filter[el.dataset.filter] = el.value; zobrazInventar(s); }; });
+  const zrus = document.getElementById('zrusFilter');
+  if (zrus) zrus.onclick = () => { Object.keys(filter).forEach(k => { filter[k] = ''; }); zobrazInventar(s); };
   q('[data-nasad]').forEach(b => { b.onclick = () => akcia('/inventar/nasad', { predmet: Number(b.dataset.nasad) }, 'Nasadené.'); });
   q('[data-zloz]').forEach(b => { b.onclick = () => akcia('/inventar/zloz', { slot: b.dataset.zloz }, 'Zložené do batohu.'); });
   q('[data-pouzi]').forEach(b => { b.onclick = () => akcia('/inventar/pouzi', { predmet: Number(b.dataset.pouzi) }, r => r.sprava); });
   q('[data-presun]').forEach(b => { b.onclick = () => akcia('/inventar/presun', { predmet: Number(b.dataset.presun), kam: b.dataset.kam }, 'Presunuté.'); });
+  q('[data-plan]').forEach(b => { b.onclick = () => akcia('/vyroba/plan', { predmet: Number(b.dataset.plan) }, r => r.sprava); });
+  // Rozobratie je nevratné: prvé ťuknutie sa len opýta, druhé rozoberie.
+  q('[data-rozober]').forEach(b => { b.onclick = () => {
+    if (!b.dataset.potvrd) { b.dataset.potvrd = '1'; b.textContent = '♻ Naozaj rozobrať?'; b.classList.add('nebezpecne'); return; }
+    vybrany = null; akcia('/vyroba/rozober', { predmet: Number(b.dataset.rozober) }, r => r.sprava);
+  }; });
+  q('[data-opravsam]').forEach(b => { b.onclick = () => akcia('/vyroba/oprav', { predmet: Number(b.dataset.opravsam) }, r => r.sprava); });
 }

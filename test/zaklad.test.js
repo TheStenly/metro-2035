@@ -93,5 +93,5 @@ test('inventár: nasadenie a nosnosť', () => {
   const nosnost = postava.statistiky(p).nosnost;
   let chyba = null;
   for (const x of vesta) { const r = inventar.presun(p.hrac_id, x.id, 'batoh', 1, nosnost); if (r.chyba) chyba = r.chyba; }
-  assert.match(chyba, /nosnosť/);
+  assert.match(chyba, /nezmestí/);
 });

@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 1;
+const VERZIA = 2;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -57,7 +57,9 @@ db.exec(`
     slot       TEXT,                          -- len pri miesto = 'vybava'
     kvalita    TEXT NOT NULL DEFAULT 'bezne',
     zivotnost  INTEGER,                       -- aktuálna životnosť (null = stohovateľné)
-    mnozstvo   INTEGER NOT NULL DEFAULT 1 CHECK (mnozstvo > 0)
+    mnozstvo   INTEGER NOT NULL DEFAULT 1 CHECK (mnozstvo > 0),
+    stav       TEXT,                          -- zachovalosť stohovateľných (jedlo, lieky); ostatné ju majú zo životnosti
+    nalez      TEXT                           -- kde a kedy bol nájdený (JSON), zobrazuje sa v príbehu predmetu
   );
   CREATE INDEX IF NOT EXISTS predmety_hrac ON predmety (hrac_id, miesto);
 
@@ -117,6 +119,60 @@ db.exec(`
     hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
     cas     INTEGER NOT NULL,
     text    TEXT NOT NULL
+  );
+`);
+
+// ---------- Migrácie (staré databázy sa doplnia, nič sa nemaže) ----------
+const stlpce = t => db.prepare(`PRAGMA table_info(${t})`).all().map(c => c.name);
+if (!stlpce('predmety').includes('stav')) db.exec('ALTER TABLE predmety ADD COLUMN stav TEXT');
+if (!stlpce('predmety').includes('nalez')) db.exec('ALTER TABLE predmety ADD COLUMN nalez TEXT');
+
+db.exec(`
+  -- Vyčerpanie miest prieskumu je SPOLOČNÉ pre všetkých hráčov (looting §10): keď miesto vyplienia,
+  -- výnos klesá pre každého a pomaly sa obnovuje.
+  CREATE TABLE IF NOT EXISTS miesta (
+    stanica    TEXT NOT NULL,
+    miesto     INTEGER NOT NULL,              -- poradie miesta v stanice.json prieskum.miesta
+    vycerpanie REAL NOT NULL DEFAULT 0,
+    cas        INTEGER NOT NULL,
+    PRIMARY KEY (stanica, miesto)
+  );
+  -- Skryté miesta, ktoré hráč už objavil.
+  CREATE TABLE IF NOT EXISTS objavy (
+    hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    stanica TEXT NOT NULL,
+    miesto  INTEGER NOT NULL,
+    PRIMARY KEY (hrac_id, stanica, miesto)
+  );
+  -- Koľko kusov unikátneho predmetu už vo svete existuje (limit maxVoSvete).
+  CREATE TABLE IF NOT EXISTS unikaty (
+    definicia TEXT PRIMARY KEY,
+    pocet     INTEGER NOT NULL DEFAULT 0
+  );
+  -- Log vzácnych nálezov (rarita.logovat) – kronika sveta a kontrola ekonomiky.
+  CREATE TABLE IF NOT EXISTS nalezy (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    cas       INTEGER NOT NULL,
+    hrac_id   INTEGER REFERENCES hraci(id) ON DELETE SET NULL,
+    definicia TEXT NOT NULL,
+    rarita    TEXT NOT NULL,
+    stanica   TEXT,
+    miesto    TEXT
+  );
+  -- Trh: koľko tovaru hráči obchodníkovi nedávno predali/kúpili. Veľa predaja = nižšia výkupná cena,
+  -- veľa nákupov = vyššia cena. Časom sa vráti k normálu.
+  CREATE TABLE IF NOT EXISTS trh (
+    stanica   TEXT NOT NULL,
+    definicia TEXT NOT NULL,
+    nasytenie REAL NOT NULL DEFAULT 0,        -- + predané kusy, − kúpené kusy
+    cas       INTEGER NOT NULL,
+    PRIMARY KEY (stanica, definicia)
+  );
+  -- Recepty, ktoré sa hráč naučil z technických plánov.
+  CREATE TABLE IF NOT EXISTS recepty (
+    hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    recept  TEXT NOT NULL,
+    PRIMARY KEY (hrac_id, recept)
   );
 `);
 db.exec(`PRAGMA user_version = ${VERZIA}`);

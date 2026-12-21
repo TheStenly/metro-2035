@@ -82,6 +82,7 @@ function statistiky(p) {
     maxZivoty: 20 + A.vydrz * 3 + u * 4 + (b.zivoty || 0),
     obrana: data.boj.zakladObrana + mod(A.obratnost) + obranaVybavy + (b.obrana || 0),
     nosnost: 15 + A.sila * 2 + batoh + (b.nosnost || 0),
+    objem: inventar.kapacita(p.hrac_id),
     iniciativa: mod(A.obratnost) + mod(A.vnimanie) + (b.iniciativa || 0),
     zraneny: p.zraneny_do > cas.teraz(),
     bonusy: b,

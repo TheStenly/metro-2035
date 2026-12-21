@@ -1,0 +1,453 @@
+{
+  "_poznamka": "Predmety: naradie. Polia pozri data/README.md (Predmety).",
+  "predmety": [
+    {
+      "id": "pacidlo",
+      "nazov": "Páčidlo",
+      "kategoria": "naradie",
+      "podkategoria": "naradie",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "cena": 30,
+      "vaha": 0.8,
+      "objem": 0.6400000000000001,
+      "ikona": "🔧",
+      "popis": "+3 k technike (zámky, dvere).",
+      "pribeh": "Kus kalenej ocele. Otvorí väčšinu dverí metra aj niekoľko lebiek.",
+      "lokality": [
+        "technicka",
+        "dielna",
+        "servis"
+      ],
+      "recyklacia": {
+        "ocel": 1
+      },
+      "zivotnost": 100,
+      "slot": "nastroj",
+      "efekt": {
+        "kocka": {
+          "technika": 3
+        }
+      }
+    },
+    {
+      "id": "baterka",
+      "nazov": "Dynamo baterka",
+      "kategoria": "naradie",
+      "podkategoria": "naradie",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "cena": 35,
+      "vaha": 0.4,
+      "objem": 0.32000000000000006,
+      "ikona": "🔦",
+      "popis": "Ruší postih tmy v boji, +1 k prieskumu.",
+      "pribeh": "Stačí stískať. Zvuk, ktorý v tuneli znamená „neboj, to som ja“.",
+      "lokality": [
+        "byt",
+        "obchod",
+        "stanica"
+      ],
+      "recyklacia": {
+        "elektronika": 1,
+        "plast": 1
+      },
+      "zivotnost": 100,
+      "slot": "nastroj",
+      "efekt": {
+        "kocka": {
+          "prieskum": 1
+        },
+        "svetlo": 1
+      }
+    },
+    {
+      "id": "lampa_karbidka",
+      "nazov": "Karbidová lampa",
+      "kategoria": "naradie",
+      "podkategoria": "naradie",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "cena": 25,
+      "vaha": 0.7,
+      "objem": 0.5599999999999999,
+      "ikona": "🪔",
+      "popis": "Ruší postih tmy v boji.",
+      "pribeh": "Svetlo z kameňa a vody. Smrdí, ale svieti.",
+      "lokality": [
+        "dielna",
+        "stanica"
+      ],
+      "recyklacia": {
+        "mosadz": 1
+      },
+      "zivotnost": 100,
+      "slot": "nastroj",
+      "efekt": {
+        "svetlo": 1
+      }
+    },
+    {
+      "id": "celovka",
+      "nazov": "Čelovka s batériou",
+      "kategoria": "naradie",
+      "podkategoria": "naradie",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "cena": 90,
+      "vaha": 0.2,
+      "objem": 0.2,
+      "ikona": "🔦",
+      "popis": "Ruší postih tmy, +2 k prieskumu.",
+      "pribeh": "Turistická čelovka. Kým vydrží batéria, máš voľné ruky aj svetlo.",
+      "lokality": [
+        "obchod",
+        "byt"
+      ],
+      "recyklacia": {
+        "elektronika": 1
+      },
+      "zivotnost": 100,
+      "slot": "nastroj",
+      "efekt": {
+        "kocka": {
+          "prieskum": 2
+        },
+        "svetlo": 1
+      }
+    },
+    {
+      "id": "kladivo",
+      "nazov": "Kladivo",
+      "kategoria": "naradie",
+      "podkategoria": "naradie",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "cena": 15,
+      "vaha": 0.9,
+      "objem": 0.7200000000000001,
+      "ikona": "🔨",
+      "popis": "Náradie na výrobu a opravy.",
+      "pribeh": "S drevenou násadou, ktorú už trikrát vymenili.",
+      "lokality": [
+        "dielna",
+        "technicka",
+        "byt"
+      ],
+      "recyklacia": {
+        "ocel": 1,
+        "drevo": 1
+      },
+      "zivotnost": 100
+    },
+    {
+      "id": "klieste",
+      "nazov": "Kombinované kliešte",
+      "kategoria": "naradie",
+      "podkategoria": "naradie",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "cena": 18,
+      "vaha": 0.4,
+      "objem": 0.32000000000000006,
+      "ikona": "🛠️",
+      "popis": "Náradie na výrobu a opravy.",
+      "pribeh": "Izolované rukoväte s označením 1000 V. Kedysi drahé, dnes nevyhnutné.",
+      "lokality": [
+        "technicka",
+        "dielna",
+        "servis"
+      ],
+      "recyklacia": {
+        "ocel": 1
+      },
+      "zivotnost": 100
+    },
+    {
+      "id": "skrutkovace",
+      "nazov": "Sada skrutkovačov",
+      "kategoria": "naradie",
+      "podkategoria": "naradie",
+      "povod": "predvojnovy",
+      "rarita": "menej_bezny",
+      "cena": 30,
+      "vaha": 0.5,
+      "objem": 0.4,
+      "ikona": "🪛",
+      "popis": "Náradie na elektroniku a opravy.",
+      "pribeh": "Kovová kazeta, v nej sedem z ôsmich skrutkovačov.",
+      "lokality": [
+        "technicka",
+        "obchod"
+      ],
+      "recyklacia": {
+        "ocel": 1,
+        "plast": 1
+      },
+      "zivotnost": 100
+    },
+    {
+      "id": "pila",
+      "nazov": "Ručná píla",
+      "kategoria": "naradie",
+      "podkategoria": "naradie",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "cena": 20,
+      "vaha": 0.8,
+      "objem": 0.6400000000000001,
+      "ikona": "🪚",
+      "popis": "Náradie na drevo a kov.",
+      "pribeh": "Zuby obrúsené na hladko, ale stále reže.",
+      "lokality": [
+        "dielna",
+        "pivnica"
+      ],
+      "recyklacia": {
+        "ocel": 1
+      },
+      "zivotnost": 100
+    },
+    {
+      "id": "kluc_francuzsky",
+      "nazov": "Francúzsky kľúč",
+      "kategoria": "naradie",
+      "podkategoria": "naradie",
+      "povod": "predvojnovy",
+      "rarita": "bezny",
+      "cena": 16,
+      "vaha": 0.6,
+      "objem": 0.48,
+      "ikona": "🔧",
+      "popis": "Náradie na rúry a ventily.",
+      "pribeh": "Otvorí ventil aj argument.",
+      "lokality": [
+        "technicka",
+        "servis",
+        "depo"
+      ],
+      "recyklacia": {
+        "ocel": 1
+      },
+      "zivotnost": 100
+    },
+    {
+      "id": "vrtacka_rucna",
+      "nazov": "Ručná vŕtačka",
+      "kategoria": "naradie",
+      "podkategoria": "naradie",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "cena": 60,
+      "vaha": 1.2,
+      "objem": 0.96,
+      "ikona": "🛠️",
+      "popis": "Náradie na pokročilú výrobu.",
+      "pribeh": "Kľuková vŕtačka po dedkovi. Elektrina netreba.",
+      "lokality": [
+        "dielna",
+        "pivnica"
+      ],
+      "recyklacia": {
+        "ocel": 2
+      },
+      "zivotnost": 100
+    },
+    {
+      "id": "zvarac",
+      "nazov": "Zváračka na batériu",
+      "kategoria": "naradie",
+      "podkategoria": "naradie",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "cena": 400,
+      "vaha": 8.0,
+      "objem": 6.4,
+      "ikona": "⚡",
+      "popis": "Náradie na výrobu zbraní a brnení.",
+      "pribeh": "Prenosná zváračka zo servisu električiek. Kto ju má, má prácu.",
+      "lokality": [
+        "depo",
+        "technicka"
+      ],
+      "recyklacia": {
+        "med": 3,
+        "elektronika": 2
+      },
+      "zivotnost": 100,
+      "lenLokality": true
+    },
+    {
+      "id": "multimeter",
+      "nazov": "Multimeter",
+      "kategoria": "naradie",
+      "podkategoria": "naradie",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "cena": 80,
+      "vaha": 0.3,
+      "objem": 0.24,
+      "ikona": "📟",
+      "popis": "+2 k technike pri elektrine.",
+      "pribeh": "Ručička sa trasie, ale ukáže, kde je prúd.",
+      "lokality": [
+        "technicka",
+        "obchod",
+        "skola"
+      ],
+      "recyklacia": {
+        "elektronika": 1,
+        "plast": 1
+      },
+      "zivotnost": 100,
+      "slot": "nastroj",
+      "efekt": {
+        "kocka": {
+          "technika": 2
+        }
+      }
+    },
+    {
+      "id": "radio_vreckove",
+      "nazov": "Vreckové rádio",
+      "kategoria": "naradie",
+      "podkategoria": "technika",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "cena": 120,
+      "vaha": 0.3,
+      "objem": 0.24,
+      "ikona": "📻",
+      "popis": "Zachytí vysielanie staníc.",
+      "pribeh": "Na pásme dlhých vĺn občas zašumí hlas. Nikto nevie odkiaľ.",
+      "lokality": [
+        "byt",
+        "obchod"
+      ],
+      "recyklacia": {
+        "elektronika": 1,
+        "radiove_sucastky": 1
+      },
+      "zivotnost": 100
+    },
+    {
+      "id": "radio_opravene",
+      "nazov": "Opravené vojenské rádio",
+      "kategoria": "naradie",
+      "podkategoria": "technika",
+      "povod": "povojnovy",
+      "rarita": "vzacny",
+      "cena": 350,
+      "vaha": 2.5,
+      "objem": 2.0,
+      "ikona": "📻",
+      "popis": "Spojenie medzi stanicami.",
+      "pribeh": "Polovica súčiastok je z iných rádií. Funguje lepšie než nové.",
+      "lokality": [
+        "technicka",
+        "bunker"
+      ],
+      "recyklacia": {
+        "elektronika": 2,
+        "radiove_sucastky": 2
+      },
+      "zivotnost": 100
+    },
+    {
+      "id": "nabijacka",
+      "nazov": "Kľuková nabíjačka",
+      "kategoria": "naradie",
+      "podkategoria": "technika",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "cena": 90,
+      "vaha": 0.8,
+      "objem": 0.6400000000000001,
+      "ikona": "🔋",
+      "popis": "Nabije batérie a články.",
+      "pribeh": "Tvrdá práca za trochu prúdu.",
+      "lokality": [
+        "obchod",
+        "technicka"
+      ],
+      "recyklacia": {
+        "med": 1,
+        "elektronika": 1
+      },
+      "zivotnost": 100
+    },
+    {
+      "id": "motor_elektricky",
+      "nazov": "Elektromotor",
+      "kategoria": "naradie",
+      "podkategoria": "technika",
+      "povod": "predvojnovy",
+      "rarita": "vzacny",
+      "cena": 260,
+      "vaha": 6.0,
+      "objem": 4.800000000000001,
+      "ikona": "⚙️",
+      "popis": "Súčasť generátorov a čerpadiel.",
+      "pribeh": "Z výťahu na stanici. Ťažký ako hriech, cenný ako zlato.",
+      "lokality": [
+        "technicka",
+        "depo"
+      ],
+      "recyklacia": {
+        "med": 4,
+        "ocel": 2
+      },
+      "zivotnost": 100,
+      "lenLokality": true
+    },
+    {
+      "id": "generator_maly",
+      "nazov": "Malý generátor",
+      "kategoria": "naradie",
+      "podkategoria": "technika",
+      "povod": "predvojnovy",
+      "rarita": "velmi_vzacny",
+      "cena": 900,
+      "vaha": 18.0,
+      "objem": 14.4,
+      "ikona": "🔌",
+      "popis": "Vyrobí prúd pre dielňu alebo stanicu.",
+      "pribeh": "Benzínový generátor zo stavby, starostlivo udržiavaný. Stanice za neho bojujú.",
+      "lokality": [
+        "depo",
+        "bunker",
+        "technicka"
+      ],
+      "recyklacia": {
+        "med": 6,
+        "ocel": 6,
+        "sucastky_generator": 2
+      },
+      "zivotnost": 100,
+      "lenLokality": true
+    },
+    {
+      "id": "cerpadlo",
+      "nazov": "Ručné čerpadlo",
+      "kategoria": "naradie",
+      "podkategoria": "technika",
+      "povod": "predvojnovy",
+      "rarita": "neobvykly",
+      "cena": 140,
+      "vaha": 4.0,
+      "objem": 3.2,
+      "ikona": "🚰",
+      "popis": "Odčerpá vodu zo zatopených úsekov.",
+      "pribeh": "Membránové čerpadlo hasičov. Zatopené tunely sa ho boja.",
+      "lokality": [
+        "technicka",
+        "servis"
+      ],
+      "recyklacia": {
+        "guma": 1,
+        "ocel": 2
+      },
+      "zivotnost": 100
+    }
+  ]
+}

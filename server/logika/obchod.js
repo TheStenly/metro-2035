@@ -1,23 +1,60 @@
-// Obchod, ošetrovňa a opravy na stanici (GAME_DESIGN §13). Platí sa armádnymi nábojmi.
-// Cena = základ × kvalita × prirážka obchodníka × bonusy povolania. Výkup = základ × kvalita × výkupná cena × stav predmetu.
+// Obchod, ošetrovňa a opravy na stanici (GAME_DESIGN §13, looting §6). Platí sa armádnymi nábojmi.
+// Cena = základ × kvalita × prirážka × dopyt stanice a frakcie × trh × bonusy povolania.
+// Výkup = základ × kvalita × výkupná cena × stav predmetu × dopyt × trh.
+// Trh: čo hráči obchodníkovi masovo predávajú, za to platí menej; čo vykupujú, to zdražie. Časom sa vráti k normálu.
+// Zberateľ (len na niektorých staniciach) vykupuje zberateľské predmety za zberateľskú hodnotu.
 
 const db = require('../db');
 const data = require('../data');
 const inventar = require('./inventar');
 const postava = require('./postava');
 
+const loot = require('./loot');
+const cas = require('./cas');
+
 const stanica = p => data.stanicePodlaId[p.stanica];
 const zaokruhli = n => Math.max(1, Math.round(n));
+const E = () => data.ekonomika;
+
+// Dopyt: stanica a jej frakcia platia viac za to, čo potrebujú.
+function dopyt(stanicaId, kategoria) {
+  const s = data.stanicePodlaId[stanicaId], f = data.frakciePodlaId[s.frakcia];
+  return (s.dopyt?.[kategoria] || 1) * (f?.dopyt?.[kategoria] || 1);
+}
+// Nasýtenie trhu (+ predané kusy, − kúpené), časom sa vytráca.
+function nasytenie(stanicaId, id) {
+  const r = db.prepare('SELECT * FROM trh WHERE stanica = ? AND definicia = ?').get(stanicaId, id);
+  if (!r) return 0;
+  const ubudne = cas.uplynuloMinut(cas.teraz() - r.cas) * E().trh.obnovaZaMinutu;
+  return Math.sign(r.nasytenie) * Math.max(0, Math.abs(r.nasytenie) - ubudne);
+}
+function zmenTrh(stanicaId, id, o) {
+  db.prepare(`INSERT INTO trh (stanica, definicia, nasytenie, cas) VALUES (?, ?, ?, ?)
+              ON CONFLICT (stanica, definicia) DO UPDATE SET nasytenie = excluded.nasytenie, cas = excluded.cas`)
+    .run(stanicaId, id, nasytenie(stanicaId, id) + o, cas.teraz());
+}
+// Násobok ceny z trhu: kladné nasýtenie (veľa predaja) = nižšia cena.
+function trh(stanicaId, id) {
+  const T = E().trh;
+  return 1 + Math.max(-T.maxZmena, Math.min(T.maxZmena, -nasytenie(stanicaId, id) * T.nasycenieZaKus));
+}
 
 function cenaNakup(p, id) {
-  const o = stanica(p).obchodnik, b = postava.bonusy(p);
-  return zaokruhli(inventar.def(id).cena * o.prirazka * (1 - (b.cenaNakup || 0) / 100));
+  const o = stanica(p).obchodnik, b = postava.bonusy(p), d = inventar.def(id);
+  return zaokruhli(d.cena * o.prirazka * dopyt(p.stanica, d.kategoria) * trh(p.stanica, id) * (1 - (b.cenaNakup || 0) / 100));
 }
 function cenaVykup(p, r) {
   const d = inventar.def(r.definicia), o = stanica(p).obchodnik, b = postava.bonusy(p);
-  const q = data.kvalityPodlaId[r.kvalita]?.nasobokCeny || 1;
-  const stav = d.stack || !d.zivotnost ? 1 : Math.max(0.1, r.zivotnost / d.zivotnost);
-  return Math.max(1, Math.floor(d.cena * q * o.vykupnaCena * stav * (1 + (b.cenaPredaj || 0) / 100)));
+  const q = d.stack ? 1 : data.kvalityPodlaId[r.kvalita]?.nasobokCeny || 1;
+  const st = loot.stavRiadku(r);
+  return Math.max(1, Math.floor(d.cena * q * o.vykupnaCena * (st ? st.cena : 1) * dopyt(p.stanica, d.kategoria) * trh(p.stanica, r.definicia) * (1 + (b.cenaPredaj || 0) / 100)));
+}
+// Zberateľ: platí zberateľskú hodnotu × stav × jeho násobok (+ bonus vyjednávania z povolania).
+function cenaZberatel(p, r) {
+  const z = stanica(p).zberatel, d = inventar.def(r.definicia);
+  if (!z || !d.zberatelska || !z.kategorie.includes(d.kategoria)) return 0;
+  const st = loot.stavRiadku(r), b = postava.bonusy(p);
+  return Math.max(1, Math.floor(d.zberatelska * (st ? st.cena : 1) * z.nasobok * (1 + (b.cenaPredaj || 0) / 100)));
 }
 function cenaOpravy(p, r) {
   const d = inventar.def(r.definicia), o = stanica(p).obchodnik, b = postava.bonusy(p);
@@ -38,9 +75,11 @@ function kup(p, id, n = 1) {
     const zmen = db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ? AND naboje >= ?').run(spolu, p.hrac_id, spolu);
     if (!zmen.changes) return { chyba: 'Nemáš dosť nábojov.' };
     // Do batohu, ak sa zmestí, inak do skladu na stanici.
-    const zmesti = inventar.kolkoSaZmesti(p.hrac_id, postava.statistiky(p).nosnost, id, n);
+    const st = postava.statistiky(p);
+    const zmesti = inventar.kolkoSaZmesti(p.hrac_id, { nosnost: st.nosnost, objem: st.objem }, id, n);
     inventar.pridaj(p.hrac_id, id, zmesti, 'batoh');
     inventar.pridaj(p.hrac_id, id, n - zmesti, 'sklad');
+    zmenTrh(p.stanica, id, -n);
     return { ok: true, cena: spolu, doSkladu: n - zmesti };
   });
 }
@@ -52,12 +91,29 @@ function predaj(p, predmetId, n = 1) {
   n = Math.max(1, Math.min(r.mnozstvo, Math.floor(Number(n) || 1)));
   const spolu = cenaVykup(p, r) * n;
   return db.transakcia(() => {
-    if (inventar.def(r.definicia).stack) { if (!inventar.odoberStack(p.hrac_id, r.definicia, n, r.miesto)) return { chyba: 'Nemáš toľko kusov.' }; }
+    if (inventar.def(r.definicia).stack) inventar.odoberRiadok(r, n);
     else db.prepare('DELETE FROM predmety WHERE id = ? AND hrac_id = ?').run(r.id, p.hrac_id);
+    zmenTrh(p.stanica, r.definicia, n);
     db.prepare('UPDATE postavy SET naboje = naboje + ? WHERE hrac_id = ?').run(spolu, p.hrac_id);
     postava.trenujSkill(p.hrac_id, 'obchod', spolu >= 20);
     if (spolu >= 10) postava.pridajXp(p.hrac_id, Math.floor(spolu / 10));   // XP aj za obchod (nielen za boj)
     return { ok: true, cena: spolu };
+  });
+}
+
+// Predaj zberateľovi (zberateľ trh nenasycuje – zbiera, nepredáva ďalej).
+function predajZberatelovi(p, predmetId, n = 1) {
+  const r = inventar.kusDb(p.hrac_id, predmetId);
+  if (!r || r.miesto === 'vybava') return { chyba: 'Taký predmet nemáš (nasadené veci najprv zlož).' };
+  const cena = cenaZberatel(p, r);
+  if (!cena) return { chyba: 'O toto zberateľ nemá záujem.' };
+  n = Math.max(1, Math.min(r.mnozstvo, Math.floor(Number(n) || 1)));
+  return db.transakcia(() => {
+    inventar.odoberRiadok(r, n);
+    db.prepare('UPDATE postavy SET naboje = naboje + ? WHERE hrac_id = ?').run(cena * n, p.hrac_id);
+    postava.trenujSkill(p.hrac_id, 'vyjednavanie', true);
+    if (cena * n >= 10) postava.pridajXp(p.hrac_id, Math.floor(cena * n / 10));
+    return { ok: true, cena: cena * n, sprava: `Zberateľ zaplatil ${cena * n} nábojov.` };
   });
 }
 
@@ -91,11 +147,14 @@ function prehlad(p) {
   const moje = inventar.riadky(p.hrac_id).filter(r => r.miesto !== 'vybava');
   return {
     obchodnik: { meno: s.obchodnik.meno, popis: s.obchodnik.popis },
-    ponuka: s.obchodnik.ponuka.map(id => ({ ...inventar.def(id), cena: cenaNakup(p, id) })),
+    ponuka: s.obchodnik.ponuka.map(id => ({ ...inventar.def(id), rarita: data.raritaPodlaId[inventar.def(id).rarita], cena: cenaNakup(p, id), trh: Math.round((trh(p.stanica, id) - 1) * 100) })),
     vykup: moje.filter(r => vykupuje(p, r.definicia)).map(r => ({ id: r.id, cena: cenaVykup(p, r) })),
+    zberatel: s.zberatel ? { meno: s.zberatel.meno, popis: s.zberatel.popis,
+      vykup: moje.map(r => ({ id: r.id, cena: cenaZberatel(p, r) })).filter(x => x.cena > 0) } : null,
+    dopyt: Object.entries(s.dopyt || {}).filter(([, v]) => v > 1).map(([k]) => k),
     opravy: inventar.riadky(p.hrac_id).filter(r => r.zivotnost !== null && cenaOpravy(p, r) > 0).map(r => ({ id: r.id, cena: cenaOpravy(p, r) })),
     lekar: { meno: s.lekar.meno, cena: Math.max(0, st.maxZivoty - p.zivoty) * s.lekar.cenaZaZivot + (st.zraneny ? 10 : 0) },
   };
 }
 
-module.exports = { kup, predaj, oprav, liecenie, prehlad, cenaNakup, cenaVykup, cenaOpravy };
+module.exports = { kup, predaj, predajZberatelovi, oprav, liecenie, prehlad, cenaNakup, cenaVykup, cenaZberatel, cenaOpravy, dopyt, trh, zmenTrh };

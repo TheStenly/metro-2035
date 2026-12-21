@@ -68,18 +68,26 @@ Stav 2026-12-21: **hotové** (overené testami, simuláciou a prechodom v prehli
 - [ ] Výpravy ako séria uzlov (udalosť, stretnutie, miestnosť, odpočinok, cieľ), pozastavenie pri voľbe, notifikácia, predvolená taktika.
 - [ ] Typy výprav (začni Krátka, Zásobovacia, Prieskumná, Bojová).
 - [ ] Zásoby, stamina, survival stavy na výprave, nosnosť.
-- [ ] Špeciálne lokácie s loot tabuľkami, nebezpečenstvom, požiadavkami na prístup a obnovou.
+- [x] Špeciálne lokácie s loot tabuľkami, požiadavkami na prístup (zámky, skryté miesta) a obnovou. *(nebezpečenstvo podľa lokality ešte chýba)*
 - [ ] Cestovanie medzi stanicami (úseky, náhodné udalosti) – oddelené rozhranie.
 - [ ] 3–4 štartovacie stanice prepojené na mape.
 - [ ] Denné úlohy.
 
 **Hotové, keď:** hráč naplánuje výpravu, odíde z hry, dostane notifikáciu o voľbe, vráti sa s korisťou a potom docestuje na inú stanicu s inou ponukou.
 
+## Looting systém (2026-12-21) – hotové
+- [x] Databáza 167 predmetov v 8 súboroch: pôvod, 6 rarít, stav, príbeh, výrobca, hodnoty (obchodná, zberateľská, výrobná, strategická).
+- [x] 20 typov lokalít, generátor koristi, spoločné vyčerpanie miest, unikáty s limitom, kronika vzácnych nálezov.
+- [x] Jedlo a lieky podľa stavu (otrava, účinnosť), zasekávanie zbraní, objem batohu, korisť z výbavy banditov.
+- [x] UI: filtre inventára, karta s príbehom, výber miesta prieskumu, dielňa, zberateľ, kronika.
+- [x] Admin nástroj `npm run korist`, testy (`test/loot.test.js`).
+- [ ] Neskôr: smäd/hlad a trvanlivosť v čase, radiácia a filtre na povrchu, obchodník s obmedzeným skladom, trhovisko medzi hráčmi.
+
 ## Etapa 6 – Ekonomika
 
-- [ ] Výroba: recepty, profesie, pracoviská, čas, kvalita podľa skillu a dielne, recyklácia, opravy.
+- [~] Výroba: recepty, náradie, úroveň dielne, hod k20 a kvalita, technické plány, recyklácia, vlastné opravy. *(čas výroby a profesie NPC chýbajú)*
 - [ ] Pracoviská s NPC a produkciou, strop skladu.
-- [ ] Ceny podľa stanice a stavu sveta.
+- [x] Ceny podľa stavu predmetu, dopytu stanice a frakcie a nasýtenia trhu; zberateľ.
 - [ ] Trhovisko medzi hráčmi s poplatkom a ochranou, pošta.
 - [ ] Testy transakcií a duplikácie predmetov.
 

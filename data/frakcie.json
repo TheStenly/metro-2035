@@ -1,20 +1,32 @@
 {
-  "_poznamka": "Frakcie. Mená, ideológie a históriu dodá autor (zatiaľ zástupné Frakcia 1–X).",
+  "_poznamka": "Frakcie. Mená, ideológie a históriu dodá autor (zatiaľ zástupné Frakcia 1–X). dopyt = frakcia platí viac za tieto kategórie na svojich staniciach.",
   "frakcie": [
     {
       "id": "frakcia1",
       "nazov": "Frakcia 1",
-      "farba": "#6f8f4f"
+      "farba": "#6f8f4f",
+      "dopyt": {
+        "jedlo": 1.1,
+        "lieky": 1.1
+      }
     },
     {
       "id": "frakcia2",
       "nazov": "Frakcia 2",
-      "farba": "#4f6f9f"
+      "farba": "#4f6f9f",
+      "dopyt": {
+        "suroviny": 1.1,
+        "naradie": 1.15
+      }
     },
     {
       "id": "frakcia3",
       "nazov": "Frakcia 3",
-      "farba": "#9f5f3f"
+      "farba": "#9f5f3f",
+      "dopyt": {
+        "zbrane": 1.1,
+        "dokumenty": 1.15
+      }
     }
   ]
 }
