@@ -212,7 +212,7 @@
     "_poznamka": "Keď postava so službou (obchod, lekár, zberateľ) zomrie alebo zmizne, službu prevezme náhradník s horšími cenami. Zberateľ nemá náhradu.",
     "obchod": {
       "meno": "Náhradný predavač",
-      "popis": "Prevzal stánok po {meno}. Nevyzná sa v tovare a nechce riskovať.",
+      "popis": "Stánok prevzal{a} po smrti predchodcu ({meno}). Ešte sa nevyzná v tovare a nechce riskovať.",
       "prirazka": 1.25,
       "vykup": 0.8,
       "oprava": 1.5

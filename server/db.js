@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 11;
+const VERZIA = 12;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -520,6 +520,26 @@ db.exec(`
     od      INTEGER NOT NULL,                 -- odkedy čakajú (po dniCakania začnú odchádzať)
     cas     INTEGER NOT NULL                  -- posledný prepočet odchodov
   );
+`);
+db.exec(`
+  -- Bežní obyvatelia staníc (verzia 12). Na začiatku sa naplnia z generátora (rovnakí ľudia ako predtým),
+  -- potom žijú: odchádzajú, umierajú, sťahujú sa, prichádzajú noví, preberajú služby po mŕtvych postavách.
+  CREATE TABLE IF NOT EXISTS obyvatelia (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    kod     TEXT NOT NULL UNIQUE,              -- 'andel:3' z generátora, 'rucne:ID' ručne pridaný, 'novy:N' prisťahovaný
+    meno    TEXT NOT NULL,
+    stanica TEXT,                              -- kde je teraz (osadník: kým ho hráč neusadí)
+    domov   TEXT NOT NULL,                     -- odkiaľ pôvodne je
+    stav    TEXT NOT NULL DEFAULT 'zivy' CHECK (stav IN ('zivy', 'osadnik', 'odisiel', 'mrtvy')),
+    hrac_id INTEGER REFERENCES hraci(id) ON DELETE SET NULL,   -- osadník: komu patrí
+    funkcia TEXT,                              -- prevzatá služba stanice (obchod, lekar)
+    zdroj   TEXT NOT NULL,                     -- generator, rucne, pristahovany
+    data    TEXT NOT NULL,                     -- vek, pohlavie, pôvod, povolanie, povaha, príbeh, veta, tajomstvo, portrét
+    zaznamy TEXT NOT NULL DEFAULT '[]',        -- čo sa mu stalo odvtedy (presťahoval sa, prevzal službu…)
+    od      INTEGER NOT NULL,
+    koniec  INTEGER
+  );
+  CREATE INDEX IF NOT EXISTS obyvatelia_stanica ON obyvatelia (stanica, stav);
 `);
 // Zmena rekruta (verzia 11): denná alebo nočná (denný cyklus NPC).
 if (!stlpce('rekruti').includes('zmena')) db.exec("ALTER TABLE rekruti ADD COLUMN zmena TEXT NOT NULL DEFAULT 'denna'");

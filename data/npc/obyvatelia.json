@@ -1,0 +1,4 @@
+{
+  "_poznamka": "Ručne napísaní bežní obyvatelia. Pri štarte servera sa pridajú do hry (každý len raz, podľa 'id'). Zmena textu neskôr už uloženého človeka sa neprenesie – je to ako skutočný človek, ktorý už žije v hre. Povinné: id (jedinečné, malé písmená), stanica (ID stanice), meno, vek, pohlavie (muž/žena), povolanie, povaha, pribeh. Nepovinné: veta (čo povie), tajomstvo (hráč ho zistí z klebiet), chranit (true = nikdy neodíde ani nezomrie pri prepočte populácie, napr. dôležitá miestna postava). Príklad: { \"id\": \"stara_vrana\", \"stanica\": \"andel\", \"meno\": \"Anna Vranová\", \"vek\": 81, \"pohlavie\": \"žena\", \"povolanie\": \"rozprávačka\", \"povaha\": \"pokojná\", \"pribeh\": \"…\", \"veta\": \"…\", \"tajomstvo\": \"…\", \"chranit\": true }",
+  "obyvatelia": []
+}

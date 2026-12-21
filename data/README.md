@@ -12,7 +12,7 @@ Každý súbor má na začiatku pole `_poznamka`, ktoré vysvetľuje jeho čísl
 | `korist.json`, `lokality.json`, `recepty.json`, `nepriatelia.json` | korisť, typy lokalít, výroba, nepriatelia |
 | `stanice/` | stanice (`stanice.json` hotové, `kostry.json` len názov a linka), `linky.json` (poradie), `sablona.json`, `spojenia.json` (úpravy úsekov) – návod v `docs/STANICE.md` |
 | `udalosti/` | udalosti na prieskume |
-| `npc/` | unikátne postavy (aj ich denný rozvrh `rezim`), pravidlá NPC, rekruti, príbehy rekrutov, generátor obyvateľov, `rozvrhy.json` = miesta, činnosti a pravidlá denného cyklu – pozri `docs/NPC.md` |
+| `npc/` | unikátne postavy (aj ich denný rozvrh `rezim`), pravidlá NPC, rekruti, príbehy rekrutov, generátor obyvateľov, `rozvrhy.json` = miesta, činnosti a pravidlá denného cyklu, `generator.json` = generátor a život bežných obyvateľov, `obyvatelia.json` = ručne napísaní obyvatelia – pozri `docs/NPC.md` |
 | `sprava/` | správa staníc, zákony, stavby, udalosti stanice, diplomacia, cesty k moci, ríša – pozri `docs/SPRAVA.md` |
 | `frakcie.json` | frakcie (zatiaľ Frakcia 1–3) |
 

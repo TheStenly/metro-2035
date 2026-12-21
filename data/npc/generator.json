@@ -1,5 +1,5 @@
 {
- "_poznamka": "Generátor bežných obyvateľov staníc (procedurálne NPC). Dopĺňajú populáciu, NENAHRÁDZAJÚ unikátne postavy (tie sú ručne v postavy.json). Každá obývaná stanica má jedného obyvateľa na 'naObyvatelov' ľudí (najmenej 'min', najviac 'max'). Generujú sa vždy rovnako (semienko z id stanice). Príbeh sa skladá podľa veku: vojna bola v máji 2013 ('rokVojny'), takže mladší ako 22 rokov sa narodili v metre, 22–35 boli deti, 36–41 študenti, starší mali povolanie. Texty: {a} = '' / 'a' (prežil/prežila), {ho} = ho/ju, {mu} = mu/jej, {jeho} = jeho/jej, {on} = on/ona, {y} = ý/á, {sam} = sám/sama, {Sam}/{Jeho} s veľkým písmenom. Časť textov má podmienky: minVek, maxVek, pohlavie (m/z), puvod (metro/dieta/student/dospely). Mená, osud, tajomstvo, veta ani dvojica povolanie+povaha sa na stanici neopakujú, meno sa neopakuje ani v celom metre. Tajomstvo hráč nevidí – dozvie sa ho len z klebiet. menaMuzi/menaZeny a priezviskaM/priezviskaZ (rovnaké poradie, mužský a ženský tvar) používajú aj rekruti.",
+ "_poznamka": "Generátor bežných obyvateľov staníc (procedurálne NPC). Dopĺňajú populáciu, NENAHRÁDZAJÚ unikátne postavy (tie sú ručne v postavy.json). Každá obývaná stanica má jedného obyvateľa na 'naObyvatelov' ľudí (najmenej 'min', najviac 'max'). Generujú sa vždy rovnako (semienko z id stanice). Príbeh sa skladá podľa veku: vojna bola v máji 2013 ('rokVojny'), takže mladší ako 22 rokov sa narodili v metre, 22–35 boli deti, 36–41 študenti, starší mali povolanie. Texty: {a} = '' / 'a' (prežil/prežila), {ho} = ho/ju, {mu} = mu/jej, {jeho} = jeho/jej, {on} = on/ona, {y} = ý/á, {sam} = sám/sama, {Sam}/{Jeho} s veľkým písmenom. Časť textov má podmienky: minVek, maxVek, pohlavie (m/z), puvod (metro/dieta/student/dospely). Mená, osud, tajomstvo, veta ani dvojica povolanie+povaha sa na stanici neopakujú, meno sa neopakuje ani v celom metre. Tajomstvo hráč nevidí – dozvie sa ho len z klebiet. menaMuzi/menaZeny a priezviskaM/priezviskaZ (rovnaké poradie, mužský a ženský tvar) používajú aj rekruti. ZIVOT: obyvatelia sa po prvom spustení uložia do databázy a ďalej žijú (server/logika/obyvatelia.js). Na stanici je 1 pomenovaný obyvateľ na 'naObyvatelov' ľudí (najmenej 'minZivy', najviac 'maxZivy'); keď počet ľudí klesne, niekto odíde/zomrie/presťahuje sa, keď stúpne, prídu noví. 'tolerancia' = o koľko sa smie počet líšiť, kým sa niečo stane, 'zmienZaPrepocet' = najviac zmien naraz. 'prichody' = odkiaľ prichádzajú noví ľudia, 'odchody'/'umrtia' = vety do histórie stanice, 'nastupca' = veta, keď obyvateľ prevezme službu po mŕtvej postave. Zmena zoznamov (mená, osudy…) ovplyvní len nových ľudí, nie tých, čo už žijú.",
  "rokVojny": 2013,
  "rokTeraz": 2035,
  "naObyvatelov": 25,
@@ -1054,5 +1054,69 @@
   {
    "t": "Keby si vedel, čo všetko sa dá variť z koreňov, plakal by si."
   }
- ]
+ ],
+ "minZivy": 3,
+ "maxZivy": 30,
+ "tolerancia": 1,
+ "zmienZaPrepocet": 3,
+ "prichody": [
+  "Prišiel{a} na stanicu s karavánou z {odkial} a už tu zostal{a}.",
+  "Prišiel{a} z {odkial}, keď sa tam zhoršili pomery.",
+  "Pred pár mesiacmi prišiel{a} z {odkial} – vraj za prácou.",
+  "Utiekol{a} z {odkial} a prosil{a} o prijatie pri bráne.",
+  "Priviedli {ho} nosiči z {odkial}, polomŕtv{y} od hladu."
+ ],
+ "odkialMimo": [
+  "tunelov",
+  "povrchu",
+  "opustenej stanice",
+  "Metra 2",
+  "kanálov pod mestom"
+ ],
+ "odchody": {
+  "migracia": "{meno} odišiel{a} na stanicu {kam} – vraj tam lepšie žijú.",
+  "tunel": "{meno} odišiel{a} do tunelov hľadať šťastie inde. Odvtedy {ho} nikto nevidel.",
+  "smrt_hlad": "{meno} zomrel{a} – hlad bol silnejší.",
+  "smrt_tunel": "{meno} zomrel{a} pri prepade v tuneli.",
+  "smrt_choroba": "{meno} zomrel{a} na horúčku, ktorá prišla z tunelov.",
+  "smrt_vek": "{meno} zomrel{a} v spánku. Mal{a} {vek} rokov.",
+  "prichod": "Na stanicu prišiel{a} {meno} ({povolanie}) z {odkial}.",
+  "osadnik": "{meno} odišiel{a} s osadníkmi postavy {hrac}.",
+  "usadenie": "{meno} prišiel{a} s prvými osadníkmi.",
+  "navrat": "{meno} sa vrátil{a} domov – z osídlenia nebude nič."
+ },
+ "zaznamy": {
+  "migracia": "Presťahoval{a} sa z {odkial} na {kam}.",
+  "osadnik": "Odišiel{a} s osadníkmi z {odkial}.",
+  "usadenie": "Pomáhal{a} osídliť stanicu {kam}.",
+  "navrat": "Vrátil{a} sa z nevydareného osídlenia.",
+  "nastupca": "Keď zomrel{a_mrtvy} {mrtvy}, prevzal{a} po {nom} {co}."
+ },
+ "sluzbaMiesto": {
+  "obchod": "obchod",
+  "lekar": "ošetrovňu"
+ },
+ "nastupcaPovolania": {
+  "obchod": [
+   "stánkar",
+   "stánkarka",
+   "skladník",
+   "skladníčka",
+   "zmenárnik",
+   "zmenárnička",
+   "váhar",
+   "váharka",
+   "krčmár",
+   "krčmárka"
+  ],
+  "lekar": [
+   "pomocník na ošetrovni",
+   "pomocníčka na ošetrovni",
+   "lekárnik",
+   "lekárnička",
+   "záchranár",
+   "záchranárka",
+   "zdravotn"
+  ]
+ }
 }

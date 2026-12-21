@@ -396,6 +396,7 @@ function zabi(id, hracId, text) {
   historia('smrt', id, hracId, text);
   for (const iny of data.npc) if (iny.vztahy.some(v => v.npc === id)) zmenNaladu(iny.id, { moral: -20, stres: 15 });
   zlyhajUlohySPostavou(id);
+  if (n.stanica) require('./obyvatelia').doplnNastupcov(n.stanica);   // obchod či ošetrovňu prevezme obyvateľ stanice
 }
 function zmizni(id, hracId, text) {
   if (stavNpc(id).stav !== 'zivy' && stavNpc(id).stav !== 'zraneny') return;
@@ -403,6 +404,8 @@ function zmizni(id, hracId, text) {
   db.prepare('DELETE FROM npc_spolocnici WHERE npc = ?').run(id);
   historia('zmiznutie', id, hracId, text);
   zlyhajUlohySPostavou(id);
+  const n = def(id);
+  if (n.stanica) require('./obyvatelia').doplnNastupcov(n.stanica);
 }
 // Úloha zlyhá, ak jej zadávateľ zomrie, alebo ak čaká na rozhovor s mŕtvym.
 function zlyhajUlohySPostavou(id) {

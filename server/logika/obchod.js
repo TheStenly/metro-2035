@@ -22,6 +22,7 @@ function chybajuci(stanicaId, sluzba) {
   return require('./npc').zije(n.id) ? null : n.meno;
 }
 const NAHR = () => data.npcPravidla.nahradnik;
+const nastupca = (stanica, sluzba) => require('./obyvatelia').nastupca(stanica, sluzba);
 const nasobokObchodu = (p, k) => !stanica(p).obchodnik ? 1 : (chybajuci(p.stanica, 'obchod') ? NAHR().obchod[k] : 1);
 const zaokruhli = n => Math.max(1, Math.round(n));
 
@@ -203,8 +204,9 @@ function prehlad(p) {
   const s = stanica(p), st = postava.statistiky(p);
   const moje = inventar.riadky(p.hrac_id).filter(r => r.miesto !== 'vybava');
   return {
+    // Po smrti obchodníka vedie obchod konkrétny obyvateľ stanice (nástupca), inak bezmenný náhradník.
     obchodnik: chybajuci(p.stanica, 'obchod')
-      ? { meno: NAHR().obchod.meno, popis: NAHR().obchod.popis.replace('{meno}', chybajuci(p.stanica, 'obchod')) }
+      ? { meno: nastupca(p.stanica, 'obchod')?.meno || NAHR().obchod.meno, popis: require('./obyvatelia').rod(NAHR().obchod.popis.replace('{meno}', chybajuci(p.stanica, 'obchod')), nastupca(p.stanica, 'obchod')?.pohlavie === 'žena') }
       : { meno: s.obchodnik.meno, popis: s.obchodnik.popis },
     ponuka: s.obchodnik.ponuka.map(id => ({ ...inventar.def(id), rarita: data.raritaPodlaId[inventar.def(id).rarita], cena: cenaNakup(p, id), trh: Math.round((trh(p.stanica, id) - 1) * 100) })),
     vykup: moje.filter(r => vykupuje(p, r.definicia)).map(r => ({ id: r.id, cena: cenaVykup(p, r) })),
@@ -213,7 +215,7 @@ function prehlad(p) {
     zakony: (() => { const o = sprava.obchodPre(p); return { zakaz: o.zakaz, clo: o.clo, dan: o.dan, nakup: Math.round((o.nakup - 1) * 100), vykup: Math.round((o.vykup - 1) * 100) }; })(),
     dopyt: Object.entries(s.dopyt || {}).filter(([, v]) => v > 1).map(([k]) => k),
     opravy: inventar.riadky(p.hrac_id).filter(r => r.zivotnost !== null && cenaOpravy(p, r) > 0).map(r => ({ id: r.id, cena: cenaOpravy(p, r) })),
-    lekar: { meno: chybajuci(p.stanica, 'lekar') ? NAHR().lekar.meno : s.lekar.meno, cena: cenaLiecenia(p, st), hodiny: hodinyPrehlad(p, 'lekar') },
+    lekar: { meno: chybajuci(p.stanica, 'lekar') ? nastupca(p.stanica, 'lekar')?.meno || NAHR().lekar.meno : s.lekar.meno, cena: cenaLiecenia(p, st), hodiny: hodinyPrehlad(p, 'lekar') },
     hodiny: hodinyPrehlad(p, 'obchod'),
   };
 }

@@ -85,18 +85,38 @@ stretnúť ich pôjde, keď cestovanie dosiahne ich stanice.
 | Dary | ✅ | Darovaná vec prejde do vecí postavy. |
 | Nálezy o NPC v koristi | ⏳ | Listy a denníky o konkrétnych postavách v lokalitách. |
 
-## Bežní obyvatelia – kartotéka (2026-12-21)
-Generátor `server/logika/obyvatelia.js` s dátami `data/npc/generator.json` rozšírenými z autorovej predlohy (`docs/predlohy/`). Vytvorí **619 jedinečných ľudí** pre všetkých 58 staníc:
-- **Počet na stanici:** 1 obyvateľ na 25 ľudí, najmenej 10 a najviac 26. Anděl ich má 17, Florenc 21, Hlavné nádražie 26, Kačerov 15 a každá opustená stanica 10. Obyvatelia opustenej stanice sa ukážu, až keď ju niekto obsadí.
-- **Príbeh sedí s vekom.** Vojna bola v máji 2013:
-  - kto má menej ako 22 rokov, narodil sa v metre,
-  - 22–35 boli deti a do metra ich niekto priviedol,
-  - 36–41 boli študenti,
-  - starší mali povolanie, majú pražskú štvrť (alebo iné mesto) a spomienku na deň útoku.
-- **Ďalej má každý:** súčasnú prácu podľa typu stanice, povahu, osud, vetu, ktorú povie, a tajomstvo. Texty majú podmienky (vek, pohlavie, pôvod) a správny rod, aj pri nepravidelných tvaroch (šiel/šla).
-- **Jedinečnosť:** meno sa neopakuje v celom metre a nepoužije meno hlavnej postavy ani rekruta. Na stanici sa neopakuje osud, tajomstvo, veta ani dvojica práca + povaha.
-- **Tajomstvá** zistí hráč z **klebiet**. Keď o hlavných postavách nie je čo nové, prípadne v 30 % prípadov, povedia sa klebety o obyvateľovi. Potom ich hráč vidí v zozname Ľudia → na stanici.
-- **Admin:** `npm run npc -- obyvatelia` (počty) alebo `npm run npc -- obyvatelia andel` (celá kartotéka stanice).
+## Bežní obyvatelia – kartotéka a ich život (2026-12-21)
+Logika je v `server/logika/obyvatelia.js`. Dáta sú v `data/npc/generator.json` a `data/npc/obyvatelia.json` a ukladajú sa do tabuľky `obyvatelia` (DB verzia 12).
+
+**Generátor** poskladá človeka tak, aby príbeh sedel s vekom. Vojna bola v máji 2013:
+- kto má menej ako 22 rokov, narodil sa v metre,
+- kto mal vtedy 0–13 rokov, bol dieťa a niekto ho priviedol,
+- 14–19 rokov boli študenti,
+- starší mali povolanie a pamätajú si deň útoku.
+
+Ďalej dostane súčasnú prácu podľa typu stanice, povahu, osud, vetu a tajomstvo. Texty majú podmienky a správny rod. Meno sa neopakuje v celom metre. Na stanici sa neopakuje veta, tajomstvo, osud ani dvojica práca + povaha, a to ani po sťahovaní.
+
+**Prvé spustenie** uloží do databázy pôvodnú kartotéku obývaných staníc: Anděl 17, Florenc 21, Hlavné nádražie 26, Kačerov 15. Odvtedy ľudia žijú a zmena zoznamov v generátore ovplyvní len nových.
+
+**Život:**
+- **Počet sleduje populáciu.** Na stanici je 1 pomenovaný človek na 25 obyvateľov, najmenej 3 a najviac 30. Prepočíta sa po každom prepočte stanice (najviac 3 zmeny naraz, tolerancia ±1).
+- **Keď ľudí ubudne**, starí ľudia umierajú vekom. Pri hlade a v nebezpečí ľudia umierajú (hlad, prepad v tuneli, horúčka). Pri nespokojnosti sa sťahujú na spokojnejšiu stanicu, ktorá má miesto. Inak odídu do tunelov.
+- **Keď ľudí pribudne**, najprv sa prisťahujú ľudia z preplnených staníc. Potom prídu noví z generátora s vetou o príchode (s karavánou z Florenca, utiekol z Metra 2…).
+- **Všetko sa zapisuje** do histórie stanice (Správa → História) a do záznamov človeka („Odvtedy: …“).
+- **Nástupcovia:** keď zomrie alebo zmizne obchodník či lekár stanice, službu prevezme obyvateľ s najbližšou prácou. Uprednostní sa najstarší, ceny sú ako u náhradníka. Keď zomrie aj nástupca, nastúpi ďalší.
+- **Osadníci** sú skutoční ľudia. Z každých 25 naverbovaných odíde s hráčom jeden pomenovaný. Pri obsadení sa usadí na novej stanici a zvyšok do počtu doplnia noví. Pri rozpustení alebo strate trpezlivosti sa vrátia domov. Keď vodca ríše osídli stanicu ľuďmi z hlavnej stanice, presunú sa aj pomenovaní.
+- **Tajomstvá** zistí hráč z klebiet.
+
+**Ako pridať ľudí:**
+- Napíš ich do `data/npc/obyvatelia.json`, návod je v súbore. Pri štarte sa pridajú (každý raz). Môžeš ich aj **chrániť** (`"chranit": true`), potom nikdy neodídu.
+- Príkaz `npm run npc -- pristahuj andel 5` pridá na stanicu 5 nových ľudí aj s populáciou (+125).
+
+**Admin:**
+- `npm run npc -- obyvatelia` ukáže, koľko ľudí žije a aký je cieľ na každej stanici.
+- `npm run npc -- obyvatelia andel` ukáže celú kartotéku stanice aj so záznamami.
+- `npm run npc -- odisli [stanica]` ukáže, kto odišiel alebo zomrel.
+
+**Zatiaľ nie:** obyvatelia sa nestávajú členmi rady stanice. Keď vymrú hlavné postavy v rade, rada sa zmenšuje. To príde s frakciami, keď bude politika pracovať aj s inými ako hlavnými postavami.
 
 ## Herný čas a denný cyklus (2026-12-21)
 **Herný čas** (`server/logika/cas.js`, `data/pravidla/cas.json`):

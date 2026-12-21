@@ -350,4 +350,4 @@ function prehlad(p) {
   };
 }
 
-module.exports = { zmena, nazovPrace, rozhovor, generujPribeh, generuj, doplnPonuku, vygeneruj, cielPonuky, sancaDoplnenia, najmi, prirad, dopocitaj, bonusSprievodu, poPrieskume, efektyStanice, prehlad, moji, meno, nacitaj, ponukaStanice };
+module.exports = { obsadeneMena, zmena, nazovPrace, rozhovor, generujPribeh, generuj, doplnPonuku, vygeneruj, cielPonuky, sancaDoplnenia, najmi, prirad, dopocitaj, bonusSprievodu, poPrieskume, efektyStanice, prehlad, moji, meno, nacitaj, ponukaStanice };

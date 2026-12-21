@@ -195,6 +195,7 @@ function aktualizuj(stanica) {
     terminy(st, teraz);   // termíny medzi poslednou celou hodinou a teraz
     st.docasne = st.docasne.filter(d => d.do > st.cas);
     uloz(st);
+    require('./obyvatelia').zosynchronizuj(stanica);   // pomenovaní obyvatelia sledujú populáciu (odchody, príchody, smrť)
     return st;
   });
 }

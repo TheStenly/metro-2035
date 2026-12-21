@@ -55,6 +55,10 @@
 
 - 2026-12-21 – **Bežní obyvatelia sa generujú naraz pre všetkých 58 staníc v pevnom poradí.** Mená tak sú jedinečné v celom metre a zoznam sa nezmení, keď niekto obsadí novú stanicu. Opustené stanice ukážu obyvateľov až po obsadení. Tajomstvá obyvateľov sú odmenou z klebiet.
 
+- 2026-12-21 – **Bežní obyvatelia sú uložení v databáze a žijú** (tabuľka `obyvatelia`, DB v12). Generátor ich vytvorí len raz, potom ich počet sleduje populáciu stanice v pomere 1 : 25. Dôvod: aby sa zoznamy dali rozširovať bez toho, aby sa existujúcim ľuďom menili príbehy, a aby úbytok ľudí bolo vidieť na konkrétnych menách. Nikto sa z databázy nemaže: mŕtvi a odídení ostávajú so stavom, mená sa už nepoužijú.
+- 2026-12-21 – **Pomenovaní osadníci: 1 na 25 naverbovaných ľudí.** Rovnaký pomer ako na stanici, náhodne zaokrúhlené.
+- 2026-12-21 – **Nástupca služby je obyvateľ s najbližšou prácou (najstarší).** Ceny ostávajú ako u náhradníka, lebo je to začiatočník. Členstvo obyvateľov v rade zatiaľ nie je, príde s frakciami.
+
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).
 - Mená, ideológie a história frakcií (zatiaľ Frakcia 1–3).

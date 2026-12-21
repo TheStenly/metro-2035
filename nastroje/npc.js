@@ -8,7 +8,9 @@
 //   npm run npc -- rekruti STANICA N   vygeneruje presne N nových rekrutov na stanicu
 //   npm run npc -- limity              limity a rýchlosť dopĺňania pre každú stanicu (nastavenie: data/npc/rekruti.json)
 //   npm run npc -- umrtia              prehľad úmrtí (unikátne postavy aj rekruti)
-//   npm run npc -- obyvatelia [STANICA] kartotéka bežných obyvateľov s príbehmi a tajomstvami (bez stanice: počty)
+//   npm run npc -- obyvatelia [STANICA] bežní obyvatelia: bez stanice počty (žijúci / cieľ podľa populácie), so stanicou celá kartotéka
+//   npm run npc -- pristahuj STANICA N   pošle na stanicu N nových ľudí (aj populáciu: N × 25 obyvateľov)
+//   npm run npc -- odisli [STANICA]       kto odišiel alebo zomrel (posledných 30)
 // Pozor: smrť unikátnej postavy má byť trvalá. Oživenie použi len pri chybe hry alebo s vierohodným príbehom.
 
 const db = require('../server/db');
@@ -71,14 +73,29 @@ if (prikaz === 'zoznam') {
   const r = db.prepare("SELECT stav, COUNT(*) n FROM rekruti WHERE stav IN ('mrtvy', 'odisiel', 'prebehol') GROUP BY stav").all();
   console.log('Rekruti spolu:', r.map(x => `${x.stav} ${x.n}`).join(', ') || 'žiadne straty');
 } else if (prikaz === 'obyvatelia') {
-  const k = require('../server/logika/obyvatelia').kartoteka();
+  const O = require('../server/logika/obyvatelia'), sprava = require('../server/logika/sprava');
   if (!id) {
-    for (const s of data.stanice) console.log(`${s.nazov.padEnd(24)} ${String(k[s.id].length).padStart(3)}${s.kostra ? '  (opustená – ožije po obsadení)' : ''}`);
-    console.log('Spolu:', Object.values(k).flat().length);
+    for (const s of data.stanice) if (sprava.konfig(s.id)) {
+      sprava.aktualizuj(s.id);
+      console.log(`${s.nazov.padEnd(24)} žije ${String(O.riadky(s.id).length).padStart(3)}  (cieľ ${O.ciel(s.id)} pri ${sprava.nacitajRiadok(s.id).obyvatelia} obyvateľoch)`);
+    }
+    const st = db.prepare('SELECT stav, COUNT(*) n FROM obyvatelia GROUP BY stav').all();
+    console.log('Spolu:', st.map(x => `${x.stav} ${x.n}`).join(', '));
   } else {
-    if (!k[id]) { console.log(`Stanica "${id}" neexistuje.`); process.exit(1); }
-    for (const o of k[id]) console.log(`\n${o.meno}, ${o.vek} r. – ${o.povolanie}\n  ${o.pribeh}\n  „${o.veta}“\n  Tajomstvo: ${o.tajomstvo}`);
+    if (!data.stanicePodlaId[id]) { console.log(`Stanica "${id}" neexistuje.`); process.exit(1); }
+    for (const o of O.riadky(id)) console.log(`\n${o.meno}, ${o.vek} r. – ${o.povolanie}${o.funkcia ? ` [${o.funkcia}]` : ''} (${o.zdroj})\n  ${o.pribeh}\n  „${o.veta}“\n  Tajomstvo: ${o.tajomstvo}${o.zaznamy.map(z => `\n  • ${z.text}`).join('')}`);
   }
+} else if (prikaz === 'pristahuj') {
+  const n = Number(process.argv[4]);
+  if (!data.stanicePodlaId[id] || !(n > 0)) { console.log('Použitie: npm run npc -- pristahuj STANICA POCET'); process.exit(1); }
+  const novi = require('../server/logika/obyvatelia').pristahuj(id, n);
+  for (const o of novi) console.log(`+ ${o.meno}, ${o.vek} r. – ${o.povolanie}`);
+  console.log(`Prisťahovaných: ${novi.length}.`);
+} else if (prikaz === 'odisli') {
+  const r = id ? db.prepare("SELECT * FROM obyvatelia WHERE stav IN ('odisiel', 'mrtvy') AND domov = ? ORDER BY koniec DESC LIMIT 30").all(id)
+    : db.prepare("SELECT * FROM obyvatelia WHERE stav IN ('odisiel', 'mrtvy') ORDER BY koniec DESC LIMIT 30").all();
+  for (const o of r) console.log(`${new Date(o.koniec).toLocaleString('sk-SK')}  ${o.stav === 'mrtvy' ? '✝' : '→'} ${o.meno} (${data.stanicePodlaId[o.domov]?.nazov})`);
+  if (!r.length) console.log('Nikto zatiaľ neodišiel ani nezomrel.');
 } else {
-  console.log('Príkazy: zoznam | historia | ozivit ID | zabit ID | udrzba | doplnit [STANICA] | rekruti STANICA N | limity | umrtia | obyvatelia [STANICA]');
+  console.log('Príkazy: zoznam | historia | ozivit ID | zabit ID | udrzba | doplnit [STANICA] | rekruti STANICA N | limity | umrtia | obyvatelia [STANICA] | pristahuj STANICA N | odisli [STANICA]');
 }

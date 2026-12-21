@@ -321,6 +321,22 @@ for (const u of data.udalosti) for (const v of u.volby) {
   }
 }
 
+// Ručne napísaní obyvatelia (data/npc/obyvatelia.json).
+{
+  const R = nacitaj('npc/obyvatelia.json').obyvatelia, videne = new Set();
+  for (const o of R) {
+    const kde = `npc/obyvatelia.json ${o.id || '?'}`;
+    if (!/^[a-z0-9_]+$/.test(o.id || '')) chyby.push(`${kde}: id musí byť z malých písmen, číslic a _`);
+    if (videne.has(o.id)) chyby.push(`${kde}: id je dvakrát`);
+    videne.add(o.id);
+    for (const k of ['stanica', 'meno', 'vek', 'pohlavie', 'povolanie', 'povaha', 'pribeh']) if (o[k] === undefined || o[k] === '') chyby.push(`${kde}: chýba "${k}"`);
+    if (o.stanica && !data.stanicePodlaId[o.stanica]) chyby.push(`${kde}: neznáma stanica "${o.stanica}"`);
+    if (o.pohlavie && !['muž', 'žena'].includes(o.pohlavie)) chyby.push(`${kde}: pohlavie je "muž" alebo "žena"`);
+    if (o.vek !== undefined && !(Number.isInteger(o.vek) && o.vek >= 5 && o.vek <= 100)) chyby.push(`${kde}: vek 5–100`);
+    if (data.npc.some(n => n.meno === o.meno)) chyby.push(`${kde}: meno "${o.meno}" má už hlavná postava`);
+  }
+}
+
 // Denné rozvrhy NPC (data/npc/rozvrhy.json + rezim v postavách).
 {
   const RZ = data.rozvrhy;

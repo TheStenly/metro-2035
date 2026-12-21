@@ -36,7 +36,10 @@ function osadnici(hracId) {
     let n = r.pocet;
     for (let i = 0; i < dni; i++) n = Math.floor(n * (1 - V().odchodZaDen / 100));
     db.prepare('UPDATE hrac_osadnici SET pocet = ?, cas = ? WHERE hrac_id = ?').run(n, Math.max(r.cas, r.od + V().dniCakania * DEN()) + dni * DEN(), hracId);
-    if (n < r.pocet) require('./postava').zapisDennik(hracId, `Osadníci strácajú trpezlivosť: ${r.pocet - n} z nich sa vrátilo domov.`);
+    if (n < r.pocet) {
+      require('./postava').zapisDennik(hracId, `Osadníci strácajú trpezlivosť: ${r.pocet - n} z nich sa vrátilo domov.`);
+      require('./obyvatelia').vratOsadnikov(hracId, n);   // aj pomenovaní ľudia z kartotéky sa vracajú domov
+    }
     return n;
   }
   return r.pocet;
@@ -69,6 +72,7 @@ function verbuj(p, n) {
     if (!db.prepare('UPDATE sprava_stanice SET obyvatelia = obyvatelia - ? WHERE stanica = ? AND obyvatelia >= ?').run(n, stanica, n).changes) return { chyba: 'Toľko ľudí tu nie je.' };
     const den = Math.floor(cas.teraz() / DEN()), t = cas.teraz();
     db.prepare('INSERT INTO udrzba VALUES (?, ?) ON CONFLICT (kluc) DO UPDATE SET cas = cas + excluded.cas').run(`verbovanie:${p.hrac_id}:${stanica}:${den}`, n);
+    require('./obyvatelia').odvedOsadnikov(stanica, n, p.hrac_id, p.meno);   // skutoční ľudia z kartotéky odchádzajú s hráčom
     const mal = osadnici(p.hrac_id);
     db.prepare('INSERT INTO hrac_osadnici (hrac_id, pocet, od, cas) VALUES (?, ?, ?, ?) ON CONFLICT (hrac_id) DO UPDATE SET pocet = pocet + excluded.pocet, od = CASE WHEN pocet = 0 THEN excluded.od ELSE od END')
       .run(p.hrac_id, n, t, t);
@@ -77,7 +81,10 @@ function verbuj(p, n) {
   });
 }
 function prepustOsadnikov(p) {
-  db.prepare('UPDATE hrac_osadnici SET pocet = 0 WHERE hrac_id = ?').run(p.hrac_id);
+  db.transakcia(() => {
+    db.prepare('UPDATE hrac_osadnici SET pocet = 0 WHERE hrac_id = ?').run(p.hrac_id);
+    require('./obyvatelia').vratOsadnikov(p.hrac_id, 0);
+  });
   return { ok: true, sprava: 'Osadníci sa rozišli domov.' };
 }
 
@@ -132,6 +139,10 @@ function obsad(p) {
     if (!db.prepare('INSERT OR IGNORE INTO stanice_obsadenie VALUES (?, ?, ?, ?)').run(stanica, p.hrac_id, hlavna || stanica, cas.teraz()).changes) return { chyba: 'Stanica je už obsadená.' };
     sprava.aktualizuj(stanica);   // založí správu zo šablóny
     db.prepare('UPDATE sprava_stanice SET obyvatelia = ? WHERE stanica = ?').run(pocet, stanica);
+    // Pomenovaní ľudia: vlastní osadníci sa usadia, inak sa presťahujú ľudia z hlavnej stanice; zvyšok doplnia noví.
+    const O2 = require('./obyvatelia');
+    if (hlavna && moji < O.osadnici) O2.presunLudi(hlavna, stanica, O.osadnici); else O2.usad(p.hrac_id, stanica);
+    O2.zosynchronizuj(stanica, true);
     if (!hlavna) {
       // Nová samostatná stanica: hráč sa stáva jej občanom (inde stráca funkcie).
       if (p.obcan && p.obcan !== stanica && sprava.konfig(p.obcan)) sprava.opustiFunkcie(p.obcan, p);
