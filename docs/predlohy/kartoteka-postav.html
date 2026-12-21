@@ -1,0 +1,1952 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;unsafe-inline&#39; blob:; style-src &#39;unsafe-inline&#39;; img-src data: blob:; font-src data:; media-src data: blob:; connect-src &#39;none&#39;; frame-src &#39;none&#39;; form-action &#39;none&#39;; base-uri &#39;none&#39;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartotéka Pražského metra 2035</title>
+<style data-house>/*
+  The house base, version 2: the rules every assembled artifact page starts from.
+  The assembler places this sheet before the body, so a <style> block in the body
+  that sets a token below wins. The token and class names are a fixed catalogue
+  (ARTIFACT_BASE_VERSION in ../artifacts.constant.ts); renaming one breaks pages
+  that are already stored and the playbook that teaches the names.
+
+  Direction: a quiet working document. Plain elements carry the look, so plain
+  semantic HTML already reads well; colour marks state and links, never decor.
+  The one colour comes from --brand: the accent, surfaces and lines derive from it.
+  Cards are bordered, never shadowed; callouts are tinted, never side-striped.
+  System fonts only: the page runs with no network.
+*/
+
+/*
+  A Japanese, Chinese or Korean face draws Cyrillic and Latin letters full-width,
+  so a sentence set in one reads as spaced out letter by letter. These names stand
+  for CJK code points only: a page that names one for a mood still sets its other
+  text in the next face of its stack. A name that matches no installed face leaves
+  its CJK text to the next face too.
+*/
+@font-face{font-family:"Hiragino Mincho ProN";src:local("Hiragino Mincho ProN"),local("HiraMinProN-W3");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Hiragino Mincho Pro";src:local("Hiragino Mincho Pro"),local("HiraMinPro-W3");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Hiragino Kaku Gothic ProN";src:local("Hiragino Kaku Gothic ProN"),local("HiraKakuProN-W3");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Hiragino Kaku Gothic Pro";src:local("Hiragino Kaku Gothic Pro"),local("HiraKakuPro-W3");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Hiragino Sans";src:local("Hiragino Sans"),local("HiraginoSans-W3");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Hiragino Maru Gothic ProN";src:local("Hiragino Maru Gothic ProN"),local("HiraMaruProN-W4");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Yu Mincho";src:local("Yu Mincho"),local("YuMincho");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"YuMincho";src:local("YuMincho"),local("Yu Mincho");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Yu Gothic";src:local("Yu Gothic"),local("YuGothic");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"YuGothic";src:local("YuGothic"),local("Yu Gothic");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Meiryo";src:local("Meiryo");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"MS Mincho";src:local("MS Mincho");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"MS PMincho";src:local("MS PMincho");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"MS Gothic";src:local("MS Gothic");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"MS PGothic";src:local("MS PGothic");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Serif JP";src:local("Noto Serif JP");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Sans JP";src:local("Noto Sans JP");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Serif CJK JP";src:local("Noto Serif CJK JP");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Sans CJK JP";src:local("Noto Sans CJK JP");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"PingFang SC";src:local("PingFang SC");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"PingFang TC";src:local("PingFang TC");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Songti SC";src:local("Songti SC");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"STSong";src:local("STSong");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"SimSun";src:local("SimSun");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Microsoft YaHei";src:local("Microsoft YaHei");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Serif SC";src:local("Noto Serif SC");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Sans SC";src:local("Noto Sans SC");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Apple SD Gothic Neo";src:local("Apple SD Gothic Neo");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Malgun Gothic";src:local("Malgun Gothic");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+@font-face{font-family:"Noto Sans KR";src:local("Noto Sans KR");font-weight:100 900;unicode-range:U+1100-11FF,U+2E80-33FF,U+3400-4DBF,U+4E00-9FFF,U+A960-A97F,U+AC00-D7AF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f5f6f6;
+  --text: #252a2c;
+  --muted: #5f6b73;
+  --border: #e3e6e8;
+  --brand: #3a68de;
+  --accent: var(--brand);
+  --accent-contrast: #ffffff;
+  --good: #2b764d;
+  --warn: #ab4e08;
+  --bad: #c62a28;
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+    "Hiragino Sans", "Yu Gothic", Meiryo, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK JP",
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 0.5rem;
+  --chart-1: #3a68de;
+  --chart-2: #13917f;
+  --chart-3: #d97b0d;
+  --chart-4: #c2417a;
+  --chart-5: #7656c2;
+  --chart-6: #5f6b73;
+}
+
+/*
+  The dark set and the pin weigh no more than :root, so a page's own :root
+  (after this sheet) still sets its own colours on a page pinned dark.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --bg: #0a0a0a;
+    --surface: #151819;
+    --text: #e3e6e8;
+    --muted: #9ea7ad;
+    --border: #262626;
+    --accent: #60a5fa;
+    --accent-contrast: #0a0a0a;
+    --good: #4db27c;
+    --warn: #f59e0b;
+    --bad: #f26b69;
+    --chart-1: #60a5fa;
+    --chart-2: #34c3ab;
+    --chart-3: #f5a524;
+    --chart-4: #e0679d;
+    --chart-5: #a48be6;
+    --chart-6: #9ea7ad;
+  }
+}
+
+:root:where([data-theme="dark"]) {
+  --bg: #0a0a0a;
+  --surface: #151819;
+  --text: #e3e6e8;
+  --muted: #9ea7ad;
+  --border: #262626;
+  --accent: #60a5fa;
+  --accent-contrast: #0a0a0a;
+  --good: #4db27c;
+  --warn: #f59e0b;
+  --bad: #f26b69;
+  --chart-1: #60a5fa;
+  --chart-2: #34c3ab;
+  --chart-3: #f5a524;
+  --chart-4: #e0679d;
+  --chart-5: #a48be6;
+  --chart-6: #9ea7ad;
+}
+
+/* ---- Plain elements ---------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The hidden attribute beats every layout class (.stack, .grid, .row show by display). */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+/*
+  Running text keeps normal tracking whatever the page sets: wide tracking suits a
+  short uppercase label and pulls a sentence apart, Cyrillic and CJK most of all.
+  A label keeps its tracking as `.eyebrow` or a span.
+*/
+:is(p, li, td, th, dd, dt, blockquote, figcaption):not(.eyebrow) {
+  letter-spacing: normal !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 2rem 0 0.75rem;
+  color: var(--text);
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+h4 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+strong,
+b {
+  font-weight: 650;
+}
+
+small {
+  font-size: 0.875rem;
+}
+
+mark {
+  background: color-mix(in srgb, var(--warn) 22%, var(--bg));
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 0.2em;
+}
+
+hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+ul,
+ol {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+  max-width: 72ch;
+}
+
+li + li {
+  margin-top: 0.25rem;
+}
+
+li > ul,
+li > ol {
+  margin: 0.25rem 0 0;
+}
+
+dl {
+  margin: 0 0 1rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.3em;
+  background: var(--surface);
+}
+
+kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 0.3em;
+}
+
+pre {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  line-height: 1.5;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+figure {
+  margin: 1.5rem 0;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+details {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+details > :last-child {
+  margin-bottom: 0;
+}
+
+table {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+thead th {
+  border-bottom-color: color-mix(in srgb, var(--text) 25%, var(--bg));
+}
+
+tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+tfoot td,
+tfoot th {
+  border-top: 1px solid color-mix(in srgb, var(--text) 25%, var(--bg));
+  font-weight: 600;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/*
+  Every button's ground, with no weight: a page's own button that sets no
+  ground reads on the house surface, not the browser's button face, and any
+  page rule still wins. Colours only; the button look is under Controls.
+*/
+:where(button) {
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.75);
+  padding: 0.375rem 0.625rem;
+}
+
+/* ---- The catalogue ----------------------------------------------------- */
+
+.muted {
+  color: var(--muted);
+}
+
+.page-header {
+  margin: 0 0 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.page-header > :last-child {
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.lede {
+  margin: 0 0 1rem;
+  max-width: 65ch;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.section {
+  margin: 2.5rem 0;
+}
+
+.section > :first-child {
+  margin-top: 0;
+}
+
+.section > :last-child {
+  margin-bottom: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stack > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+.grid > * {
+  min-width: 0;
+  margin-top: 0;
+}
+
+.grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 56rem) {
+  .grid.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .grid.cols-2,
+  .grid.cols-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  margin: 0 0 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  /* Its own text colour: inside a deep band it would inherit the band's light text. */
+  color: var(--text);
+}
+
+.grid > .card {
+  margin-bottom: 0;
+}
+
+.card > :first-child {
+  margin-top: 0;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.card > h2,
+.card > h3,
+.card > h4 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 1px;
+  margin: 0 0 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--border);
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 1rem 1.25rem;
+  background: var(--bg);
+  /* As a card: its own ground, its own text colour, inside a deep band too. */
+  color: var(--text);
+}
+
+.kpi-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.kpi-value {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-delta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-delta.up {
+  color: var(--good);
+}
+
+.kpi-delta.down {
+  color: var(--bad);
+}
+
+.callout {
+  --callout-tone: var(--accent);
+  margin: 0 0 1rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--callout-tone) 35%, var(--bg));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--callout-tone) 7%, var(--bg));
+}
+
+.callout > :first-child {
+  margin-top: 0;
+}
+
+.callout > :last-child {
+  margin-bottom: 0;
+}
+
+.callout > strong:first-child,
+.callout > b:first-child {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.callout.info {
+  --callout-tone: var(--accent);
+}
+
+.callout.success {
+  --callout-tone: var(--good);
+}
+
+.callout.warn {
+  --callout-tone: var(--warn);
+}
+
+.callout.danger {
+  --callout-tone: var(--bad);
+}
+
+.badge {
+  --badge-tone: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--badge-tone) 35%, var(--bg));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--badge-tone) 9%, var(--bg));
+  color: color-mix(in srgb, var(--badge-tone) 80%, var(--text));
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+
+.badge.info {
+  --badge-tone: var(--accent);
+}
+
+.badge.success {
+  --badge-tone: var(--good);
+}
+
+.badge.warn {
+  --badge-tone: var(--warn);
+}
+
+.badge.danger {
+  --badge-tone: var(--bad);
+}
+
+.table-wrap {
+  margin: 0 0 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.table-wrap > table {
+  margin: 0;
+}
+
+.table-wrap th:first-child,
+.table-wrap td:first-child {
+  padding-left: 1rem;
+}
+
+.table-wrap th:last-child,
+.table-wrap td:last-child {
+  padding-right: 1rem;
+}
+
+.table-wrap thead th {
+  background: var(--surface);
+}
+
+table[data-sortable] thead th {
+  cursor: pointer;
+  user-select: none;
+}
+
+table[data-sortable] thead th:hover {
+  color: var(--text);
+}
+
+table[data-sortable] thead th::after {
+  content: "\2195";
+  display: inline-block;
+  margin-left: 0.35em;
+  opacity: 0.35;
+}
+
+table[data-sortable] thead th[aria-sort="ascending"]::after {
+  content: "\2191";
+  opacity: 1;
+}
+
+table[data-sortable] thead th[aria-sort="descending"]::after {
+  content: "\2193";
+  opacity: 1;
+}
+
+[data-tabs] {
+  margin: 0 0 1.5rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 1rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs > [data-tab] {
+  min-height: 0;
+  border-radius: 0;
+  margin-bottom: -1px;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabs > [data-tab]:hover {
+  color: var(--text);
+}
+
+.tabs > [data-tab][aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+[data-panel][hidden] {
+  display: none;
+}
+
+[data-panel] > :first-child {
+  margin-top: 0;
+}
+
+.chart {
+  position: relative;
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.chart > :first-child {
+  margin-top: 0;
+}
+
+.chart > :last-child {
+  margin-bottom: 0;
+}
+
+.chart canvas {
+  display: block;
+  width: 100%;
+}
+
+.sources {
+  margin: 2.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.sources h2,
+.sources h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.sources ol,
+.sources ul {
+  max-width: none;
+}
+
+.sources a {
+  word-break: break-word;
+}
+
+/* A bare table scrolls inside itself on a phone instead of widening the page. */
+@media (max-width: 40rem) {
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .table-wrap > table {
+    display: table;
+  }
+}
+
+/* ---- The one-colour theme ---------------------------------------------- */
+/*
+  A page recolours itself by setting --brand. The accent is that colour made
+  dark enough for a light ground and light enough for a dark one, so the fixed
+  text-on-accent colours stay readable. Surfaces and lines lean toward it.
+  Proven on 14 colours in both modes (the palette sweep of the baseline).
+*/
+
+@supports (color: oklch(from red min(l, 0.53) c h)) and (color: oklch(from red max(l, 0.72) c h)) {
+  :root {
+    --accent: oklch(from var(--brand) min(l, 0.53) c h);
+    --surface: color-mix(in oklch, var(--brand) 5%, #f6f7f7);
+    --border: color-mix(in oklch, var(--brand) 9%, #e3e6e8);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      --accent: oklch(from var(--brand) max(l, 0.72) c h);
+      --surface: color-mix(in oklch, var(--brand) 7%, #151819);
+      --border: color-mix(in oklch, var(--brand) 12%, #262626);
+    }
+  }
+
+  :root:where([data-theme="dark"]) {
+    --accent: oklch(from var(--brand) max(l, 0.72) c h);
+    --surface: color-mix(in oklch, var(--brand) 7%, #151819);
+    --border: color-mix(in oklch, var(--brand) 12%, #262626);
+  }
+}
+
+/* A page pinned to one look by the assembler (./page-theme.ts). */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
+/* ---- Controls ---------------------------------------------------------- */
+/*
+  Tool and showpiece pages only: a document, which every page stored before
+  levels is, keeps the look of its own `.field` or `.primary`. The scope adds
+  no weight; `.row`, `.num` and a button with no class serve any page. The
+  button look reaches a button with no class and the house's own button
+  classes, never a page's own `.option` button through a property it did not set.
+*/
+
+button:where(:not([class])),
+:where(body[data-level="tool"], body[data-level="showpiece"]) .btn,
+:where(body[data-level="tool"], body[data-level="showpiece"]) button:where(.primary, .danger, .chip, .tick) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.75);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 550;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:where(:not([class])):hover,
+:where(body[data-level="tool"], body[data-level="showpiece"]) .btn:hover,
+:where(body[data-level="tool"], body[data-level="showpiece"]) button:where(.primary, .danger, .chip, .tick):hover {
+  border-color: color-mix(in srgb, var(--text) 35%, var(--bg));
+}
+
+button:where(:not([class])):disabled,
+:where(body[data-level="tool"], body[data-level="showpiece"]) button:where(.btn, .primary, .danger, .chip, .tick):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) button.primary,
+:where(body[data-level="tool"], body[data-level="showpiece"]) .btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) button.danger,
+:where(body[data-level="tool"], body[data-level="showpiece"]) .btn.danger {
+  border-color: var(--bad);
+  background: var(--bg);
+  color: var(--bad);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) :is(input, select, textarea) {
+  min-height: 2.25rem;
+  max-width: 100%;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) input:is([type="range"], [type="checkbox"], [type="radio"]) {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--accent);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+  margin: 0 0 1rem;
+  font-weight: 550;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .field > :is(input, select, textarea) {
+  width: 100%;
+  font-weight: 400;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+  margin: 0 0 1rem;
+}
+
+.row > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .pair {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .pair > input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .pair > input:not([type="range"]) {
+  flex: 0 0 7.5rem;
+  width: 7.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .chip {
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .seg {
+  display: inline-flex;
+  margin: 0 0 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.75);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .seg > button {
+  min-height: 2rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  font-weight: 500;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .seg > button + button {
+  border-left: 1px solid var(--border);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .seg > button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .result {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 8vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .result small {
+  margin-left: 0.25rem;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.35em;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .meter {
+  height: 0.5rem;
+  margin: 0 0 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .meter.danger > span {
+  background: var(--bad);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .tick {
+  width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  background: var(--bg);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .tick[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .tick[aria-pressed="true"]::after {
+  content: "\2713";
+  font-weight: 700;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .status {
+  min-height: 1.25rem;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .status.danger {
+  color: var(--bad);
+}
+
+:where(body[data-level="tool"], body[data-level="showpiece"]) .empty {
+  max-width: none;
+  margin: 0 0 1rem;
+  padding: 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Levels ------------------------------------------------------------ */
+
+body[data-level="tool"] {
+  max-width: 60rem;
+}
+
+body[data-level="showpiece"] {
+  max-width: none;
+  padding: 0;
+}
+
+/*
+  Every top-level block of a showpiece is full width. A band centres its
+  content in a 68rem column; any other block keeps its own max-width and
+  gets only an edge, with no weight, so the page's own padding wins.
+*/
+:where(body[data-level="showpiece"] > *) {
+  padding-inline: 1.25rem;
+}
+
+:where(body[data-level="showpiece"]) > .band {
+  padding-inline: max(1.25rem, calc((100% - 68rem) / 2));
+}
+
+/* No more weight than the base button rule it reshapes: a page's own `.x button` rule wins. */
+:where(body[data-level="showpiece"]) button:where(:not([class])),
+:where(body[data-level="showpiece"]) .btn,
+:where(body[data-level="showpiece"]) button:where(.primary, .danger) {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: 999px;
+}
+
+/* ---- Showpiece pieces -------------------------------------------------- */
+/* Showpiece pages only, as the controls above: the scope adds no weight. */
+
+:where(body[data-level="showpiece"]) .band {
+  margin: 0;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+:where(body[data-level="showpiece"]) .band > :first-child {
+  margin-top: 0;
+}
+
+:where(body[data-level="showpiece"]) .band > :last-child {
+  margin-bottom: 0;
+}
+
+:where(body[data-level="showpiece"]) .band > h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  letter-spacing: -0.015em;
+}
+
+:where(body[data-level="showpiece"]) .band.alt {
+  background: var(--surface);
+}
+
+:where(body[data-level="showpiece"]) .band.deep,
+:where(body[data-level="showpiece"]) .featured {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+/*
+  An inverted ground is the other mode's ground, so it takes the other mode's
+  accent: accent text and a primary button on it stay readable. A card, key
+  figure or chart inside it has the page's own ground again, and its accent.
+*/
+:where(body[data-level="showpiece"]) :where(.band.deep, .featured) {
+  --accent: #60a5fa;
+  --accent-contrast: #0a0a0a;
+}
+
+:where(body[data-level="showpiece"]) :where(.band.deep, .featured) :where(.card, .kpi, .chart) {
+  --accent: var(--brand);
+  --accent-contrast: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"]) body[data-level="showpiece"]) :where(.band.deep, .featured) {
+    --accent: var(--brand);
+    --accent-contrast: #ffffff;
+  }
+
+  :where(:root:not([data-theme="light"]) body[data-level="showpiece"]) :where(.band.deep, .featured) :where(.card, .kpi, .chart) {
+    --accent: #60a5fa;
+    --accent-contrast: #0a0a0a;
+  }
+}
+
+:where(:root[data-theme="dark"] body[data-level="showpiece"]) :where(.band.deep, .featured) {
+  --accent: var(--brand);
+  --accent-contrast: #ffffff;
+}
+
+:where(:root[data-theme="dark"] body[data-level="showpiece"]) :where(.band.deep, .featured) :where(.card, .kpi, .chart) {
+  --accent: #60a5fa;
+  --accent-contrast: #0a0a0a;
+}
+
+@supports (color: oklch(from red min(l, 0.53) c h)) and (color: oklch(from red max(l, 0.72) c h)) {
+  :where(body[data-level="showpiece"]) :where(.band.deep, .featured) {
+    --accent: oklch(from var(--brand) max(l, 0.72) c h);
+  }
+
+  :where(body[data-level="showpiece"]) :where(.band.deep, .featured) :where(.card, .kpi, .chart) {
+    --accent: oklch(from var(--brand) min(l, 0.53) c h);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :where(:root:not([data-theme="light"]) body[data-level="showpiece"]) :where(.band.deep, .featured) {
+      --accent: oklch(from var(--brand) min(l, 0.53) c h);
+    }
+
+    :where(:root:not([data-theme="light"]) body[data-level="showpiece"]) :where(.band.deep, .featured) :where(.card, .kpi, .chart) {
+      --accent: oklch(from var(--brand) max(l, 0.72) c h);
+    }
+  }
+
+  :where(:root[data-theme="dark"] body[data-level="showpiece"]) :where(.band.deep, .featured) {
+    --accent: oklch(from var(--brand) min(l, 0.53) c h);
+  }
+
+  :where(:root[data-theme="dark"] body[data-level="showpiece"]) :where(.band.deep, .featured) :where(.card, .kpi, .chart) {
+    --accent: oklch(from var(--brand) max(l, 0.72) c h);
+  }
+}
+
+:where(body[data-level="showpiece"]) .band.accent {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Text on an inverted or accent ground takes that ground's own text colour. */
+:where(body[data-level="showpiece"]) :is(.band.deep, .band.accent, .featured) :is(h1, h2, h3, h4, .lede, .eyebrow, .muted, .hint, .result, .result small, .kpi-label, .kpi-value, a:not(.btn)) {
+  color: inherit;
+}
+
+:where(body[data-level="showpiece"]) .band.accent :is(button, .btn).primary {
+  border-color: var(--accent-contrast);
+  background: var(--accent-contrast);
+  color: var(--accent);
+}
+
+:where(body[data-level="showpiece"]) .hero {
+  padding-block: clamp(3.5rem, 9vw, 7rem);
+}
+
+:where(body[data-level="showpiece"]) .hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 6.5vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+:where(body[data-level="showpiece"]) .hero .lede {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+}
+
+:where(body[data-level="showpiece"]) .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+
+:where(body[data-level="showpiece"]) .steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1.5rem;
+  max-width: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+:where(body[data-level="showpiece"]) .steps > * {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 2px solid currentcolor;
+  counter-increment: step;
+}
+
+:where(body[data-level="showpiece"]) .steps > *::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+:where(body[data-level="showpiece"]) .steps > * > :first-child {
+  margin-top: 0;
+}
+
+:where(body[data-level="showpiece"]) .center {
+  text-align: center;
+}
+
+:where(body[data-level="showpiece"]) .center > * {
+  margin-inline: auto;
+}
+
+:where(body[data-level="showpiece"]) .center .actions {
+  justify-content: center;
+}
+
+/* ---- Print ------------------------------------------------------------- */
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f6f6;
+    --text: #111111;
+    --muted: #4b555c;
+    --border: #d5d9dc;
+  }
+
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    max-width: none;
+    padding: 0;
+    font-size: 11pt;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  .card,
+  .kpi,
+  .kpis,
+  .callout,
+  .chart,
+  figure,
+  pre,
+  blockquote,
+  tr {
+    break-inside: avoid;
+  }
+
+  .table-wrap {
+    overflow: visible;
+  }
+
+  .tabs {
+    display: none;
+  }
+
+  [data-panel][hidden] {
+    display: block !important;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  .sources a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+<script>// The house runtime, inlined into the head of every final artifact page (see
+// ./assemble-artifact-page.ts). It runs in a sandboxed frame with an opaque
+// origin and no network: it talks only to the parent frame, by postMessage.
+// Behaviours are switched on by attribute, never by a call from the page:
+//   table[data-sortable]                      click a header to sort
+//   [data-tabs] > .tabs > [data-tab="x"]      selects [data-panel="x"] in the same [data-tabs]
+// Messages to the parent: artifact:ready,
+// artifact:error { code: "navigation_blocked" | "script_error", message },
+// artifact:open-link { href },
+// artifact:interaction { interaction_type: "click" | "key" | "touch" } (once per load).
+;(() => {
+  const post = (message) => {
+    try {
+      window.parent.postMessage(message, "*")
+    } catch (_error) {
+      // A detached frame has no parent to tell.
+    }
+    return undefined
+  }
+
+  // ---- Storage: the sandbox throws on localStorage; pages get a stand-in
+  // that lives as long as the page does.
+  const memoryStorage = () => {
+    const items = new Map()
+    const storage = {
+      getItem: (key) => {
+        const value = items.get(String(key))
+        return value === undefined ? null : value
+      },
+      setItem: (key, value) => {
+        items.set(String(key), String(value))
+        return undefined
+      },
+      removeItem: (key) => {
+        items.delete(String(key))
+        return undefined
+      },
+      clear: () => {
+        items.clear()
+        return undefined
+      },
+      key: (index) => {
+        const keys = Array.from(items.keys())
+        return index >= 0 && index < keys.length ? keys[index] : null
+      },
+    }
+    Object.defineProperty(storage, "length", {
+      get: () => {
+        return items.size
+      },
+    })
+    return storage
+  }
+
+  for (const name of ["localStorage", "sessionStorage"]) {
+    try {
+      Object.defineProperty(window, name, {
+        configurable: true,
+        enumerable: true,
+        value: memoryStorage(),
+      })
+    } catch (_error) {
+      // Left as the browser gave it.
+    }
+  }
+
+  // ---- Errors and readiness.
+  const describe = (value) => {
+    if (value && typeof value.message === "string") return value.message
+    try {
+      return String(value)
+    } catch (_error) {
+      return "Unknown error"
+    }
+  }
+
+  // `code` is what the host words for the user, in their language; `message`
+  // is the browser's own text, in the browser's language, a technical detail.
+  // The sandbox has no allow-top-navigation, so a page that moves the top or
+  // parent frame throws a SecurityError that names the navigation or Location.
+  const classify = (value, message) => {
+    if (
+      value &&
+      value.name === "SecurityError" &&
+      /navigat|location/i.test(message)
+    )
+      return "navigation_blocked"
+    return "script_error"
+  }
+
+  const report = (value) => {
+    const message = describe(value)
+    post({ type: "artifact:error", code: classify(value, message), message })
+    return undefined
+  }
+
+  window.addEventListener("error", (event) => {
+    return report(event.error || event.message)
+  })
+  window.addEventListener("unhandledrejection", (event) => {
+    return report(event.reason)
+  })
+
+  // ---- The first interaction, once per load: was the page used or only
+  // looked at. A touch comes before the click it also makes, so it names it.
+  const firstInteraction = [
+    ["touchstart", "touch"],
+    ["click", "click"],
+    ["keydown", "key"],
+  ].map(([name, interactionType]) => {
+    const handler = () => {
+      for (const [other, otherHandler] of firstInteraction) {
+        document.removeEventListener(other, otherHandler, true)
+      }
+      post({ type: "artifact:interaction", interaction_type: interactionType })
+      return undefined
+    }
+    return [name, handler]
+  })
+  for (const [name, handler] of firstInteraction) {
+    document.addEventListener(name, handler, { capture: true, passive: true })
+  }
+
+  // ---- The link bridge: an outbound link is opened by the host, after the
+  // visitor confirms it there. In-page anchors keep scrolling the page.
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target
+      const link = target?.closest ? target.closest("a[href]") : null
+      if (!link) return undefined
+      const raw = (link.getAttribute("href") || "").trim()
+      if (raw.startsWith("#")) return undefined
+      event.preventDefault()
+      let url = null
+      try {
+        url = new URL(raw, "https://invalid.invalid/")
+      } catch (_error) {
+        return undefined
+      }
+      if (url.hostname === "invalid.invalid") return undefined
+      if (
+        url.protocol === "http:" ||
+        url.protocol === "https:" ||
+        url.protocol === "mailto:"
+      ) {
+        post({ type: "artifact:open-link", href: url.href })
+      }
+      return undefined
+    },
+    true,
+  )
+
+  // ---- Sortable tables.
+  const cellValue = (row, index) => {
+    const cell = row.cells[index]
+    if (!cell) return ""
+    const explicit = cell.getAttribute("data-value")
+    return (explicit === null ? cell.textContent || "" : explicit).trim()
+  }
+
+  const asNumber = (text) => {
+    const cleaned = text
+      .replace(/[\s,$\u20ac\u00a3\u00a5%]/g, "")
+      .replace(/\u2212/g, "-")
+    if (
+      cleaned === "" ||
+      !/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(cleaned)
+    )
+      return null
+    return Number(cleaned)
+  }
+
+  const compareCells = (left, right) => {
+    const a = asNumber(left)
+    const b = asNumber(right)
+    if (a !== null && b !== null) return a - b
+    return left.localeCompare(right, undefined, {
+      numeric: true,
+      sensitivity: "base",
+    })
+  }
+
+  const setupSortable = (table) => {
+    const head = table.tHead ? table.tHead.rows[0] : null
+    const body = table.tBodies[0]
+    if (!head || !body) return undefined
+    const headers = Array.from(head.cells)
+    headers.forEach((header, index) => {
+      header.tabIndex = 0
+      const sort = () => {
+        const descending = header.getAttribute("aria-sort") === "ascending"
+        for (const other of headers) other.removeAttribute("aria-sort")
+        header.setAttribute(
+          "aria-sort",
+          descending ? "descending" : "ascending",
+        )
+        const rows = Array.from(body.rows)
+        rows.sort((x, y) => {
+          const order = compareCells(cellValue(x, index), cellValue(y, index))
+          return descending ? -order : order
+        })
+        for (const row of rows) body.appendChild(row)
+        return undefined
+      }
+      header.addEventListener("click", sort)
+      header.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault()
+          sort()
+        }
+        return undefined
+      })
+    })
+    return undefined
+  }
+
+  // ---- Tabs: [data-tab="x"] selects [data-panel="x"] inside the same [data-tabs].
+  let tabIds = 0
+  const setupTabs = (container) => {
+    const own = (element) => {
+      return element.closest("[data-tabs]") === container
+    }
+    const tabs = Array.from(container.querySelectorAll("[data-tab]")).filter(
+      own,
+    )
+    const panels = Array.from(
+      container.querySelectorAll("[data-panel]"),
+    ).filter(own)
+    if (tabs.length === 0) return undefined
+    const row = tabs[0].parentElement
+    if (row) row.setAttribute("role", "tablist")
+    const panelFor = (tab) => {
+      const key = tab.getAttribute("data-tab")
+      return (
+        panels.find((panel) => panel.getAttribute("data-panel") === key) || null
+      )
+    }
+    const select = (chosen, focus) => {
+      for (const tab of tabs) {
+        const selected = tab === chosen
+        tab.setAttribute("aria-selected", selected ? "true" : "false")
+        tab.tabIndex = selected ? 0 : -1
+      }
+      const shown = panelFor(chosen)
+      for (const panel of panels) panel.hidden = panel !== shown
+      if (focus) chosen.focus()
+      return undefined
+    }
+    for (const tab of tabs) {
+      tabIds += 1
+      tab.setAttribute("role", "tab")
+      if (tab.tagName === "BUTTON" && !tab.hasAttribute("type"))
+        tab.setAttribute("type", "button")
+      const panel = panelFor(tab)
+      if (panel) {
+        if (!panel.id) panel.id = `artifact-panel-${tabIds}`
+        if (!tab.id) tab.id = `artifact-tab-${tabIds}`
+        panel.setAttribute("role", "tabpanel")
+        panel.setAttribute("aria-labelledby", tab.id)
+        tab.setAttribute("aria-controls", panel.id)
+      }
+      tab.addEventListener("click", (event) => {
+        event.preventDefault()
+        select(tab, false)
+        return undefined
+      })
+      tab.addEventListener("keydown", (event) => {
+        const at = tabs.indexOf(tab)
+        let next = -1
+        if (event.key === "ArrowRight") next = (at + 1) % tabs.length
+        if (event.key === "ArrowLeft")
+          next = (at - 1 + tabs.length) % tabs.length
+        if (event.key === "Home") next = 0
+        if (event.key === "End") next = tabs.length - 1
+        if (next < 0) return undefined
+        event.preventDefault()
+        select(tabs[next], true)
+        return undefined
+      })
+    }
+    const initial =
+      tabs.find((tab) => tab.getAttribute("aria-selected") === "true") ||
+      tabs[0]
+    select(initial, false)
+    return undefined
+  }
+
+  // ---- Chart.js: house fonts and colours, read from the tokens when a chart
+  // is created, so a token the body's own style sets still applies.
+  const token = (name) => {
+    return getComputedStyle(document.documentElement)
+      .getPropertyValue(name)
+      .trim()
+  }
+
+  const setupCharts = () => {
+    const Chart = window.Chart
+    if (!Chart || typeof Chart.register !== "function") return undefined
+    const palette = () => {
+      const colours = []
+      for (let i = 1; i <= 6; i += 1)
+        colours.push(token(`--chart-${i}`) || "#3a68de")
+      return colours
+    }
+    const perPoint = { pie: true, doughnut: true, polarArea: true }
+    Chart.register({
+      id: "artifactHouse",
+      beforeInit: () => {
+        const defaults = Chart.defaults
+        defaults.font.family = token("--font-sans") || defaults.font.family
+        defaults.color = token("--muted") || defaults.color
+        defaults.borderColor = token("--border") || defaults.borderColor
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+          defaults.animation = false
+        }
+        return undefined
+      },
+      beforeUpdate: (chart) => {
+        const colours = palette()
+        const type = chart.config.type
+        chart.data.datasets.forEach((dataset, index) => {
+          if (dataset.backgroundColor != null || dataset.borderColor != null)
+            return
+          const kind = dataset.type || type
+          if (perPoint[kind]) {
+            const count = (dataset.data || []).length
+            dataset.backgroundColor = Array.from(
+              { length: count },
+              (_value, i) => {
+                return colours[i % colours.length]
+              },
+            )
+            dataset.borderColor = token("--bg") || "#ffffff"
+            return
+          }
+          const colour = colours[index % colours.length]
+          dataset.borderColor = colour
+          dataset.backgroundColor = colour
+        })
+        return undefined
+      },
+    })
+    return undefined
+  }
+  setupCharts()
+
+  const start = () => {
+    for (const table of document.querySelectorAll("table[data-sortable]"))
+      setupSortable(table)
+    for (const container of document.querySelectorAll("[data-tabs]"))
+      setupTabs(container)
+    return undefined
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start)
+  } else {
+    start()
+  }
+  window.addEventListener("load", () => {
+    post({ type: "artifact:ready" })
+    return undefined
+  })
+})()
+</script>
+</head>
+<body data-level="tool">
+<style>
+  :root { color-scheme: dark; --bg: #0d0f0c; --surface: #161a15; --text: #e8e6dc;
+          --muted: #9a9b8c; --border: #2b3128; --brand: #c8452e; --font-display: "Courier New", monospace; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+  .pc { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+        padding: 0.85rem 1rem; display: grid; gap: 0.35rem; }
+  .pc h3 { margin: 0; font-size: 1.02rem; }
+  .pc .meta { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .pc p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+  .pc .secret { font-size: 0.84rem; color: var(--muted); font-style: italic; }
+  .tag { display: inline-block; border: 1px solid var(--border); border-radius: 999px;
+         padding: 0.05rem 0.5rem; font-size: 0.7rem; color: var(--muted); margin-right: 0.3rem; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; }
+  .toolbar .field { min-width: 160px; }
+  #more { margin-top: 1rem; }
+  .hide { display: none; }
+</style>
+
+<header class="page-header">
+  <p class="eyebrow">Metro 2035 · kartotéka obyvateľov</p>
+  <h1>Pražské metro — 1000 postáv</h1>
+  <p class="lede">Mená, osudy a tajomstvá tisícich ľudí, ktorí sa narodili alebo skončili pod zemou. Tváre si doplníš z gridov neskôr.</p>
+</header>
+
+<section class="section" id="ovladanie">
+  <div class="toolbar">
+    <label class="field" style="flex:1 1 220px">Hľadať meno alebo slovo
+      <input type="search" id="q" placeholder="napr. Harfa, brat, filter"></label>
+    <label class="field">Stanica
+      <select id="station"><option value="">všetky</option></select></label>
+    <label class="field">Frakcia
+      <select id="faction"><option value="">všetky</option></select></label>
+  </div>
+  <p class="status" id="status" role="status">Načítavam kartotéku…</p>
+  <div class="cards" id="cards"></div>
+  <div class="row"><button class="primary" id="more">Zobraziť ďalších 60</button></div>
+</section>
+
+<script>
+const PRE = ["Bývalý", "Pôvodne", "Kedysi", "Za socializmu", "Pred vojnou", "V civile bol", "Rok po páde sveta"];
+const MENA = {
+ muz:["Václav","Josef","Karel","Milan","Petr","Jiří","Antonín","Luboš","Radek","Zdeněk","Bohumil","Vladimír","Stanislav","Otakar","Marek","Tomáš","Filip","Ivan","Dušan","Miro","Štefan","Ladislav","Jaromír","Kamil","Roman","Aleš","Viktor","Hugo","Bedřich","Radim","Svatopluk","Kryštof","Norbert","Emil","Rostislav","Blahoslav","Čeněk","Dalibor","Egon","František","Gustav","Hynek","Ignác","Jakub","Kristián","Leopold","Matěj","Oldřich","Prokop","Řehoř","Silvestr","Tadeáš","Urban","Vratislav","Xaver","Zbyšek","Adam","Boris","Ctirad","Damián"],
+ zena:["Věra","Jarmila","Božena","Milada","Zdeňka","Růžena","Libuše","Dagmar","Ivana","Hana","Marie","Eva","Alena","Jitka","Vlasta","Květa","Blanka","Olga","Ludmila","Anežka","Radka","Šárka","Tereza","Klára","Markéta","Petra","Zuzana","Barbora","Irena","Naděžda","Kvetoslava","Slávka","Xenie","Yvetta","Zlata","Apolena","Blažena","Cecílie","Dorota","Emílie","Filoména","Gabriela","Helena","Ingeborg","Jolana","Kazimíra","Leona","Miriam","Nora","Otýlie","Pravdomila","Rozálie","Soňa","Táňa","Uršula","Věnceslava","Žofie","Adéla","Bohdana","Cyrila"],
+ priezviska:["Havránek","Šebesta","Dolejš","Novák","Kolář","Vodrážka","Beran","Šimek","Toman","Řehák","Vlček","Mareš","Horák","Beneš","Dušek","Kratochvíl","Bartoš","Pospíšil","Zeman","Štěpánek","Kubíček","Němec","Vávra","Sýkora","Polák","Musil","Konečný","Sedláček","Růžička","Chalupa","Vaněk","Hrubý","Jelínek","Mlčoch","Nedoma","Opletal","Pekárek","Rychtera","Šourek","Trefný","Uhlíř","Vlach","Zítko","Žák","Brázda","Cihlář","Dvořáček","Fikejz","Gaži","Hrabě","Chvojka","Jirsa","Kalous","Lojda","Maňák","Nos","Otradovec","Pátek","Rais","Skřivánek","Trnka","Veselý","Zedník","Bílý","Černý","Dudek","Foltýn","Grznár","Holas","Ištok","Klíma","Lupták","Michalec","Nekola","Oliva","Plíšek","Rambousek","Sova","Šmíd"],
+ mesta:["Karlín","Žižkov","Vinohrady","Smíchov","Dejvice","Holešovice","Libně","Vysočanech","Nuslích","Střešovicích","Bubnech","Hrdlořezech","Zbraslavi","Kobylisích","Hostivaři","Strašnicích","Michli","Podolí","Břevnově","Troji"],
+ roky:["dvanásť","tridsať","deväť","sedemnásť","dvadsaťtri","štyridsať","päť","dvadsaťdva","šesť","tridsaťjeden","štrnásť","dvadsaťosem","osemnásť","dvadsaťštyri","devätnásť","tridsaťšesť","štyri","jedenásť"]
+};
+const STANICE = [
+ {n:"Muzeum", t:"zaliaty", p:"["+"vestibul"+"]"},
+ {n:"Náměstí Míru", t:"osada", p:"["+"nástupište"+"]"},
+ {n:"Můstek", t:"krížovatka", p:"["+"prestupná hala"+"]"},
+ {n:"Florenc", t:"povrch", p:"["+"autobusová hala"+"]"},
+ {n:"I. P. Pavlova", t:"sklad", p:"["+"radenie vagónov"+"]"},
+ {n:"Anděl", t:"trh", p:"["+"nehybné eskalátory"+"]"},
+ {n:"Karlovo náměstí", t:"kaplnka", p:"["+"tichý dóm"+"]"},
+ {n:"Nádraží Holešovice", t:"rampa", p:"["+"nákladná hala"+"]"},
+ {n:"Vyšehrad", t:"skála", p:"["+"razená štôlňa"+"]"},
+ {n:"Letňany", t:"terminus", p:"["+"depo vozňov"+"]"},
+ {n:"Strašnická", t:"vyhorená", p:"["+"spálené nástupište"+"]"},
+ {n:"Hradčanská", t:"mrazivá", p:"["+"ľadová klenba"+"]"},
+ {n:"Vltavská", t:"zaplavená", p:"["+"zrkadlová hladina"+"]"},
+ {n:"Jinonice", t:"depo", p:"["+"rozobrané súpravy"+"]"},
+ {n:"Želivského", t:"prepadnutá", p:"["+"otvorená priepasť"+"]"},
+ {n:"Vetrací tunel", t:"technika", p:"["+"dýchacia šachta"+"]"},
+ {n:"Káblová galéria", t:"technika", p:"["+"spleť vedení"+"]"},
+ {n:"Stoka pod Starým Městem", t:"technika", p:"["+"tehlový kanál"+"]"},
+ {n:"Strojovňa Dejvice", t:"technika", p:"["+"trafostanica"+"]"},
+ {n:"Vodovodný privádzač", t:"technika", p:"["+"potrubná štôlňa"+"]"}
+];
+const FRAKCIE = ["Správcovia metra","Žižkovská garda","Dejvickí mechanici","Kaplnkovci","Obchodníci z Anděla","Vyšehradskí rybári","Letňanskí hradbári","Kryliská","Povrchoví zberači","Sekta Svetla v tuneli","Bez frakcie","Depskí vdovci","Florencká colnica","Stokoľazi","Zrnečká ","Muzeálni archivári"];
+const PROFESIE_IN = ["obuvník","mäsiar","učiteľ","skladník","vodič tramvaje","zedník","zdravotná sestra","kňaz","tlmočník","zámočník","pekár","knihár","právnik","huslista v orchestri","programátor","elektrikár","záhradník","kostolník","poštár","fotograf","bývalý major","bývalý colník","byvalý plavčík","kuchár","maliar izieb","sprievodca v metre","vrátnik","údržbár","robotník na stavbe","rozhlasový technik","bábkoherec","veterinár","záchranár","matrikárka","chemik","sústružník","tesár","kominár","mlynár","hodinár","optik","obalovač kníh","listonoš","hasič","spevák v zbore","trubač","geodet","dozorca cintorína","pestovateľ šampiónov","upratovačka"];
+const POVAHY = ["tichý a poctivý","zarážajúco veselý","stále v strehu","sám sebe pravdu neodpustí","lakomý na slovo","výbušný ako síran","pomalý, ale nikdy sa nemýli","ochotný sadnúť si k ohňu s kýmkoľvek","nedôverčivý ku každému zvonku","plný starostí o iných","nedá sa mu klamať dvakrát","citlivý na hluk aj na farby","tvrdošijný","ticho zvedavý","zdvorilý až úzkostlivý","naschvál nemý","rozdáva, čo nemá","melancholik","rutinér","človek, ktorý vždy rátal zásoby","slušný aj k nepriateľovi","hrá sa, že neslyší","vlčí krotiteľ fantómov","plný vtipov na cudzí účet","patetický a úprimný","pragmatik do poslednej škrupinky","boxer, ktorý prehral posledný zápas","matka každej straty","neustále opravuje, čo sa nedá","tajný romantik","trpí a mlčí","snílek, ktorý sa vždy vráti","ochranár slabších","tvrdohlavý maximalista"];
+const OS = ["prišiel sem prvý a nikto si ho nepamätá v inej podobe","prežil prepad na povrchu a odvtedy nevyšiel","nosí mapu, ktorú považuje za tajnú","hľadá niekoho, kto sa už nikdy nevráti","zrazu hovorí o Bohu v najhorších chvíľach","pozná trasu, ktorú neukáže nikomu","vezie po vode poštu pre mŕtvych","vychováva dieťa, ktoré našiel v tuneli","má rešpekt u oboch strán zátarasu","rozdáva cudzinu za svoje","jeho celý majetok je kniha","varuje pred tmou, ktorej sa nebojí","vie, ktoré dvere nikdy neotvárať","tvrdí, že tunely majú vetry a tie treba čítať","predáva falošné filtre, ale nie vždy","stratil hlas pri výbuchu a naučil sa šepkať","patrí ku komu, kto ho už nechce","pozná každého po šľapote","nedarí sa mu zomrieť","vedie denník o všetkom, čo sa stratilo","neverí, že vojen skončila","tá deň si pamätá slovo od slova","udržuje oheň, ktorý nikto neuvidí","jeho strach mu slúžil vodí","zbiera mená z tabuliek, aby nič nezmizlo","skrýva sa pred niekým, koho si vymyslel","dohodne sa aj s tými, s ktorými sa nedá","zachránil niekoho, kto ho neskôr obral","má ruky od pokosených káblov a počíta s tým","za Clonu si posiela svetlo","mlčí o tom, kto mu vybil zuby","vidí veci, ktoré vraj neexistujú","tvrdí, že bol strojvodca posledného vlaku","jeho brat vedie zátaras na opačnej strane","vychoval generáciu, ktorá ho opustila"];
+const TAJOMSTVA = ["má druhý filter, o ktorom nikto nevie","ukradol kanister správcom metra","jeho meno nikdy nikto nepočul v skutočnej podobe","vedie mapu nájazdov na povrch pre seba","v jeho bunkri býva niekto, koho tam nemá","píše listy neexistujúcemu človeku","drží kľúč, o ktorom nemá kto vedieť","je otec dieťaťa, na ktoré sa zabudlo","plánuje odísť s celým filtrom stanice","pozná cestu do depa a mlčí o tom","má v kabáte fotografiu z povrchu","vypočul niekoho, koho by mal zabiť","prežil v tuneli bez masky dvakrát","nosí liek, po ktorom netreba pýtať","ukrýva rádiovú stanicu","riešil sám so sebou, kto prežije","vie, kde sú náhradné diely na vozňový plášť","jeho príbeh o páde sveta neobstojí ani na minútu","dostal sa do depa a vrátil sa iný","nikdy nejedol to, čo predáva"],
+ BRATIA = ["brat","sestra","syn","dcéra","matka","otec","strýko","teta","bratranec","kamarát z detstva","veliteľ","spolubojovník","jediný človek, ktorému verí","sused"];
+const FRAKCIA_LUD = {"Správcovia metra":"vydávajú príkazy aj bez moci","Žižkovská garda":"drží zátaras pri Můstku","Dejvickí mechanici":"opravujú čokoľvek až do rána","Kaplnkovci":"nepoznajú deň bez sviečky","Obchodníci z Anděla":"nechajú si zaplatiť aj tú druhou cenou","Vyšehradskí rybári":"vodia z povrchu vodu","Letňanskí hradbári":"nepustia nikoho, kto príde v mene kohokoľvek","Kryliská":"pamätajú si, čo bolo pod zemou predtým","Povrchoví zberači":"chodia hore, aj keď sa nevracajú","Sekta Svetla v tuneli":"veria, že nad Můstkom je svetlo","Bez frakcie":"vyhýba sa každému zátarasu","Depskí vdovci":"stratili niekoho v depách","Florencká colnica":"nechce nič len za rúčku od dverí","Stokoľazi":"chodia tam, kam sa nikto nezatúlal","Zrnečká":"sú len toľko, koľko chleba donesú","Muzeálni archivári":"vedia doložiť, čo znamenaju prvky","Bez frakcie":"nikde nebudú dlhšie ako dva dni"};
+</script>
+<script>
+const seed = 20351234;
+let s = seed;
+function rnd(){ s = (s*1664525 + 1013904223) % 4294967296; return s / 4294967296; }
+function pick(a){ return a[Math.floor(rnd()*a.length)]; }
+function pickW(a,w){ let r=rnd()*100, t=0; for(let i=0;i<a.length;i++){t+=w[i]; if(r<=t) return a[i];} return a[a.length-1]; }
+const W_STAN = [10,9,7,5,6,7,6,6,5,4,3,3,3,3,2,2,2,2,2,2];
+const W_FRA = [11,9,8,6,8,6,5,5,7,5,3,3,3,3,3,3,3];
+
+function makeOne(i){
+  const sex = rnd()<0.62 ? "muz" : "zena";
+  const meno = pick(MENA[sex]) + " " + pick(MENA.priezviska);
+  const stan = pickW(STANICE, W_STAN);
+  const fra = pickW(FRAKCIE, W_FRA);
+  const pred = pick(PRE), prof = pick(PROFESIE_IN);
+  const vek = 6 + Math.floor(rnd()*56);
+  const rokV = pick(MENA.roky);
+  const pov = pick(POVAHY), os = pick(OS), taj = pick(TAJOMSTVA);
+  const br = pick(BRATIA);
+  const mesto = pick(MENA.mesta);
+  const fraTip = FRAKCIA_LUD[fra] || "drží sa bokom";
+  const príbeh =
+    `${pred} ${prof}, ${rokV} v ${mesto}. ` +
+    `Do metra ho priviedol ${br} — odvtedy ${fraTip}. ` +
+    `V ${stan.n} ${os}. ` +
+    `Veci nosí v plátenej taške a druhé topánky nemá. ` +
+    `Napriek tomu ${pov} a vždy sa zastaví, keď niekto volá o pomoc.`;
+  return { i: i+1, meno, stan: stan.n, typ: stan.t, fra, vek, príbeh, taj };
+}
+
+const ALL = [];
+for (let i=0;i<1000;i++) ALL.push(makeOne(i));
+
+const cards = document.getElementById("cards");
+const status = document.getElementById("status");
+const qEl = document.getElementById("q");
+const stEl = document.getElementById("station");
+const frEl = document.getElementById("faction");
+const moreBtn = document.getElementById("more");
+
+const uniqSt = [...new Set(STANICE.map(x=>x.n))].sort((a,b)=>a.localeCompare(b,"cs"));
+uniqSt.forEach(n=>{ const o=document.createElement("option"); o.value=n; o.textContent=n; stEl.appendChild(o); });
+[...new Set(FRAKCIE)].sort((a,b)=>a.localeCompare(b,"cs")).forEach(n=>{ const o=document.createElement("option"); o.value=n; o.textContent=n; frEl.appendChild(o); });
+
+let view = ALL.map(c=>c);
+let shown = 0;
+const STEP = 60;
+
+function cardHTML(c){
+  return `<article class="pc">
+    <div class="meta">#${String(c.i).padStart(4,"0")} · ${c.stan} · ${c.vek} rokov</div>
+    <h3>${c.meno}</h3>
+    <div class="meta"><span class="tag">${c.fra}</span><span class="tag">${c.typ}</span></div>
+    <p>${c.príbeh}</p>
+    <p class="secret">Tajomstvo: ${c.taj}</p>
+  </article>`;
+}
+
+function render(reset){
+  if (reset) { shown = 0; cards.innerHTML = ""; }
+  const next = view.slice(shown, shown + STEP);
+  next.forEach(c => cards.insertAdjacentHTML("beforeend", cardHTML(c)));
+  shown += next.length;
+  status.textContent = `Zobrazených ${shown} z ${view.length} postáv (celá kartotéka: ${ALL.length}).`;
+  moreBtn.classList.toggle("hide", shown >= view.length);
+}
+
+function applyFilter(){
+  const q = qEl.value.trim().toLowerCase();
+  view = ALL.filter(c => {
+    if (stEl.value && c.stan !== stEl.value) return false;
+    if (frEl.value && c.fra !== frEl.value) return false;
+    if (!q) return true;
+    return (c.meno + " " + c.príbeh + " " + c.taj + " " + c.stan + " " + c.fra).toLowerCase().includes(q);
+  });
+  render(true);
+}
+
+qEl.addEventListener("input", applyFilter);
+stEl.addEventListener("change", applyFilter);
+frEl.addEventListener("change", applyFilter);
+moreBtn.addEventListener("click", () => render(false));
+
+// rozloženie podľa staníc pre užívateľa
+render(true);
+</script>
+
+</body>
+</html>
