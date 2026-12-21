@@ -32,7 +32,7 @@ test('tvorba postavy: atribúty, štart, výbava v rukách, plné životy', () =
   const p = novaPostava();
   const zivot = data.tvorba.zivoty[0];
   assert.equal(p.atributy.sila, 11 + (zivot.atribut === 'sila' ? 1 : 0));
-  assert.equal(p.stanica, 'florenc');               // prvé možnosti: Florenc 4 body, Anděl 2
+  assert.equal(p.stanica, 'mustek');                // prvé možnosti: Můstek 4 body (komunita z Florenca), Anděl 2
   const v = inventar.vybava(p.hrac_id);
   assert.equal(v.chladna.definicia, 'noz');
   assert.equal(p.zivoty, postava.statistiky(p).maxZivoty);

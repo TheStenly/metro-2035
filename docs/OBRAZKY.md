@@ -2,7 +2,7 @@
 
 > Vytvára sa automaticky príkazom `npm run obrazky`. Tabuľka pre Excel s promptmi pre AI: `docs/obrazky.csv`.
 
-**Hotovo 0 z 485** povinných obrázkov (+ 58 nepovinných).
+**Hotovo 0 z 505** povinných obrázkov (+ 58 nepovinných).
 
 ## Ako nahrať obrázok
 
@@ -15,7 +15,7 @@
 
 Štýl (pridáva sa ku každému promptu): *hand-drawn illustration, ink and colored pencils, muted earthy tones (umber, rust, olive, ash grey), post-apocalyptic Prague metro 2035, gritty, atmospheric lamp light, no text, no logos*
 
-## Predmety – `public/obrazky/predmety/` (0/202)
+## Predmety – `public/obrazky/predmety/` (0/212)
 
 Rozmer **512×512** (1:1) · kde: inventár, obchod, výbava, nálezy, dielňa
 
@@ -161,6 +161,16 @@ Rozmer **512×512** (1:1) · kde: inventár, obchod, výbava, nálezy, dielňa
 | ⬜ | `osobne_zuzana_pospisilova` | Kalkulačka na kľúčoch | 512×512 |
 | ⬜ | `osobne_lojza_hruby` | Náhrdelník zo zubov | 512×512 |
 | ⬜ | `osobne_kristyna_malkova` | Kapucňa s našitou kotvou | 512×512 |
+| ⬜ | `osobne_oldrich_stach` | Kľúč od pancierovej brány | 512×512 |
+| ⬜ | `osobne_radim_kroupa` | Boxer z klubu | 512×512 |
+| ⬜ | `osobne_erich_malina` | Denník Úradu čistoty | 512×512 |
+| ⬜ | `osobne_bohus_prazak` | Svadobná fotka v rámiku z plechovky | 512×512 |
+| ⬜ | `osobne_leopold_safranek` | Kľúč od bankového trezoru | 512×512 |
+| ⬜ | `osobne_irena_dlouha` | Píšťalka vodičky autobusu | 512×512 |
+| ⬜ | `osobne_bohuslav_kraus` | Stranícka legitimácia z roku 1987 | 512×512 |
+| ⬜ | `osobne_evzen_dvorsky` | Kartotéčna karta s vlastným menom | 512×512 |
+| ⬜ | `osobne_vera_kolarova` | Prídelová knižka č. 1 | 512×512 |
+| ⬜ | `osobne_ivo_hron` | Skalpel z poslednej operácie | 512×512 |
 | ⬜ | `srot` | Kovový šrot | 512×512 |
 | ⬜ | `zelezo` | Železo | 512×512 |
 | ⬜ | `ocel` | Oceľ | 512×512 |
@@ -236,7 +246,7 @@ Rozmer **768×768** (1:1) · kde: boj, bestiár
 | ⬜ | `bandita_pistol` | Bandita s pištoľou | 768×768 |
 | ⬜ | `hrabak` | Hrabák | 768×768 |
 
-## Hlavné postavy (NPC) – `public/obrazky/postavy/` (0/35)
+## Hlavné postavy (NPC) – `public/obrazky/postavy/` (0/45)
 
 Rozmer **640×800** (4:5) · kde: profil postavy, kto je kde, rozhovor
 
@@ -277,6 +287,16 @@ Rozmer **640×800** (4:5) · kde: profil postavy, kto je kde, rozhovor
 | ⬜ | `zuzana_pospisilova` | Zuzana Pospíšilová | 640×800 |
 | ⬜ | `lojza_hruby` | Alois „Lojza“ Hrubý | 640×800 |
 | ⬜ | `kristyna_malkova` | Kristýna Málková | 640×800 |
+| ⬜ | `oldrich_stach` | Oldřich Stach | 640×800 |
+| ⬜ | `radim_kroupa` | Radim Kroupa | 640×800 |
+| ⬜ | `erich_malina` | MUDr. Erich Malina | 640×800 |
+| ⬜ | `bohus_prazak` | Bohuslav Pražák | 640×800 |
+| ⬜ | `leopold_safranek` | Leopold Šafránek | 640×800 |
+| ⬜ | `irena_dlouha` | Irena Dlouhá | 640×800 |
+| ⬜ | `bohuslav_kraus` | Bohuslav Kraus | 640×800 |
+| ⬜ | `evzen_dvorsky` | Evžen Dvorský | 640×800 |
+| ⬜ | `vera_kolarova` | Věra Kolářová | 640×800 |
+| ⬜ | `ivo_hron` | MUDr. Ivo Hron | 640×800 |
 
 ## Bežní ľudia (portréty pre obyvateľov a rekrutov) – `public/obrazky/ludia/` (0/48)
 
@@ -343,6 +363,8 @@ Rozmer **1280×720** (16:9) · kde: hlavička stanice
 | ⬜ | `florenc` | Florenc | 1280×720 |
 | ⬜ | `hlavni_nadrazi` | Hlavní nádraží | 1280×720 |
 | ⬜ | `kacerov` | Kačerov | 1280×720 |
+| ⬜ | `mustek` | Můstek | 1280×720 |
+| ⬜ | `muzeum` | Muzeum | 1280×720 |
 | ⬜ | `nemocnice_motol` | Nemocnice Motol | 1280×720 |
 | ⬜ | `petriny` | Petřiny | 1280×720 |
 | ⬜ | `nadrazi_veleslavin` | Nádraží Veleslavín | 1280×720 |
@@ -351,8 +373,6 @@ Rozmer **1280×720** (16:9) · kde: hlavička stanice
 | ⬜ | `hradcanska` | Hradčanská | 1280×720 |
 | ⬜ | `malostranska` | Malostranská | 1280×720 |
 | ⬜ | `staromestska` | Staroměstská | 1280×720 |
-| ⬜ | `mustek` | Můstek | 1280×720 |
-| ⬜ | `muzeum` | Muzeum | 1280×720 |
 | ⬜ | `namesti_miru` | Náměstí Míru | 1280×720 |
 | ⬜ | `jiriho_z_podebrad` | Jiřího z Poděbrad | 1280×720 |
 | ⬜ | `flora` | Flora | 1280×720 |

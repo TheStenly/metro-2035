@@ -1,515 +1,736 @@
 {
-  "_poznamka": "Stanice (GAME_DESIGN §23). Etapa 1: 4 štartovacie stanice. typ: obytna, obchodna, slum, technicka. obchodnik: meno, ponuka (id predmetov), vykupuje (kategórie), prirazka, vykupnaCena. lekar: cena za 1 život. prieskum: zóna okolia – miesta (typ = lokalita z data/lokality.json, vaha, pristup = hod k20 na skill a DC, skryte = treba ho najprv objaviť hodom na prieskum), stretnutia s váhou, prostredie pre udalosti. Fakty o skutočných staniciach overiť pred finálnym textom (zatiaľ len všeobecne známe). dielna = úroveň dielne na stanici (0 = len stôl, 1 = dielňa, 2 = dielňa so zváračkou), určuje, čo sa dá vyrobiť. dopyt = násobok ceny podľa kategórie (čo stanica potrebuje, za to platí viac). zberatel = NPC, ktoré vykupuje zberateľské predmety za zberateľskú hodnotu.",
-  "stanice": [
-    {
-      "id": "andel",
-      "nazov": "Anděl",
-      "linka": "B",
-      "typ": "obytna",
-      "popis": "Pôvodne Moskevská. Na stenách sa zachovali reliéfy z čias socializmu a ľudia pod nimi pestujú huby. Pokojná obytná komunita, kde sa ešte pozdravíš so susedom.",
-      "obchodnik": {
-        "meno": "Pepa Hrdlička",
-        "popis": "Predáva všetko, čo nesmrdí. A niektoré veci, čo smrdia.",
-        "ponuka": [
-          "obvaz",
-          "hubova_polievka",
-          "konzerva",
-          "strelivo_pistol",
-          "strelivo_broky",
-          "trubka",
-          "maceta",
-          "pistol_stara",
-          "brokovnica_rurkova",
-          "kabat_presivany",
-          "vrece",
-          "batoh_turisticky",
-          "baterka",
-          "huby_susene",
-          "chlieb_hubovy",
-          "voda_filtrovana",
-          "bylinna_mast",
-          "kladivo",
-          "filter_domaci",
-          "maska_domaca",
-          "gumaky"
-        ],
-        "vykupuje": [
-          "suroviny",
-          "jedlo",
-          "zbrane",
-          "oblecenie",
-          "brnenie",
-          "batohy",
-          "naradie",
-          "municia",
-          "lieky"
-        ],
-        "prirazka": 1.2,
-        "vykupnaCena": 0.4
-      },
-      "lekar": {
-        "meno": "Doktorka Šťastná",
-        "cenaZaZivot": 1
-      },
-      "prieskum": {
-        "nazov": "Smíchovské pivnice a bočný tunel",
-        "popis": "Staré pivnice pod Smíchovom a krátky tunel k zavalenej výťahovej šachte.",
-        "prostredie": "pivnice",
-        "stretnutia": [
-          {
-            "nepriatel": "potkan",
-            "pocet": [
-              1,
-              2
-            ],
-            "vaha": 5
-          },
-          {
-            "nepriatel": "bledak",
-            "pocet": [
-              1,
-              1
-            ],
-            "vaha": 2
-          },
-          {
-            "nepriatel": "bandita_noz",
-            "pocet": [
-              1,
-              1
-            ],
-            "vaha": 2
-          }
-        ],
-        "miesta": [
-          {
-            "typ": "pivnica",
-            "nazov": "Smíchovské pivnice",
-            "vaha": 5
-          },
-          {
-            "typ": "byt",
-            "nazov": "Zasypané vchody na Plzeňskej",
-            "vaha": 3
-          },
-          {
-            "typ": "obchod",
-            "nazov": "Pasáž pri Anděli",
-            "vaha": 2
-          },
-          {
-            "typ": "lekaren",
-            "nazov": "Zamknutá lekáreň",
-            "vaha": 1,
-            "pristup": {
-              "skill": "technika",
-              "dc": 14,
-              "popis": "Kovová roleta so zámkom"
-            }
-          },
-          {
-            "typ": "bunker",
-            "nazov": "Kryt CO pod obchodným domom",
-            "vaha": 0.4,
-            "pristup": {
-              "skill": "prieskum",
-              "dc": 17,
-              "popis": "Skrytý vstup za stenou"
-            },
-            "skryte": true
-          }
-        ]
-      },
-      "dielna": 1,
-      "dopyt": {
-        "lieky": 1.2,
-        "jedlo": 0.9,
-        "suroviny": 1.0
+ "_poznamka": "Stanice (GAME_DESIGN §23). Etapa 1: 4 štartovacie stanice. typ: obytna, obchodna, slum, technicka. obchodnik: meno, ponuka (id predmetov), vykupuje (kategórie), prirazka, vykupnaCena. lekar: cena za 1 život. prieskum: zóna okolia – miesta (typ = lokalita z data/lokality.json, vaha, pristup = hod k20 na skill a DC, skryte = treba ho najprv objaviť hodom na prieskum), stretnutia s váhou, prostredie pre udalosti. Fakty o skutočných staniciach overiť pred finálnym textom (zatiaľ len všeobecne známe). dielna = úroveň dielne na stanici (0 = len stôl, 1 = dielňa, 2 = dielňa so zváračkou), určuje, čo sa dá vyrobiť. dopyt = násobok ceny podľa kategórie (čo stanica potrebuje, za to platí viac). zberatel = NPC, ktoré vykupuje zberateľské predmety za zberateľskú hodnotu.",
+ "stanice": [
+  {
+   "id": "andel",
+   "nazov": "Anděl",
+   "linka": "B",
+   "typ": "obytna",
+   "popis": "Pôvodne Moskevská. Na stenách sa zachovali reliéfy z čias socializmu a ľudia pod nimi pestujú huby. Pokojná obytná komunita, kde sa ešte pozdravíš so susedom.",
+   "obchodnik": {
+    "meno": "Pepa Hrdlička",
+    "popis": "Predáva všetko, čo nesmrdí. A niektoré veci, čo smrdia.",
+    "ponuka": [
+     "obvaz",
+     "hubova_polievka",
+     "konzerva",
+     "strelivo_pistol",
+     "strelivo_broky",
+     "trubka",
+     "maceta",
+     "pistol_stara",
+     "brokovnica_rurkova",
+     "kabat_presivany",
+     "vrece",
+     "batoh_turisticky",
+     "baterka",
+     "huby_susene",
+     "chlieb_hubovy",
+     "voda_filtrovana",
+     "bylinna_mast",
+     "kladivo",
+     "filter_domaci",
+     "maska_domaca",
+     "gumaky"
+    ],
+    "vykupuje": [
+     "suroviny",
+     "jedlo",
+     "zbrane",
+     "oblecenie",
+     "brnenie",
+     "batohy",
+     "naradie",
+     "municia",
+     "lieky"
+    ],
+    "prirazka": 1.2,
+    "vykupnaCena": 0.4
+   },
+   "lekar": {
+    "meno": "Doktorka Šťastná",
+    "cenaZaZivot": 1
+   },
+   "prieskum": {
+    "nazov": "Smíchovské pivnice a bočný tunel",
+    "popis": "Staré pivnice pod Smíchovom a krátky tunel k zavalenej výťahovej šachte.",
+    "prostredie": "pivnice",
+    "stretnutia": [
+     {
+      "nepriatel": "potkan",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 5
+     },
+     {
+      "nepriatel": "bledak",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 2
+     },
+     {
+      "nepriatel": "bandita_noz",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 2
+     }
+    ],
+    "miesta": [
+     {
+      "typ": "pivnica",
+      "nazov": "Smíchovské pivnice",
+      "vaha": 5
+     },
+     {
+      "typ": "byt",
+      "nazov": "Zasypané vchody na Plzeňskej",
+      "vaha": 3
+     },
+     {
+      "typ": "obchod",
+      "nazov": "Pasáž pri Anděli",
+      "vaha": 2
+     },
+     {
+      "typ": "lekaren",
+      "nazov": "Zamknutá lekáreň",
+      "vaha": 1,
+      "pristup": {
+       "skill": "technika",
+       "dc": 14,
+       "popis": "Kovová roleta so zámkom"
       }
-    },
-    {
-      "id": "florenc",
-      "nazov": "Florenc",
-      "linka": "B/C",
-      "typ": "obchodna",
-      "popis": "Prestupný uzol pri starom autobusovom nádraží. Karavány, nosiči, pašeráci a nájomníci. Kto chce niečo kúpiť alebo predať, skôr či neskôr príde sem.",
-      "obchodnik": {
-        "meno": "Fanda Vozík",
-        "popis": "Karavánový obchodník. Má lepší tovar, ale nič nedá zadarmo.",
-        "ponuka": [
-          "obvaz",
-          "lekarnicka",
-          "konzerva",
-          "strelivo_pistol",
-          "strelivo_broky",
-          "strelivo_puska",
-          "maceta",
-          "revolver",
-          "dvojhlavnovka",
-          "lovecka_puska",
-          "bunda_kozena",
-          "helma_hasicska",
-          "maska_stara",
-          "bagandze",
-          "batoh_turisticky",
-          "batoh_vojensky",
-          "pacidlo",
-          "strelivo_pistol_tovarne",
-          "filter_domaci",
-          "filter_tovarensky",
-          "rukavice_takticke",
-          "analgetika",
-          "dezinfekcia",
-          "prilba_hrniec",
-          "celovka"
-        ],
-        "vykupuje": [
-          "suroviny",
-          "jedlo",
-          "zbrane",
-          "oblecenie",
-          "brnenie",
-          "ochrana",
-          "batohy",
-          "naradie",
-          "municia",
-          "lieky",
-          "dokumenty"
-        ],
-        "prirazka": 1.3,
-        "vykupnaCena": 0.4
+     },
+     {
+      "typ": "bunker",
+      "nazov": "Kryt CO pod obchodným domom",
+      "vaha": 0.4,
+      "pristup": {
+       "skill": "prieskum",
+       "dc": 17,
+       "popis": "Skrytý vstup za stenou"
       },
-      "lekar": {
-        "meno": "Felčiar Kubát",
-        "cenaZaZivot": 2
-      },
-      "prieskum": {
-        "nazov": "Autobusové garáže",
-        "popis": "Polozasypané garáže a sklady starého autobusového nádražia. Veľa šrotu, občas niečo lepšie.",
-        "prostredie": "garaze",
-        "stretnutia": [
-          {
-            "nepriatel": "bandita_noz",
-            "pocet": [
-              1,
-              2
-            ],
-            "vaha": 4
-          },
-          {
-            "nepriatel": "bandita_pistol",
-            "pocet": [
-              1,
-              1
-            ],
-            "vaha": 2
-          },
-          {
-            "nepriatel": "potkan",
-            "pocet": [
-              1,
-              3
-            ],
-            "vaha": 3
-          }
-        ],
-        "miesta": [
-          {
-            "typ": "garaz",
-            "nazov": "Autobusové garáže",
-            "vaha": 5
-          },
-          {
-            "typ": "sklad",
-            "nazov": "Sklady nádražia",
-            "vaha": 3
-          },
-          {
-            "typ": "kancelaria",
-            "nazov": "Dispečing",
-            "vaha": 2
-          },
-          {
-            "typ": "obchod",
-            "nazov": "Stánky čakárne",
-            "vaha": 2
-          },
-          {
-            "typ": "vojensky_sklad",
-            "nazov": "Sklad zásahovej jednotky",
-            "vaha": 0.4,
-            "pristup": {
-              "skill": "technika",
-              "dc": 18,
-              "popis": "Pancierové dvere"
-            }
-          }
-        ]
-      },
-      "dielna": 1,
-      "dopyt": {
-        "zbrane": 1.15,
-        "municia": 1.2,
-        "batohy": 1.1
+      "skryte": true
+     }
+    ]
+   },
+   "dielna": 1,
+   "dopyt": {
+    "lieky": 1.2,
+    "jedlo": 0.9,
+    "suroviny": 1.0
+   }
+  },
+  {
+   "id": "florenc",
+   "nazov": "Florenc",
+   "linka": "B/C",
+   "typ": "technicka",
+   "popis": "Prestupný uzol pri starom autobusovom nádraží, dnes hlavné sídlo {zelezny_poriadok}. Ostnatý drôt na nástupištiach, Čierna stráž pri každom východe, dielne plné ľudí, ktorí nemajú na výber. Cudzinca tu najprv zmerajú dozimetrom a až potom sa ho spýtajú na meno.",
+   "obchodnik": {
+    "meno": "Zbrojnica Čiernej stráže",
+    "popis": "Zbrane a strelivo z vlastnej dielne. Cudzincom predáva drahšie a nič na dlh.",
+    "ponuka": [
+     "strelivo_pistol",
+     "strelivo_puska",
+     "strelivo_pistol_tovarne",
+     "maceta",
+     "revolver",
+     "lovecka_puska",
+     "helma_hasicska",
+     "rukavice_takticke",
+     "bagandze",
+     "maska_stara",
+     "filter_domaci",
+     "obvaz",
+     "konzerva"
+    ],
+    "vykupuje": [
+     "suroviny",
+     "zbrane",
+     "municia",
+     "brnenie",
+     "naradie"
+    ],
+    "prirazka": 1.4,
+    "vykupnaCena": 0.45
+   },
+   "lekar": {
+    "meno": "Úrad čistoty – dr. Malina",
+    "cenaZaZivot": 2.5
+   },
+   "prieskum": {
+    "nazov": "Autobusové garáže",
+    "popis": "Polozasypané garáže a sklady starého autobusového nádražia. Veľa šrotu, občas niečo lepšie.",
+    "prostredie": "garaze",
+    "stretnutia": [
+     {
+      "nepriatel": "bandita_noz",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 4
+     },
+     {
+      "nepriatel": "bandita_pistol",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 2
+     },
+     {
+      "nepriatel": "potkan",
+      "pocet": [
+       1,
+       3
+      ],
+      "vaha": 3
+     }
+    ],
+    "miesta": [
+     {
+      "typ": "garaz",
+      "nazov": "Autobusové garáže",
+      "vaha": 5
+     },
+     {
+      "typ": "sklad",
+      "nazov": "Sklady nádražia",
+      "vaha": 3
+     },
+     {
+      "typ": "kancelaria",
+      "nazov": "Dispečing",
+      "vaha": 2
+     },
+     {
+      "typ": "obchod",
+      "nazov": "Stánky čakárne",
+      "vaha": 2
+     },
+     {
+      "typ": "vojensky_sklad",
+      "nazov": "Sklad zásahovej jednotky",
+      "vaha": 0.4,
+      "pristup": {
+       "skill": "technika",
+       "dc": 18,
+       "popis": "Pancierové dvere"
       }
-    },
-    {
-      "id": "hlavni_nadrazi",
-      "nazov": "Hlavní nádraží",
-      "linka": "C",
-      "typ": "slum",
-      "popis": "Preplnená stanica pri hlavnej železničnej stanici. Čierny trh, lacný tovar, drahé životy. Kto tu nemá oči na chrbte, nemá ani batoh.",
-      "obchodnik": {
-        "meno": "Lišiak",
-        "popis": "Nepýta sa, odkiaľ to máš. Ty sa nepýtaj, odkiaľ to má on.",
-        "ponuka": [
-          "obvaz",
-          "hubova_polievka",
-          "strelivo_pistol",
-          "strelivo_broky",
-          "noz",
-          "trubka",
-          "pistol_stara",
-          "brokovnica_rurkova",
-          "mikina",
-          "kabat_presivany",
-          "vrece",
-          "maska_stara",
-          "pacidlo",
-          "maso_susene",
-          "nahradka_kavy",
-          "zelenina_nakladana",
-          "batoh_skolsky",
-          "lampa_karbidka",
-          "obvaz_sterilny",
-          "klieste"
-        ],
-        "vykupuje": [
-          "suroviny",
-          "jedlo",
-          "zbrane",
-          "oblecenie",
-          "brnenie",
-          "ochrana",
-          "batohy",
-          "naradie",
-          "municia",
-          "lieky",
-          "dokumenty"
-        ],
-        "prirazka": 1.0,
-        "vykupnaCena": 0.4
-      },
-      "lekar": {
-        "meno": "Mastičkár",
-        "cenaZaZivot": 1
-      },
-      "prieskum": {
-        "nazov": "Vlakové tunely",
-        "popis": "Tunely k odstaveným vlakom. Vagóny plné vecí, ktoré si ešte nikto nezobral, a ľudí, ktorí si ich chcú zobrať.",
-        "prostredie": "tunel",
-        "stretnutia": [
-          {
-            "nepriatel": "bandita_noz",
-            "pocet": [
-              1,
-              2
-            ],
-            "vaha": 4
-          },
-          {
-            "nepriatel": "bandita_pistol",
-            "pocet": [
-              1,
-              2
-            ],
-            "vaha": 2
-          },
-          {
-            "nepriatel": "bledak",
-            "pocet": [
-              1,
-              2
-            ],
-            "vaha": 2
-          }
-        ],
-        "miesta": [
-          {
-            "typ": "tunel",
-            "nazov": "Vlakové tunely",
-            "vaha": 5
-          },
-          {
-            "typ": "vlak",
-            "nazov": "Odstavené vagóny",
-            "vaha": 4
-          },
-          {
-            "typ": "obchod",
-            "nazov": "Obchody v hale",
-            "vaha": 2
-          },
-          {
-            "typ": "kancelaria",
-            "nazov": "Kancelárie železníc",
-            "vaha": 1.5,
-            "pristup": {
-              "skill": "technika",
-              "dc": 12,
-              "popis": "Zamknuté dvere"
-            }
-          },
-          {
-            "typ": "skola",
-            "nazov": "Učilište pri nádraží",
-            "vaha": 0.8
-          }
-        ]
-      },
-      "dielna": 0,
-      "dopyt": {
-        "jedlo": 1.25,
-        "lieky": 1.3,
-        "dokumenty": 0.9
-      },
-      "zberatel": {
-        "meno": "Pan Vlastimil, antikvariát",
-        "popis": "Starý pán v saku z roku 1990. Vykupuje minulosť: knihy, fotky, mince, hodinky, predvojnové sladkosti. Platí dobre, ak je vec zachovalá.",
-        "kategorie": [
-          "dokumenty",
-          "jedlo",
-          "zbrane",
-          "lieky"
-        ],
-        "nasobok": 0.8
+     }
+    ]
+   },
+   "dielna": 1,
+   "dopyt": {
+    "zbrane": 1.2,
+    "municia": 1.25,
+    "suroviny": 1.15
+   },
+   "frakcia": "zelezny_poriadok"
+  },
+  {
+   "id": "hlavni_nadrazi",
+   "nazov": "Hlavní nádraží",
+   "linka": "C",
+   "typ": "slum",
+   "popis": "Preplnená stanica pri hlavnej železničnej stanici. Čierny trh, lacný tovar, drahé životy. Kto tu nemá oči na chrbte, nemá ani batoh.",
+   "obchodnik": {
+    "meno": "Lišiak",
+    "popis": "Nepýta sa, odkiaľ to máš. Ty sa nepýtaj, odkiaľ to má on.",
+    "ponuka": [
+     "obvaz",
+     "hubova_polievka",
+     "strelivo_pistol",
+     "strelivo_broky",
+     "noz",
+     "trubka",
+     "pistol_stara",
+     "brokovnica_rurkova",
+     "mikina",
+     "kabat_presivany",
+     "vrece",
+     "maska_stara",
+     "pacidlo",
+     "maso_susene",
+     "nahradka_kavy",
+     "zelenina_nakladana",
+     "batoh_skolsky",
+     "lampa_karbidka",
+     "obvaz_sterilny",
+     "klieste"
+    ],
+    "vykupuje": [
+     "suroviny",
+     "jedlo",
+     "zbrane",
+     "oblecenie",
+     "brnenie",
+     "ochrana",
+     "batohy",
+     "naradie",
+     "municia",
+     "lieky",
+     "dokumenty"
+    ],
+    "prirazka": 1.0,
+    "vykupnaCena": 0.4
+   },
+   "lekar": {
+    "meno": "Mastičkár",
+    "cenaZaZivot": 1
+   },
+   "prieskum": {
+    "nazov": "Vlakové tunely",
+    "popis": "Tunely k odstaveným vlakom. Vagóny plné vecí, ktoré si ešte nikto nezobral, a ľudí, ktorí si ich chcú zobrať.",
+    "prostredie": "tunel",
+    "stretnutia": [
+     {
+      "nepriatel": "bandita_noz",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 4
+     },
+     {
+      "nepriatel": "bandita_pistol",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 2
+     },
+     {
+      "nepriatel": "bledak",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 2
+     }
+    ],
+    "miesta": [
+     {
+      "typ": "tunel",
+      "nazov": "Vlakové tunely",
+      "vaha": 5
+     },
+     {
+      "typ": "vlak",
+      "nazov": "Odstavené vagóny",
+      "vaha": 4
+     },
+     {
+      "typ": "obchod",
+      "nazov": "Obchody v hale",
+      "vaha": 2
+     },
+     {
+      "typ": "kancelaria",
+      "nazov": "Kancelárie železníc",
+      "vaha": 1.5,
+      "pristup": {
+       "skill": "technika",
+       "dc": 12,
+       "popis": "Zamknuté dvere"
       }
-    },
-    {
-      "id": "kacerov",
-      "nazov": "Kačerov",
-      "linka": "C",
+     },
+     {
+      "typ": "skola",
+      "nazov": "Učilište pri nádraží",
+      "vaha": 0.8
+     }
+    ]
+   },
+   "dielna": 0,
+   "dopyt": {
+    "jedlo": 1.25,
+    "lieky": 1.3,
+    "dokumenty": 0.9
+   },
+   "zberatel": {
+    "meno": "Pan Vlastimil, antikvariát",
+    "popis": "Starý pán v saku z roku 1990. Vykupuje minulosť: knihy, fotky, mince, hodinky, predvojnové sladkosti. Platí dobre, ak je vec zachovalá.",
+    "kategorie": [
+     "dokumenty",
+     "jedlo",
+     "zbrane",
+     "lieky"
+    ],
+    "nasobok": 0.8
+   }
+  },
+  {
+   "id": "kacerov",
+   "nazov": "Kačerov",
+   "linka": "C",
+   "typ": "technicka",
+   "popis": "Pri starom depe metra. Dielne, vozne a mechanici s olejom pod nechtami. Ak sa niečo dá opraviť, opravia to tu.",
+   "obchodnik": {
+    "meno": "Majster Hynek",
+    "popis": "Zbrojár a mechanik. Opravy robí poctivo a lacno.",
+    "ponuka": [
+     "obvaz",
+     "strelivo_pistol",
+     "strelivo_broky",
+     "trubka",
+     "maceta",
+     "pistol_stara",
+     "revolver",
+     "brokovnica_rurkova",
+     "dvojhlavnovka",
+     "vesta_plechova",
+     "helma_hasicska",
+     "rukavice_pracovne",
+     "pacidlo",
+     "baterka",
+     "monterky",
+     "klieste",
+     "skrutkovace",
+     "pila",
+     "kluc_francuzsky",
+     "lampa_karbidka",
+     "spojovaci",
+     "drot",
+     "mazivo",
+     "pistol_rurkova",
+     "kusa_armatura",
+     "sipky_armatura",
+     "gulicky",
+     "vzduchovka"
+    ],
+    "vykupuje": [
+     "suroviny",
+     "zbrane",
+     "brnenie",
+     "naradie",
+     "municia",
+     "jedlo",
+     "oblecenie"
+    ],
+    "prirazka": 1.15,
+    "vykupnaCena": 0.4,
+    "opravaNasobok": 0.7
+   },
+   "lekar": {
+    "meno": "Sanitár Bureš",
+    "cenaZaZivot": 2
+   },
+   "prieskum": {
+    "nazov": "Depo Kačerov",
+    "popis": "Haly depa, odstavné koľaje a staré dielne. Najviac súčiastok široko-ďaleko. Aj hrabákov.",
+    "prostredie": "depo",
+    "stretnutia": [
+     {
+      "nepriatel": "potkan",
+      "pocet": [
+       2,
+       3
+      ],
+      "vaha": 3
+     },
+     {
+      "nepriatel": "hrabak",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 1
+     },
+     {
+      "nepriatel": "bledak",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 2
+     }
+    ],
+    "miesta": [
+     {
+      "typ": "depo",
+      "nazov": "Haly depa",
+      "vaha": 5
+     },
+     {
+      "typ": "dielna",
+      "nazov": "Dielne údržby",
+      "vaha": 3
+     },
+     {
       "typ": "technicka",
-      "popis": "Pri starom depe metra. Dielne, vozne a mechanici s olejom pod nechtami. Ak sa niečo dá opraviť, opravia to tu.",
-      "obchodnik": {
-        "meno": "Majster Hynek",
-        "popis": "Zbrojár a mechanik. Opravy robí poctivo a lacno.",
-        "ponuka": [
-          "obvaz",
-          "strelivo_pistol",
-          "strelivo_broky",
-          "trubka",
-          "maceta",
-          "pistol_stara",
-          "revolver",
-          "brokovnica_rurkova",
-          "dvojhlavnovka",
-          "vesta_plechova",
-          "helma_hasicska",
-          "rukavice_pracovne",
-          "pacidlo",
-          "baterka",
-          "monterky",
-          "klieste",
-          "skrutkovace",
-          "pila",
-          "kluc_francuzsky",
-          "lampa_karbidka",
-          "spojovaci",
-          "drot",
-          "mazivo",
-          "pistol_rurkova",
-          "kusa_armatura",
-          "sipky_armatura",
-          "gulicky",
-          "vzduchovka"
-        ],
-        "vykupuje": [
-          "suroviny",
-          "zbrane",
-          "brnenie",
-          "naradie",
-          "municia",
-          "jedlo",
-          "oblecenie"
-        ],
-        "prirazka": 1.15,
-        "vykupnaCena": 0.4,
-        "opravaNasobok": 0.7
-      },
-      "lekar": {
-        "meno": "Sanitár Bureš",
-        "cenaZaZivot": 2
-      },
-      "prieskum": {
-        "nazov": "Depo Kačerov",
-        "popis": "Haly depa, odstavné koľaje a staré dielne. Najviac súčiastok široko-ďaleko. Aj hrabákov.",
-        "prostredie": "depo",
-        "stretnutia": [
-          {
-            "nepriatel": "potkan",
-            "pocet": [
-              2,
-              3
-            ],
-            "vaha": 3
-          },
-          {
-            "nepriatel": "hrabak",
-            "pocet": [
-              1,
-              1
-            ],
-            "vaha": 1
-          },
-          {
-            "nepriatel": "bledak",
-            "pocet": [
-              1,
-              2
-            ],
-            "vaha": 2
-          }
-        ],
-        "miesta": [
-          {
-            "typ": "depo",
-            "nazov": "Haly depa",
-            "vaha": 5
-          },
-          {
-            "typ": "dielna",
-            "nazov": "Dielne údržby",
-            "vaha": 3
-          },
-          {
-            "typ": "technicka",
-            "nazov": "Trakčná meniareň",
-            "vaha": 2
-          },
-          {
-            "typ": "servis",
-            "nazov": "Káblové kanály",
-            "vaha": 2
-          },
-          {
-            "typ": "sklad",
-            "nazov": "Sklad náhradných dielov",
-            "vaha": 1,
-            "pristup": {
-              "skill": "technika",
-              "dc": 13,
-              "popis": "Zamknutá klietka"
-            }
-          }
-        ]
-      },
-      "dielna": 2,
-      "dopyt": {
-        "suroviny": 1.3,
-        "naradie": 1.25,
-        "jedlo": 1.1
+      "nazov": "Trakčná meniareň",
+      "vaha": 2
+     },
+     {
+      "typ": "servis",
+      "nazov": "Káblové kanály",
+      "vaha": 2
+     },
+     {
+      "typ": "sklad",
+      "nazov": "Sklad náhradných dielov",
+      "vaha": 1,
+      "pristup": {
+       "skill": "technika",
+       "dc": 13,
+       "popis": "Zamknutá klietka"
       }
-    }
-  ]
+     }
+    ]
+   },
+   "dielna": 2,
+   "dopyt": {
+    "suroviny": 1.3,
+    "naradie": 1.25,
+    "jedlo": 1.1
+   }
+  },
+  {
+   "id": "mustek",
+   "nazov": "Můstek",
+   "linka": "A/B",
+   "typ": "obchodna",
+   "frakcia": "cech",
+   "popis": "Prestupná stanica pod Václavským námestím a hlavné sídlo {cech}. Dlhé chodby plné stánkov, burza v prestupnej hale, karavány do všetkých smerov. Sem sa uchýlili obchodníci z Florenca, keď ho obsadil {zelezny_poriadok}.",
+   "obchodnik": {
+    "meno": "Fanda Vozík",
+    "popis": "Karavánový obchodník. Má lepší tovar, ale nič nedá zadarmo.",
+    "ponuka": [
+     "obvaz",
+     "lekarnicka",
+     "konzerva",
+     "strelivo_pistol",
+     "strelivo_broky",
+     "strelivo_puska",
+     "maceta",
+     "revolver",
+     "dvojhlavnovka",
+     "lovecka_puska",
+     "bunda_kozena",
+     "helma_hasicska",
+     "maska_stara",
+     "bagandze",
+     "batoh_turisticky",
+     "batoh_vojensky",
+     "pacidlo",
+     "strelivo_pistol_tovarne",
+     "filter_domaci",
+     "filter_tovarensky",
+     "rukavice_takticke",
+     "analgetika",
+     "dezinfekcia",
+     "prilba_hrniec",
+     "celovka"
+    ],
+    "vykupuje": [
+     "suroviny",
+     "jedlo",
+     "zbrane",
+     "oblecenie",
+     "brnenie",
+     "ochrana",
+     "batohy",
+     "naradie",
+     "municia",
+     "lieky",
+     "dokumenty"
+    ],
+    "prirazka": 1.3,
+    "vykupnaCena": 0.4
+   },
+   "lekar": {
+    "meno": "Felčiar Kubát",
+    "cenaZaZivot": 2
+   },
+   "prieskum": {
+    "nazov": "Pasáže pod Václavákom",
+    "popis": "Zavalené pasáže, obchodné domy a podzemné chodby pod námestím. Bohaté miesta – a preto aj nebezpečné.",
+    "prostredie": "pivnice",
+    "stretnutia": [
+     {
+      "nepriatel": "bandita_noz",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 3
+     },
+     {
+      "nepriatel": "bandita_pistol",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 2
+     },
+     {
+      "nepriatel": "potkan",
+      "pocet": [
+       1,
+       3
+      ],
+      "vaha": 3
+     },
+     {
+      "nepriatel": "hrabak",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 1
+     }
+    ],
+    "miesta": [
+     {
+      "typ": "obchod",
+      "nazov": "Pasáž Lucerna",
+      "vaha": 4
+     },
+     {
+      "typ": "obchod",
+      "nazov": "Zavalený obchodný dom",
+      "vaha": 3
+     },
+     {
+      "typ": "sklad",
+      "nazov": "Sklady obchodných domov",
+      "vaha": 3
+     },
+     {
+      "typ": "kancelaria",
+      "nazov": "Banková pobočka",
+      "vaha": 1,
+      "pristup": {
+       "skill": "technika",
+       "dc": 16,
+       "popis": "Trezorové dvere"
+      }
+     },
+     {
+      "typ": "lekaren",
+      "nazov": "Lekáreň na námestí",
+      "vaha": 1
+     }
+    ]
+   },
+   "dielna": 1,
+   "dopyt": {
+    "zbrane": 1.1,
+    "municia": 1.1,
+    "dokumenty": 1.15
+   }
+  },
+  {
+   "id": "muzeum",
+   "nazov": "Muzeum",
+   "linka": "A/C",
+   "typ": "obytna",
+   "frakcia": "ruda_zastava",
+   "popis": "Hlboká prestupná stanica pod Národným múzeom a hlavné sídlo {ruda_zastava}. Červené plachty na stenách, rozhlas, ktorý nikdy nemlčí, a poriadok, v ktorom má každý svoje miesto. Kryty civilnej obrany z čias studenej vojny tu ešte držia.",
+   "obchodnik": {
+    "meno": "Štátny sklad",
+    "popis": "Prídelový sklad strany. Lacné, ale len to, čo plán dovolí.",
+    "ponuka": [
+     "obvaz",
+     "konzerva",
+     "strelivo_pistol",
+     "maceta",
+     "bunda_kozena",
+     "maska_stara",
+     "bagandze",
+     "pacidlo",
+     "filter_domaci",
+     "dezinfekcia",
+     "prilba_hrniec",
+     "celovka"
+    ],
+    "vykupuje": [
+     "suroviny",
+     "jedlo",
+     "naradie",
+     "municia",
+     "lieky"
+    ],
+    "prirazka": 1.1,
+    "vykupnaCena": 0.35
+   },
+   "lekar": {
+    "meno": "MUDr. Hron",
+    "cenaZaZivot": 1.5
+   },
+   "prieskum": {
+    "nazov": "Kryty pod Národným múzeom",
+    "popis": "Protiatómové kryty, technické chodby a zavalené sály múzea. Strana sem posiela len spoľahlivých.",
+    "prostredie": "tunel",
+    "stretnutia": [
+     {
+      "nepriatel": "potkan",
+      "pocet": [
+       1,
+       3
+      ],
+      "vaha": 4
+     },
+     {
+      "nepriatel": "bledak",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 2
+     },
+     {
+      "nepriatel": "bandita_noz",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 1
+     }
+    ],
+    "miesta": [
+     {
+      "typ": "bunker",
+      "nazov": "Kryt civilnej obrany",
+      "vaha": 3,
+      "pristup": {
+       "skill": "technika",
+       "dc": 14,
+       "popis": "Pancierové dvere krytu"
+      }
+     },
+     {
+      "typ": "technicka",
+      "nazov": "Technické chodby",
+      "vaha": 4
+     },
+     {
+      "typ": "kancelaria",
+      "nazov": "Zavalené sály múzea",
+      "vaha": 2
+     },
+     {
+      "typ": "sklad",
+      "nazov": "Sklady civilnej obrany",
+      "vaha": 2
+     }
+    ]
+   },
+   "dielna": 1,
+   "dopyt": {
+    "jedlo": 1.2,
+    "naradie": 1.15,
+    "lieky": 1.1
+   }
+  }
+ ]
 }

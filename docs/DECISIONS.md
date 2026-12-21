@@ -66,7 +66,11 @@
 
 - 2026-12-21 – **Obrázky sa pridávajú bez zásahu do kódu.** Súbor `public/obrazky/<kategória>/<id>.webp|png|jpg` sa ukáže sám (server pošle zoznam nahraných obrázkov). Kým obrázok chýba, ostáva doterajšia ikona alebo kreslený portrét. Zoznam všetkého potrebného aj s promptmi pre AI vytvára `npm run obrazky` z dát, takže nový predmet či postava sa do zoznamu dostane automaticky. Bežní ľudia nemajú každý vlastný obrázok: majú zásobu portrétov podľa pohlavia a veku a každý človek dostane stále ten istý.
 
+- 2026-12-22 – **Tri hlavné stanice frakcií** (rozhodol autor): Můstek = Cech (obchod), Muzeum = Rudá zástava (komunisti), Florenc = Železný poriadok (nacisti). Ostatné frakcie zatiaľ územie nemajú. Postavy z pôvodného Florenca odišli na Můstek, na Florenci a Múzeu je 8 nových postáv, na Můstku 2. Kánonické postavy z kníh Metro sme nepoužili (autorské práva, pravidlo projektu) – nahradili ich vlastné postavy.
+- 2026-12-22 – **Rast frakcií podľa povahy**: Cech diplomaciou, Rudá zástava nátlakom a prevzatím, Železný poriadok útokmi; všetky aj osídľovaním opustených staníc. Raz za herný deň so šancou 35 %, len pod vedením NPC. Na hráčske stanice zatiaľ neútočia (dá sa zapnúť v dátach). Používajú tie isté mechanizmy ako hráč (osídlenie, pripojenie, prevzatie, ohlásený útok).
+- 2026-12-22 – **Jednorazové migrácie uložených hier** (`server/logika/migracie.js`, kľúč `migracia:<id>` v tabuľke udrzba): pri zmene obsahu (napr. presun postáv) sa staré databázy upravia raz pri štarte servera.
+
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).
-- Územia frakcií (ktoré stanice a linky komu patria) a či sú mená a vodcovia z návrhu konečné.
+- Menšie frakcie a ich stanice (veľké tri majú hlavné stanice od 2026-12-22).
 - Prémiová mena, dĺžka sezóny.

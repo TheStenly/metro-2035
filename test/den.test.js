@@ -71,7 +71,7 @@ test('rozhovor so spiacou postavou ju zobudí (horší vzťah); postava v tuneli
   assert.match(npc.rozhovor(postava.nacitaj(p.hrac_id), 'radek_mraz').chyba, /nie je na tejto stanici/);
 });
 
-test('vzdialené postavy: Tichý chodí v noci na Hlavné nádražie, Zuzana v utorok na Florenc', () => {
+test('vzdialené postavy: Tichý chodí v noci na Hlavné nádražie; Zuzana z Můstku chodí v utorok na Hlavné nádražie', () => {
   const p = na(novaPostava(), 'hlavni_nadrazi');
   nastavHodinu(0, 3);
   assert.equal(den.teraz(NPC('tichy')).stanica, 'hlavni_nadrazi');
@@ -80,9 +80,9 @@ test('vzdialené postavy: Tichý chodí v noci na Hlavné nádražie, Zuzana v u
   assert.equal(den.teraz(NPC('tichy')).stanica, null);
   assert.match(npc.rozhovor(postava.nacitaj(p.hrac_id), 'tichy').chyba, /mimo staníc/);
   nastavHodinu(11, 2);
-  assert.equal(den.teraz(NPC('zuzana_pospisilova')).stanica, 'florenc');
+  assert.equal(den.teraz(NPC('zuzana_pospisilova')).stanica, 'hlavni_nadrazi');
   nastavHodinu(11, 3);
-  assert.equal(den.teraz(NPC('zuzana_pospisilova')).stanica, null, 'v stredu je doma v skladoch');
+  assert.equal(den.teraz(NPC('zuzana_pospisilova')).stanica, 'mustek', 'v stredu je doma na Můstku');
   const prof = npc.profil(postava.nacitaj(p.hrac_id), NPC('tichy'));
   assert.ok(prof.rozvrh.bloky.some(b => /Hlavné|Hlavní/.test(b.miesto)), 'v profile vidno, kedy chodí na stanicu');
 });

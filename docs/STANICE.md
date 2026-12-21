@@ -3,7 +3,7 @@
 V hre je všetkých **58 staníc** liniek A, B a C v skutočnom poradí. Prestupné stanice sú Můstek (A/B), Muzeum (A/C)
 a Florenc (B/C). Cestuje sa len medzi susednými stanicami na linke.
 
-- **Hotové stanice** (4) sú v `data/stanice/stanice.json`: popis, typ, frakcia, obchodník, lekár, prieskum a NPC.
+- **Hotové stanice** (6) sú v `data/stanice/stanice.json`: popis, typ, frakcia, obchodník, lekár, prieskum a NPC.
   Ich správu nájdeš v `data/sprava/stanice.json`.
 - **Kostry** (54) sú v `data/stanice/kostry.json`: zatiaľ len názov a linka. Kým ich nedokončíš, platí pre ne šablóna
   `data/stanice/sablona.json`. Sú to opustené stanice: dá sa na ne prísť, **preskúmať** ich a po splnení podmienok
@@ -60,8 +60,8 @@ Stanica sa pripojí k jeho ríši. **Automaticky prevezme zákony a ústavu hlav
 | 6 | Hradčanská | `hradcanska` | 🟡 kostra |
 | 7 | Malostranská | `malostranska` | 🟡 kostra |
 | 8 | Staroměstská | `staromestska` | 🟡 kostra |
-| 9 | Můstek | `mustek` | 🟡 kostra (prestup A/B) |
-| 10 | Muzeum | `muzeum` | 🟡 kostra (prestup A/C) |
+| 9 | Můstek | `mustek` | ✅ hotová – hlavná stanica Cechu (prestup A/B) |
+| 10 | Muzeum | `muzeum` | ✅ hotová – hlavná stanica Rudej zástavy (prestup A/C) |
 | 11 | Náměstí Míru | `namesti_miru` | 🟡 kostra |
 | 12 | Jiřího z Poděbrad | `jiriho_z_podebrad` | 🟡 kostra |
 | 13 | Flora | `flora` | 🟡 kostra |
@@ -86,9 +86,9 @@ Stanica sa pripojí k jeho ríši. **Automaticky prevezme zákony a ústavu hlav
 | 10 | Anděl | `andel` | ✅ hotová |
 | 11 | Karlovo náměstí | `karlovo_namesti` | 🟡 kostra |
 | 12 | Národní třída | `narodni_trida` | 🟡 kostra |
-| 13 | Můstek | `mustek` | 🟡 kostra (prestup A/B) |
+| 13 | Můstek | `mustek` | ✅ hotová – hlavná stanica Cechu (prestup A/B) |
 | 14 | Náměstí Republiky | `namesti_republiky` | 🟡 kostra |
-| 15 | Florenc | `florenc` | ✅ hotová (prestup B/C) |
+| 15 | Florenc | `florenc` | ✅ hotová – hlavná stanica Železného poriadku (prestup B/C) |
 | 16 | Křižíkova | `krizikova` | 🟡 kostra |
 | 17 | Invalidovna | `invalidovna` | 🟡 kostra |
 | 18 | Palmovka | `palmovka` | 🟡 kostra |
@@ -110,9 +110,9 @@ Stanica sa pripojí k jeho ríši. **Automaticky prevezme zákony a ústavu hlav
 | 5 | Kobylisy | `kobylisy` | 🟡 kostra |
 | 6 | Nádraží Holešovice | `nadrazi_holesovice` | 🟡 kostra |
 | 7 | Vltavská | `vltavska` | 🟡 kostra |
-| 8 | Florenc | `florenc` | ✅ hotová (prestup B/C) |
+| 8 | Florenc | `florenc` | ✅ hotová – hlavná stanica Železného poriadku (prestup B/C) |
 | 9 | Hlavní nádraží | `hlavni_nadrazi` | ✅ hotová |
-| 10 | Muzeum | `muzeum` | 🟡 kostra (prestup A/C) |
+| 10 | Muzeum | `muzeum` | ✅ hotová – hlavná stanica Rudej zástavy (prestup A/C) |
 | 11 | I. P. Pavlova | `ip_pavlova` | 🟡 kostra |
 | 12 | Vyšehrad | `vysehrad` | 🟡 kostra |
 | 13 | Pražského povstání | `prazskeho_povstani` | 🟡 kostra |
@@ -123,3 +123,17 @@ Stanica sa pripojí k jeho ríši. **Automaticky prevezme zákony a ústavu hlav
 | 18 | Chodov | `chodov` | 🟡 kostra |
 | 19 | Opatov | `opatov` | 🟡 kostra |
 | 20 | Háje | `haje` | 🟡 kostra |
+
+## Hlavné stanice frakcií (2026-12-22)
+
+Tri veľké frakcie začínajú každá jednou hlavnou stanicou a musia sa rozrastať:
+
+| Stanica | Frakcia | Vláda | Vodca | Ako rastie |
+|---|---|---|---|---|
+| Můstek | Cech | obchodná republika | Leopold Šafránek | diplomacia (ponuky pripojenia), osídľovanie |
+| Muzeum | Rudá zástava | stranícka diktatúra | Bohuslav Kraus | nátlak a prevzatie staníc v núdzi, osídľovanie |
+| Florenc | Železný poriadok | autokracia | Oldřich Stach | ohlásené útoky, osídľovanie |
+
+Územie frakcie = hlavná stanica + stanice jej ríše (ukazuje sa v hlavičke stanice a v Menu → Frakcie).
+Pravidlá rastu sú v `data/frakcie.json` (`rastPravidla`, pri frakcii `rast.sposoby`), logika v `server/logika/frakcieRast.js`.
+Frakcia rastie sama, len kým jej hlavnú stanicu vedie NPC. Na stanice vedené hráčmi zatiaľ neútočí ani na ne netlačí (`utokNaHracov`, `natlakNaHracov` = false).

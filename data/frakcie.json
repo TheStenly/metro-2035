@@ -1,5 +1,5 @@
 {
-  "_poznamka": "Frakcie podzemia (vlastný svet; podstata a ideológie podľa zadania autora, mená vlastné). MENO frakcie zmeníš len tu v poli 'nazov' (prípadne 'celyNazov') – v textoch sa na frakcie odkazuje cez {id} (napr. {cech}), takže sa nové meno doplní všade v hre aj v dokumentácii (npm run frakcie znova vytvorí docs/FRAKCIE.md). Frakcie zatiaľ nemajú stanice ani územia – doplní ich autor neskôr (pole 'stanice' pri stanici v data/stanice/*.json → 'frakcia'). typ: hlavna / mensia. skryta = hráč o nej nevie, kým s ňou nemá reputáciu. Veci označené navrh (mená vodcov a nástupcov, sprisahania) sú návrh, ktorý môže autor zmeniť. vztahy: vojna, primerie, obchod, tajna_dohoda, podriadenost (pri podriadenosti: frakcia A je podriadená B – zapísané u oboch). dopyt = za čo frakcia platí viac (keď bude mať územie). urovne = názvy úrovní reputácie hráča (od = od akej hodnoty). tajomstvo hráč uvidí pri reputácii od 'tajomstvoOd'. vysvetlenieVztahov = jedna veta, prečo je vzťah taký (kľúč 'a|b').",
+  "_poznamka": "Frakcie podzemia (vlastný svet; podstata a ideológie podľa zadania autora, mená vlastné). MENO frakcie zmeníš len tu v poli 'nazov' (prípadne 'celyNazov') – v textoch sa na frakcie odkazuje cez {id} (napr. {cech}), takže sa nové meno doplní všade v hre aj v dokumentácii (npm run frakcie znova vytvorí docs/FRAKCIE.md). Územie: frakcia má hlavnú stanicu ('hlavnaStanica'; pri stanici v data/stanice/stanice.json pole 'frakcia') a rozrastá sa – stanice, ktoré pripojí k ríši svojej hlavnej stanice, patria jej. Frakcie bez hlavnej stanice zatiaľ územie nemajú. typ: hlavna / mensia. skryta = hráč o nej nevie, kým s ňou nemá reputáciu. Veci označené navrh (mená vodcov a nástupcov, sprisahania) sú návrh, ktorý môže autor zmeniť. vztahy: vojna, primerie, obchod, tajna_dohoda, podriadenost (pri podriadenosti: frakcia A je podriadená B – zapísané u oboch). dopyt = za čo frakcia platí viac (keď bude mať územie). urovne = názvy úrovní reputácie hráča (od = od akej hodnoty). tajomstvo hráč uvidí pri reputácii od 'tajomstvoOd'. vysvetlenieVztahov = jedna veta, prečo je vzťah taký (kľúč 'a|b').",
   "tajomstvoOd": 75,
   "urovne": [
     {
@@ -55,7 +55,7 @@
         "priSmrti": "Tri dni nikto nesmie vysloviť, že Vodca je mŕtvy. Veliteľ Čiernej stráže drží moc „v zastúpení“ a medzitým sa dôstojníci zabíjajú navzájom, kým nezostane jeden.",
         "drzitel": {
           "meno": "Vodca Oldřich Stach",
-          "popis": "Bývalý vrátnik ministerstva, ktorý v deň útoku zatvoril bránu pred tisíckami ľudí. Dnes to volá „prvým činom poriadku“.",
+          "popis": "Bývalý vrátnik ministerstva, ktorý v deň útoku zatvoril bránu pred tisíckami ľudí. Dnes to volá „prvým činom poriadku“. Sídli na Florenci.",
           "navrh": true
         },
         "nastupca": {
@@ -99,6 +99,13 @@
         "strazny_rad": "vojna",
         "ruda_zastava": "vojna",
         "krizovy_stab": "tajna_dohoda"
+      },
+      "hlavnaStanica": "florenc",
+      "rast": {
+        "sposoby": [
+          "utok",
+          "osidlovanie"
+        ]
       }
     },
     {
@@ -160,6 +167,13 @@
         "strazny_rad": "tajna_dohoda",
         "ruda_zastava": "primerie",
         "krizovy_stab": "tajna_dohoda"
+      },
+      "hlavnaStanica": "mustek",
+      "rast": {
+        "sposoby": [
+          "diplomacia",
+          "osidlovanie"
+        ]
       }
     },
     {
@@ -340,6 +354,13 @@
         "archiv": "primerie",
         "strazny_rad": "primerie",
         "krizovy_stab": "tajna_dohoda"
+      },
+      "hlavnaStanica": "muzeum",
+      "rast": {
+        "sposoby": [
+          "natlak",
+          "osidlovanie"
+        ]
       }
     },
     {
@@ -765,5 +786,16 @@
     "strazny_rad|ruda_zastava": "{strazny_rad} chodí cez územie strany za mutantmi a strana ho toleruje, kým sa nemieša do politiky.",
     "strazny_rad|krizovy_stab": "Jediná veľká frakcia, ktorú {krizovy_stab} nedokázal ovládnuť. Rád jeho ľudí loví – zatiaľ bez dôkazu, koho.",
     "ruda_zastava|krizovy_stab": "{krizovy_stab} posiela strane správy o {zelezny_poriadok} a za to dostáva mlčanie a ľudí na špinavú prácu."
+  },
+  "rastPravidla": {
+    "_poznamka": "Ako sa frakcie s hlavnou stanicou samy rozrastajú (server/logika/frakcieRast.js). Každý herný deň má frakcia šancu 'sancaZaDen' urobiť jeden krok – skúša spôsoby v poradí z 'rast.sposoby' pri frakcii: osidlovanie (opustená susedná stanica), diplomacia (ponuka pripojenia nezávislej NPC stanici), natlak (propaganda a prevzatie stanice v núdzi), utok (ohlásený útok, ak má prevahu aspoň 'utokMinPrevaha'). Pokladnica si vždy nechá 'rezervaPokladnice'. Frakcia rastie len pod vedením NPC; keď ju povedie hráč, rozhoduje on. Útoky a nátlak na stanice vedené hráčmi: 'utokNaHracov', 'natlakNaHracov'.",
+    "sancaZaDen": 0.35,
+    "rezervaPokladnice": 100,
+    "minObyvatelovHlavnej": 300,
+    "maxStanic": 12,
+    "natlakDovera": -2,
+    "utokMinPrevaha": 3,
+    "utokNaHracov": false,
+    "natlakNaHracov": false
   }
 }

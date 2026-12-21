@@ -62,6 +62,9 @@ const data = {
   const dopln = o => (typeof o === 'string' ? o.replace(/\{([a-z_0-9]+)\}/g, (m, id) => mena[id] ?? m)
     : Array.isArray(o) ? o.map(dopln) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, dopln(v)])) : o);
   data.frakcie = dopln(F.frakcie);
+  // Aj texty postáv a staníc môžu odkazovať na frakcie cez {id}.
+  data.npc = dopln(data.npc);
+  data.stanice = dopln(data.stanice);
   data.frakcieInfo = dopln({ vysvetlenieVztahov: F.vysvetlenieVztahov, hrozby: F.hrozby, mier: F.mier, konflikty: F.konflikty, urovne: F.urovne, typyVztahov: F.typyVztahov, tajomstvoOd: F.tajomstvoOd });
 }
 data.predmetyPodlaId = podlaId(data.predmety);

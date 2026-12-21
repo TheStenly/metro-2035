@@ -96,97 +96,6 @@
       ]
     },
     {
-      "id": "florenc",
-      "forma": "obchodna_republika",
-      "vodca": "viktor_simek",
-      "obyvatelia": 520,
-      "rozpocet": 300,
-      "zaklad": {
-        "sloboda": 60,
-        "bezpecnost": 50,
-        "rovnost": 35,
-        "disciplina": 45,
-        "solidarita": 40,
-        "obchod": 65,
-        "militarizacia": 40,
-        "ideologia": 20,
-        "dovera": 45,
-        "zivotnaUroven": 55
-      },
-      "produkcia": {
-        "jedlo": 10.5,
-        "voda": 12,
-        "energia": 8
-      },
-      "zasoby": {
-        "jedlo": 1250,
-        "voda": 1250,
-        "energia": 620
-      },
-      "zakony": {
-        "praca": "dobrovolna",
-        "jedlo": "volny_predaj",
-        "obchod": "volny_obchod",
-        "armada": "profesionalna_straz",
-        "vlastnictvo": "sukromne",
-        "zbrane": "volne_zbrane",
-        "cudzinci": "vstupne",
-        "pohyb": "volny_pohyb",
-        "tresty": "prisne",
-        "rodiny": "bez_podpory",
-        "prispevky": "ziadne",
-        "protest": "povolene"
-      },
-      "stavby": {
-        "trhovisko": 2,
-        "tunely": 1
-      },
-      "rada": [
-        {
-          "npc": "viktor_simek",
-          "preferencie": {
-            "obchod": 2,
-            "dovera": 1,
-            "rovnost": -2,
-            "solidarita": -1
-          }
-        },
-        {
-          "npc": "fanda_vozik",
-          "preferencie": {
-            "obchod": 2,
-            "sloboda": 1,
-            "bezpecnost": 1
-          }
-        },
-        {
-          "npc": "zdenek_rataj",
-          "preferencie": {
-            "militarizacia": 2,
-            "bezpecnost": 2,
-            "disciplina": 1,
-            "sloboda": -1
-          }
-        },
-        {
-          "npc": "ludvik_kubat",
-          "preferencie": {
-            "zivotnaUroven": 1,
-            "solidarita": 1,
-            "ideologia": -1
-          }
-        },
-        {
-          "npc": "marie_holubova",
-          "preferencie": {
-            "zivotnaUroven": 2,
-            "rovnost": 1,
-            "solidarita": 1
-          }
-        }
-      ]
-    },
-    {
       "id": "hlavni_nadrazi",
       "forma": "autokracia",
       "vodca": "max_vondracek",
@@ -370,6 +279,272 @@
           }
         }
       ]
+    },
+    {
+      "id": "florenc",
+      "forma": "autokracia",
+      "vodca": "oldrich_stach",
+      "obyvatelia": 480,
+      "rozpocet": 350,
+      "zaklad": {
+        "sloboda": 10,
+        "bezpecnost": 70,
+        "rovnost": 15,
+        "disciplina": 80,
+        "solidarita": 25,
+        "obchod": 35,
+        "militarizacia": 80,
+        "ideologia": 70,
+        "dovera": 30,
+        "zivotnaUroven": 35
+      },
+      "produkcia": {
+        "jedlo": 10.5,
+        "voda": 12,
+        "energia": 8
+      },
+      "zasoby": {
+        "jedlo": 1250,
+        "voda": 1250,
+        "energia": 620
+      },
+      "zakony": {
+        "praca": "povinna_sluzba",
+        "jedlo": "pridely",
+        "obchod": "statny_monopol",
+        "armada": "povinna_vojenska",
+        "vlastnictvo": "spolocne",
+        "zbrane": "zakaz_zbrani",
+        "cudzinci": "uzavreta",
+        "pohyb": "povolenky",
+        "tresty": "verejne",
+        "rodiny": "bez_podpory",
+        "prispevky": "obranna_dan",
+        "protest": "zakazane"
+      },
+      "stavby": {
+        "trhovisko": 1,
+        "tunely": 1
+      },
+      "rada": [
+        {
+          "npc": "oldrich_stach",
+          "preferencie": {
+            "disciplina": 2,
+            "militarizacia": 1,
+            "ideologia": 2,
+            "sloboda": -2
+          }
+        },
+        {
+          "npc": "radim_kroupa",
+          "preferencie": {
+            "militarizacia": 3,
+            "bezpecnost": 1,
+            "sloboda": -2,
+            "obchod": -1
+          }
+        },
+        {
+          "npc": "erich_malina",
+          "preferencie": {
+            "zivotnaUroven": 1,
+            "disciplina": 1
+          }
+        },
+        {
+          "npc": "bohus_prazak",
+          "preferencie": {
+            "obchod": 2,
+            "zivotnaUroven": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "mustek",
+      "forma": "obchodna_republika",
+      "vodca": "leopold_safranek",
+      "obyvatelia": 560,
+      "rozpocet": 250,
+      "zaklad": {
+        "sloboda": 60,
+        "bezpecnost": 45,
+        "rovnost": 35,
+        "disciplina": 45,
+        "solidarita": 40,
+        "obchod": 70,
+        "militarizacia": 35,
+        "ideologia": 20,
+        "dovera": 40,
+        "zivotnaUroven": 55
+      },
+      "produkcia": {
+        "jedlo": 10,
+        "voda": 12,
+        "energia": 7
+      },
+      "zasoby": {
+        "jedlo": 1200,
+        "voda": 1300,
+        "energia": 560
+      },
+      "zakony": {
+        "praca": "dobrovolna",
+        "jedlo": "volny_predaj",
+        "obchod": "volny_obchod",
+        "armada": "profesionalna_straz",
+        "vlastnictvo": "sukromne",
+        "zbrane": "volne_zbrane",
+        "cudzinci": "vstupne",
+        "pohyb": "volny_pohyb",
+        "tresty": "prisne",
+        "rodiny": "bez_podpory",
+        "prispevky": "ziadne",
+        "protest": "povolene"
+      },
+      "stavby": {
+        "trhovisko": 2,
+        "tunely": 1
+      },
+      "rada": [
+        {
+          "npc": "leopold_safranek",
+          "preferencie": {
+            "obchod": 2,
+            "dovera": 1,
+            "militarizacia": -1
+          }
+        },
+        {
+          "npc": "viktor_simek",
+          "preferencie": {
+            "obchod": 2,
+            "dovera": 1,
+            "rovnost": -2,
+            "solidarita": -1
+          }
+        },
+        {
+          "npc": "fanda_vozik",
+          "preferencie": {
+            "obchod": 2,
+            "sloboda": 1,
+            "bezpecnost": 1
+          }
+        },
+        {
+          "npc": "zdenek_rataj",
+          "preferencie": {
+            "militarizacia": 2,
+            "bezpecnost": 2,
+            "disciplina": 1,
+            "sloboda": -1
+          }
+        },
+        {
+          "npc": "ludvik_kubat",
+          "preferencie": {
+            "zivotnaUroven": 1,
+            "solidarita": 1,
+            "ideologia": -1
+          }
+        },
+        {
+          "npc": "irena_dlouha",
+          "preferencie": {
+            "rovnost": 1,
+            "militarizacia": 1,
+            "solidarita": 1
+          }
+        },
+        {
+          "npc": "zuzana_pospisilova",
+          "preferencie": {
+            "obchod": 2,
+            "zivotnaUroven": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "muzeum",
+      "forma": "stranicka_diktatura",
+      "vodca": "bohuslav_kraus",
+      "obyvatelia": 600,
+      "rozpocet": 280,
+      "zaklad": {
+        "sloboda": 15,
+        "bezpecnost": 60,
+        "rovnost": 70,
+        "disciplina": 75,
+        "solidarita": 60,
+        "obchod": 20,
+        "militarizacia": 60,
+        "ideologia": 80,
+        "dovera": 40,
+        "zivotnaUroven": 35
+      },
+      "produkcia": {
+        "jedlo": 13,
+        "voda": 12,
+        "energia": 7
+      },
+      "zasoby": {
+        "jedlo": 1300,
+        "voda": 1200,
+        "energia": 500
+      },
+      "zakony": {
+        "praca": "povinna_sluzba",
+        "jedlo": "pridely",
+        "obchod": "statny_monopol",
+        "armada": "povinna_vojenska",
+        "vlastnictvo": "spolocne",
+        "zbrane": "registracia",
+        "cudzinci": "vstupne",
+        "pohyb": "povolenky",
+        "tresty": "prisne",
+        "rodiny": "podpora_rodin",
+        "prispevky": "vysoka_dan",
+        "protest": "zakazane"
+      },
+      "stavby": {
+        "tunely": 1
+      },
+      "rada": [
+        {
+          "npc": "bohuslav_kraus",
+          "preferencie": {
+            "ideologia": 2,
+            "rovnost": 2,
+            "obchod": -2
+          }
+        },
+        {
+          "npc": "evzen_dvorsky",
+          "preferencie": {
+            "disciplina": 3,
+            "bezpecnost": 1,
+            "sloboda": -3
+          }
+        },
+        {
+          "npc": "vera_kolarova",
+          "preferencie": {
+            "rovnost": 2,
+            "solidarita": 2,
+            "zivotnaUroven": 1
+          }
+        },
+        {
+          "npc": "ivo_hron",
+          "preferencie": {
+            "zivotnaUroven": 2,
+            "ideologia": -1
+          }
+        }
+      ]
     }
   ],
   "vztahy": {
@@ -377,7 +552,7 @@
     "zoznam": [
       {
         "a": "andel",
-        "b": "florenc",
+        "b": "mustek",
         "hodnota": 20,
         "dohody": [
           "obchodna_dohoda"
@@ -398,13 +573,13 @@
         "dohody": []
       },
       {
-        "a": "florenc",
+        "a": "mustek",
         "b": "hlavni_nadrazi",
         "hodnota": 5,
         "dohody": []
       },
       {
-        "a": "florenc",
+        "a": "mustek",
         "b": "kacerov",
         "hodnota": 15,
         "dohody": []
@@ -413,6 +588,48 @@
         "a": "hlavni_nadrazi",
         "b": "kacerov",
         "hodnota": -20,
+        "dohody": []
+      },
+      {
+        "a": "florenc",
+        "b": "mustek",
+        "hodnota": -50,
+        "dohody": []
+      },
+      {
+        "a": "florenc",
+        "b": "muzeum",
+        "hodnota": -60,
+        "dohody": []
+      },
+      {
+        "a": "mustek",
+        "b": "muzeum",
+        "hodnota": -15,
+        "dohody": []
+      },
+      {
+        "a": "florenc",
+        "b": "hlavni_nadrazi",
+        "hodnota": -10,
+        "dohody": []
+      },
+      {
+        "a": "muzeum",
+        "b": "hlavni_nadrazi",
+        "hodnota": -20,
+        "dohody": []
+      },
+      {
+        "a": "florenc",
+        "b": "andel",
+        "hodnota": -30,
+        "dohody": []
+      },
+      {
+        "a": "muzeum",
+        "b": "andel",
+        "hodnota": -10,
         "dohody": []
       }
     ]

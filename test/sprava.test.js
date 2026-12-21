@@ -23,7 +23,7 @@ test('dáta: každá stanica má vodcu, radu, zákony a prehľad', () => {
     const v = sprava.prehlad(p);
     assert.ok(!v.chyba, v.chyba);
     assert.ok(v.vodca.npc, 'na začiatku vedie NPC');
-    assert.equal(v.rada.length, 5);
+    assert.ok(v.rada.length >= 4, `${s.id}: rada ${v.rada.length}`);
     assert.equal(v.zakony.length, data.sprava.zakony.length - 1);
     for (const z of v.zakony) assert.ok(z.moznosti.every(m => m.plusy.length && m.minusy.length), `${z.id}: každý zákon má plusy aj mínusy`);
   }
@@ -166,8 +166,8 @@ test('účinky na hráča: monopol a daň do pokladnice, embargo, vstupné, daň
   assert.ok(sprava.nacitajRiadok('hlavni_nadrazi').rozpocet > pred, 'daň z obchodu');
   assert.equal(sprava.danZKoristi(p.hrac_id, 'hlavni_nadrazi', 100), 10, 'obranná daň 10 %');
   // Florenc vyberá vstupné od cudzincov.
-  assert.equal(sprava.vstupne(p, 'florenc'), 5);
-  assert.equal(sprava.vstupne(obcanom(novaPostava(), 'florenc'), 'florenc'), 0);
+  assert.equal(sprava.vstupne(p, 'mustek'), 5);
+  assert.equal(sprava.vstupne(obcanom(novaPostava(), 'mustek'), 'mustek'), 0);
   // Embargo Anděla na Hlavné nádražie: jeho občania u Anděla nenakúpia.
   const vodca = vRade('andel');
   db.prepare("UPDATE sprava_funkcie SET kto = ? WHERE stanica = 'andel' AND funkcia = 'vodca'").run(sprava.ktoHrac(vodca.hrac_id));
@@ -177,7 +177,7 @@ test('účinky na hráča: monopol a daň do pokladnice, embargo, vstupné, daň
   assert.match(obchod.kup(postava.nacitaj(p.hrac_id), data.stanicePodlaId.andel.obchodnik.ponuka[0], 1).chyba, /Embargo/);
   assert.ok(host);
   // Obchodná dohoda s NPC vedenou stanicou: prijme podľa vzťahu.
-  const r = sprava.navrhniDohodu(postava.nacitaj(vodca.hrac_id), 'florenc', 'volny_pohyb');
+  const r = sprava.navrhniDohodu(postava.nacitaj(vodca.hrac_id), 'mustek', 'volny_pohyb');
   assert.ok(r.ok, r.chyba);
   assert.match(r.sprava, /prijal/);
 });

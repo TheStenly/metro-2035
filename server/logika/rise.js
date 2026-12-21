@@ -162,6 +162,17 @@ function ochota(hlavna, ciel) {
   const aliancia = sprava.dohodyMedzi(hlavna, ciel).some(d => d.typ === 'aliancia') ? P.aliancia : 0;
   return Math.round(sprava.vztah(hlavna, ciel) + (50 - st.hodnoty.spokojnost) / 2 + (obyvRise - st.obyvatelia) / 50 + aliancia);
 }
+// NPC stanica posúdi ponuku pripojenia (od hráča aj od frakcie): prijme, ak je ochota dosť vysoká.
+function pripojenieNpc(h, ciel, ktoNavrhol = null) {
+  const och = ochota(h, ciel), v = sprava.vodcaStanice(ciel);
+  if (och < RI().pripojenie.prah) {
+    sprava.historia(ciel, 'rise', ktoNavrhol, `${sprava.menoKto(v)} odmietol pripojenie k ríši stanice ${nazov(h)}.`);
+    return { ok: false, ochota: och };
+  }
+  pripoj(h, ciel, 'pripojenie');
+  sprava.zmenVztah(h, ciel, RI().pripojenie.vztah);
+  return { ok: true, ochota: och };
+}
 // Po dobrom: ponuka pripojenia. NPC stanica odpovie hneď, hráčova stanica rozhodne jej vodca.
 function ponukniPripojenie(p, ciel) {
   const o = overVodcu(p); if (o.chyba) return o;
@@ -170,14 +181,9 @@ function ponukniPripojenie(p, ciel) {
   return db.transakcia(() => {
     const v = sprava.vodcaStanice(ciel);
     if (v.startsWith('npc:')) {
-      const och = ochota(o.h, ciel);
-      if (och < RI().pripojenie.prah) {
-        sprava.historia(ciel, 'rise', sprava.ktoHrac(p.hrac_id), `${sprava.menoKto(v)} odmietol pripojenie k ríši stanice ${nazov(o.h)}.`);
-        return { ok: true, sprava: `${sprava.menoKto(v)} odmietol (ochota ${och}, treba ${RI().pripojenie.prah}). Zlepši vzťahy, uzavri alianciu alebo počkaj, kým bude stanica v núdzi.` };
-      }
-      pripoj(o.h, ciel, 'pripojenie');
-      sprava.zmenVztah(o.h, ciel, RI().pripojenie.vztah);
-      return { ok: true, sprava: `${nazov(ciel)} sa pripojila k tvojej ríši. Správcom zostáva ${sprava.menoKto(v)}.` };
+      const r = pripojenieNpc(o.h, ciel, sprava.ktoHrac(p.hrac_id));
+      return r.ok ? { ok: true, sprava: `${nazov(ciel)} sa pripojila k tvojej ríši. Správcom zostáva ${sprava.menoKto(v)}.` }
+        : { ok: true, sprava: `${sprava.menoKto(v)} odmietol (ochota ${r.ochota}, treba ${RI().pripojenie.prah}). Zlepši vzťahy, uzavri alianciu alebo počkaj, kým bude stanica v núdzi.` };
     }
     db.prepare("INSERT INTO sprava_dohody (od, pre, typ, stav, cas, navrhol) VALUES (?, ?, 'pripojenie', 'ponuka', ?, ?)").run(o.h, ciel, cas.teraz(), sprava.ktoHrac(p.hrac_id));
     postava().zapisDennik(Number(v.slice(5)), `${p.meno} ponúka tvojej stanici pripojenie k ríši. Ty by si zostal správcom.`);
@@ -239,15 +245,18 @@ function ohlasUtok(p, ciel) {
   const dohody = sprava.dohodyMedzi(o.h, ciel);
   if (dohody.some(d => ['neutocenie', 'aliancia'].includes(d.typ))) return { chyba: 'S touto stanicou máš pakt o neútočení alebo alianciu. Najprv ich musíš zrušiť.' };
   if (db.prepare("SELECT 1 FROM rise_utoky WHERE utocnik = ? AND ciel = ? AND (stav = 'ohlaseny' OR cas > ?)").get(o.h, ciel, cas.teraz() - U.cooldownHodin * HODINA())) return { chyba: `Na túto stanicu už útočíš alebo si útočil nedávno (${U.cooldownHodin} h).` };
-  return db.transakcia(() => {
-    if (!db.prepare('UPDATE sprava_stanice SET rozpocet = rozpocet - ? WHERE stanica = ? AND rozpocet >= ?').run(U.cena, o.h, U.cena).changes) return { chyba: `Útok stojí pokladnicu ${U.cena} 💰 (munícia, zásoby).` };
-    const t = cas.teraz();
-    db.prepare('INSERT INTO rise_utoky (utocnik, ciel, cas, kedy) VALUES (?, ?, ?, ?)').run(o.h, ciel, t, t + U.ohlasenieHodin * HODINA());
-    for (const s of [o.h, ciel]) sprava.historia(s, 'vojna', sprava.ktoHrac(p.hrac_id), `${nazov(o.h)} ohlásila útok na stanicu ${nazov(ciel)} o ${U.ohlasenieHodin} h.`);
-    const v = sprava.vodcaStanice(ciel);
-    if (v.startsWith('hrac:')) postava().zapisDennik(Number(v.slice(5)), `${nazov(o.h)} ohlásila útok na tvoju stanicu o ${U.ohlasenieHodin} h! Priprav obranu v Správe → Ríša.`);
-    return { ok: true, sprava: `Útok je ohlásený. Začne o ${U.ohlasenieHodin} h.` };
-  });
+  return db.transakcia(() => (ohlasUtokZa(o.h, ciel, sprava.ktoHrac(p.hrac_id)) ? { ok: true, sprava: `Útok je ohlásený. Začne o ${U.ohlasenieHodin} h.` } : { chyba: `Útok stojí pokladnicu ${U.cena} 💰 (munícia, zásoby).` }));
+}
+// Ohlásenie útoku za ríšu (hráč aj frakcia): zaplatí pokladnica, cieľ dostane lehotu na obranu.
+function ohlasUtokZa(h, ciel, kto = null) {
+  const U = RI().utok;
+  if (!db.prepare('UPDATE sprava_stanice SET rozpocet = rozpocet - ? WHERE stanica = ? AND rozpocet >= ?').run(U.cena, h, U.cena).changes) return false;
+  const t = cas.teraz();
+  db.prepare('INSERT INTO rise_utoky (utocnik, ciel, cas, kedy) VALUES (?, ?, ?, ?)').run(h, ciel, t, t + U.ohlasenieHodin * HODINA());
+  for (const s of [h, ciel]) sprava.historia(s, 'vojna', kto, `${nazov(h)} ohlásila útok na stanicu ${nazov(ciel)} o ${U.ohlasenieHodin} h.`);
+  const v = sprava.vodcaStanice(ciel);
+  if (v.startsWith('hrac:')) postava().zapisDennik(Number(v.slice(5)), `${nazov(h)} ohlásila útok na tvoju stanicu o ${U.ohlasenieHodin} h! Priprav obranu v Správe → Ríša.`);
+  return true;
 }
 function pripravObranu(p, utokId) {
   const u = db.prepare("SELECT * FROM rise_utoky WHERE id = ? AND stav = 'ohlaseny'").get(Number(utokId));
@@ -384,5 +393,5 @@ function prehlad(p, stanica) {
   return out;
 }
 
-module.exports = { prevezmiZakony, rozsirZakon, presunPokladnice, hlavnaPre, staniceRise, clenstvo, vediemRisu, hodnotyRise, efektyRise, nasobokUdalosti, denne, pripoj, odtrhni, ponukniPripojenie, odpovedzNaPripojenie,
+module.exports = { pripojenieNpc, ohlasUtokZa, ochota, mozePrevziat, staniceRise, silaRise, obranaCiela, prevezmiZakony, rozsirZakon, presunPokladnice, hlavnaPre, staniceRise, clenstvo, vediemRisu, hodnotyRise, efektyRise, nasobokUdalosti, denne, pripoj, odtrhni, ponukniPripojenie, odpovedzNaPripojenie,
   prevezmi, mozePrevziat, ohlasUtok, pripravObranu, spracujUtoky, menujSpravcu, nastavOdvod, kontrola, prepust, odtrhniSa, prehlad, silaRise, obranaCiela, ochota, mojaHlavna, vlastnostiSpravcu };

@@ -67,8 +67,8 @@ menia sa len úpravou dát. Inventár a výstroj NPC: ⏳ (zatiaľ len charakter
 
 ## Postavy
 
-35 unikátnych postáv: Anděl 7, Florenc 7, Hlavní nádraží 8, Kačerov 6 a 7 vzdialených (kryt CO pod Folimankou,
-Metro 2, Vyšehrad, Dejvická, Můstek, opustené stanice za Palmovkou, Smíchovské nádraží). 28 rôznych typov osobnosti.
+45 unikátnych postáv: Anděl 7, Můstek 10, Hlavní nádraží 8, Kačerov 6, Florenc 4, Muzeum 4 a 6 vzdialených (kryt CO pod Folimankou,
+Metro 2, Vyšehrad, Dejvická, opustené stanice za Palmovkou, Smíchovské nádraží). Od 2026-12-22 je Florenc hlavná stanica Železného poriadku – pôvodní obyvatelia Florenca (Fanda, Kubát, Šimek…) odišli na Můstek k Cechu. 28 rôznych typov osobnosti.
 Mená, frakcie a udalosti sú vymyslené, stanice sú skutočné. Vzdialené postavy zatiaľ len poznáš z rozprávania –
 stretnúť ich pôjde, keď cestovanie dosiahne ich stanice.
 
@@ -96,7 +96,7 @@ Logika je v `server/logika/obyvatelia.js`. Dáta sú v `data/npc/generator.json`
 
 Ďalej dostane súčasnú prácu podľa typu stanice, povahu, osud, vetu a tajomstvo. Texty majú podmienky a správny rod. Meno sa neopakuje v celom metre. Na stanici sa neopakuje veta, tajomstvo, osud ani dvojica práca + povaha, a to ani po sťahovaní.
 
-**Prvé spustenie** uloží do databázy pôvodnú kartotéku obývaných staníc: Anděl 17, Florenc 21, Hlavné nádražie 26, Kačerov 15. Odvtedy ľudia žijú a zmena zoznamov v generátore ovplyvní len nových.
+**Prvé spustenie** uloží do databázy pôvodnú kartotéku obývaných staníc: Anděl 17, Florenc 21, Hlavné nádražie 26, Kačerov 15 (Můstek a Muzeum dostanú ľudí z kartotéky pri prvom spustení s hlavnými stanicami frakcií). Odvtedy ľudia žijú a zmena zoznamov v generátore ovplyvní len nových.
 
 **Život:**
 - **Počet sleduje populáciu.** Na stanici je 1 pomenovaný človek na 25 obyvateľov, najmenej 3 a najviac 30. Prepočíta sa po každom prepočte stanice (najviac 3 zmeny naraz, tolerancia ±1).
@@ -149,8 +149,8 @@ Logika je v `server/logika/obyvatelia.js`. Dáta sú v `data/npc/generator.json`
 - **Rekruti** majú dennú alebo nočnú zmenu. Nočná zmena vyrobí o 20 % viac a má plat +1 💰/deň.
 - **Vzdialené postavy (7)** žijú mimo staníc (`domov`, `domovStanica`). Na stanice chodia podľa rozvrhu:
   - Tichý každú noc na Hlavné nádražie,
-  - Zuzana v utorok na Florenc a v piatok na Anděl,
-  - Hedvika v stredu na Kačerov a v piatok na Florenc,
+  - Zuzana (žije na Můstku) v utorok na Hlavní nádraží a v piatok na Anděl,
+  - Hedvika v stredu na Kačerov a v piatok na Můstek,
   - Arnošt v pondelok na Kačerov,
   - Bohumil v sobotu na Hlavné nádražie,
   - Lojza v sobotu na Anděl,

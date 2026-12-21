@@ -37,6 +37,14 @@ function reputacie(hracId) {
 }
 
 // Celý prehľad frakcií. Čo hráč uvidí, závisí od reputácie.
+// Územie frakcie: hlavná stanica a stanice jej ríše, kto ju vedie, sila. Frakcia bez hlavnej stanice územie nemá.
+function uzemie(f) {
+  if (!f.hlavnaStanica) return null;
+  const R = require('./frakcieRast'), sprava = require('./sprava'), rise = require('./rise');
+  const stanice = R.uzemie(f), h = f.hlavnaStanica;
+  return { hlavna: data.stanicePodlaId[h].nazov, stanice: stanice.map(s => data.stanicePodlaId[s].nazov),
+    vodca: sprava.konfig(h) ? sprava.menoKto(sprava.vodcaStanice(h)) : null, sila: sprava.konfig(h) ? rise.silaRise(h) : 0 };
+}
 function prehlad(hracId) {
   zaistiRiadky(hracId);
   const viditelne = data.frakcie.filter(f => !f.skryta || reputacia(hracId, f.id) !== 0);
@@ -54,7 +62,7 @@ function prehlad(hracId) {
       nastupnictvo: { pravidlo: N.pravidlo, priSmrti: N.priSmrti, drzitel: { meno: N.drzitel.meno, popis: N.drzitel.popis },
         nastupca: priatel ? { meno: N.nastupca.meno, popis: N.nastupca.popis } : null, nebezpecenstvo: priatel ? N.nebezpecenstvo : null },
       problem: priatel ? f.problem : null, tajomstvo: dovera ? f.tajomstvo : null,
-      hrac: f.hrac,
+      hrac: f.hrac, uzemie: uzemie(f),
     };
   });
   return { frakcie, hrozby: I().hrozby, urovne: I().urovne, priatelOd: PRIATEL(), tajomstvoOd: I().tajomstvoOd };

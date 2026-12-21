@@ -42,20 +42,20 @@ test('výzva: bez podpory nejde, s podporou väčšiny NPC vodca odstúpi', () =
 });
 
 test('škandál: pátranie nájde materiál, zverejnenie zrazí dôveru a tlačí vodcu', () => {
-  const p = obcan('florenc', 200);
+  const p = obcan('mustek', 200);
   const spat = kocky([20]);
   let r;
-  try { r = moc.patraj(p, 'npc:viktor_simek'); } finally { spat(); }
+  try { r = moc.patraj(p, 'npc:leopold_safranek'); } finally { spat(); }
   assert.ok(r.ok, r.chyba);
   const k = db.prepare('SELECT * FROM moc_kompromaty WHERE hrac_id = ?').get(p.hrac_id);
   assert.equal(k.sila, data.sprava.moc.skandal.sila.kritickyUspech);
-  const pred = sprava.nacitajRiadok('florenc');
+  const pred = sprava.nacitajRiadok('mustek');
   assert.ok(moc.zverejni(znovu(p), k.id).ok);
-  const po = sprava.nacitajRiadok('florenc');
+  const po = sprava.nacitajRiadok('mustek');
   assert.ok(po.hodnoty.dovera < pred.hodnoty.dovera);
   assert.ok((po.zvysok.nizkaPodpora || 0) >= k.sila);
   assert.match(moc.zverejni(znovu(p), k.id).chyba, /nemáš/, 'materiál sa nedá použiť dvakrát');
-  assert.match(moc.patraj(znovu(p), 'npc:viktor_simek').chyba, /o \d+ h/, 'ochranná lehota');
+  assert.match(moc.patraj(znovu(p), 'npc:leopold_safranek').chyba, /o \d+ h/, 'ochranná lehota');
 });
 
 test('tajomstvo, ktoré prezradilo NPC, je kompromitujúci materiál; vydieranie donúti vodcu odstúpiť', () => {
@@ -93,30 +93,30 @@ test('zlyhané vydieranie: NPC zverejní a vyberie trest podľa povahy (prísny 
 });
 
 test('prevrat: potrebuje ľudí; úspech = hráč vedie stanicu, neúspech = trest', () => {
-  const p = obcan('florenc', 5000);
+  const p = obcan('mustek', 5000);
   assert.match(moc.prevrat(p).chyba, /najatých/);
-  rekruti.vygeneruj('florenc', 3);
-  for (let i = 0; i < 3; i++) assert.ok(rekruti.najmi(znovu(p), rekruti.ponukaStanice('florenc')[0].id).ok);
+  rekruti.vygeneruj('mustek', 3);
+  for (let i = 0; i < 3; i++) assert.ok(rekruti.najmi(znovu(p), rekruti.ponukaStanice('mustek')[0].id).ok);
   db.prepare(`UPDATE rekruti SET skilly = '{"boj_zblizka":10,"prezitie":5}' WHERE hrac_id = ?`).run(p.hrac_id);
-  const vodcaPred = sprava.vodcaStanice('florenc');
+  const vodcaPred = sprava.vodcaStanice('mustek');
   let spat = kocky([20, 1]);
   let r;
   try { r = moc.prevrat(znovu(p)); } finally { spat(); }
   assert.ok(r.ok, r.chyba);
   assert.match(r.sprava, /podaril/);
-  assert.equal(sprava.vodcaStanice('florenc'), sprava.ktoHrac(p.hrac_id));
+  assert.equal(sprava.vodcaStanice('mustek'), sprava.ktoHrac(p.hrac_id));
   assert.notEqual(vodcaPred, sprava.ktoHrac(p.hrac_id));
   // Iný hráč skúsi prevrat proti hráčovi a zlyhá: o treste rozhodne obeť (hráč).
-  const q = obcan('florenc', 5000);
-  rekruti.vygeneruj('florenc', 3);
-  for (let i = 0; i < 2; i++) assert.ok(rekruti.najmi(znovu(q), rekruti.ponukaStanice('florenc')[0].id).ok);
+  const q = obcan('mustek', 5000);
+  rekruti.vygeneruj('mustek', 3);
+  for (let i = 0; i < 2; i++) assert.ok(rekruti.najmi(znovu(q), rekruti.ponukaStanice('mustek')[0].id).ok);
   spat = kocky([1, 20]);
   try { r = moc.prevrat(znovu(q)); } finally { spat(); }
   assert.match(r.sprava, /rozhodne/);
-  const t = moc.prehlad(znovu(p), 'florenc').mojeRozhodnutia[0];
+  const t = moc.prehlad(znovu(p), 'mustek').mojeRozhodnutia[0];
   assert.ok(t, 'vodca vidí, o čom má rozhodnúť');
   assert.ok(moc.zvolTrest(znovu(p), t.id, 'vyhnanstvo').ok);
-  assert.ok(moc.vyhnany(q.hrac_id, 'florenc'));
+  assert.ok(moc.vyhnany(q.hrac_id, 'mustek'));
   assert.equal(znovu(q).zivoty, 1);
 });
 
@@ -152,8 +152,8 @@ test('atentát na NPC vodcu: zomrie natrvalo, nástupca podľa rady; trest po le
   if (vodca.startsWith('npc:')) assert.equal(npc.zije(vodca.slice(4)), false);
   assert.notEqual(sprava.vodcaStanice('kacerov'), vodca);
   // Trest hráča, o ktorom obeť nerozhodla včas: vyhnanstvo.
-  const q = obcan('florenc');
-  db.prepare("INSERT INTO moc_tresty (hrac_id, stanica, cin, obet, cas, lehota) VALUES (?, 'florenc', 'prevrat', 'hrac:999', ?, ?)").run(q.hrac_id, cas.teraz(), cas.teraz() - 1);
+  const q = obcan('mustek');
+  db.prepare("INSERT INTO moc_tresty (hrac_id, stanica, cin, obet, cas, lehota) VALUES (?, 'mustek', 'prevrat', 'hrac:999', ?, ?)").run(q.hrac_id, cas.teraz(), cas.teraz() - 1);
   moc.spracujTresty();
-  assert.ok(moc.vyhnany(q.hrac_id, 'florenc'));
+  assert.ok(moc.vyhnany(q.hrac_id, 'mustek'));
 });

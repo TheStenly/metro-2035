@@ -110,7 +110,7 @@
           "text": "Pomáhaš ľuďom dostať sa dnu, kým sa brány nezavrú.",
           "stanice": {
             "andel": 2,
-            "florenc": 1
+            "mustek": 1
           },
           "skilly": {
             "medicina": 3
@@ -148,7 +148,7 @@
           "id": "karavany",
           "text": "Pridáš sa ku karavánam, ktoré nosia tovar medzi stanicami.",
           "stanice": {
-            "florenc": 2
+            "mustek": 2
           },
           "skilly": {
             "obchod": 5,
@@ -189,7 +189,7 @@
           "id": "bojoval",
           "text": "Kryl si ostatným chrbát, kým utekali.",
           "stanice": {
-            "florenc": 1,
+            "mustek": 1,
             "kacerov": 1
           },
           "skilly": {

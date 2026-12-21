@@ -32,7 +32,7 @@ Si game designer a programátor. Autor má len základy programovania:
 
 - Svet je **vlastný**, inšpirovaný atmosférou kníh a hier Metro. **Nepoužívaj** mená postáv, frakcií, mutantov, miest ani texty z oficiálneho Metra (žiadne Nosalis, Hanza, Spartan, Červená línia a pod.).
 - Skutočné stanice pražského metra **používame** ako predlohu (názvy, architektúra, poloha, história). Logo pražského metra (DPP) **nepoužívame**, máme vlastné symboly.
-- Frakcie sú v `data/frakcie.json` (vlastné mená, podstata podľa autora). V textoch sa na frakciu odkazuj `{id}`, nie menom – meno sa mení na jednom mieste. Popis: `docs/FRAKCIE.md` (vytvára `npm run frakcie`). Frakcie zatiaľ nemajú územie.
+- Frakcie sú v `data/frakcie.json` (vlastné mená, podstata podľa autora). V textoch sa na frakciu odkazuj `{id}`, nie menom – meno sa mení na jednom mieste. Popis: `docs/FRAKCIE.md` (vytvára `npm run frakcie`). Tri frakcie majú hlavnú stanicu (Můstek – Cech, Muzeum – Rudá zástava, Florenc – Železný poriadok) a rozrastajú sa samy (`server/logika/frakcieRast.js`); územie = hlavná stanica + jej ríša. Zmeny obsahu, ktoré musia upraviť staré uložené hry, pridaj ako migráciu do `server/logika/migracie.js`.
 
 ## Technické požiadavky
 

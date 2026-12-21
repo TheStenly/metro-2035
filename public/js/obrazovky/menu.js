@@ -13,6 +13,7 @@ function frakcieHtml(F) {
     ${f.typ === 'mensia' ? `<p><small>${esc(f.kto)} ${esc(f.zivi)} ${esc(f.chce)}</small></p>` : `
     <p><small>${esc(f.ideologia)}</small></p>
     <p><small class="slabe">Vláda:</small> <small>${esc(f.vlada.typ)}. ${esc(f.vlada.rozhoduje)}</small></p>
+    ${f.uzemie ? `<p><small class="slabe">Územie:</small> <small>🏠 <b>${esc(f.uzemie.hlavna)}</b>${f.uzemie.stanice.length > 1 ? ` + ${f.uzemie.stanice.slice(1).map(esc).join(', ')}` : ''} · ${f.uzemie.stanice.length} ${f.uzemie.stanice.length === 1 ? 'stanica' : f.uzemie.stanice.length < 5 ? 'stanice' : 'staníc'} · sila ${f.uzemie.sila}${f.uzemie.vodca ? ` · vedie ${esc(f.uzemie.vodca)}` : ''}</small></p>` : ''}
     <p><small class="slabe">Na čele:</small> <small><b>${esc(f.nastupnictvo.drzitel.meno)}</b> – ${esc(f.nastupnictvo.drzitel.popis)}</small></p>
     <p><small class="slabe">Nástupníctvo:</small> <small>${esc(f.nastupnictvo.pravidlo)} ${esc(f.nastupnictvo.priSmrti)}</small></p>
     ${f.nastupnictvo.nastupca ? `<p><small class="slabe">Najpravdepodobnejší nástupca:</small> <small><b>${esc(f.nastupnictvo.nastupca.meno)}</b> – ${esc(f.nastupnictvo.nastupca.popis)} ${esc(f.nastupnictvo.nebezpecenstvo)}</small></p>` : ''}

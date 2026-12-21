@@ -58,20 +58,6 @@
       "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
     },
     {
-      "id": "mustek",
-      "nazov": "Můstek",
-      "linka": "A/B",
-      "popis": "",
-      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
-    },
-    {
-      "id": "muzeum",
-      "nazov": "Muzeum",
-      "linka": "A/C",
-      "popis": "",
-      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
-    },
-    {
       "id": "namesti_miru",
       "nazov": "Náměstí Míru",
       "linka": "A",

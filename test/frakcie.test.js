@@ -64,11 +64,11 @@ test('čo hráč vidí: skrytá frakcia, nástupca od Priateľa, tajomstvo a taj
 
 test('profil NPC ukáže frakciu bez jej tajomstiev; staré odmeny „Frakcia 1–3“ sú teraz vplyv na stanici', () => {
   const p = novaPostava();
-  db.prepare("UPDATE postavy SET stanica = 'florenc' WHERE hrac_id = ?").run(p.hrac_id);
+  db.prepare("UPDATE postavy SET stanica = 'mustek' WHERE hrac_id = ?").run(p.hrac_id);
   const prof = npc.profil(postava.nacitaj(p.hrac_id), data.npcPodlaId.fanda_vozik);
   assert.equal(prof.frakcia.id, 'cech');
   assert.equal(prof.frakcia.tajomstvo, undefined);
   assert.ok(!JSON.stringify(data.npc).includes('frakcia1'));
-  assert.deepEqual(data.npcPodlaId.zdenek_rataj.verbovanie.vplyv, { florenc: 20 });
-  assert.match(npc.podmienkyVerbovania(postava.nacitaj(p.hrac_id), data.npcPodlaId.zdenek_rataj).join(' '), /vplyv na stanici Florenc/);
+  assert.deepEqual(data.npcPodlaId.zdenek_rataj.verbovanie.vplyv, { mustek: 20 });
+  assert.match(npc.podmienkyVerbovania(postava.nacitaj(p.hrac_id), data.npcPodlaId.zdenek_rataj).join(' '), /vplyv na stanici Můstek/);
 });

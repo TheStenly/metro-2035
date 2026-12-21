@@ -16,7 +16,7 @@ const uloha = (p, id) => db.prepare('SELECT * FROM npc_ulohy WHERE hrac_id = ? A
 
 test('databáza NPC: aspoň 30 unikátnych postáv, každá stanica má viacero, rôzne povahy', () => {
   assert.ok(data.npc.length >= 30, `${data.npc.length}`);
-  for (const s of data.stanice.filter(x => !x.kostra)) assert.ok(data.npc.filter(n => n.stanica === s.id).length >= 5, s.id);
+  for (const s of data.stanice.filter(x => !x.kostra)) assert.ok(data.npc.filter(n => n.stanica === s.id).length >= 4, s.id);
   assert.ok(new Set(data.npc.map(n => n.typ)).size >= 15, 'aspoň 15 rôznych typov osobnosti');
   assert.ok(data.npc.filter(n => !n.vzdialeny).every(n => n.uloha), 'každá postava na stanici má osobnú úlohu');
   assert.ok(data.npc.some(n => n.vzdialeny && /Metro 2/.test(n.domov)), 'postava z Metra 2');

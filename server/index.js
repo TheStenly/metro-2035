@@ -2,6 +2,10 @@
 const path = require('path');
 const express = require('express');
 
+// Jednorazové úpravy uloženej hry po zmenách sveta (napr. nové hlavné stanice frakcií).
+require('./logika/rekruti');
+require('./logika/migracie').spusti();
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(express.json({ limit: '50kb' }));

@@ -72,7 +72,7 @@ function stav(hracId) {
     povolanie: data.povolaniaPodlaId[p.povolanie],
     schopnostiData: data.boj.schopnosti,
     skilly: data.skilly.skilly, atributy: data.atributy.atributy,
-    stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: s.frakcia ? (({ id, nazov, hud }) => ({ id, nazov, hud }))(data.frakciePodlaId[s.frakcia]) : null, obcan: p.obcan === s.id,
+    stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: (f => f ? (({ id, nazov, hud }) => ({ id, nazov, hud }))(f) : null)(require('../logika/frakcieRast').frakciaStanice(s.id) || (require('../logika/rise').hlavnaPre(s.id) ? null : data.frakciePodlaId[s.frakcia])), obcan: p.obcan === s.id,
       // Kto stanicu vedie (pri osídlených staniciach bez frakcie), prípadne ku ktorej ríši patrí.
       vodca: sprava.konfig(s.id) ? sprava.menoKto(sprava.vodcaStanice(s.id)) : null, risa: (h => h && h !== s.id ? data.stanicePodlaId[h].nazov : null)(require('../logika/rise').hlavnaPre(s.id)), domov: data.stanicePodlaId[p.obcan]?.nazov || null },
     inventar: inventar.prehlad(hracId),

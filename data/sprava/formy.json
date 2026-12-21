@@ -109,6 +109,25 @@
         "disciplina": 12,
         "bezpecnost": 5
       }
+    },
+    {
+      "id": "stranicka_diktatura",
+      "nazov": "Stranícka diktatúra",
+      "popis": "Vládne jedna strana a jej generálny tajomník. Ústredný výbor radí, aparát rozhoduje. Plán, prídely a disciplína; pochybnosť je zrada.",
+      "volici": "rada",
+      "vacsina": 0.5,
+      "kvorum": 0.5,
+      "veto": true,
+      "vodcaRozhoduje": true,
+      "zmenaVodcu": 0.75,
+      "zmenaUstavy": 0.8,
+      "hodnoty": {
+        "rovnost": 12,
+        "disciplina": 12,
+        "ideologia": 15,
+        "sloboda": -15,
+        "obchod": -10
+      }
     }
   ]
 }

@@ -91,7 +91,7 @@
         },
         {
           "id": "paserak",
-          "text": "Časť tovaru mu nosí pašerák Oto Fiala z Florenca. Platí mu nábojmi, ktoré stanici nepriznal.",
+          "text": "Časť tovaru mu nosí pašerák Oto Fiala z Můstku. Platí mu nábojmi, ktoré stanici nepriznal.",
           "dovera": 55
         }
       ],
@@ -366,7 +366,7 @@
         "predVojnou": "Pätnásť rokov detská lekárka v Motole. Dvaja synovia, záhrada, bicykel do práce.",
         "katastrofa": "V deň útoku mala voľno a bola so synmi v kine na Anděli. Prežili všetci traja.",
         "prveRoky": "Operovala pri svetle bateriek na lavičke nástupišťa. Prvý rok zachránila sedemdesiat ľudí a stratila dvesto.",
-        "straty": "Starší syn Adam odišiel pred štyrmi rokmi s karavánou na Florenc a nevrátil sa.",
+        "straty": "Starší syn Adam odišiel pred štyrmi rokmi s karavánou na Florenc a nevrátil sa. Odvtedy Florenc patrí {zelezny_poriadok} a Alena sa bojí pýtať prečo.",
         "teraz": "Vedie ošetrovňu na Anděli. Mladší syn Filip jej pomáha, ale chce byť strážnikom.",
         "nedokoncene": "Stále čaká na správu o Adamovi."
       },
@@ -625,7 +625,7 @@
         "prveRoky": "Zorganizoval prvé prídely jedla, rozpis hliadok a register obyvateľov. Ľudia ho zvolili, lebo mal zoznam.",
         "straty": "Dcéra Lucie bola v Brne. Nevie o nej nič.",
         "teraz": "Spravuje Anděl jedenásty rok. Unavený, ale nikomu neodovzdá moc, kým nebude mať istotu, že to zvládne.",
-        "nedokoncene": "Chce podpísať obchodnú zmluvu s Florencom. Inžinier Šimek mu ju sťažuje."
+        "nedokoncene": "Chce podpísať obchodnú zmluvu s {cech} na Můstku. Inžinier Šimek mu ju sťažuje."
       },
       "statistiky": {
         "sila": 9,
@@ -653,7 +653,7 @@
         },
         {
           "id": "zmluva",
-          "text": "Je ochotný Florencu potajomky prenechať polovicu húb, ak mu Šimek zaručí dodávky liekov.",
+          "text": "Je ochotný {cech} potajomky prenechať polovicu húb, ak mu Šimek zaručí dodávky liekov.",
           "dovera": 65
         }
       ],
@@ -745,7 +745,7 @@
           },
           {
             "id": "florenc",
-            "otazka": "Ako ide zmluva s Florencom?",
+            "otazka": "Ako ide zmluva s Můstkom?",
             "odpoved": "Inženýr Šimek chce víc, než můžeme dát. Ale bez jejich léků to nepůjde. Rozhodnu se brzy.",
             "dovera": 40
           }
@@ -764,12 +764,12 @@
       "uloha": {
         "id": "posol",
         "nazov": "Poslíček správcu",
-        "popis": "Bém potrebuje doručiť dôvernú správu inžinierovi Šimkovi na Florenc – a chce vedieť, ako zareaguje.",
+        "popis": "Bém potrebuje doručiť dôvernú správu inžinierovi Šimkovi na Můstek – a chce vedieť, ako zareaguje.",
         "kroky": [
           {
             "typ": "nastanici",
-            "stanica": "florenc",
-            "text": "Choď na Florenc (keď bude cestovanie). Zatiaľ stačí byť na Florenci."
+            "stanica": "mustek",
+            "text": "Choď na Můstek."
           },
           {
             "typ": "rozhovor",
@@ -804,10 +804,10 @@
                   },
                   "naboje": 50,
                   "xp": 20,
-                  "historia": "Rokovania medzi Anděl a Florenc stroskotali na zmätku v správach.",
+                  "historia": "Rokovania medzi Anděl a Můstkom stroskotali na zmätku v správach.",
                   "vplyv": {
-                    "florenc": 5,
-                    "andel": -10
+                    "andel": -10,
+                    "mustek": 5
                   }
                 },
                 "koniec": "zly"
@@ -1481,7 +1481,7 @@
         },
         {
           "id": "podpora",
-          "text": "Jej skupinu potajomky podporuje inžinier Šimek z Florenca – a ona to vie, ale tvári sa, že nie.",
+          "text": "Jej skupinu potajomky podporuje inžinier Šimek z Můstku – a ona to vie, ale tvári sa, že nie.",
           "dovera": 60
         }
       ],
@@ -1928,7 +1928,7 @@
       "meno": "František „Fanda“ Vozík",
       "vek": 62,
       "pohlavie": "muž",
-      "stanica": "florenc",
+      "stanica": "mustek",
       "frakcia": "cech",
       "dolezitost": "vyznamna",
       "typ": "Obchodník",
@@ -1975,7 +1975,7 @@
       "politika": {
         "smer": "obchodná republika",
         "vedenie": 1,
-        "popis": "Obchodná rada Florenca je najlepšia vláda v metre, kým neprekáža obchodu."
+        "popis": "{cech} je najlepšia vláda v metre, kým neprekáža obchodu. Florenc im {zelezny_poriadok} vzal – raz sa tam vráti s karavánou."
       },
       "viera": "neveriaci",
       "zivotopis": {
@@ -1983,7 +1983,7 @@
         "katastrofa": "Čakal na nástupišti autobusového nádražia na odchod. Odchod nebol.",
         "prveRoky": "Z vodičov a cestujúcich zostavil prvú karavánu metra. Tlačili vozík zo supermarketu.",
         "straty": "Rodina v Budějoviciach. Nevie nič.",
-        "teraz": "Vedie karavány medzi Florencom, Hlavným nádražím a Andělom.",
+        "teraz": "Hlavný karavánny obchodník {cech} na Můstku. Vedie karavány na Anděl a Hlavné nádražie. Z Florenca odišiel s posledným vozom, keď prišla Čierna stráž.",
         "nedokoncene": "Chce cestu na juh, za Pankrác. Nikto sa odtiaľ zatiaľ nevrátil."
       },
       "statistiky": {
@@ -2133,7 +2133,7 @@
           "naboje": 100,
           "xp": 50,
           "vplyv": {
-            "florenc": 10
+            "mustek": 10
           }
         },
         "dovera": 10
@@ -2164,7 +2164,7 @@
       "meno": "Ludvík Kubát",
       "vek": 74,
       "pohlavie": "muž",
-      "stanica": "florenc",
+      "stanica": "mustek",
       "frakcia": null,
       "dolezitost": "bezna",
       "typ": "Lekár",
@@ -2219,7 +2219,7 @@
         "katastrofa": "Bol na Florenci s pacientom – pudlom pani Novotnej. Pudel prežil tri roky.",
         "prveRoky": "Keď nebol lekár, ľudia prišli za ním. Zistil, že človek je len väčší pes, ktorý viac kričí.",
         "straty": "Nikto mu nezostal hore. Možno práve preto pije.",
-        "teraz": "Felčiar Florenca. Lacný, rýchly, nie vždy triezvy.",
+        "teraz": "Felčiar na Můstku. Lacný, rýchly, nie vždy triezvy. Z Florenca utiekol s taškou nástrojov a fľašou, ktorá prežila tiež.",
         "nedokoncene": "Rád by sa ospravedlnil doktorke Šťastnej za jednu urážku."
       },
       "statistiky": {
@@ -2389,12 +2389,12 @@
       "meno": "Ing. Viktor Šimek",
       "vek": 55,
       "pohlavie": "muž",
-      "stanica": "florenc",
+      "stanica": "mustek",
       "frakcia": "cech",
       "dolezitost": "klucova",
       "typ": "Manipulátor",
       "povolanieKedysi": "manažér developerskej firmy",
-      "povolanie": "podpredseda obchodnej rady Florenca",
+      "povolanie": "podpredseda rady {cech}",
       "narodenie": "Praha-Vinohrady",
       "jazyk": "cs",
       "portret": {
@@ -2444,7 +2444,7 @@
         "katastrofa": "Rokoval s investorom v kaviarni na Florenci. Investor neprežil, Šimek áno.",
         "prveRoky": "Ako prvý pochopil, že náboje sú nové peniaze. Zaviedol kurz výmeny.",
         "straty": "Porsche. Hovorí to ako vtip. Nikto sa nesmeje.",
-        "teraz": "Podpredseda obchodnej rady. Rokuje s Andělom, financuje opozíciu tam aj inde.",
+        "teraz": "Podpredseda rady {cech} na Můstku. Florenc stratil bez výstrelu – vyjednával do poslednej chvíle. Rokuje s Andělom, financuje opozíciu tam aj inde.",
         "nedokoncene": "Chce zmluvu s Andělom za každú cenu – a potom samotný Anděl."
       },
       "statistiky": {
@@ -2552,7 +2552,7 @@
         "temy": [
           {
             "id": "obchod",
-            "otazka": "Čo chce Florenc od Anděla?",
+            "otazka": "Čo chce Cech od Anděla?",
             "odpoved": "Spolupráci. Oni mají houby, my máme všechno ostatní. Win-win.",
             "dovera": 0
           },
@@ -2601,8 +2601,8 @@
                   "xp": 30,
                   "historia": "Ktosi ukradol Pepovi Hrdličkovi zošit dlžníkov. Na Anděli sa šíria mená.",
                   "vplyv": {
-                    "florenc": 10,
-                    "andel": -20
+                    "andel": -20,
+                    "mustek": 10
                   }
                 },
                 "koniec": "zly"
@@ -2664,7 +2664,7 @@
       "meno": "Lenka „Nosička“ Paurová",
       "vek": 43,
       "pohlavie": "žena",
-      "stanica": "florenc",
+      "stanica": "mustek",
       "frakcia": null,
       "dolezitost": "vyznamna",
       "typ": "Prieskumník",
@@ -2718,7 +2718,7 @@
         "katastrofa": "Cestovala autobusom z Liberca. Prišla na Florenc deväť minút pred útokom.",
         "prveRoky": "Behala so správami medzi stanicami, keď ešte nefungovali telefóny. Potom začala nosiť.",
         "straty": "Rodičia v Liberci. Sestra v Ostrave.",
-        "teraz": "Nosička Fandovej karavány a najlepšia bežkyňa linky.",
+        "teraz": "Nosička karaván {cech}. Pozná tunely medzi Můstkom, Florencom a Andělom lepšie ako ktokoľvek – aj tie, ktoré Čierna stráž nehliadkuje.",
         "nedokoncene": "Sľúbila sestre, že ju nájde. Ostrava je 370 kilometrov."
       },
       "statistiky": {
@@ -2901,7 +2901,7 @@
       "meno": "Oto Fiala",
       "vek": 47,
       "pohlavie": "muž",
-      "stanica": "florenc",
+      "stanica": "mustek",
       "frakcia": null,
       "dolezitost": "vyznamna",
       "typ": "Pašerák",
@@ -2956,7 +2956,7 @@
         "katastrofa": "Utekal pred policajtmi do metra. Ironicky ho to zachránilo.",
         "prveRoky": "Pašoval cigarety, potom lieky, potom ľudí.",
         "straty": "Nikoho. A to ho niekedy desí.",
-        "teraz": "Pašuje tovar medzi Florencom, Andělom a Hlavným nádražím a predáva informácie. Pracuje pre Šimka, ale nie len pre neho.",
+        "teraz": "Pašuje tovar medzi Můstkom, Andělom, Hlavným nádražím a – za trojnásobnú cenu – aj na Florenc. Predáva informácie. Pracuje pre Šimka, ale nie len pre neho.",
         "nedokoncene": "Dlží Vondráčkovi veľa nábojov."
       },
       "statistiky": {
@@ -3049,7 +3049,7 @@
           {
             "id": "info",
             "otazka": "Čo je nové?",
-            "odpoved": "Šimek chce Anděl. Vondráček chce Florenc. Bém chce klid. A já chci třicet nábojů za každou další větu.",
+            "odpoved": "Šimek chce Anděl. Stach má Florenc a chce víc. Bém chce klid. A já chci třicet nábojů za každou další větu.",
             "dovera": 0
           },
           {
@@ -3117,7 +3117,7 @@
                   "naboje": 120,
                   "xp": 20,
                   "zmizne": "oto_fiala",
-                  "historia": "Pašerák Oto Fiala zmizol z Florenca. Hovorí sa, že ho videli odchádzať na sever. Hovorí sa aj iné veci."
+                  "historia": "Pašerák Oto Fiala zmizol z Můstku. Hovorí sa, že ho videli odchádzať na sever. Hovorí sa aj iné veci."
                 },
                 "koniec": "zly"
               }
@@ -3157,7 +3157,7 @@
       "meno": "Marie Holubová",
       "vek": 64,
       "pohlavie": "žena",
-      "stanica": "florenc",
+      "stanica": "mustek",
       "frakcia": null,
       "dolezitost": "bezna",
       "typ": "Obyčajná preživšia",
@@ -3211,7 +3211,7 @@
         "katastrofa": "Bola v práci. Prvú noc uvarila čaj pre päťsto ľudí.",
         "prveRoky": "Vývarovňa vznikla z jej bufetu. Prvý rok varila z konzerv, druhý z húb, tretí z potkanov.",
         "straty": "Manžel zomrel na zápal pľúc v druhú zimu.",
-        "teraz": "Vedie vývarovňu na Florenci s dcérou Petrou.",
+        "teraz": "Vedie vývarovňu na Můstku s dcérou Petrou. Kotly z Florenca odniesla na chrbte – vraj ich tam nenechá fašistom.",
         "nedokoncene": "Petra chce ísť s karavánou na juh."
       },
       "statistiky": {
@@ -3391,7 +3391,7 @@
       "meno": "Zdeněk Rataj",
       "vek": 63,
       "pohlavie": "muž",
-      "stanica": "florenc",
+      "stanica": "mustek",
       "frakcia": "cech",
       "dolezitost": "vyznamna",
       "typ": "Vojak",
@@ -3443,7 +3443,7 @@
       "zivotopis": {
         "predVojnou": "Dvadsaťpäť rokov v armáde, misie v zahraničí. Rozvedený.",
         "katastrofa": "Bol na ceste na veliteľstvo cez Florenc.",
-        "prveRoky": "Zorganizoval prvú obranu Florenca proti nájazdom. Strieľal z pištole, ktorú vzal mŕtvemu policajtovi.",
+        "prveRoky": "Zorganizoval prvú obranu Florenca proti nájazdom. Strieľal z pištole, ktorú vzal mŕtvemu policajtovi. Keď Florenc padol, kryl ústup posledných ľudí na Můstek.",
         "straty": "Syn slúžil v posádke v Hraniciach. Nevie nič.",
         "teraz": "Velí tridsiatim strážcom karaván. Rokuje s plukovníkom Vackom z bunkra.",
         "nedokoncene": "Chce vedieť, čo ukrýva bunker pod Folimankou."
@@ -3469,7 +3469,7 @@
       "tajomstva": [
         {
           "id": "vacek",
-          "text": "Je v rádiovom spojení s plukovníkom Vackom z bunkra pod Folimankou. Florencu o tom nepovedal.",
+          "text": "Je v rádiovom spojení s plukovníkom Vackom z bunkra pod Folimankou. Rade {cech} o tom nepovedal.",
           "dovera": 50
         }
       ],
@@ -3566,7 +3566,7 @@
         "uloha": false,
         "mzda": 15,
         "vplyv": {
-          "florenc": 20
+          "mustek": 20
         }
       },
       "uloha": {
@@ -3597,7 +3597,7 @@
             "npc": "arnost_vacek",
             "tajomstvo": "metro2"
           },
-          "historia": "Florenc obnovil rádiové spojenie s bunkrom civilnej ochrany."
+          "historia": "Můstek obnovil rádiové spojenie s bunkrom civilnej ochrany."
         },
         "dovera": 20
       },
@@ -4400,7 +4400,7 @@
         },
         {
           "id": "simek",
-          "text": "Šimek z Florenca jej ponúkol zbrane. Zatiaľ odmietla – nechce vymeniť jedného pána za druhého.",
+          "text": "Šimek z Můstku jej ponúkol zbrane. Zatiaľ odmietla – nechce vymeniť jedného pána za druhého.",
           "dovera": 65
         }
       ],
@@ -4769,7 +4769,7 @@
           {
             "typ": "rozhovor",
             "npc": "zdenek_rataj",
-            "text": "Popros Rataja, aby list odvysielal z Florenca."
+            "text": "Popros Rataja, aby list odvysielal z Můstku."
           }
         ],
         "odmena": {
@@ -4777,7 +4777,7 @@
             "juraj_hudak": 40
           },
           "xp": 50,
-          "historia": "Z Florenca odišla do éteru správa po slovensky. Nikto zatiaľ neodpovedal."
+          "historia": "Z Můstku odišla do éteru správa po slovensky. Nikto zatiaľ neodpovedal."
         },
         "dovera": 20
       },
@@ -6067,7 +6067,7 @@
       "politika": {
         "smer": "technokracia",
         "vedenie": 2,
-        "popis": "Kačerov riadi technická rada. Florenc poslúcha, kým platí za prúd."
+        "popis": "Kačerov riadi technická rada. Můstek poslúcha, kým platí za prúd."
       },
       "viera": "neveriaca",
       "zivotopis": {
@@ -6075,7 +6075,7 @@
         "katastrofa": "Bola v trakčnej meniarni na kontrole.",
         "prveRoky": "Spojila tri generátory do jedného systému a dala Kačerovu svetlo, keď ostatné stanice mali sviečky.",
         "straty": "Syn v Brne.",
-        "teraz": "Riadi energetiku a de facto celý Kačerov. Predáva prúd Florencu.",
+        "teraz": "Riadi energetiku a de facto celý Kačerov. Predáva prúd {cech} na Můstek.",
         "nedokoncene": "Trakčná meniareň je zatopená. Ak ju opraví, Kačerov bude mať prúd navždy."
       },
       "statistiky": {
@@ -6104,7 +6104,7 @@
         },
         {
           "id": "florenc",
-          "text": "Ak Florenc nezaplatí za prúd, plánuje ho vypnúť – aj počas karavánneho trhu.",
+          "text": "Ak {cech} nezaplatí za prúd, plánuje Můstku vypnúť svetlo – aj počas karavánneho trhu.",
           "dovera": 60
         }
       ],
@@ -6942,7 +6942,7 @@
                   },
                   "naboje": 120,
                   "xp": 40,
-                  "historia": "Obchodná rada Florenca kúpila mapu k bráne pod Kačerovom.",
+                  "historia": "Rada {cech} kúpila mapu k bráne pod Kačerovom.",
                   "vplyv": {
                     "kacerov": 5
                   }
@@ -7530,28 +7530,28 @@
             "od": 6,
             "typ": "cesta",
             "miesto": "mimo",
-            "text": "cestuje na Florenc"
+            "text": "cestuje na Můstek"
           },
           {
             "od": 10,
             "typ": "praca",
             "miesto": "kancelaria",
-            "text": "rokuje s obchodnou radou",
-            "kde": "florenc"
+            "text": "rokuje s radou Cechu",
+            "kde": "mustek"
           },
           {
             "od": 13,
             "typ": "jedlo",
             "miesto": "vyvarovna",
             "text": "obeduje",
-            "kde": "florenc"
+            "kde": "mustek"
           },
           {
             "od": 14,
             "typ": "praca",
             "miesto": "trh",
             "text": "prechádza sa trhom a počúva",
-            "kde": "florenc"
+            "kde": "mustek"
           },
           {
             "od": 18,
@@ -7783,13 +7783,13 @@
       "meno": "Zuzana Pospíšilová",
       "vek": 58,
       "pohlavie": "žena",
-      "stanica": null,
-      "domov": "Sklady pod Můstkom",
+      "stanica": "mustek",
+      "domov": null,
       "frakcia": "cech",
       "dolezitost": "vyznamna",
       "typ": "Obchodník",
       "povolanieKedysi": "manažérka obchodného domu",
-      "povolanie": "veľkoobchodníčka Můstku",
+      "povolanie": "cechmajsterka obchodu",
       "narodenie": "Brno",
       "jazyk": "cs",
       "portret": {
@@ -7837,8 +7837,8 @@
         "katastrofa": "Zavrela sklady obchodného domu pod Můstkom a postavila stráž.",
         "prveRoky": "Jej sklady nakŕmili centrum prvé dva roky.",
         "straty": "Obchodný dom hore.",
-        "teraz": "Najväčšia obchodníčka centra.",
-        "nedokoncene": "Chce obchodnú cestu na Florenc."
+        "teraz": "Cechmajsterka obchodu na Můstku. Jej sklady pod námestím sú dôvod, prečo {cech} prežil stratu Florenca.",
+        "nedokoncene": "Chce späť obchodnú cestu cez Florenc – s {zelezny_poriadok} alebo bez neho."
       },
       "statistiky": {
         "sila": 8,
@@ -7869,26 +7869,38 @@
       "rezim": [
         {
           "od": 6,
+          "typ": "jedlo",
+          "miesto": "sklad",
+          "text": "raňajkuje nad zoznamom tovaru"
+        },
+        {
+          "od": 6.5,
           "typ": "praca",
-          "miesto": "mimo",
-          "text": "riadi sklady"
+          "miesto": "sklad",
+          "text": "riadi sklady pod námestím"
         },
         {
           "od": 12,
           "typ": "jedlo",
-          "miesto": "mimo",
-          "text": "obeduje v sklade"
+          "miesto": "vyvarovna",
+          "text": "obeduje u Marie"
         },
         {
           "od": 13,
           "typ": "praca",
-          "miesto": "mimo",
-          "text": "riadi sklady"
+          "miesto": "trh",
+          "text": "uzatvára veľké obchody na burze"
+        },
+        {
+          "od": 19,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "zasadá v rade Cechu"
         },
         {
           "od": 21,
           "typ": "spanok",
-          "miesto": "mimo",
+          "miesto": "sklad",
           "text": "spí pri sklade"
         }
       ],
@@ -7905,7 +7917,7 @@
         "predmety": []
       },
       "verbovanie": null,
-      "vzdialeny": true,
+      "vzdialeny": false,
       "nepriatel": false,
       "vybava": {
         "telo": "kabat_presivany",
@@ -7936,28 +7948,28 @@
             "od": 5,
             "typ": "cesta",
             "miesto": "mimo",
-            "text": "vedie náklad na Florenc"
+            "text": "vedie náklad na Hlavné nádražie"
           },
           {
             "od": 9,
             "typ": "praca",
             "miesto": "trh",
             "text": "predáva vo veľkom",
-            "kde": "florenc"
+            "kde": "hlavni_nadrazi"
           },
           {
             "od": 13,
             "typ": "jedlo",
             "miesto": "vyvarovna",
-            "text": "obeduje u Marie",
-            "kde": "florenc"
+            "text": "obeduje",
+            "kde": "hlavni_nadrazi"
           },
           {
             "od": 14,
             "typ": "praca",
             "miesto": "trh",
             "text": "uzatvára dodávky",
-            "kde": "florenc"
+            "kde": "hlavni_nadrazi"
           },
           {
             "od": 18,
@@ -7968,7 +7980,7 @@
           {
             "od": 22,
             "typ": "spanok",
-            "miesto": "mimo",
+            "miesto": "sklad",
             "text": "spí pri sklade"
           }
         ],
@@ -8009,12 +8021,58 @@
           {
             "od": 22,
             "typ": "spanok",
-            "miesto": "mimo",
+            "miesto": "sklad",
             "text": "spí pri sklade"
           }
         ]
       },
-      "domovStanica": "mustek"
+      "uloha": {
+        "id": "sklady",
+        "nazov": "Sklady pod námestím",
+        "popis": "Zuzana tuší, že niekto potajomky vynáša tovar zo skladov pod Můstkom. Bez nich by Cech stratil posledné rezervy.",
+        "dovera": 15,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "mustek",
+            "miesto": "Sklady obchodných domov",
+            "text": "Prehľadaj sklady obchodných domov pod Můstkom."
+          },
+          {
+            "typ": "volba",
+            "text": "Stopy vedú k nosičom Ireny Dlouhej – vynášajú zbrane, nie tovar. Dlouhá vyzbrojuje svojich ľudí.",
+            "moznosti": [
+              {
+                "text": "Povedať Zuzane pravdu.",
+                "efekty": {
+                  "dovera": {
+                    "zuzana_pospisilova": 30,
+                    "irena_dlouha": -25
+                  },
+                  "naboje": 90,
+                  "xp": 40,
+                  "historia": "Cechmajsterka obchodu zistila, kto vynáša zbrane zo skladov pod Můstkom."
+                },
+                "koniec": "neutralny"
+              },
+              {
+                "text": "Varovať Dlouhú a Zuzane povedať, že to boli potkany.",
+                "efekty": {
+                  "dovera": {
+                    "irena_dlouha": 30,
+                    "zuzana_pospisilova": -10
+                  },
+                  "xp": 40,
+                  "reputacia": {
+                    "cech": 5
+                  }
+                },
+                "koniec": "dobry"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "lojza_hruby",
@@ -8438,6 +8496,2550 @@
       },
       "chronotyp": "sova",
       "domovStanica": "florenc"
+    },
+    {
+      "id": "oldrich_stach",
+      "meno": "Oldřich Stach",
+      "vek": 61,
+      "pohlavie": "muž",
+      "stanica": "florenc",
+      "frakcia": "zelezny_poriadok",
+      "dolezitost": "klucova",
+      "typ": "Charizmatický vodca",
+      "povolanieKedysi": "vrátnik na ministerstve",
+      "povolanie": "Vodca {zelezny_poriadok}",
+      "narodenie": "Praha-Žižkov",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 1,
+        "plet": 0,
+        "vlasy": 0,
+        "farbaVlasov": 5,
+        "brada": 1,
+        "oci": 1,
+        "jazva": 0
+      },
+      "vzhlad": "Vysoký, chudý, uniforma vždy zapnutá až po krk – aj v najväčšom teple. Rukavice nedáva dole.",
+      "znaky": [
+        "zapnutá uniforma",
+        "rukavice"
+      ],
+      "hlas": "Tichý, pomalý. Nikdy nekričí – nemusí.",
+      "osobnost": [
+        "chladný",
+        "vypočítavý",
+        "nedôverčivý"
+      ],
+      "silne": [
+        "vie čakať",
+        "ľudia sa ho boja"
+      ],
+      "slabe": [
+        "nevie odpúšťať",
+        "skrýva vlastnú slabosť"
+      ],
+      "strachy": [
+        "odhalenie",
+        "starnutie"
+      ],
+      "tuzby": [
+        "zostať pri moci do smrti"
+      ],
+      "moralka": "Poriadok je jediné, čo stojí medzi ľuďmi a tmou. Kto ho narúša, patrí do tmy.",
+      "politika": {
+        "smer": "diktatúra Vodcu",
+        "vedenie": 1,
+        "popis": "Jeden vodca, jedna vôľa. Rady sú pre slabých."
+      },
+      "viera": "verí len v poriadok",
+      "zivotopis": {
+        "predVojnou": "Dvadsaťtri rokov strážil vrátnicu ministerstva. Poznal každého, kto prišiel a odišiel – a nikto nepoznal jeho.",
+        "katastrofa": "Zatvoril pancierovú bránu vo vestibule, keď dnu bolo dvesto ľudí a vonku tisíce. Dodnes to volá prvým činom poriadku.",
+        "prveRoky": "Zo strážnikov a nočných vrátnikov urobil Čiernu stráž. Kto kradol jedlo, bol do rána potrestaný – a ľudia to prijali.",
+        "straty": "Manželku a syna nechal za bránou. Nikdy o nich nehovorí.",
+        "teraz": "Vodca {zelezny_poriadok}. Florenc obsadil bez boja – stačilo, že ho tam všetci čakali so strachom.",
+        "nedokoncene": "Chce Můstek. A potom všetko medzi Vltavou a Hlavným nádražím."
+      },
+      "statistiky": {
+        "sila": 10,
+        "obratnost": 8,
+        "vydrz": 12,
+        "inteligencia": 15,
+        "vnimanie": 16,
+        "charizma": 17,
+        "technika": 6,
+        "medicina": 4,
+        "boj": 12,
+        "obchod": 9,
+        "remeslo": 5,
+        "plizenie": 9,
+        "prezitie": 10,
+        "vyjednavanie": 15,
+        "vedenie": 18
+      },
+      "specializacia": "bojovnik",
+      "tajomstva": [
+        {
+          "id": "skvrny",
+          "text": "Má na chrbte škvrny po ožiarení. Podľa jeho vlastných zákonov by bol „nečistý“. Dr. Malina mu falšuje záznamy.",
+          "dovera": 80
+        },
+        {
+          "id": "brana",
+          "text": "Za bránou, ktorú v deň útoku zavrel, zostala jeho žena a syn.",
+          "dovera": 60
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "radim_kroupa",
+          "typ": "nástupca",
+          "popis": "Kroupa je jeho najlepší pes – a najväčšia hrozba."
+        },
+        {
+          "npc": "erich_malina",
+          "typ": "spoluvinník",
+          "popis": "Malina pozná jeho tajomstvo."
+        },
+        {
+          "npc": "viktor_simek",
+          "typ": "nepriateľ",
+          "popis": "Šimek mu Florenc odovzdal vyjednávaním a teraz proti nemu pletie siete."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "prijíma hlásenia Čiernej stráže"
+        },
+        {
+          "od": 8,
+          "typ": "jedlo",
+          "miesto": "kancelaria",
+          "text": "raňajkuje sám"
+        },
+        {
+          "od": 9,
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "prehliadka stráže na nástupišti"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "kancelaria",
+          "text": "obeduje s dôstojníkmi"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "podpisuje rozkazy"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "kancelaria",
+          "text": "počúva rádio a mlčí"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "kancelaria",
+          "text": "spí za stráženými dverami"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Ty tady nemáš co dělat. Stráž!",
+          "neutral": "Stůj rovně, když mluvíš s Vůdcem. Co chceš?",
+          "priatel": "Užitečný člověk. Takových potřebujeme víc."
+        },
+        "temy": [
+          {
+            "id": "poriadok",
+            "otazka": "Čo je {zelezny_poriadok}?",
+            "odpoved": "Jediná věc, která tu dole ještě funguje. Ptej se lidí z Florence, jestli chtějí zpátky ten chaos.",
+            "dovera": 0
+          },
+          {
+            "id": "mustek",
+            "otazka": "Čo bude s Můstkom?",
+            "odpoved": "Můstek je stánek s cizími penězi. Jednou se otevře sám – stačí počkat, až zaplatí moc.",
+            "dovera": 30
+          },
+          {
+            "id": "brana",
+            "otazka": "Ako to bolo v deň útoku?",
+            "odpoved": "Zavřel jsem bránu. Někdo to udělat musel. Dál se neptej.",
+            "dovera": 70
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "zbrane"
+        ],
+        "predmety": [
+          "pistol_velitela",
+          "odznak"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "prvy_cin",
+        "nazov": "Prvý čin poriadku",
+        "popis": "Vodca chce vedieť, kto na Florenci rozširuje letáky proti nemu. Odmena je štedrá – a odmietnutie by si zapamätal.",
+        "dovera": 20,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "florenc",
+            "miesto": "Dispečing",
+            "text": "Prehľadaj starý dispečing, kde vraj tlačia letáky."
+          },
+          {
+            "typ": "volba",
+            "text": "V dispečingu nájdeš ručný tlačiarenský lis a zoznam mien. Prvé meno je Bohuslav Pražák – proviantmajster.",
+            "moznosti": [
+              {
+                "text": "Doniesť zoznam Vodcovi.",
+                "efekty": {
+                  "dovera": {
+                    "oldrich_stach": 30,
+                    "bohus_prazak": -40
+                  },
+                  "naboje": 120,
+                  "xp": 40,
+                  "reputacia": {
+                    "zelezny_poriadok": 15,
+                    "cech": -5
+                  },
+                  "historia": "Na Florenci zatkli tlačiarov letákov. Proviantmajster Pražák zmizol z pultu na tri dni."
+                },
+                "koniec": "zly"
+              },
+              {
+                "text": "Zoznam spáliť a lis rozbiť – nech nikto netrpí.",
+                "efekty": {
+                  "dovera": {
+                    "oldrich_stach": -10
+                  },
+                  "xp": 30,
+                  "reputacia": {
+                    "zelezny_poriadok": -5
+                  }
+                },
+                "koniec": "neutralny"
+              },
+              {
+                "text": "Varovať Pražáka a dať zoznam Cechu na Můstek.",
+                "efekty": {
+                  "dovera": {
+                    "bohus_prazak": 30,
+                    "oldrich_stach": -30
+                  },
+                  "xp": 40,
+                  "reputacia": {
+                    "cech": 10,
+                    "zelezny_poriadok": -15
+                  },
+                  "historia": "Zoznam odporcov Vodcu sa dostal na Můstek. Čierna stráž hľadá zradcu."
+                },
+                "koniec": "dobry"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "hlavna": "pistol_velitela",
+        "telo": "kabat_presivany",
+        "nohy": "bagandze",
+        "ruky": "rukavice_takticke"
+      },
+      "veci": [
+        [
+          "strelivo_pistol_tovarne",
+          14
+        ]
+      ],
+      "osobnyPredmet": "osobne_oldrich_stach",
+      "chronotyp": "skovranok"
+    },
+    {
+      "id": "radim_kroupa",
+      "meno": "Radim Kroupa",
+      "vek": 38,
+      "pohlavie": "muž",
+      "stanica": "florenc",
+      "frakcia": "zelezny_poriadok",
+      "dolezitost": "klucova",
+      "typ": "Vojenský veliteľ",
+      "povolanieKedysi": "vyhadzovač v klube",
+      "povolanie": "veliteľ Čiernej stráže",
+      "narodenie": "Praha-Libeň",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 2,
+        "plet": 0,
+        "vlasy": 0,
+        "farbaVlasov": 0,
+        "brada": 0,
+        "oci": 0,
+        "jazva": 1
+      },
+      "vzhlad": "Svalnatý, oholená hlava, jazva cez obočie. Čierna kožená bunda s bielym pásom na rukáve.",
+      "znaky": [
+        "jazva cez obočie",
+        "biely pás na rukáve"
+      ],
+      "hlas": "Hlasný, krátke vety, smeje sa vlastným vtipom.",
+      "osobnost": [
+        "agresívny",
+        "ambiciózny",
+        "verný len sebe"
+      ],
+      "silne": [
+        "výborný bojovník",
+        "muži ho nasledujú"
+      ],
+      "slabe": [
+        "netrpezlivý",
+        "podceňuje protivníkov"
+      ],
+      "strachy": [
+        "zbabelosť v očiach mužov",
+        "starnutie bez slávy"
+      ],
+      "tuzby": [
+        "vojna, ktorá z neho urobí Vodcu"
+      ],
+      "moralka": "Silný berie. Slabý ďakuje, že mu niečo nechal.",
+      "politika": {
+        "smer": "vojenská diktatúra",
+        "vedenie": 1,
+        "popis": "Stach je opatrný starec. Poriadok potrebuje vojnu."
+      },
+      "viera": "neveriaci",
+      "zivotopis": {
+        "predVojnou": "Vyhadzovač v klube pri Florenci. Dvakrát súdený za ublíženie na zdraví.",
+        "katastrofa": "Bol v práci, keď sa zatvárali brány. Prerazil si cestu dnu päsťami.",
+        "prveRoky": "Stach si ho vybral ako prvého do stráže. Kroupa ho nikdy nesklamal – zatiaľ.",
+        "straty": "Brata zabili mutanti na prvej výprave. Odvtedy Kroupa nechodí do tunelov bez desiatich mužov.",
+        "teraz": "Veliteľ Čiernej stráže. Drží Florenc, cvičí mužov a čaká.",
+        "nedokoncene": "Chce vojnu s {ruda_zastava} – a s Můstkom hneď potom."
+      },
+      "statistiky": {
+        "sila": 16,
+        "obratnost": 12,
+        "vydrz": 15,
+        "inteligencia": 9,
+        "vnimanie": 12,
+        "charizma": 13,
+        "technika": 5,
+        "medicina": 4,
+        "boj": 17,
+        "obchod": 5,
+        "remeslo": 6,
+        "plizenie": 8,
+        "prezitie": 11,
+        "vyjednavanie": 8,
+        "vedenie": 14
+      },
+      "specializacia": "bojovnik",
+      "tajomstva": [
+        {
+          "id": "prevrat",
+          "text": "S tromi dôstojníkmi pripravuje „tri dni mlčania“ – deň, keď Stach zomrie.",
+          "dovera": 70
+        },
+        {
+          "id": "trest",
+          "text": "Popravy „nečistých“ často vykonáva sám. Niekedy aj tých, ktorí čistí boli.",
+          "dovera": 50
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "oldrich_stach",
+          "typ": "nadriadený",
+          "popis": "Slúži mu – kým musí."
+        },
+        {
+          "npc": "erich_malina",
+          "typ": "pohŕda",
+          "popis": "Doktor je slaboch, ale má kľúč k Stachovi."
+        },
+        {
+          "npc": "zdenek_rataj",
+          "typ": "nepriateľ",
+          "popis": "Rataj kryl ústup z Florenca. Kroupa mu to neodpustil."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje so strážou"
+        },
+        {
+          "od": 5.5,
+          "typ": "hliadka",
+          "miesto": "hliadka",
+          "text": "obchádza stráže pri vstupoch"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "cvičí regrútov na nástupišti"
+        },
+        {
+          "od": 18,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "večeria s mužmi"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "pije s dôstojníkmi"
+        },
+        {
+          "od": 23,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí v kasárni"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Ještě jeden krok a budeš ležet.",
+          "neutral": "Nový obličej. Dozimetr, ruce, zuby. Rychle.",
+          "priatel": "Ty se mi líbíš. Stráž by potřebovala lidi jako ty."
+        },
+        "temy": [
+          {
+            "id": "straz",
+            "otazka": "Čo je Čierna stráž?",
+            "odpoved": "Jediná armáda pod zemí, která ví, za co bojuje. Za pořádek. A za pivo v sobotu.",
+            "dovera": 0
+          },
+          {
+            "id": "stach",
+            "otazka": "Čo si myslíš o Vodcovi?",
+            "odpoved": "Vůdce je velký muž. Starý muž. Velcí staří muži odcházejí.",
+            "dovera": 40
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "zbrane",
+          "municia"
+        ],
+        "predmety": [
+          "revolver",
+          "alkohol"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "lov_v_tuneli",
+        "nazov": "Lov v tuneli",
+        "popis": "Kroupa chce dokázať, že Čierna stráž zvládne aj to, čo Strážny rád – a potrebuje svedka, ktorý to rozhlási.",
+        "dovera": 10,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "florenc",
+            "miesto": "Autobusové garáže",
+            "text": "Vyčisti s Kroupovými mužmi Autobusové garáže."
+          },
+          {
+            "typ": "volba",
+            "text": "V garážach nájdete hniezdo – a schovanú rodinu „nečistých“. Kroupa sa pozerá na teba.",
+            "moznosti": [
+              {
+                "text": "Mlčať a nechať Kroupu konať.",
+                "efekty": {
+                  "dovera": {
+                    "radim_kroupa": 30
+                  },
+                  "xp": 30,
+                  "reputacia": {
+                    "zelezny_poriadok": 10,
+                    "strazny_rad": -10
+                  },
+                  "historia": "Čierna stráž vyčistila garáže pod Florencom. O rodine, ktorú tam našli, sa nehovorí."
+                },
+                "koniec": "zly"
+              },
+              {
+                "text": "Odviesť Kroupu preč a rodinu potichu pustiť.",
+                "efekty": {
+                  "dovera": {
+                    "radim_kroupa": -10
+                  },
+                  "xp": 50,
+                  "reputacia": {
+                    "strazny_rad": 10
+                  },
+                  "historia": "Z garáží pod Florencom niekto potajomky vyviedol utečencov."
+                },
+                "koniec": "dobry"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "hlavna": "revolver",
+        "chladna": "maceta",
+        "brnenie": "bunda_kozena",
+        "nohy": "bagandze"
+      },
+      "veci": [
+        [
+          "strelivo_pistol",
+          18
+        ],
+        [
+          "alkohol",
+          1
+        ]
+      ],
+      "osobnyPredmet": "osobne_radim_kroupa"
+    },
+    {
+      "id": "erich_malina",
+      "meno": "MUDr. Erich Malina",
+      "vek": 57,
+      "pohlavie": "muž",
+      "stanica": "florenc",
+      "frakcia": "zelezny_poriadok",
+      "dolezitost": "vyznamna",
+      "typ": "Lekár",
+      "povolanieKedysi": "radiológ v nemocnici",
+      "povolanie": "vedúci Úradu čistoty",
+      "narodenie": "Praha-Vinohrady",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 3,
+        "plet": 0,
+        "vlasy": 1,
+        "farbaVlasov": 5,
+        "brada": 0,
+        "oci": 3,
+        "jazva": 0
+      },
+      "vzhlad": "Okuliare s jedným prasknutým sklom, biely plášť ošúchaný do sivej. Ruky sa mu trasú, keď nikto nepozerá.",
+      "znaky": [
+        "prasknuté okuliare",
+        "dozimeter na krku"
+      ],
+      "hlas": "Odborný, presný, trochu ospravedlňujúci.",
+      "osobnost": [
+        "zbabelý",
+        "inteligentný",
+        "svedomitý"
+      ],
+      "silne": [
+        "najlepší diagnostik v metre",
+        "pamäť na čísla"
+      ],
+      "slabe": [
+        "nedokáže povedať nie",
+        "pije potajomky"
+      ],
+      "strachy": [
+        "Kroupa",
+        "pravda o tom, čo robí"
+      ],
+      "tuzby": [
+        "prežiť – a raz to celé napísať"
+      ],
+      "moralka": "Robím len merania. Rozhoduje niekto iný.",
+      "politika": {
+        "smer": "poslúcha moc",
+        "vedenie": 0,
+        "popis": "Lekár nemá názor. Lekár má prístroj."
+      },
+      "viera": "kedysi katolík",
+      "zivotopis": {
+        "predVojnou": "Radiológ vo vinohradskej nemocnici. Učil študentov čítať röntgeny.",
+        "katastrofa": "Mal službu v nemocnici. Doniesol do metra prenosný dozimeter a kufrík liekov.",
+        "prveRoky": "Stach ho potreboval: kto meria žiarenie, rozhoduje o ľuďoch. Malina súhlasil – vtedy to vyzeralo rozumne.",
+        "straty": "Dcéru Annu poslal pred rokmi s karavánou preč z Florenca. Nevie, či žije.",
+        "teraz": "Vedie Úrad čistoty a ošetrovňu Florenca. Meria, zapisuje, podpisuje.",
+        "nedokoncene": "Píše tajný denník: mená všetkých, ktorých označil za nečistých."
+      },
+      "statistiky": {
+        "sila": 7,
+        "obratnost": 9,
+        "vydrz": 8,
+        "inteligencia": 18,
+        "vnimanie": 16,
+        "charizma": 10,
+        "technika": 12,
+        "medicina": 18,
+        "boj": 4,
+        "obchod": 6,
+        "remeslo": 8,
+        "plizenie": 10,
+        "prezitie": 8,
+        "vyjednavanie": 9,
+        "vedenie": 7
+      },
+      "specializacia": "medik",
+      "tajomstva": [
+        {
+          "id": "zaznamy",
+          "text": "Falšuje lekárske záznamy Vodcu Stacha. Stach je ožiarený.",
+          "dovera": 75
+        },
+        {
+          "id": "dennik",
+          "text": "Píše denník všetkých obetí Úradu čistoty. Chce ho raz odovzdať {archiv}.",
+          "dovera": 60
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "oldrich_stach",
+          "typ": "strach",
+          "popis": "Vie o ňom pravdu a preto žije."
+        },
+        {
+          "npc": "radim_kroupa",
+          "typ": "strach",
+          "popis": "Kroupa ho raz zabije."
+        },
+        {
+          "npc": "ludvik_kubat",
+          "typ": "bývalý kolega",
+          "popis": "Spolu ošetrovali na Florenci. Ludvík mu nikdy neodpustí, že zostal."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 6.5,
+          "typ": "jedlo",
+          "miesto": "osetrovna",
+          "text": "raňajkuje nad kartotékou"
+        },
+        {
+          "od": 7,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "meria nových ľudí dozimetrom"
+        },
+        {
+          "od": 13,
+          "typ": "jedlo",
+          "miesto": "osetrovna",
+          "text": "obeduje sám"
+        },
+        {
+          "od": 14,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "ošetruje stráž a robotníkov"
+        },
+        {
+          "od": 20,
+          "typ": "oddych",
+          "miesto": "osetrovna",
+          "text": "píše denník"
+        },
+        {
+          "od": 23,
+          "typ": "spanok",
+          "miesto": "osetrovna",
+          "text": "spí – zle"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Prosím, odejděte. Tady pro vás nic není.",
+          "neutral": "Posaďte se. Musím vás změřit – předpisy, chápete.",
+          "priatel": "Vy jste… slušný člověk. Tady je to vzácné."
+        },
+        "temy": [
+          {
+            "id": "uradcistoty",
+            "otazka": "Čo robí Úrad čistoty?",
+            "odpoved": "Měříme. Dávka, kůže, zuby. Čísla nelžou. Lidé, kteří je čtou… to je jiná věc.",
+            "dovera": 0
+          },
+          {
+            "id": "stach",
+            "otazka": "Je Vodca zdravý?",
+            "odpoved": "Vůdce je v nejlepší kondici. To je… oficiální nález.",
+            "dovera": 60
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "lieky",
+          "dokumenty"
+        ],
+        "predmety": [
+          "lekarnicka",
+          "alkohol"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "dennik",
+        "nazov": "Denník Úradu čistoty",
+        "popis": "Malina potrebuje dostať odpis svojho denníka mimo Florenca – na prípad, že ho Kroupa zabije.",
+        "dovera": 40,
+        "kroky": [
+          {
+            "typ": "rozhovor",
+            "npc": "erich_malina",
+            "text": "Prevezmi od Maliny zabalený zošit."
+          },
+          {
+            "typ": "volba",
+            "text": "Zošit je ťažký od mien. Komu ho dáš?",
+            "moznosti": [
+              {
+                "text": "Odniesť ho do Strážneho rádu – nech vie, čo sa deje.",
+                "efekty": {
+                  "dovera": {
+                    "erich_malina": 30
+                  },
+                  "xp": 50,
+                  "reputacia": {
+                    "strazny_rad": 15,
+                    "zelezny_poriadok": -10
+                  },
+                  "historia": "Kópia denníka Úradu čistoty sa dostala k Strážnemu rádu."
+                },
+                "koniec": "dobry"
+              },
+              {
+                "text": "Predať ho Šimkovi na Můstek – zaplatí.",
+                "efekty": {
+                  "dovera": {
+                    "erich_malina": -20,
+                    "viktor_simek": 20
+                  },
+                  "naboje": 150,
+                  "xp": 30,
+                  "reputacia": {
+                    "cech": 5
+                  }
+                },
+                "koniec": "neutralny"
+              },
+              {
+                "text": "Odovzdať ho Kroupovi.",
+                "efekty": {
+                  "dovera": {
+                    "radim_kroupa": 40,
+                    "erich_malina": -60
+                  },
+                  "xp": 20,
+                  "reputacia": {
+                    "zelezny_poriadok": 10
+                  },
+                  "historia": "Kroupa sa dostal k denníku doktora Maliny. Doktor odvtedy nevychádza z ošetrovne."
+                },
+                "koniec": "zly"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany"
+      },
+      "veci": [
+        [
+          "obvaz_sterilny",
+          3
+        ],
+        [
+          "lekarnicka",
+          1
+        ]
+      ],
+      "osobnyPredmet": "osobne_erich_malina",
+      "chronotyp": "sova",
+      "sluzba": "lekar"
+    },
+    {
+      "id": "bohus_prazak",
+      "meno": "Bohuslav Pražák",
+      "vek": 49,
+      "pohlavie": "muž",
+      "stanica": "florenc",
+      "frakcia": "zelezny_poriadok",
+      "dolezitost": "vyznamna",
+      "typ": "Obchodník",
+      "povolanieKedysi": "skladník v železiarstve",
+      "povolanie": "proviantmajster a zbrojnica Čiernej stráže",
+      "narodenie": "Praha-Karlín",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 0,
+        "plet": 1,
+        "vlasy": 2,
+        "farbaVlasov": 1,
+        "brada": 2,
+        "oci": 0,
+        "jazva": 0
+      },
+      "vzhlad": "Malý, okrúhly, zástera plná olejových škvŕn. Kľúče na opasku cinkajú pri každom kroku.",
+      "znaky": [
+        "zväzok kľúčov",
+        "olejová zástera"
+      ],
+      "hlas": "Veselý, šepká ceny ako tajomstvá.",
+      "osobnost": [
+        "prispôsobivý",
+        "vtipný",
+        "lakomý"
+      ],
+      "silne": [
+        "vie zohnať čokoľvek",
+        "pamätá si každý dlh"
+      ],
+      "slabe": [
+        "nemá chrbtovú kosť",
+        "kradne zo skladov"
+      ],
+      "strachy": [
+        "Kroupove previerky",
+        "hlad"
+      ],
+      "tuzby": [
+        "vlastný sklad, ktorý mu nikto nevezme"
+      ],
+      "moralka": "Režimy sa menia, sklady ostávajú.",
+      "politika": {
+        "smer": "kto platí",
+        "vedenie": 0,
+        "popis": "Mne je jedno, čí portrét visí na stene. Hlavne nech sa predáva."
+      },
+      "viera": "neveriaci",
+      "zivotopis": {
+        "predVojnou": "Dvadsať rokov skladník v karlínskom železiarstve. Vedel, kde je každá skrutka.",
+        "katastrofa": "Bol na Florenci kúpiť lístok na autobus. Nikdy neodišiel.",
+        "prveRoky": "Za Cechu predával náradie. Keď prišiel Poriadok, vymenil tabuľu nad stánkom a predával ďalej.",
+        "straty": "Žena odišla s Cechom na Můstek. Jemu sa nechcelo nechať sklad.",
+        "teraz": "Proviantmajster Čiernej stráže. Vedie zbrojnicu a predáva aj cudzincom – drahšie.",
+        "nedokoncene": "Chce sa raz dostať na Můstek k žene. S plným vozom tovaru, aby ho prijala späť."
+      },
+      "statistiky": {
+        "sila": 9,
+        "obratnost": 10,
+        "vydrz": 10,
+        "inteligencia": 12,
+        "vnimanie": 13,
+        "charizma": 12,
+        "technika": 11,
+        "medicina": 3,
+        "boj": 7,
+        "obchod": 16,
+        "remeslo": 10,
+        "plizenie": 9,
+        "prezitie": 8,
+        "vyjednavanie": 13,
+        "vedenie": 6
+      },
+      "specializacia": "nosic",
+      "tajomstva": [
+        {
+          "id": "kradne",
+          "text": "Z každej dodávky pre stráž si odloží desatinu. Predáva ju pašerákovi Otovi.",
+          "dovera": 50
+        },
+        {
+          "id": "zena",
+          "text": "Posiela žene na Můstek listy cez Otu Fialu. Keby to Kroupa vedel, visel by.",
+          "dovera": 70
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "oto_fiala",
+          "typ": "obchodný partner",
+          "popis": "Oto mu kupuje „prebytky“ a nosí listy."
+        },
+        {
+          "npc": "radim_kroupa",
+          "typ": "strach",
+          "popis": "Kroupa robí previerky skladov."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 6,
+          "typ": "jedlo",
+          "miesto": "sklad",
+          "text": "raňajkuje v sklade"
+        },
+        {
+          "od": 6.5,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "otvára zbrojnicu"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "predáva v zbrojnici"
+        },
+        {
+          "od": 19,
+          "typ": "praca",
+          "miesto": "sklad",
+          "text": "počíta zásoby (a odkladá si)"
+        },
+        {
+          "od": 21,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "pije s pašerákmi"
+        },
+        {
+          "od": 23,
+          "typ": "spanok",
+          "miesto": "sklad",
+          "text": "spí na sklade"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Zavřeno. Pro tebe vždycky zavřeno.",
+          "neutral": "Zbraně, náboje, pár dobrých bot. Pro cizince za cizinecké ceny, chápeš.",
+          "priatel": "Pro tebe mám něco extra. Pod pultem."
+        },
+        "temy": [
+          {
+            "id": "ceny",
+            "otazka": "Prečo je tu všetko také drahé?",
+            "odpoved": "Protože tady je jediné místo, kde ti nikdo nic neukradne. Kromě mě, samozřejmě.",
+            "dovera": 0
+          },
+          {
+            "id": "mustek",
+            "otazka": "Chýba ti Můstek?",
+            "odpoved": "Chybí mi žena. Můstek mi nechybí. Teda… možná trochu.",
+            "dovera": 40
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "naradie",
+          "municia"
+        ],
+        "predmety": [
+          "hodinky",
+          "kava_zrnkova"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "list_zene",
+        "nazov": "List pre Jarmilu",
+        "popis": "Pražák chce poslať žene na Můstek list – a balík tovaru, aby ho prijala späť.",
+        "dovera": 20,
+        "kroky": [
+          {
+            "typ": "naboje",
+            "pocet": 40,
+            "text": "Zaplať Pražákovi 40 nábojov ako zálohu (vráti ti viac)."
+          },
+          {
+            "typ": "nastanici",
+            "stanica": "mustek",
+            "text": "Odnes list a balík na Můstek."
+          },
+          {
+            "typ": "volba",
+            "text": "Jarmila Pražáková list prečíta a dlho mlčí. „Povedz mu… nech príde sám. Bez fašistického tovaru.“",
+            "moznosti": [
+              {
+                "text": "Odniesť jej odpoveď Pražákovi poctivo.",
+                "efekty": {
+                  "dovera": {
+                    "bohus_prazak": 35
+                  },
+                  "naboje": 90,
+                  "xp": 40
+                },
+                "koniec": "dobry"
+              },
+              {
+                "text": "Nechať si balík a povedať Pražákovi, že ho Cech zabavil.",
+                "efekty": {
+                  "dovera": {
+                    "bohus_prazak": -20
+                  },
+                  "naboje": 140,
+                  "xp": 20
+                },
+                "koniec": "zly"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "chladna": "noz"
+      },
+      "veci": [
+        [
+          "mince",
+          3
+        ],
+        [
+          "strelivo_pistol",
+          10
+        ]
+      ],
+      "osobnyPredmet": "osobne_bohus_prazak",
+      "sluzba": "obchod"
+    },
+    {
+      "id": "leopold_safranek",
+      "meno": "Leopold Šafránek",
+      "vek": 66,
+      "pohlavie": "muž",
+      "stanica": "mustek",
+      "frakcia": "cech",
+      "dolezitost": "klucova",
+      "typ": "Diplomat",
+      "povolanieKedysi": "úradník v banke",
+      "povolanie": "prezident {cech}",
+      "narodenie": "Praha-Nové Město",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 0,
+        "plet": 0,
+        "vlasy": 1,
+        "farbaVlasov": 5,
+        "brada": 1,
+        "oci": 2,
+        "jazva": 0
+      },
+      "vzhlad": "Starý pán v obleku po otcovi, rozhádzané biele vlasy, okuliare na retiazke. Pri počítaní ťuká prstami do stola.",
+      "znaky": [
+        "okuliare na retiazke",
+        "starý oblek"
+      ],
+      "hlas": "Pomalý, vľúdny, vety plné čísel.",
+      "osobnost": [
+        "opatrný",
+        "vľúdny",
+        "pamätlivý"
+      ],
+      "silne": [
+        "vie, kto komu dlží",
+        "udrží mier medzi cechmi"
+      ],
+      "slabe": [
+        "bojí sa rozhodnúť",
+        "tají najdôležitejšiu vec"
+      ],
+      "strachy": [
+        "krach",
+        "Poriadok pri bráne"
+      ],
+      "tuzby": [
+        "odovzdať Cech v lepšom stave, ako ho dostal"
+      ],
+      "moralka": "Dlh je lepší ako vojna. Dlh sa dá splatiť.",
+      "politika": {
+        "smer": "obchodná republika",
+        "vedenie": 1,
+        "popis": "Cech sa riadi dohodou, nie strachom. Kým to platí, prežijeme."
+      },
+      "viera": "evanjelik",
+      "zivotopis": {
+        "predVojnou": "Úradník v banke na Václavskom námestí. Tridsať rokov úvery, hypotéky, zmenky.",
+        "katastrofa": "Bol v trezore banky, keď prišiel útok. Trezor ho zachránil.",
+        "prveRoky": "Zaviedol dlžné úpisy v nábojoch. Z nich vznikla spoločná pokladnica a z nej {cech}.",
+        "straty": "Manželku pochoval v druhom roku. Deti nemal.",
+        "teraz": "Prezident {cech}. Po strate Florenca drží rady pokope len vďaka sľubom.",
+        "nedokoncene": "Musí utajiť, že spoločná pokladnica je prázdna – kým to nejako nezachráni."
+      },
+      "statistiky": {
+        "sila": 6,
+        "obratnost": 7,
+        "vydrz": 8,
+        "inteligencia": 17,
+        "vnimanie": 14,
+        "charizma": 14,
+        "technika": 5,
+        "medicina": 4,
+        "boj": 3,
+        "obchod": 16,
+        "remeslo": 4,
+        "plizenie": 6,
+        "prezitie": 5,
+        "vyjednavanie": 17,
+        "vedenie": 13
+      },
+      "specializacia": "vyjednavac",
+      "tajomstva": [
+        {
+          "id": "pokladnica",
+          "text": "Spoločná pokladnica Cechu je prázdna. „Zlatá rezerva“ sú dlhopisy, ktoré drží niekto, koho nepozná po mene.",
+          "dovera": 80
+        },
+        {
+          "id": "florenc",
+          "text": "Florenc mohol brániť. Rozhodol sa ustúpiť, lebo pokladnica by vojnu nevydržala.",
+          "dovera": 60
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "irena_dlouha",
+          "typ": "rivalita",
+          "popis": "Dlouhá chce jeho miesto."
+        },
+        {
+          "npc": "viktor_simek",
+          "typ": "využíva",
+          "popis": "Šimek je užitočný, kým je na jeho strane."
+        },
+        {
+          "npc": "zuzana_pospisilova",
+          "typ": "dôvera",
+          "popis": "Jej sklady držia Cech nad vodou."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 7,
+          "typ": "jedlo",
+          "miesto": "kancelaria",
+          "text": "raňajkuje nad účtami"
+        },
+        {
+          "od": 8,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "úraduje v kancelárii Cechu"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje medzi ľuďmi"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "prechádza burzou a zdraví kupcov"
+        },
+        {
+          "od": 16,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "zasadá v rade cechmajstrov"
+        },
+        {
+          "od": 20,
+          "typ": "oddych",
+          "miesto": "kancelaria",
+          "text": "číta staré noviny"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "kancelaria",
+          "text": "spí v kancelárii"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Obávám se, že naše účty jsou uzavřené.",
+          "neutral": "Dobrý den. Cech vítá každého, kdo platí včas.",
+          "priatel": "Příteli! Pro vás by se našel i úvěr."
+        },
+        "temy": [
+          {
+            "id": "cech",
+            "otazka": "Čo je {cech}?",
+            "odpoved": "Dohoda. Tisíc lidí, kteří si slíbili, že se budou spíš přetahovat o ceny než střílet. Zatím to funguje.",
+            "dovera": 0
+          },
+          {
+            "id": "florenc",
+            "otazka": "Prečo ste opustili Florenc?",
+            "odpoved": "Válka stojí víc, než jsme měli. Ustoupili jsme… dočasně.",
+            "dovera": 40
+          },
+          {
+            "id": "pokladnica",
+            "otazka": "Je pokladnica Cechu plná?",
+            "odpoved": "Samozřejmě. Proč se ptáte? … Proč se ptáte?",
+            "dovera": 70
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "dokumenty"
+        ],
+        "predmety": [
+          "noviny",
+          "hodinky"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "trezor_7",
+        "nazov": "Trezor číslo 7",
+        "popis": "Šafránek potrebuje z banky pod námestím vyniesť obsah trezoru č. 7 – a nikto sa nesmie dozvedieť, čo v ňom je.",
+        "dovera": 40,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "mustek",
+            "miesto": "Banková pobočka",
+            "text": "Dostaň sa do bankovej pobočky pod Můstkom."
+          },
+          {
+            "typ": "volba",
+            "text": "V trezore č. 7 sú dlhopisy Cechu – a list s pečaťou bez znaku: „Pripomíname splatnosť.“ Pokladnica Cechu je prázdna.",
+            "moznosti": [
+              {
+                "text": "Vrátiť všetko Šafránkovi a mlčať.",
+                "efekty": {
+                  "dovera": {
+                    "leopold_safranek": 35
+                  },
+                  "naboje": 120,
+                  "xp": 40,
+                  "reputacia": {
+                    "cech": 10
+                  }
+                },
+                "koniec": "neutralny"
+              },
+              {
+                "text": "Ukázať list Irene Dlouhej.",
+                "efekty": {
+                  "dovera": {
+                    "irena_dlouha": 35,
+                    "leopold_safranek": -40
+                  },
+                  "xp": 50,
+                  "reputacia": {
+                    "cech": 5
+                  },
+                  "historia": "Na Můstku sa šepká, že pokladnica Cechu nie je taká plná, ako tvrdí prezident."
+                },
+                "koniec": "dobry"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany"
+      },
+      "veci": [
+        [
+          "mince",
+          5
+        ],
+        [
+          "noviny",
+          1
+        ]
+      ],
+      "osobnyPredmet": "osobne_leopold_safranek",
+      "chronotyp": "skovranok"
+    },
+    {
+      "id": "irena_dlouha",
+      "meno": "Irena Dlouhá",
+      "vek": 44,
+      "pohlavie": "žena",
+      "stanica": "mustek",
+      "frakcia": "cech",
+      "dolezitost": "klucova",
+      "typ": "Vzbúrenec",
+      "povolanieKedysi": "vodička autobusu",
+      "povolanie": "cechmajsterka nosičov a karaván",
+      "narodenie": "Praha-Holešovice",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 1,
+        "plet": 1,
+        "vlasy": 4,
+        "farbaVlasov": 2,
+        "brada": 0,
+        "oci": 0,
+        "jazva": 1
+      },
+      "vzhlad": "Vysoká, ramená nosičky, krátke vlasy pod šatkou. Na krku pískacia píšťalka vodičky.",
+      "znaky": [
+        "píšťalka",
+        "šatka"
+      ],
+      "hlas": "Priama, hlasná, smeje sa celým telom.",
+      "osobnost": [
+        "rozhodná",
+        "spravodlivá",
+        "netrpezlivá"
+      ],
+      "silne": [
+        "ľudia ju nasledujú",
+        "vie viesť karavánu cez peklo"
+      ],
+      "slabe": [
+        "nevie čakať",
+        "neverí bohatým"
+      ],
+      "strachy": [
+        "že Cech predá nosičov",
+        "zrada"
+      ],
+      "tuzby": [
+        "Cech, ktorý patrí tým, čo ho nosia"
+      ],
+      "moralka": "Kto nesie náklad, má mať aj hlas.",
+      "politika": {
+        "smer": "obchodná republika – ale pre všetkých",
+        "vedenie": -1,
+        "popis": "Šafránek je starý a bojí sa. Cech potrebuje zuby."
+      },
+      "viera": "neveriaca",
+      "zivotopis": {
+        "predVojnou": "Šoférovala mestský autobus linky 133 cez Florenc.",
+        "katastrofa": "Viezla plný autobus, keď vypukli sirény. Doviezla ich k vchodu do metra – všetkých.",
+        "prveRoky": "Organizovala prvé karavány medzi stanicami. Z jej nosičov vznikol najsilnejší cech.",
+        "straty": "Partner zahynul pri prepade karavány pred piatimi rokmi.",
+        "teraz": "Cechmajsterka nosičov. Ľudia ju majú radi viac ako prezidenta.",
+        "nedokoncene": "Chce Cech vyzbrojiť a Florenc dostať späť. Najprv ale potrebuje zistiť, čo skrýva Šafránek."
+      },
+      "statistiky": {
+        "sila": 13,
+        "obratnost": 12,
+        "vydrz": 15,
+        "inteligencia": 12,
+        "vnimanie": 13,
+        "charizma": 15,
+        "technika": 8,
+        "medicina": 5,
+        "boj": 10,
+        "obchod": 11,
+        "remeslo": 8,
+        "plizenie": 9,
+        "prezitie": 14,
+        "vyjednavanie": 11,
+        "vedenie": 15
+      },
+      "specializacia": "nosic",
+      "tajomstva": [
+        {
+          "id": "pokladnica",
+          "text": "Tuší, že s pokladnicou nie je niečo v poriadku. Hľadá dôkaz.",
+          "dovera": 50
+        },
+        {
+          "id": "zbrane",
+          "text": "Tajne kupuje zbrane zo Zbrojovky pre svojich nosičov.",
+          "dovera": 60
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "leopold_safranek",
+          "typ": "rivalita",
+          "popis": "Chce jeho úrad."
+        },
+        {
+          "npc": "lenka_paurova",
+          "typ": "priateľstvo",
+          "popis": "Lenka je jej najlepšia nosička."
+        },
+        {
+          "npc": "fanda_vozik",
+          "typ": "spojenec",
+          "popis": "Fanda vedie karavány, ona ľudí."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje s nosičmi"
+        },
+        {
+          "od": 5.5,
+          "typ": "praca",
+          "miesto": "sklad",
+          "text": "rozdeľuje náklady karavanám"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "vypravuje karavány"
+        },
+        {
+          "od": 18,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "zasadá v rade cechmajstrov"
+        },
+        {
+          "od": 20,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "spieva s nosičmi"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "S tebou nemám o čem mluvit.",
+          "neutral": "Hledáš práci? Nosiči potřebují silné ruce.",
+          "priatel": "Tebe bych svěřila i karavanu do pekla."
+        },
+        "temy": [
+          {
+            "id": "nosici",
+            "otazka": "Kto sú nosiči?",
+            "odpoved": "Páteř Cechu. Bez nás by tu bankéři seděli na prázdných truhlách.",
+            "dovera": 0
+          },
+          {
+            "id": "safranek",
+            "otazka": "Čo si myslíš o prezidentovi?",
+            "odpoved": "Starý pán. Hodný. Něco tají. A já zjistím co.",
+            "dovera": 40
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "batohy",
+          "jedlo"
+        ],
+        "predmety": [
+          "caj_cierny",
+          "lampa_karbidka"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "karavana_cez_florenc",
+        "nazov": "Karavána cez Florenc",
+        "popis": "Dlouhá chce dokázať, že cesta cez Florenc sa dá otvoriť – stačí jedna karavána, ktorá prejde a vráti sa.",
+        "dovera": 20,
+        "kroky": [
+          {
+            "typ": "nastanici",
+            "stanica": "florenc",
+            "text": "Dostaň sa na Florenc a preskúmaj hliadky Čiernej stráže."
+          },
+          {
+            "typ": "rozhovor",
+            "npc": "bohus_prazak",
+            "text": "Dohodni s proviantmajstrom Pražákom, kedy sa pozerá inam."
+          },
+          {
+            "typ": "volba",
+            "text": "Pražák súhlasí – za tretinu nákladu. Karavána môže prejsť jednu noc.",
+            "moznosti": [
+              {
+                "text": "Dohodnúť to a doniesť správu Dlouhej.",
+                "efekty": {
+                  "dovera": {
+                    "irena_dlouha": 35,
+                    "bohus_prazak": 10
+                  },
+                  "naboje": 100,
+                  "xp": 50,
+                  "reputacia": {
+                    "cech": 10
+                  },
+                  "historia": "Karavána Cechu v noci prešla cez Florenc. Čierna stráž o tom zatiaľ nevie."
+                },
+                "koniec": "dobry"
+              },
+              {
+                "text": "Prezradiť plán Kroupovi.",
+                "efekty": {
+                  "dovera": {
+                    "radim_kroupa": 30,
+                    "irena_dlouha": -50
+                  },
+                  "naboje": 80,
+                  "xp": 20,
+                  "reputacia": {
+                    "zelezny_poriadok": 10,
+                    "cech": -15
+                  },
+                  "historia": "Čierna stráž prepadla karavánu Cechu pri Florenci."
+                },
+                "koniec": "zly"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "bunda_kozena",
+        "nohy": "bagandze",
+        "chladna": "noz",
+        "nastroj": "lampa_karbidka"
+      },
+      "veci": [
+        [
+          "konzerva",
+          2
+        ]
+      ],
+      "osobnyPredmet": "osobne_irena_dlouha",
+      "chronotyp": "skovranok"
+    },
+    {
+      "id": "bohuslav_kraus",
+      "meno": "Bohuslav Kraus",
+      "vek": 72,
+      "pohlavie": "muž",
+      "stanica": "muzeum",
+      "frakcia": "ruda_zastava",
+      "dolezitost": "klucova",
+      "typ": "Charizmatický vodca",
+      "povolanieKedysi": "tajomník okresného výboru strany",
+      "povolanie": "generálny tajomník {ruda_zastava}",
+      "narodenie": "Praha-Vysočany",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 2,
+        "plet": 0,
+        "vlasy": 1,
+        "farbaVlasov": 5,
+        "brada": 2,
+        "oci": 1,
+        "jazva": 0
+      },
+      "vzhlad": "Starý, ťažký, sivá tvár, pod očami vačky. Sedí v kresle z múzea a nevstáva, keď nemusí.",
+      "znaky": [
+        "kreslo z múzea",
+        "červená páska na rukáve"
+      ],
+      "hlas": "Hlboký hlas, dlhé pauzy, cituje klasikov.",
+      "osobnost": [
+        "podozrievavý",
+        "chorý",
+        "tvrdý"
+      ],
+      "silne": [
+        "ľudia ho poslúchajú zo zvyku",
+        "pamätá si každého"
+      ],
+      "slabe": [
+        "vidí zradu všade",
+        "choroba mu berie silu"
+      ],
+      "strachy": [
+        "smrť skôr, ako dokončí dielo",
+        "Dvorský"
+      ],
+      "tuzby": [
+        "aby strana prežila jeho"
+      ],
+      "moralka": "Jednotlivec je nič. Kolektív je všetko. Strana je kolektív.",
+      "politika": {
+        "smer": "diktatúra strany",
+        "vedenie": 1,
+        "popis": "Strana vie, čo je dobré. Kto pochybuje, pochybuje o ľuďoch."
+      },
+      "viera": "ateista",
+      "zivotopis": {
+        "predVojnou": "Bol tajomníkom okresného výboru vo Vysočanoch – v časoch, keď na tom ešte záležalo. Potom robil vrátnika v archíve.",
+        "katastrofa": "Bol v múzeu na prednáške o socialistickom realizme. Prednášajúci neprežil.",
+        "prveRoky": "Zorganizoval prídely, pracovné čaty, rozhlas. Ľudia prežili zimu – a uverili mu.",
+        "straty": "Syn zomrel v čistkách, ktoré Kraus sám podpísal. Syn bol vinný. Kraus si to opakuje každý večer.",
+        "teraz": "Generálny tajomník {ruda_zastava}. Chorý, ale ešte drží všetky nitky.",
+        "nedokoncene": "Chce menovať nástupcu – a nevie, komu veriť."
+      },
+      "statistiky": {
+        "sila": 5,
+        "obratnost": 4,
+        "vydrz": 6,
+        "inteligencia": 16,
+        "vnimanie": 14,
+        "charizma": 16,
+        "technika": 4,
+        "medicina": 3,
+        "boj": 4,
+        "obchod": 8,
+        "remeslo": 3,
+        "plizenie": 5,
+        "prezitie": 5,
+        "vyjednavanie": 15,
+        "vedenie": 17
+      },
+      "specializacia": "vyjednavac",
+      "tajomstva": [
+        {
+          "id": "syn",
+          "text": "Podpísal rozsudok smrti nad vlastným synom. Dodnes nevie, či bol syn naozaj vinný.",
+          "dovera": 80
+        },
+        {
+          "id": "obilie",
+          "text": "Strana predáva časť obilia {zelezny_poriadok}. Kraus to schválil.",
+          "dovera": 70
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "evzen_dvorsky",
+          "typ": "nedôvera",
+          "popis": "Dvorský je užitočný. Príliš užitočný."
+        },
+        {
+          "npc": "vera_kolarova",
+          "typ": "dôvera",
+          "popis": "Kolářová je verná strane – možno jediná."
+        },
+        {
+          "npc": "oldrich_stach",
+          "typ": "nepriateľ",
+          "popis": "Fašista. Ale obchodný partner."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 7,
+          "typ": "jedlo",
+          "miesto": "kancelaria",
+          "text": "raňajkuje v kresle"
+        },
+        {
+          "od": 8,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "číta hlásenia Bezpečnosti"
+        },
+        {
+          "od": 11,
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "prejav do rozhlasu"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "kancelaria",
+          "text": "obeduje sám"
+        },
+        {
+          "od": 13,
+          "typ": "spanok",
+          "miesto": "kancelaria",
+          "text": "popoludňajší spánok (lekárske nariadenie)"
+        },
+        {
+          "od": 15,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "zasadá s Ústredným výborom"
+        },
+        {
+          "od": 20,
+          "typ": "oddych",
+          "miesto": "kancelaria",
+          "text": "počúva starú platňu"
+        },
+        {
+          "od": 21,
+          "typ": "spanok",
+          "miesto": "kancelaria",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Nepřítel lidu nemá v této kanceláři co pohledávat.",
+          "neutral": "Soudruhu. Nebo nejsi soudruh? Posaď se. Uvidíme.",
+          "priatel": "Ty rozumíš, co je kolektiv. Takových je málo."
+        },
+        "temy": [
+          {
+            "id": "strana",
+            "otazka": "Čo je {ruda_zastava}?",
+            "odpoved": "Jediný pořádek, který myslí na všechny. Ne na pár bohatých jako Cech. Ne na pár čistých jako fašisti.",
+            "dovera": 0
+          },
+          {
+            "id": "nastupca",
+            "otazka": "Kto bude po tebe?",
+            "odpoved": "Strana. Vždycky strana. … Jména si nech pro sebe.",
+            "dovera": 60
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "dokumenty",
+          "jedlo"
+        ],
+        "predmety": [
+          "kniha",
+          "caj_cierny"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "syn",
+        "nazov": "Spis Krausovho syna",
+        "popis": "Starý tajomník chce vidieť spis vlastného syna. Bezpečnosť ho nevydá – a on nemôže prosiť Dvorského.",
+        "dovera": 50,
+        "kroky": [
+          {
+            "typ": "rozhovor",
+            "npc": "vera_kolarova",
+            "text": "Spýtaj sa Kolářovej, kde Bezpečnosť drží staré spisy."
+          },
+          {
+            "typ": "preskumaj",
+            "stanica": "muzeum",
+            "miesto": "Zavalené sály múzea",
+            "text": "Nájdi archív Bezpečnosti v zavalených sálach múzea."
+          },
+          {
+            "typ": "volba",
+            "text": "Spis existuje. Syn bol nevinný – výpoveď proti nemu podpísal Dvorský.",
+            "moznosti": [
+              {
+                "text": "Povedať Krausovi pravdu.",
+                "efekty": {
+                  "dovera": {
+                    "bohuslav_kraus": 40,
+                    "evzen_dvorsky": -50
+                  },
+                  "xp": 60,
+                  "reputacia": {
+                    "ruda_zastava": 10
+                  },
+                  "historia": "Generálny tajomník sa zamkol v kancelárii a celý deň nikoho neprijal. Dvorský sa usmieval."
+                },
+                "koniec": "dobry"
+              },
+              {
+                "text": "Spis zničiť a povedať, že sa nenašiel.",
+                "efekty": {
+                  "dovera": {
+                    "bohuslav_kraus": -10,
+                    "evzen_dvorsky": 20
+                  },
+                  "xp": 30
+                },
+                "koniec": "neutralny"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany"
+      },
+      "veci": [
+        [
+          "kniha",
+          1
+        ]
+      ],
+      "osobnyPredmet": "osobne_bohuslav_kraus",
+      "chronotyp": "skovranok"
+    },
+    {
+      "id": "evzen_dvorsky",
+      "meno": "Evžen Dvorský",
+      "vek": 51,
+      "pohlavie": "muž",
+      "stanica": "muzeum",
+      "frakcia": "ruda_zastava",
+      "dolezitost": "klucova",
+      "typ": "Manipulátor",
+      "povolanieKedysi": "archivár na ministerstve vnútra",
+      "povolanie": "šéf Bezpečnosti {ruda_zastava}",
+      "narodenie": "Praha-Smíchov",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 3,
+        "plet": 0,
+        "vlasy": 1,
+        "farbaVlasov": 0,
+        "brada": 0,
+        "oci": 2,
+        "jazva": 0
+      },
+      "vzhlad": "Nenápadný, šedý sveter, vlasy učesané na pešinku. Človek, ktorého si nezapamätáš – a on si zapamätá teba.",
+      "znaky": [
+        "šedý sveter",
+        "kartotéka"
+      ],
+      "hlas": "Tichý, zdvorilý, nikdy nezvýši hlas.",
+      "osobnost": [
+        "trpezlivý",
+        "bezohľadný",
+        "pedantný"
+      ],
+      "silne": [
+        "vie všetko o každom",
+        "nikdy sa neponáhľa"
+      ],
+      "slabe": [
+        "neverí nikomu",
+        "nemá priateľov"
+      ],
+      "strachy": [
+        "chaos",
+        "byť zabudnutý"
+      ],
+      "tuzby": [
+        "poriadok v kartotéke – a v celom podzemí"
+      ],
+      "moralka": "Strach je lacnejší než polícia. A spoľahlivejší.",
+      "politika": {
+        "smer": "diktatúra strany pod Bezpečnosťou",
+        "vedenie": 0,
+        "popis": "Tajomník je chorý. Strana potrebuje niekoho, kto má zoznamy."
+      },
+      "viera": "neveriaci",
+      "zivotopis": {
+        "predVojnou": "Archivár ministerstva vnútra. Triedil zväzky starej tajnej polície – a čítal ich.",
+        "katastrofa": "Bol v archíve pod zemou. Archív prežil, ministerstvo nie.",
+        "prveRoky": "Založil Bezpečnosť: kartotéku na každého obyvateľa. Prvé čistky prebehli podľa jeho zoznamov.",
+        "straty": "Nikoho nestratil – nikoho nemal.",
+        "teraz": "Šéf Bezpečnosti. Druhý najmocnejší muž strany, ktorý sa tvári ako tretí.",
+        "nedokoncene": "Pripravuje zoznamy na deň, keď Kraus zomrie."
+      },
+      "statistiky": {
+        "sila": 7,
+        "obratnost": 9,
+        "vydrz": 9,
+        "inteligencia": 17,
+        "vnimanie": 17,
+        "charizma": 11,
+        "technika": 8,
+        "medicina": 4,
+        "boj": 6,
+        "obchod": 7,
+        "remeslo": 5,
+        "plizenie": 15,
+        "prezitie": 7,
+        "vyjednavanie": 14,
+        "vedenie": 14
+      },
+      "specializacia": "vyjednavac",
+      "tajomstva": [
+        {
+          "id": "zoznamy",
+          "text": "Má zoznamy ľudí na zatknutie v deň Krausovej smrti. Je na nich aj polovica Ústredného výboru.",
+          "dovera": 75
+        },
+        {
+          "id": "stab",
+          "text": "Dostáva správy o fašistoch od niekoho, koho nepozná. Nepýta sa odkiaľ.",
+          "dovera": 85
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "bohuslav_kraus",
+          "typ": "čaká",
+          "popis": "Čaká na jeho smrť."
+        },
+        {
+          "npc": "vera_kolarova",
+          "typ": "sleduje",
+          "popis": "Kolářová je verná Krausovi. To je problém."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 6,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "číta hlásenia udavačov"
+        },
+        {
+          "od": 9,
+          "typ": "jedlo",
+          "miesto": "kancelaria",
+          "text": "raňajkuje nad kartotékou"
+        },
+        {
+          "od": 10,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "vypočúva"
+        },
+        {
+          "od": 14,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje medzi ľuďmi – počúva"
+        },
+        {
+          "od": 15,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "triedi kartotéku"
+        },
+        {
+          "od": 22,
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "nočná obchôdzka stanice"
+        },
+        {
+          "od": 1,
+          "typ": "spanok",
+          "miesto": "kancelaria",
+          "text": "spí štyri hodiny"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Vaše jméno už mám. To stačí.",
+          "neutral": "Dobrý den. Nemusíte mi nic říkat – já už to vím.",
+          "priatel": "Jste užitečný. To je u nás to nejvyšší ocenění."
+        },
+        "temy": [
+          {
+            "id": "bezpecnost",
+            "otazka": "Čo robí Bezpečnosť?",
+            "odpoved": "Chráníme lid před těmi, kdo by mu ublížili. Většinou před ním samotným.",
+            "dovera": 0
+          },
+          {
+            "id": "kraus",
+            "otazka": "Ako sa má tajomník?",
+            "odpoved": "Soudruh tajemník je v dobrých rukou. V mých.",
+            "dovera": 50
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "dokumenty"
+        ],
+        "predmety": [
+          "obcianka",
+          "list"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "kurier",
+        "nazov": "Kuriér",
+        "popis": "Dvorský hľadá niekoho bez minulosti, kto prenesie zapečatený balík mimo územia strany.",
+        "dovera": 20,
+        "kroky": [
+          {
+            "typ": "rozhovor",
+            "npc": "evzen_dvorsky",
+            "text": "Prevezmi od Dvorského zapečatený balík."
+          },
+          {
+            "typ": "nastanici",
+            "stanica": "hlavni_nadrazi",
+            "text": "Odnes balík na Hlavné nádražie."
+          },
+          {
+            "typ": "volba",
+            "text": "Pečať sa dá opatrne otvoriť. Vnútri sú zoznamy – mená ľudí na zatknutie. Aj Věra Kolářová.",
+            "moznosti": [
+              {
+                "text": "Doručiť balík a nepozerať sa.",
+                "efekty": {
+                  "dovera": {
+                    "evzen_dvorsky": 35
+                  },
+                  "naboje": 150,
+                  "xp": 30,
+                  "reputacia": {
+                    "ruda_zastava": 10
+                  }
+                },
+                "koniec": "zly"
+              },
+              {
+                "text": "Ukázať zoznamy Kolářovej.",
+                "efekty": {
+                  "dovera": {
+                    "vera_kolarova": 40,
+                    "evzen_dvorsky": -60
+                  },
+                  "xp": 60,
+                  "reputacia": {
+                    "ruda_zastava": -10
+                  },
+                  "historia": "Na Muzeu koluje šepot o zoznamoch Bezpečnosti. Niekoľko ľudí zmizlo skôr, než ich stihli zatknúť."
+                },
+                "koniec": "dobry"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "hlavna": "pistol_stara"
+      },
+      "veci": [
+        [
+          "strelivo_pistol",
+          6
+        ]
+      ],
+      "osobnyPredmet": "osobne_evzen_dvorsky",
+      "chronotyp": "sova"
+    },
+    {
+      "id": "vera_kolarova",
+      "meno": "Věra Kolářová",
+      "vek": 47,
+      "pohlavie": "žena",
+      "stanica": "muzeum",
+      "frakcia": "ruda_zastava",
+      "dolezitost": "vyznamna",
+      "typ": "Idealista",
+      "povolanieKedysi": "pokladníčka v jedálni",
+      "povolanie": "vedúca Štátneho skladu",
+      "narodenie": "Praha-Prosek",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 1,
+        "plet": 1,
+        "vlasy": 3,
+        "farbaVlasov": 1,
+        "brada": 0,
+        "oci": 1,
+        "jazva": 0
+      },
+      "vzhlad": "Drobná, rýchla, okuliare na čele, ceruzka za uchom. Montérky s nášivkou strany.",
+      "znaky": [
+        "ceruzka za uchom",
+        "nášivka strany"
+      ],
+      "hlas": "Rýchla, presná, vtipkuje o pláne.",
+      "osobnost": [
+        "poctivá",
+        "verná",
+        "tvrdohlavá"
+      ],
+      "silne": [
+        "spravodlivé prídely",
+        "nedá sa podplatiť"
+      ],
+      "slabe": [
+        "verí strane až príliš",
+        "nevidí, čo sa deje okolo"
+      ],
+      "strachy": [
+        "že plán zlyhá",
+        "hladné deti"
+      ],
+      "tuzby": [
+        "aby nikto nehladoval"
+      ],
+      "moralka": "Každý dostane, čo potrebuje. Nie viac, nie menej.",
+      "politika": {
+        "smer": "komunizmus, ako mal byť",
+        "vedenie": 1,
+        "popis": "Tajomník je dobrý človek. Len okolo neho sú zlí."
+      },
+      "viera": "neveriaca",
+      "zivotopis": {
+        "predVojnou": "Pokladníčka v závodnej jedálni ČKD. Poznala každého robotníka po mene.",
+        "katastrofa": "Bola na Proseku, prebehla celú linku C, kým ju pustili dnu.",
+        "prveRoky": "Zaviedla prídelové lístky. Prvú zimu nikto na Muzeu nezomrel od hladu.",
+        "straty": "Muž zomrel na zápal pľúc v tretej zime. Lieky šli na plán.",
+        "teraz": "Vedie Štátny sklad a prídely. Predáva aj cudzincom – podľa predpisu.",
+        "nedokoncene": "Nevie, prečo prídely nikdy nevychádzajú tak, ako by mali."
+      },
+      "statistiky": {
+        "sila": 8,
+        "obratnost": 10,
+        "vydrz": 10,
+        "inteligencia": 13,
+        "vnimanie": 13,
+        "charizma": 12,
+        "technika": 7,
+        "medicina": 6,
+        "boj": 4,
+        "obchod": 14,
+        "remeslo": 9,
+        "plizenie": 6,
+        "prezitie": 9,
+        "vyjednavanie": 10,
+        "vedenie": 11
+      },
+      "specializacia": "kuchar",
+      "tajomstva": [
+        {
+          "id": "pridely",
+          "text": "Prídely sú vypočítané tak, aby boli ľudia trochu hladní. Ona to nevie – zatiaľ.",
+          "dovera": 30
+        },
+        {
+          "id": "lieky",
+          "text": "Raz za mesiac potajomky dá matkám deti lieky navyše. Proti predpisu.",
+          "dovera": 60
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "bohuslav_kraus",
+          "typ": "oddanosť",
+          "popis": "Verí mu ako otcovi."
+        },
+        {
+          "npc": "evzen_dvorsky",
+          "typ": "strach",
+          "popis": "Dvorského sa bojí každý."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje so smenou"
+        },
+        {
+          "od": 6,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "vydáva prídely v Štátnom sklade"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "predáva v sklade"
+        },
+        {
+          "od": 18,
+          "typ": "praca",
+          "miesto": "sklad",
+          "text": "počíta plán"
+        },
+        {
+          "od": 20,
+          "typ": "oddych",
+          "miesto": "nastupiste",
+          "text": "číta deťom"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Na tebe nic nezbylo. Plán je plán.",
+          "neutral": "Lístek? Ne? Tak za náboje – podle předpisu, soudruhu.",
+          "priatel": "Pro tebe se v plánu vždycky něco najde."
+        },
+        "temy": [
+          {
+            "id": "sklad",
+            "otazka": "Čo predávate?",
+            "odpoved": "Co plán dovolí. Konzervy, obvazy, boty. Levně, ale ne moc.",
+            "dovera": 0
+          },
+          {
+            "id": "hlad",
+            "otazka": "Je na Muzeu hlad?",
+            "odpoved": "Hlad? Ne. Jen… všichni pořád trochu chtějí víc. To je normální, ne?",
+            "dovera": 30
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "jedlo",
+          "lieky"
+        ],
+        "predmety": [
+          "caj_cierny",
+          "konzerva"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "pridely",
+        "nazov": "Chýbajúce prídely",
+        "popis": "Kolářovej nesedí plán – každý týždeň chýba pár vriec obilia. Chce vedieť, kam miznú.",
+        "dovera": 15,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "muzeum",
+            "miesto": "Sklady civilnej obrany",
+            "text": "Prehľadaj sklady civilnej obrany."
+          },
+          {
+            "typ": "volba",
+            "text": "V sklade nájdeš nákladné listy: obilie odchádza na Florenc. Podpis: generálny tajomník.",
+            "moznosti": [
+              {
+                "text": "Povedať Kolářovej pravdu.",
+                "efekty": {
+                  "dovera": {
+                    "vera_kolarova": 30,
+                    "bohuslav_kraus": -20
+                  },
+                  "xp": 50,
+                  "historia": "Vedúca Štátneho skladu sa dozvedela, kam odchádza obilie. Na Muzeu je odvtedy tichšie."
+                },
+                "koniec": "dobry"
+              },
+              {
+                "text": "Ukázať listy Dvorskému.",
+                "efekty": {
+                  "dovera": {
+                    "evzen_dvorsky": 30,
+                    "vera_kolarova": -20
+                  },
+                  "naboje": 100,
+                  "xp": 30,
+                  "reputacia": {
+                    "ruda_zastava": 5
+                  }
+                },
+                "koniec": "zly"
+              },
+              {
+                "text": "Povedať, že nič nenašiel.",
+                "efekty": {
+                  "dovera": {
+                    "vera_kolarova": -5
+                  },
+                  "xp": 20
+                },
+                "koniec": "neutralny"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany"
+      },
+      "veci": [
+        [
+          "konzerva",
+          3
+        ],
+        [
+          "obvaz",
+          2
+        ]
+      ],
+      "osobnyPredmet": "osobne_vera_kolarova",
+      "chronotyp": "skovranok",
+      "sluzba": "obchod"
+    },
+    {
+      "id": "ivo_hron",
+      "meno": "MUDr. Ivo Hron",
+      "vek": 63,
+      "pohlavie": "muž",
+      "stanica": "muzeum",
+      "frakcia": "ruda_zastava",
+      "dolezitost": "vyznamna",
+      "typ": "Lekár",
+      "povolanieKedysi": "chirurg vo Fakultnej nemocnici",
+      "povolanie": "lekár stanice Muzeum",
+      "narodenie": "Praha-Nusle",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 0,
+        "plet": 0,
+        "vlasy": 0,
+        "farbaVlasov": 5,
+        "brada": 3,
+        "oci": 0,
+        "jazva": 0
+      },
+      "vzhlad": "Sivá brada, zlaté ruky, zelená chirurgická čiapka, ktorú nikdy nezloží.",
+      "znaky": [
+        "chirurgická čiapka",
+        "zlaté hodinky bez remienka"
+      ],
+      "hlas": "Pokojný, suchý humor, latinské slová.",
+      "osobnost": [
+        "pokojný",
+        "cynický",
+        "obetavý"
+      ],
+      "silne": [
+        "najlepší chirurg v metre",
+        "nebojí sa nikoho"
+      ],
+      "slabe": [
+        "nechce sa zapliesť do politiky",
+        "fajčí, čo nájde"
+      ],
+      "strachy": [
+        "že mu vezmú nástroje",
+        "Dvorského výsluchy"
+      ],
+      "tuzby": [
+        "naučiť ešte jedného chirurga"
+      ],
+      "moralka": "Na stole sú všetci rovnakí. Aj tajomník.",
+      "politika": {
+        "smer": "bez strany",
+        "vedenie": 0,
+        "popis": "Lekára strana potrebuje. Lekár stranu nepotrebuje."
+      },
+      "viera": "agnostik",
+      "zivotopis": {
+        "predVojnou": "Chirurg vo Fakultnej nemocnici na Karlove. Dve tisíc operácií.",
+        "katastrofa": "Operoval, keď prišiel útok. Dokončil operáciu – pacient prežil, nemocnica nie.",
+        "prveRoky": "Zriadil ošetrovňu v kryte pod múzeom. Strana ho nechala, lebo ho potrebovala.",
+        "straty": "Celý tím zomrel v prvom roku na chorobu z ožiarenia.",
+        "teraz": "Lekár Muzea. Operuje každého – aj tých, ktorých strana neprizná.",
+        "nedokoncene": "Chce dostať chirurgické nástroje z {archiv} a vycvičiť nástupcu."
+      },
+      "statistiky": {
+        "sila": 8,
+        "obratnost": 13,
+        "vydrz": 10,
+        "inteligencia": 17,
+        "vnimanie": 15,
+        "charizma": 9,
+        "technika": 9,
+        "medicina": 19,
+        "boj": 4,
+        "obchod": 6,
+        "remeslo": 10,
+        "plizenie": 7,
+        "prezitie": 9,
+        "vyjednavanie": 8,
+        "vedenie": 6
+      },
+      "specializacia": "medik",
+      "tajomstva": [
+        {
+          "id": "odboj",
+          "text": "Potajomky ošetruje ranených z odboja proti strane.",
+          "dovera": 70
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "evzen_dvorsky",
+          "typ": "pohŕdanie",
+          "popis": "Dvorský ho potrebuje – a obaja to vedia."
+        },
+        {
+          "npc": "vera_kolarova",
+          "typ": "priateľstvo",
+          "popis": "Kolářová mu nosí lieky navyše."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 7,
+          "typ": "jedlo",
+          "miesto": "osetrovna",
+          "text": "raňajkuje a fajčí"
+        },
+        {
+          "od": 7.5,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "operuje"
+        },
+        {
+          "od": 13,
+          "typ": "jedlo",
+          "miesto": "osetrovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 14,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "ordinuje"
+        },
+        {
+          "od": 20,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "drží pohotovosť"
+        },
+        {
+          "od": 0,
+          "typ": "spanok",
+          "miesto": "osetrovna",
+          "text": "spí na lehátku"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Krvácíš? Ne? Tak mě neotravuj.",
+          "neutral": "Posaď se. Ukaž, kde to bolí.",
+          "priatel": "Pro tebe vždycky. I bez lístku."
+        },
+        "temy": [
+          {
+            "id": "osetrovna",
+            "otazka": "Ošetríš aj cudzinca?",
+            "odpoved": "Na stole jsou všichni stejní. I cizinci. I fašisti. Tajemníkovi to neříkej.",
+            "dovera": 0
+          },
+          {
+            "id": "strana",
+            "otazka": "Čo si myslíš o strane?",
+            "odpoved": "Myslím si, že mám práci.",
+            "dovera": 40
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "lieky"
+        ],
+        "predmety": [
+          "lekarnicka",
+          "obvaz_sterilny"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "nastroje",
+        "nazov": "Nástroje pre chirurga",
+        "popis": "Hronovi sa lámu posledné chirurgické nástroje. Bez nich bude na Muzeu umierať viac ľudí.",
+        "dovera": 10,
+        "kroky": [
+          {
+            "typ": "doniest",
+            "predmet": "lekarnicka",
+            "pocet": 2,
+            "text": "Prines 2 lekárničky (nemocnice, lekárne)."
+          },
+          {
+            "typ": "doniest",
+            "predmet": "obvaz_sterilny",
+            "pocet": 3,
+            "text": "Prines 3 sterilné obväzy."
+          }
+        ],
+        "odmena": {
+          "dovera": {
+            "ivo_hron": 35
+          },
+          "naboje": 80,
+          "xp": 50,
+          "historia": "Ošetrovňa na Muzeu dostala nové zásoby. Hron operuje znova."
+        }
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany"
+      },
+      "veci": [
+        [
+          "obvaz_sterilny",
+          4
+        ],
+        [
+          "lekarnicka",
+          1
+        ]
+      ],
+      "osobnyPredmet": "osobne_ivo_hron",
+      "chronotyp": "sova",
+      "sluzba": "lekar"
     }
   ]
 }

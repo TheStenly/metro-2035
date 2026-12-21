@@ -112,6 +112,22 @@ function podmienky(p, stanica) {
   ] };
 }
 
+// Založí na opustenej stanici osadu: správa zo šablóny, ľudia, vodca, pripojenie k ríši (ak je hlavná stanica).
+// Spoločné pre hráča aj pre frakciu, ktorá sa rozrastá (jeden systém pre hráčov aj NPC).
+//   vodca = 'hrac:ID' alebo 'npc:ID'; zHlavnej = osadníci (pomenovaní ľudia) prídu z hlavnej stanice, inak hráčovi osadníci
+function zalozOsadu({ stanica, hlavna = null, vodca, pocet, hracId = null, zHlavnej = false }) {
+  if (!db.prepare('INSERT OR IGNORE INTO stanice_obsadenie VALUES (?, ?, ?, ?)').run(stanica, hracId, hlavna || stanica, cas.teraz()).changes) return false;
+  sprava.aktualizuj(stanica);   // založí správu zo šablóny
+  db.prepare('UPDATE sprava_stanice SET obyvatelia = ? WHERE stanica = ?').run(pocet, stanica);
+  const O2 = require('./obyvatelia');
+  if (zHlavnej) O2.presunLudi(hlavna, stanica, pocet); else if (hracId) O2.usad(hracId, stanica);
+  O2.zosynchronizuj(stanica, true);
+  db.prepare('INSERT OR IGNORE INTO sprava_rada VALUES (?, ?, ?)').run(stanica, vodca, cas.teraz());
+  sprava.nastavVodcu(stanica, vodca);
+  if (hlavna) require('./rise').pripoj(hlavna, stanica, 'osidlenie');
+  return true;
+}
+
 function obsad(p) {
   const stanica = p.stanica, s = st(stanica);
   if (!s?.kostra) return { chyba: 'Túto stanicu už niekto vedie (obsadiť sa dá len opustená stanica).' };
@@ -136,21 +152,12 @@ function obsad(p) {
       pocet = moji;
       db.prepare('UPDATE hrac_osadnici SET pocet = 0 WHERE hrac_id = ?').run(p.hrac_id);
     }
-    if (!db.prepare('INSERT OR IGNORE INTO stanice_obsadenie VALUES (?, ?, ?, ?)').run(stanica, p.hrac_id, hlavna || stanica, cas.teraz()).changes) return { chyba: 'Stanica je už obsadená.' };
-    sprava.aktualizuj(stanica);   // založí správu zo šablóny
-    db.prepare('UPDATE sprava_stanice SET obyvatelia = ? WHERE stanica = ?').run(pocet, stanica);
-    // Pomenovaní ľudia: vlastní osadníci sa usadia, inak sa presťahujú ľudia z hlavnej stanice; zvyšok doplnia noví.
-    const O2 = require('./obyvatelia');
-    if (hlavna && moji < O.osadnici) O2.presunLudi(hlavna, stanica, O.osadnici); else O2.usad(p.hrac_id, stanica);
-    O2.zosynchronizuj(stanica, true);
+    if (!zalozOsadu({ stanica, hlavna, vodca: sprava.ktoHrac(p.hrac_id), pocet, hracId: p.hrac_id, zHlavnej: !!hlavna && moji < O.osadnici })) return { chyba: 'Stanica je už obsadená.' };
     if (!hlavna) {
       // Nová samostatná stanica: hráč sa stáva jej občanom (inde stráca funkcie).
       if (p.obcan && p.obcan !== stanica && sprava.konfig(p.obcan)) sprava.opustiFunkcie(p.obcan, p);
       db.prepare('UPDATE postavy SET obcan = ?, obcan_cas = ? WHERE hrac_id = ?').run(stanica, cas.teraz(), p.hrac_id);
     }
-    db.prepare('INSERT OR IGNORE INTO sprava_rada VALUES (?, ?, ?)').run(stanica, sprava.ktoHrac(p.hrac_id), cas.teraz());
-    sprava.nastavVodcu(stanica, sprava.ktoHrac(p.hrac_id));
-    if (hlavna) require('./rise').pripoj(hlavna, stanica, 'osidlenie');
     sprava.historia(stanica, 'zalozenie', sprava.ktoHrac(p.hrac_id), `${p.meno} priviedol ${pocet} osadníkov a založil tu novú komunitu.`);
     require('./postava').zapisDennik(p.hrac_id, hlavna ? `Obsadil si stanicu ${s.nazov}. Patrí k tvojej ríši a platia v nej tvoje zákony.` : `Založil si vlastnú stanicu ${s.nazov}. Si jej vodca.`);
     return { ok: true, sprava: hlavna ? `Stanica ${s.nazov} je súčasťou tvojej ríše. ${pocet} osadníkov tu začína nový život.` : `Stanica ${s.nazov} je tvoja! ${pocet} osadníkov ti verí – si ich vodca.` };
@@ -173,4 +180,4 @@ function verbovaniePrehlad(p) {
   return { mozne: true, osadnici: osadnici(p.hrac_id), cena: cenaOsadnika(p.stanica), volni: volnychNaVerbovanie(p, p.stanica), max: V().max, dniCakania: V().dniCakania };
 }
 
-module.exports = { obsad, podmienky, prehlad, obsadena, prieskumov, verbuj, osadnici, prepustOsadnikov, verbovaniePrehlad, cenaOsadnika };
+module.exports = { zalozOsadu, obsad, podmienky, prehlad, obsadena, prieskumov, verbuj, osadnici, prepustOsadnikov, verbovaniePrehlad, cenaOsadnika };

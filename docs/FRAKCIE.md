@@ -18,7 +18,7 @@ Frakcie **zatiaľ nemajú stanice ani územie** – to doplní autor. Mená vodc
 | Kto rozhoduje | Vodca. Pod ním Čierna stráž (polícia a armáda v jednom) a Úrad čistoty, ktorý meria, kto je „čistý“. |
 | Nástupníctvo | Moc sa nikdy neodovzdáva voľbou. Nový Vodca prichádza prevratom alebo súbojom – kto porazí starého alebo jeho stráž, je Vodca. |
 | Pri náhlej smrti vodcu | Tri dni nikto nesmie vysloviť, že Vodca je mŕtvy. Veliteľ Čiernej stráže drží moc „v zastúpení“ a medzitým sa dôstojníci zabíjajú navzájom, kým nezostane jeden. |
-| Pri moci | Vodca Oldřich Stach *(návrh)* – Bývalý vrátnik ministerstva, ktorý v deň útoku zatvoril bránu pred tisíckami ľudí. Dnes to volá „prvým činom poriadku“. |
+| Pri moci | Vodca Oldřich Stach *(návrh)* – Bývalý vrátnik ministerstva, ktorý v deň útoku zatvoril bránu pred tisíckami ľudí. Dnes to volá „prvým činom poriadku“. Sídli na Florenci. |
 | Najpravdepodobnejší nástupca | Radim Kroupa, veliteľ Čiernej stráže *(návrh)* – Mladší, tvrdší a bez Stachovej opatrnosti. |
 | Prečo je to nebezpečné | Kroupa chce vojnu, ktorú Stach odkladá. S ním na čele by Železný poriadok do týždňa zaútočil na Rudá zástava a podzemie by horelo. |
 | Čím sa živí | Otrocká práca „nečistých“ v dielňach a na plantážach húb, výpalné od susedov, predaj zbraní cez Prekladisko. |
