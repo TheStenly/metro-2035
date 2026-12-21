@@ -70,6 +70,9 @@
 - 2026-12-22 – **Rast frakcií podľa povahy**: Cech diplomaciou, Rudá zástava nátlakom a prevzatím, Železný poriadok útokmi; všetky aj osídľovaním opustených staníc. Raz za herný deň so šancou 35 %, len pod vedením NPC. Na hráčske stanice zatiaľ neútočia (dá sa zapnúť v dátach). Používajú tie isté mechanizmy ako hráč (osídlenie, pripojenie, prevzatie, ohlásený útok).
 - 2026-12-22 – **Jednorazové migrácie uložených hier** (`server/logika/migracie.js`, kľúč `migracia:<id>` v tabuľke udrzba): pri zmene obsahu (napr. presun postáv) sa staré databázy upravia raz pri štarte servera.
 
+- 2026-12-22 – **Členstvo vo frakcii** (`server/logika/clenstvo.js`, DB v13): hráč vstúpi na stanici územia frakcie (reputácia ≥ 10), stane sa občanom jej hlavnej stanice. Hodnosti podľa reputácie: nováčik 0, člen 25, dôverník 50, radca 75. Radca smie do rady hlavnej stanice bez vplyvu – ďalej vedú existujúce cesty k moci až k vedeniu. Vplyv na staniciach frakcie dáva členovi aj reputáciu. Odchod: −15.
+- 2026-12-22 – **Kde postava začína** (posledný krok tvorby): podľa príbehu (pôvodné), na hlavnej stanici frakcie (hneď nováčik, +20 rep.), náhodne na obývanej stanici, alebo medzi banditmi (stanice s `banditska: true`, zatiaľ Hlavní nádraží; −10 rep. u veľkých frakcií, +15 nábojov).
+
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).
 - Menšie frakcie a ich stanice (veľké tri majú hlavné stanice od 2026-12-22).

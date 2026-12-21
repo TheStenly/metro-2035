@@ -47,4 +47,5 @@ function hod(hracId, bonus, obtiaznost, co) {
   return r;
 }
 
-module.exports = { k20, kocka, medzi, sanca, dc, vyhodnot, sance, hod, uspel, aspoňCiastocne, VYSLEDKY };
+const vyber = pole => pole[crypto.randomInt(0, pole.length)];   // náhodný prvok poľa
+module.exports = { vyber, k20, kocka, medzi, sanca, dc, vyhodnot, sance, hod, uspel, aspoňCiastocne, VYSLEDKY };

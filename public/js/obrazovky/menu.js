@@ -1,5 +1,5 @@
 // Menu: denník, bestiár, pravidlá v skratke, odhlásenie.
-import { obsah, esc } from '../ui.js';
+import { obsah, esc, hlaska } from '../ui.js';
 import { odhlas } from '../main.js';
 import { obr, obrUrl } from '../ui.js';
 import { api } from '../api.js';
@@ -26,7 +26,16 @@ function frakcieHtml(F) {
     <p class="popis"><small>„${esc(f.uvitanie)}“</small></p>`}
     ${f.vztahy.length ? `<p><small class="slabe">Vzťahy:</small> ${f.vztahy.map(v => `<small class="dohoda">${esc(v.nazov)}: ${esc(v.text)}</small>`).join(' ')}</p>` : ''}
   </details>`;
-  return `<section class="karta"><h3>🏴 Frakcie podzemia</h3>
+  const C = F.clenstvo;
+  const clen = C?.clen ? `<section class="karta"><h3>${esc(C.clen.frakcia.hud.ikona)} Tvoja frakcia: ${esc(C.clen.frakcia.nazov)}</h3>
+      <p>Hodnosť: <b>${esc(C.clen.hodnost)}</b> (reputácia ${C.clen.reputacia})${C.clen.dalsia ? ` · ďalšia: ${esc(C.clen.dalsia.nazov)} od ${C.clen.dalsia.od}` : ''}</p>
+      <p class="slabe"><small>Si občanom stanice ${esc(C.clen.hlavna)}. Reputáciu zvyšuješ prácou, darmi a úlohami na staniciach frakcie.
+      ${C.clen.rada ? 'Ako radca môžeš vstúpiť do rady hlavnej stanice (Správa) – odtiaľ vedie cesta až k vedeniu frakcie.' : `Hodnosť ${esc(C.hodnosti.find(h => h.rada)?.nazov || '')} ti otvorí radu hlavnej stanice a cestu k vedeniu.`}</small></p>
+      <button class="vedlajsie maly" id="frakcia-odchod">Odísť z frakcie</button></section>`
+    : C?.vstup ? `<section class="karta"><h3>🏴 ${esc(C.vstup.nazov)} ťa môže prijať</h3>
+      <p class="slabe"><small>Táto stanica patrí frakcii. Členstvo z teba urobí občana jej hlavnej stanice. Treba reputáciu aspoň ${C.vstup.prah} (máš ${C.vstup.reputacia}).</small></p>
+      <button class="hlavne maly" id="frakcia-vstup" ${C.vstup.reputacia >= C.vstup.prah ? '' : 'disabled'}>Vstúpiť do frakcie</button></section>` : '';
+  return clen + `<section class="karta"><h3>🏴 Frakcie podzemia</h3>
     <p class="slabe"><small>Čím vyššia reputácia, tým viac o frakcii vieš: od úrovne „${esc(F.urovne.find(u => u.od === F.priatelOd)?.nazov || '')}“ jej vnútorné problémy a nástupcu, od ${F.tajomstvoOd} jej tajomstvo a tajné dohody.</small></p>
     <h4>Veľké frakcie</h4>${F.frakcie.filter(f => f.typ === 'hlavna').map(karta).join('')}
     <h4>Menšie frakcie</h4>${F.frakcie.filter(f => f.typ === 'mensia').map(karta).join('')}</section>
@@ -35,7 +44,16 @@ function frakcieHtml(F) {
 async function nacitajFrakcie() {
   const el = document.getElementById('frakcie');
   if (!el) return;
-  try { el.innerHTML = frakcieHtml(await api('GET', '/frakcie')); }
+  try {
+    el.innerHTML = frakcieHtml(await api('GET', '/frakcie'));
+    for (const [id, cesta, otazka] of [['frakcia-vstup', '/frakcie/vstup', null], ['frakcia-odchod', '/frakcie/odchod', 'Naozaj odísť z frakcie? Reputácia klesne.']]) {
+      const b = document.getElementById(id);
+      if (b) b.onclick = async () => {
+        if (otazka && !confirm(otazka)) return;
+        try { const r = await api('POST', cesta); hlaska(r.sprava); nacitajFrakcie(); } catch (e) { hlaska(e.message, true); }
+      };
+    }
+  }
   catch (e) { el.innerHTML = `<section class="karta"><p class="chyba">${esc(e.message)}</p></section>`; }
 }
 

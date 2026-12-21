@@ -47,7 +47,7 @@ r.post('/odhlasenie', vyzadujPrihlasenie, (req, res) => {
 r.get('/tvorba', (req, res) => {
   res.json({
     atributy: data.atributy, skilly: data.skilly.skilly, tvorba: data.tvorba,
-    povolania: data.povolania.povolania, stanice: data.stanice.map(s => ({ id: s.id, nazov: s.nazov, popis: s.popis })),
+    povolania: data.povolania.povolania, zaciatky: postava.zaciatky(), stanice: data.stanice.map(s => ({ id: s.id, nazov: s.nazov, popis: s.popis })),
     predmety: Object.fromEntries(data.predmety.map(p => [p.id, { nazov: p.nazov, ikona: p.ikona }])),
   });
 });
@@ -98,7 +98,10 @@ function stav(hracId) {
 // Zoznam nahraných obrázkov (verejný – aj pre prihlasovaciu obrazovku).
 r.get('/obrazky', (req, res) => res.json(require('../logika/obrazky').nahrane()));
 r.get('/stav', vyzadujPrihlasenie, (req, res) => res.json(stav(req.hracId)));
-r.get('/frakcie', vyzadujPrihlasenie, (req, res) => res.json(require('../logika/frakcie').prehlad(req.hracId)));
+r.get('/frakcie', vyzadujPrihlasenie, (req, res) => {
+  const p = postava.nacitaj(req.hracId);
+  res.json({ ...require('../logika/frakcie').prehlad(req.hracId), clenstvo: p ? require('../logika/clenstvo').prehlad(p) : null });
+});
 
 // Pomocník: akcia s postavou, potom celý nový stav (aby prehliadač nemusel volať dvakrát).
 const akcia = fn => (req, res) => {
@@ -196,6 +199,8 @@ r.post('/osadnici/prepust', vyzadujPrihlasenie, akcia(p => require('../logika/ob
 r.post('/rise/pokladnica', vyzadujPrihlasenie, akcia((p, b) => rise.presunPokladnice(p, b.z, b.kam, b.naboje)));
 r.post('/stanica/obsadit', vyzadujPrihlasenie, akcia(naStanici(p => require('../logika/obsadenie').obsad(p))));
 r.post('/sprava/obcianstvo', vyzadujPrihlasenie, spr(naStanici(p => sprava.zmenObcianstvo(p))));
+r.post('/frakcie/vstup', vyzadujPrihlasenie, akcia(naStanici(p => require('../logika/clenstvo').vstup(p))));
+r.post('/frakcie/odchod', vyzadujPrihlasenie, akcia(p => require('../logika/clenstvo').odchod(p)));
 r.post('/sprava/rada/vstup', vyzadujPrihlasenie, spr(p => sprava.vstupDoRady(p)));
 r.post('/sprava/rada/odstup', vyzadujPrihlasenie, spr(p => sprava.odstupZRady(p)));
 r.post('/sprava/navrh', vyzadujPrihlasenie, spr((p, b) => sprava.navrhni(p, { typ: b.typ, oblast: b.oblast, zakon: b.zakon, forma: b.forma, kandidat: b.kandidat })));

@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 12;
+const VERZIA = 13;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -543,6 +543,14 @@ db.exec(`
 `);
 // Zmena rekruta (verzia 11): denná alebo nočná (denný cyklus NPC).
 if (!stlpce('rekruti').includes('zmena')) db.exec("ALTER TABLE rekruti ADD COLUMN zmena TEXT NOT NULL DEFAULT 'denna'");
+// Členstvo hráča vo frakcii (verzia 13): najviac jedna frakcia, hodnosť sa počíta z reputácie.
+db.exec(`
+  CREATE TABLE IF NOT EXISTS frakcie_clenstvo (
+    hrac_id INTEGER PRIMARY KEY REFERENCES hraci(id) ON DELETE CASCADE,
+    frakcia TEXT NOT NULL,
+    od      INTEGER NOT NULL
+  );
+`);
 db.exec(`PRAGMA user_version = ${VERZIA}`);
 
 // Transakcia: buď sa uloží všetko, alebo nič. Vnorená transakcia sa pridá k vonkajšej.

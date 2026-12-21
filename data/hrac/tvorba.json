@@ -264,5 +264,26 @@
         "zivoty": 8
       }
     }
-  ]
+  ],
+  "zaciatok": {
+    "_poznamka": "Posledný krok tvorby: kde postava začína. 'pribeh' = stanica podľa volieb z prvých rokov (predvolené), 'nahodne' = náhodná obývaná stanica, 'frakcia:<id>' = hlavná stanica frakcie (postava je hneď jej členom), 'banditi' = banditská stanica (v stanice.json 'banditska': true) pre záporné postavy.",
+    "pribeh": {
+      "nazov": "Podľa príbehu",
+      "popis": "Začneš tam, kam ťa zaviedli prvé roky po katastrofe."
+    },
+    "nahodne": {
+      "nazov": "Kdekoľvek v metre",
+      "popis": "Osud ťa vyhodí na náhodnej obývanej stanici."
+    },
+    "frakcia": {
+      "popis": "Začneš na hlavnej stanici frakcie ako jej nováčik.",
+      "reputacia": 20
+    },
+    "banditi": {
+      "nazov": "Medzi banditmi",
+      "popis": "Začneš na stanici, kde vládne čierny trh a nôž. Veľké frakcie ti neveria.",
+      "reputacia": -10,
+      "naboje": 15
+    }
+  }
 }

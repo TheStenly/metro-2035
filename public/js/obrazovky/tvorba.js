@@ -11,12 +11,12 @@ const uloz = () => sessionStorage.setItem(KLUC, JSON.stringify(v));
 export async function zobrazTvorbu(obnov) {
   if (!D) { try { D = await api('GET', '/tvorba'); } catch (e) { return hlaska(e.message, true); } }
   const T = D.tvorba, A = D.atributy;
-  const kroky = ['meno', 'zivot', ...T.prveRoky.map(u => 'rok:' + u.id), 'povolanie', 'atributy', 'suhrn'];
+  const kroky = ['meno', 'zivot', ...T.prveRoky.map(u => 'rok:' + u.id), 'povolanie', 'atributy', 'zaciatok', 'suhrn'];
   const k = kroky[v.krok];
   const minute = Object.values(v.atributy).reduce((a, b) => a + b, 0);
   const mozeDalej = {
     meno: v.meno.trim().length >= 2, zivot: !!v.zivot, povolanie: !!v.povolanie,
-    atributy: minute === A.bodyNaRozdanie, suhrn: true,
+    atributy: minute === A.bodyNaRozdanie, zaciatok: true, suhrn: true,
   }[k] ?? !!v.prveRoky[k.slice(4)];
   let html = '';
 
@@ -53,14 +53,20 @@ export async function zobrazTvorbu(obnov) {
           <div class="atr-ovl"><button data-a="${a.id}" data-s="-1" ${n ? '' : 'disabled'}>−</button><b>${A.zaklad + n + bonus}</b>
           <button data-a="${a.id}" data-s="1" ${minute < A.bodyNaRozdanie && A.zaklad + n < A.maxNaStarte ? '' : 'disabled'}>+</button></div></div>`;
       }).join('')}</div>`;
+  } else if (k === 'zaciatok') {
+    const z = v.zaciatok || 'pribeh';
+    html = `<h2>Kde začneš?</h2><p class="slabe">Veľké frakcie majú každá jednu hlavnú stanicu. Kto začne u nich, je hneď ich nováčikom a môže sa prepracovať až do vedenia.</p>
+      <div class="karty jeden">${D.zaciatky.map(m => `<button class="vyber ${z === m.id ? 'zvolena' : ''}" data-zaciatok="${esc(m.id)}">
+        ${m.frakcia ? obrKarty('frakcie', m.frakcia) : ''}<b>${esc(m.nazov)}</b><small>${esc(m.popis)}</small></button>`).join('')}</div>`;
   } else {
     const p = D.povolania.find(x => x.id === v.povolanie), z = T.zivoty.find(x => x.id === v.zivot);
     const body = {};
     for (const u of T.prveRoky) for (const [s, n] of Object.entries(u.moznosti.find(m => m.id === v.prveRoky[u.id]).stanice || {})) body[s] = (body[s] || 0) + n;
-    const st = D.stanice.slice().sort((a, b) => (body[b.id] || 0) - (body[a.id] || 0))[0];
+    const zac = v.zaciatok || 'pribeh', zm = D.zaciatky.find(m => m.id === zac);
+    const st = zac.startsWith('frakcia:') ? D.stanice.find(s => s.id === D.zaciatky.find(m => m.id === zac).stanica) : zac === 'pribeh' ? D.stanice.slice().sort((a, b) => (body[b.id] || 0) - (body[a.id] || 0))[0] : null;
     html = `<h2>${esc(v.meno)}</h2><div class="suhrn">${portret(v.portret, 140)}<div>
       <p>${esc(z.nazov)} pred vojnou, dnes <b>${p.ikona} ${esc(p.nazov)}</b>.</p>
-      <p>📍 Začínaš na stanici <b>${esc(st.nazov)}</b>.</p><p class="slabe"><small>${esc(st.popis)}</small></p></div></div>
+      ${st ? `<p>📍 Začínaš na stanici <b>${esc(st.nazov)}</b>.</p><p class="slabe"><small>${esc(st.popis)}</small></p>` : `<p>📍 ${esc(zm.nazov)}</p><p class="slabe"><small>${esc(zm.popis)}</small></p>`}</div></div>
       <p class="slabe"><small>Rok 2035. Brána sa za tebou zatvára. Od tejto chvíle sa staráš sám o seba.</small></p>`;
   }
 
@@ -77,13 +83,14 @@ export async function zobrazTvorbu(obnov) {
   document.getElementById('nahodne')?.addEventListener('click', () => { for (const [kl, m] of Object.entries(PORTRET_VOLBY)) v.portret[kl] = Math.floor(Math.random() * m.length); prekresli(); });
   q('[data-zivot]').forEach(b => { b.onclick = () => { v.zivot = b.dataset.zivot; prekresli(); }; });
   q('[data-rok]').forEach(b => { b.onclick = () => { v.prveRoky[b.dataset.rok] = b.dataset.moznost; prekresli(); }; });
+  q('[data-zaciatok]').forEach(b => { b.onclick = () => { v.zaciatok = b.dataset.zaciatok; prekresli(); }; });
   q('[data-povolanie]').forEach(b => { b.onclick = () => { v.povolanie = b.dataset.povolanie; prekresli(); }; });
   q('[data-a]').forEach(b => { b.onclick = () => { v.atributy[b.dataset.a] = Math.max(0, (v.atributy[b.dataset.a] || 0) + Number(b.dataset.s)); prekresli(); }; });
   document.getElementById('spat').onclick = () => { v.krok--; prekresli(); };
   document.getElementById('dalej').onclick = async () => {
     if (k !== 'suhrn') { v.krok++; return prekresli(); }
     try {
-      await api('POST', '/postava', { meno: v.meno, portret: v.portret, zivot: v.zivot, prveRoky: v.prveRoky, povolanie: v.povolanie, atributy: v.atributy });
+      await api('POST', '/postava', { meno: v.meno, portret: v.portret, zivot: v.zivot, prveRoky: v.prveRoky, povolanie: v.povolanie, atributy: v.atributy, zaciatok: v.zaciatok || 'pribeh' });
       sessionStorage.removeItem(KLUC);
       v = { krok: 0, meno: '', portret: {}, zivot: null, prveRoky: {}, povolanie: null, atributy: {} };
       sessionStorage.setItem('sekcia', 'stanica');

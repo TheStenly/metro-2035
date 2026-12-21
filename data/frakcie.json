@@ -797,5 +797,34 @@
     "utokMinPrevaha": 3,
     "utokNaHracov": false,
     "natlakNaHracov": false
+  },
+  "clenstvoPravidla": {
+    "_poznamka": "Hráč sa môže stať členom frakcie s hlavnou stanicou (server/logika/clenstvo.js). Vstúpi na stanici jej územia, ak má reputáciu aspoň 'prahVstupu' a nie je v inej frakcii; stane sa občanom hlavnej stanice. Hodnosť sa počíta z reputácie. Hodnosť s 'rada': true smie vstúpiť do rady hlavnej stanice bez potrebného vplyvu – odtiaľ vedú cesty k moci (podpora, škandál, prevrat…) až po vedenie frakcie. Člen získa reputáciu frakcie 'repZaVplyv' za každý bod vplyvu na jej staniciach. Odchod: 'odchodReputacia'.",
+    "prahVstupu": 10,
+    "odchodReputacia": -15,
+    "repZaVplyv": 0.5,
+    "hodnosti": [
+      {
+        "id": "novic",
+        "nazov": "nováčik",
+        "od": 0
+      },
+      {
+        "id": "clen",
+        "nazov": "člen",
+        "od": 25
+      },
+      {
+        "id": "dovernik",
+        "nazov": "dôverník",
+        "od": 50
+      },
+      {
+        "id": "radca",
+        "nazov": "radca",
+        "od": 75,
+        "rada": true
+      }
+    ]
   }
 }

@@ -145,6 +145,7 @@ function over(v) {
   if (!T.zivoty.some(z => z.id === v.zivot)) return 'Vyber si predvojnový život.';
   for (const u of T.prveRoky) if (!u.moznosti.some(m => m.id === v.prveRoky?.[u.id])) return `Rozhodni sa: ${u.nazov}.`;
   if (!data.povolaniaPodlaId[v.povolanie]) return 'Vyber si povolanie.';
+  if (v.zaciatok !== undefined && !zaciatky().some(z => z.id === v.zaciatok)) return 'Vyber si, kde začneš.';
   let spolu = 0;
   for (const a of ATR()) {
     const n = Number(v.atributy?.[a] || 0);
@@ -157,6 +158,18 @@ function over(v) {
 }
 
 // Výsledok tvorby bez zápisu (aj pre náhľad).
+// Obývané stanice pre náhodný začiatok (hotové aj osídlené, nie banditské).
+const obyvaneStanice = () => data.stanice.filter(s => !s.banditska && (!s.kostra || require('./sprava').konfig(s.id))).map(s => s.id);
+// Možnosti začiatku pre posledný krok tvorby (texty v tvorba.json → zaciatok).
+function zaciatky() {
+  const Z = data.tvorba.zaciatok;
+  return [
+    { id: 'pribeh', nazov: Z.pribeh.nazov, popis: Z.pribeh.popis },
+    ...data.frakcie.filter(f => f.hlavnaStanica).map(f => ({ id: `frakcia:${f.id}`, nazov: `${f.hud.ikona} ${f.nazov} – ${data.stanicePodlaId[f.hlavnaStanica].nazov}`, popis: `${Z.frakcia.popis} ${f.novacik || ''}`.trim(), frakcia: f.id, stanica: f.hlavnaStanica })),
+    { id: 'nahodne', nazov: Z.nahodne.nazov, popis: Z.nahodne.popis },
+    ...(data.stanice.some(s => s.banditska) ? [{ id: 'banditi', nazov: Z.banditi.nazov, popis: Z.banditi.popis }] : []),
+  ];
+}
 function vypocitaj(v) {
   const T = data.tvorba;
   const zivot = T.zivoty.find(z => z.id === v.zivot);
@@ -176,8 +189,20 @@ function vypocitaj(v) {
     naboje += m.naboje || 0;
   }
   // Stanica s najviac bodmi (pri remíze tá, ktorá je v stanice.json skôr).
-  const stanica = data.stanice.map(s => s.id).sort((a, b) => (stanice[b] || 0) - (stanice[a] || 0))[0];
-  return { atributy, skilly, stanica, reputacia, rys, naboje, predmet: zivot.predmet };
+  let stanica = data.stanice.map(s => s.id).sort((a, b) => (stanice[b] || 0) - (stanice[a] || 0))[0], frakcia = null;
+  // Voľba začiatku: podľa príbehu (vyššie), náhodne, na hlavnej stanici frakcie, medzi banditmi.
+  const Z = T.zaciatok, z = v.zaciatok || 'pribeh';
+  if (z === 'nahodne') stanica = kocky.vyber(obyvaneStanice());
+  else if (z === 'banditi') {
+    stanica = kocky.vyber(data.stanice.filter(s => s.banditska).map(s => s.id));
+    for (const f of data.frakcie.filter(x => x.hlavnaStanica)) reputacia[f.id] = (reputacia[f.id] || 0) + Z.banditi.reputacia;
+    naboje += Z.banditi.naboje || 0;
+  } else if (z.startsWith('frakcia:')) {
+    frakcia = data.frakciePodlaId[z.slice(8)];
+    stanica = frakcia.hlavnaStanica;
+    reputacia[frakcia.id] = (reputacia[frakcia.id] || 0) + Z.frakcia.reputacia;
+  }
+  return { atributy, skilly, stanica, reputacia, rys, naboje, predmet: zivot.predmet, frakcia: frakcia?.id || null };
 }
 
 function vytvor(hracId, v) {
@@ -202,6 +227,7 @@ function vytvor(hracId, v) {
     const p = nacitaj(hracId);
     db.prepare('UPDATE postavy SET zivoty = ? WHERE hrac_id = ?').run(statistiky(p).maxZivoty, hracId);
     zapisDennik(hracId, `${v.meno.trim()} začína v roku 2035 na stanici ${data.stanicePodlaId[r.stanica].nazov}.`);
+    if (r.frakcia) require('./clenstvo').zapis(nacitaj(hracId), data.frakciePodlaId[r.frakcia]);
   });
   return { ok: true };
 }
@@ -259,5 +285,5 @@ function prehlad(p) {
   };
 }
 
-module.exports = { nacitaj, bonusy, statistiky, bonusHodu, hodNaSkill, pridajXp, trenujSkill, regeneruj, zmenZivoty, vytvor, over, vypocitaj,
+module.exports = { zaciatky, nacitaj, bonusy, statistiky, bonusHodu, hodNaSkill, pridajXp, trenujSkill, regeneruj, zmenZivoty, vytvor, over, vypocitaj,
   zlepsiAtribut, zlepsiSchopnost, zmenPovolanie, zapisDennik, prehlad, uroven, xpNaUroven, mod, bodySchopnosti, bodyAtributov };

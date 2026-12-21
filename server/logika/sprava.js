@@ -416,6 +416,7 @@ function pridajVplyv(hracId, stanica, n, bezStropu = false) {
   const dnes = r.den === den ? r.dnes : 0;
   const pridat = bezStropu ? n : Math.max(0, Math.min(n, P().vplyv.maxZaDen - dnes));
   db.prepare('UPDATE sprava_vplyv SET hodnota = hodnota + ?, den = ?, dnes = ? WHERE hrac_id = ? AND stanica = ?').run(pridat, den, dnes + pridat, hracId, stanica);
+  require('./clenstvo').zaVplyv(hracId, stanica, pridat);   // člen frakcie si tým zlepšuje aj reputáciu
   return pridat;
 }
 
@@ -447,7 +448,8 @@ function vstupDoRady(p) {
   if (!stanica || !konfig(stanica)) return { chyba: 'Najprv sa staň občanom niektorej stanice.' };
   aktualizuj(stanica);
   if (funkcieHraca(stanica, p.hrac_id).includes('rada')) return { chyba: 'V rade už si.' };
-  if (vplyv(p.hrac_id, stanica) < R.vplyvNaVstup) return { chyba: `Do rady treba vplyv ${R.vplyvNaVstup} (máš ${Math.floor(vplyv(p.hrac_id, stanica))}).` };
+  const zaHodnost = require('./clenstvo').radaZaHodnost(p.hrac_id, stanica);   // radca frakcie nepotrebuje vplyv
+  if (!zaHodnost && vplyv(p.hrac_id, stanica) < R.vplyvNaVstup) return { chyba: `Do rady treba vplyv ${R.vplyvNaVstup} (máš ${Math.floor(vplyv(p.hrac_id, stanica))}).` };
   if (clenoviaRady(stanica).length >= R.maxClenov) return { chyba: 'Rada je plná.' };
   db.prepare('INSERT OR IGNORE INTO sprava_rada VALUES (?, ?, ?)').run(stanica, ktoHrac(p.hrac_id), cas.teraz());
   historia(stanica, 'rada', ktoHrac(p.hrac_id), `${p.meno} vstúpil do rady stanice.`);

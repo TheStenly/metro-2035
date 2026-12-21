@@ -240,6 +240,7 @@
    "id": "hlavni_nadrazi",
    "nazov": "Hlavní nádraží",
    "linka": "C",
+   "banditska": true,
    "typ": "slum",
    "popis": "Preplnená stanica pri hlavnej železničnej stanici. Čierny trh, lacný tovar, drahé životy. Kto tu nemá oči na chrbte, nemá ani batoh.",
    "obchodnik": {
