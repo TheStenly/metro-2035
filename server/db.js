@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 8;
+const VERZIA = 9;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -503,6 +503,15 @@ if (!stlpce('rekruti').includes('pribeh')) {
   db.exec('ALTER TABLE rekruti ADD COLUMN pribeh_odhalene INTEGER NOT NULL DEFAULT 0');
   db.exec('ALTER TABLE rekruti ADD COLUMN pribeh_cas INTEGER NOT NULL DEFAULT 0');
 }
+db.exec(`
+  -- Obsadené stanice-kostry (verzia 9): kto ich osídlil a do ktorej ríše patria.
+  CREATE TABLE IF NOT EXISTS stanice_obsadenie (
+    stanica TEXT PRIMARY KEY,
+    hrac_id INTEGER REFERENCES hraci(id) ON DELETE SET NULL,
+    hlavna  TEXT NOT NULL,
+    cas     INTEGER NOT NULL
+  );
+`);
 db.exec(`PRAGMA user_version = ${VERZIA}`);
 
 // Transakcia: buď sa uloží všetko, alebo nič. Vnorená transakcia sa pridá k vonkajšej.

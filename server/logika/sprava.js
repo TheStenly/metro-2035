@@ -30,7 +30,21 @@ function menoKto(k) {
   if (t === 'npc') return data.npcPodlaId[id]?.meno || id;
   return db.prepare('SELECT meno FROM postavy WHERE hrac_id = ?').get(Number(id))?.meno || 'neznámy hráč';
 }
-const konfig = stanica => S().staniceSpravaPodlaId[stanica];
+// Konfigurácia správy stanice. Stanica-kostra ju má, až keď ju niekto obsadí (šablóna z data/stanice/sablona.json).
+const obsadena = stanica => !!db.prepare('SELECT 1 FROM stanice_obsadenie WHERE stanica = ?').get(stanica);
+const osady = {};
+function konfig(stanica) {
+  const k = S().staniceSpravaPodlaId[stanica];
+  if (k) return k;
+  const st = data.stanicePodlaId[stanica];
+  if (!st?.kostra || !obsadena(stanica)) return undefined;
+  if (!osady[stanica]) {
+    const T = data.sablonaStanice.sprava;
+    osady[stanica] = { id: stanica, forma: T.forma, vodca: null, rada: [], obyvatelia: st.obsadenie.osadnici, rozpocet: T.rozpocet,
+      zaklad: { ...T.zaklad }, produkcia: { ...T.produkcia }, zasoby: { ...T.zasoby }, zakony: { ...T.zakony }, stavby: { ...T.stavby }, osada: true };
+  }
+  return osady[stanica];
+}
 const nazovStanice = id => data.stanicePodlaId[id]?.nazov || id;
 const zije = k => !k.startsWith('npc:') || require('./npc').zije(k.slice(4));
 
@@ -47,7 +61,7 @@ function zaloz(stanica) {
     db.prepare('INSERT OR IGNORE INTO sprava_stanice (stanica, forma, hodnoty, zasoby, rozpocet, obyvatelia, cas) VALUES (?, ?, ?, ?, ?, ?, ?)')
       .run(stanica, k.forma, JSON.stringify(hodnoty), JSON.stringify(k.zasoby), k.rozpocet, k.obyvatelia, t);
     for (const [o, z] of Object.entries(k.zakony)) db.prepare('INSERT OR IGNORE INTO sprava_zakony VALUES (?, ?, ?, ?)').run(stanica, o, z, t);
-    db.prepare('INSERT OR IGNORE INTO sprava_funkcie VALUES (?, ?, ?, ?)').run(stanica, 'vodca', ktoNpc(k.vodca), t);
+    if (k.vodca) db.prepare('INSERT OR IGNORE INTO sprava_funkcie VALUES (?, ?, ?, ?)').run(stanica, 'vodca', ktoNpc(k.vodca), t);
     for (const r of k.rada) db.prepare('INSERT OR IGNORE INTO sprava_rada VALUES (?, ?, ?)').run(stanica, ktoNpc(r.npc), t);
     for (const st of S().stavby) db.prepare('INSERT OR IGNORE INTO sprava_stavby (stanica, stavba, uroven) VALUES (?, ?, ?)').run(stanica, st.id, k.stavby[st.id] || 0);
     for (const v of S().stanice.vztahy.zoznam) {
@@ -55,7 +69,7 @@ function zaloz(stanica) {
       if (db.prepare('INSERT OR IGNORE INTO sprava_vztahy VALUES (?, ?, ?)').run(a, b, v.hodnota).changes)
         for (const d of v.dohody) db.prepare("INSERT INTO sprava_dohody (od, pre, typ, stav, cas) VALUES (?, ?, ?, 'plati', ?)").run(v.a, v.b, d, t);
     }
-    historia(stanica, 'zalozenie', null, `Záznamy rady stanice ${nazovStanice(stanica)} sa začínajú. Vedie ju ${menoKto(ktoNpc(k.vodca))}.`, t);
+    historia(stanica, 'zalozenie', null, k.vodca ? `Záznamy rady stanice ${nazovStanice(stanica)} sa začínajú. Vedie ju ${menoKto(ktoNpc(k.vodca))}.` : `Stanicu ${nazovStanice(stanica)} osídlili noví obyvatelia.`, t);
   });
 }
 
@@ -282,7 +296,7 @@ function spustUdalost(stanica, id, t = cas.teraz()) {
 function skoreMoznosti(stanica, v, rozpocet) {
   const k = konfig(stanica), vodca = vodcaStanice(stanica);
   const pref = vodca.startsWith('npc:') ? k.rada.find(r => ktoNpc(r.npc) === vodca)?.preferencie : null;
-  const prefy = pref ? [pref] : k.rada.map(r => r.preferencie);
+  const prefy = pref ? [pref] : k.rada.length ? k.rada.map(r => r.preferencie) : [{ spokojnost: 1, bezpecnost: 1 }];   // osada bez NPC rady
   if (v.vyzaduje?.rozpocet > rozpocet) return -Infinity;
   let s = 0;
   for (const p of prefy) for (const [h, d] of Object.entries(v.dosledky.hodnoty || {})) s += d * (p[h] || 0) / prefy.length;
@@ -886,6 +900,8 @@ const popisHodnot = h => Object.entries(h || {}).filter(([, v]) => v).map(([k, v
 const vysvetliPravo = pravo => S().pravidla.funkcie.filter(f => f.prava.some(x => x === pravo || x.startsWith(pravo + ':'))).map(f => f.nazov);
 
 function prehlad(p, stanica = p.stanica) {
+  // Neobsadená stanica (kostra): podmienky obsadenia.
+  if (!konfig(stanica) && data.stanicePodlaId[stanica]?.kostra) return require('./obsadenie').prehlad(p, stanica);
   if (!konfig(stanica)) return { chyba: 'Táto stanica nemá správu.' };
   const st = aktualizuj(stanica) || nacitajRiadok(stanica);
   const zakony = zakonyStanice(stanica), stavby = stavbyStanice(stanica);

@@ -1,0 +1,383 @@
+{
+  "_poznamka": "Stanice zatiaľ len s názvom a linkou (kostra). Sú preskúmateľné (prieskum podľa šablóny) a obsaditeľné po splnení podmienok (sablona.json → obsadenie). Na dokončenie stanice dopíš polia ako v stanice.json – čo vyplníš, prepíše šablónu. Hotovú stanicu môžeš presunúť do stanice.json.",
+  "stanice": [
+    {
+      "id": "nemocnice_motol",
+      "nazov": "Nemocnice Motol",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "petriny",
+      "nazov": "Petřiny",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "nadrazi_veleslavin",
+      "nazov": "Nádraží Veleslavín",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "borislavka",
+      "nazov": "Bořislavka",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "dejvicka",
+      "nazov": "Dejvická",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "hradcanska",
+      "nazov": "Hradčanská",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "malostranska",
+      "nazov": "Malostranská",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "staromestska",
+      "nazov": "Staroměstská",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "mustek",
+      "nazov": "Můstek",
+      "linka": "A/B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "muzeum",
+      "nazov": "Muzeum",
+      "linka": "A/C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "namesti_miru",
+      "nazov": "Náměstí Míru",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "jiriho_z_podebrad",
+      "nazov": "Jiřího z Poděbrad",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "flora",
+      "nazov": "Flora",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "zelivskeho",
+      "nazov": "Želivského",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "strasnicka",
+      "nazov": "Strašnická",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "skalka",
+      "nazov": "Skalka",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "depo_hostivar",
+      "nazov": "Depo Hostivař",
+      "linka": "A",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "zlicin",
+      "nazov": "Zličín",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "stodulky",
+      "nazov": "Stodůlky",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "luka",
+      "nazov": "Luka",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "luziny",
+      "nazov": "Lužiny",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "hurka",
+      "nazov": "Hůrka",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "nove_butovice",
+      "nazov": "Nové Butovice",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "jinonice",
+      "nazov": "Jinonice",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "radlicka",
+      "nazov": "Radlická",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "smichovske_nadrazi",
+      "nazov": "Smíchovské nádraží",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "karlovo_namesti",
+      "nazov": "Karlovo náměstí",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "narodni_trida",
+      "nazov": "Národní třída",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "namesti_republiky",
+      "nazov": "Náměstí Republiky",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "krizikova",
+      "nazov": "Křižíkova",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "invalidovna",
+      "nazov": "Invalidovna",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "palmovka",
+      "nazov": "Palmovka",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "ceskomoravska",
+      "nazov": "Českomoravská",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "vysocanska",
+      "nazov": "Vysočanská",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "kolbenova",
+      "nazov": "Kolbenova",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "hloubetin",
+      "nazov": "Hloubětín",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "rajska_zahrada",
+      "nazov": "Rajská zahrada",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "cerny_most",
+      "nazov": "Černý Most",
+      "linka": "B",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "letnany",
+      "nazov": "Letňany",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "prosek",
+      "nazov": "Prosek",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "strizkov",
+      "nazov": "Střížkov",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "ladvi",
+      "nazov": "Ládví",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "kobylisy",
+      "nazov": "Kobylisy",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "nadrazi_holesovice",
+      "nazov": "Nádraží Holešovice",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "vltavska",
+      "nazov": "Vltavská",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "ip_pavlova",
+      "nazov": "I. P. Pavlova",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "vysehrad",
+      "nazov": "Vyšehrad",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "prazskeho_povstani",
+      "nazov": "Pražského povstání",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "pankrac",
+      "nazov": "Pankrác",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "budejovicka",
+      "nazov": "Budějovická",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "roztyly",
+      "nazov": "Roztyly",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "chodov",
+      "nazov": "Chodov",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "opatov",
+      "nazov": "Opatov",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    },
+    {
+      "id": "haje",
+      "nazov": "Háje",
+      "linka": "C",
+      "popis": "",
+      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
+    }
+  ]
+}

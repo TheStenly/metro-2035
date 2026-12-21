@@ -17,7 +17,7 @@ const zakon = (stanica, oblast) => sprava.zakonyStanice(stanica)[oblast];
 const posledny = stanica => db.prepare('SELECT * FROM sprava_navrhy WHERE stanica = ? ORDER BY id DESC').get(stanica);
 
 test('dáta: každá stanica má vodcu, radu, zákony a prehľad', () => {
-  for (const s of data.stanice) {
+  for (const s of data.stanice.filter(x => !x.kostra)) {
     const p = obcanom(novaPostava(), s.id);
     const v = sprava.prehlad(p);
     assert.ok(!v.chyba, v.chyba);

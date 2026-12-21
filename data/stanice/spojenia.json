@@ -1,8 +1,33 @@
 {
-  "_poznamka": "Cestovanie medzi stanicami (zjednodušené, kým nepríde mapa s úsekmi – etapa 5). minuty = dĺžka cesty, dc = obtiažnosť hodu na prežitie (neúspech = zranenie, kritický neúspech = aj strata nábojov), popis = čo ťa čaká. Spojenia platia oboma smermi. Poradie staníc na linkách je skutočné, dĺžky sú herné.",
-  "spojenia": [
-    { "z": "andel", "do": "florenc", "minuty": 10, "dc": 11, "popis": "Linka B cez Národní třídu a Můstek. Dlhý úsek, karavány ho chodia v skupinách." },
-    { "z": "florenc", "do": "hlavni_nadrazi", "minuty": 4, "dc": 9, "popis": "Krátky úsek linky C. Rušný, ale vo výmoľoch číhajú vreckári." },
-    { "z": "hlavni_nadrazi", "do": "kacerov", "minuty": 14, "dc": 13, "popis": "Linka C na juh cez Muzeum, Vyšehrad a Pankrác. Most nad Nuslami sa ide tunelom v moste – vietor a tma." }
+  "_poznamka": "Spojenia sa tvoria automaticky medzi susednými stanicami na linkách (data/stanice/linky.json) s predvolenou dĺžkou a obtiažnosťou (sablona.json → spojenie). Tu sa dajú upraviť konkrétne úseky: minuty = dĺžka, dc = hod na prežitie (neúspech = zranenie, kritický neúspech = aj strata nábojov), popis = čo ťa čaká.",
+  "upravy": [
+    {
+      "z": "florenc",
+      "do": "hlavni_nadrazi",
+      "minuty": 2,
+      "dc": 9,
+      "popis": "Krátky úsek linky C. Rušný, ale vo výmoľoch číhajú vreckári."
+    },
+    {
+      "z": "vysehrad",
+      "do": "prazskeho_povstani",
+      "minuty": 5,
+      "dc": 13,
+      "popis": "Tunel v Nuselskom moste. Vietor, tma a pod tebou prázdno."
+    },
+    {
+      "z": "muzeum",
+      "do": "ip_pavlova",
+      "minuty": 3,
+      "dc": 11,
+      "popis": "Hlboký úsek linky C pod Vinohradmi."
+    },
+    {
+      "z": "florenc",
+      "do": "krizikova",
+      "minuty": 3,
+      "dc": 10,
+      "popis": "Linka B pod Karlínom. Po povodni 2002 sa tu vraj dodnes drží vlhko."
+    }
   ]
 }

@@ -99,6 +99,8 @@ const akcia = fn => (req, res) => {
   res.json({ ...v, stav: stav(req.hracId) });
 };
 const vBoji = p => !!boj.nacitaj(p.hrac_id);
+// Obchod a ošetrovňa len tam, kde je obchodník (opustené stanice ho nemajú).
+const sObchodom = fn => (p, b) => (data.stanicePodlaId[p.stanica]?.obchodnik ? fn(p, b) : { chyba: 'Na tejto stanici nie je obchodník ani ošetrovňa.' });
 const naStanici = fn => (p, b) => (moc.obmedzenie(p) ? { chyba: moc.obmedzenie(p) } : vBoji(p) ? { chyba: 'Práve bojuješ.' } : cesta.aktivna(p.hrac_id) ? { chyba: 'Práve cestuješ.' } : prieskum.aktivna(p.hrac_id) && prieskum.aktivna(p.hrac_id).stav !== 'prebieha' ? { chyba: 'Najprv dokonči prieskum.' } : fn(p, b));
 
 r.post('/atribut', vyzadujPrihlasenie, akcia((p, b) => postava.zlepsiAtribut(p, b.atribut)));
@@ -115,9 +117,9 @@ r.post('/inventar/pouzi', vyzadujPrihlasenie, akcia(naStanici((p, b) => {
   return v.chyba ? v : { ok: true, sprava: v.text };
 })));
 
-r.post('/obchod/kup', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.kup(p, b.predmet, b.mnozstvo))));
-r.post('/obchod/predaj', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.predaj(p, b.predmet, b.mnozstvo))));
-r.post('/obchod/zberatel', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.predajZberatelovi(p, b.predmet, b.mnozstvo))));
+r.post('/obchod/kup', vyzadujPrihlasenie, akcia(naStanici(sObchodom((p, b) => obchod.kup(p, b.predmet, b.mnozstvo)))));
+r.post('/obchod/predaj', vyzadujPrihlasenie, akcia(naStanici(sObchodom((p, b) => obchod.predaj(p, b.predmet, b.mnozstvo)))));
+r.post('/obchod/zberatel', vyzadujPrihlasenie, akcia(naStanici(sObchodom((p, b) => obchod.predajZberatelovi(p, b.predmet, b.mnozstvo)))));
 r.post('/vyroba/vyrob', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.vyrob(p, b.recept))));
 r.post('/vyroba/rozober', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.rozober(p, b.predmet))));
 r.post('/vyroba/oprav', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.opravSam(p, b.predmet))));
@@ -178,6 +180,7 @@ r.post('/rise/odvod', vyzadujPrihlasenie, akcia((p, b) => rise.nastavOdvod(p, b.
 r.post('/rise/kontrola', vyzadujPrihlasenie, akcia((p, b) => rise.kontrola(p, b.stanica)));
 r.post('/rise/prepust', vyzadujPrihlasenie, akcia((p, b) => rise.prepust(p, b.stanica)));
 r.post('/rise/odtrhnut', vyzadujPrihlasenie, akcia(p => rise.odtrhniSa(p)));
+r.post('/stanica/obsadit', vyzadujPrihlasenie, akcia(naStanici(p => require('../logika/obsadenie').obsad(p))));
 r.post('/sprava/obcianstvo', vyzadujPrihlasenie, spr(naStanici(p => sprava.zmenObcianstvo(p))));
 r.post('/sprava/rada/vstup', vyzadujPrihlasenie, spr(p => sprava.vstupDoRady(p)));
 r.post('/sprava/rada/odstup', vyzadujPrihlasenie, spr(p => sprava.odstupZRady(p)));
@@ -191,8 +194,8 @@ r.post('/sprava/dar-surovin', vyzadujPrihlasenie, spr(naStanici((p, b) => sprava
 r.post('/sprava/dohoda', vyzadujPrihlasenie, spr((p, b) => sprava.navrhniDohodu(p, b.ciel, b.typ)));
 r.post('/sprava/dohoda/odpoved', vyzadujPrihlasenie, spr((p, b) => sprava.prijmiDohodu(p, b.id, b.prijat)));
 r.post('/sprava/dohoda/zrus', vyzadujPrihlasenie, spr((p, b) => sprava.zrusDohodu(p, b.id)));
-r.post('/obchod/oprav', vyzadujPrihlasenie, akcia(naStanici((p, b) => obchod.oprav(p, b.predmet))));
-r.post('/osetrovna', vyzadujPrihlasenie, akcia(naStanici(p => obchod.liecenie(p))));
+r.post('/obchod/oprav', vyzadujPrihlasenie, akcia(naStanici(sObchodom((p, b) => obchod.oprav(p, b.predmet)))));
+r.post('/osetrovna', vyzadujPrihlasenie, akcia(naStanici(sObchodom(p => obchod.liecenie(p)))));
 
 r.post('/prieskum/zacni', vyzadujPrihlasenie, akcia((p, b) => prieskum.zacni(p, b.dlzka, b.miesto)));
 r.post('/prieskum/vyhodnot', vyzadujPrihlasenie, akcia(p => prieskum.vyhodnot(p)));

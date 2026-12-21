@@ -1,0 +1,87 @@
+{
+  "_poznamka": "Linky metra a poradie staníc (skutočné). Z poradia sa vytvoria spojenia medzi susednými stanicami. Prestupné stanice sú na viacerých linkách. Farby = farby liniek v hre.",
+  "linky": [
+    {
+      "id": "A",
+      "nazov": "Linka A",
+      "farba": "#3f9b48",
+      "stanice": [
+        "nemocnice_motol",
+        "petriny",
+        "nadrazi_veleslavin",
+        "borislavka",
+        "dejvicka",
+        "hradcanska",
+        "malostranska",
+        "staromestska",
+        "mustek",
+        "muzeum",
+        "namesti_miru",
+        "jiriho_z_podebrad",
+        "flora",
+        "zelivskeho",
+        "strasnicka",
+        "skalka",
+        "depo_hostivar"
+      ]
+    },
+    {
+      "id": "B",
+      "nazov": "Linka B",
+      "farba": "#e0b52a",
+      "stanice": [
+        "zlicin",
+        "stodulky",
+        "luka",
+        "luziny",
+        "hurka",
+        "nove_butovice",
+        "jinonice",
+        "radlicka",
+        "smichovske_nadrazi",
+        "andel",
+        "karlovo_namesti",
+        "narodni_trida",
+        "mustek",
+        "namesti_republiky",
+        "florenc",
+        "krizikova",
+        "invalidovna",
+        "palmovka",
+        "ceskomoravska",
+        "vysocanska",
+        "kolbenova",
+        "hloubetin",
+        "rajska_zahrada",
+        "cerny_most"
+      ]
+    },
+    {
+      "id": "C",
+      "nazov": "Linka C",
+      "farba": "#d63b2f",
+      "stanice": [
+        "letnany",
+        "prosek",
+        "strizkov",
+        "ladvi",
+        "kobylisy",
+        "nadrazi_holesovice",
+        "vltavska",
+        "florenc",
+        "hlavni_nadrazi",
+        "muzeum",
+        "ip_pavlova",
+        "vysehrad",
+        "prazskeho_povstani",
+        "pankrac",
+        "budejovicka",
+        "kacerov",
+        "roztyly",
+        "chodov",
+        "opatov",
+        "haje"
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ const uloha = (p, id) => db.prepare('SELECT * FROM npc_ulohy WHERE hrac_id = ? A
 
 test('databáza NPC: aspoň 30 unikátnych postáv, každá stanica má viacero, rôzne povahy', () => {
   assert.ok(data.npc.length >= 30, `${data.npc.length}`);
-  for (const s of data.stanice) assert.ok(data.npc.filter(n => n.stanica === s.id).length >= 5, s.id);
+  for (const s of data.stanice.filter(x => !x.kostra)) assert.ok(data.npc.filter(n => n.stanica === s.id).length >= 5, s.id);
   assert.ok(new Set(data.npc.map(n => n.typ)).size >= 15, 'aspoň 15 rôznych typov osobnosti');
   assert.ok(data.npc.filter(n => !n.vzdialeny).every(n => n.uloha), 'každá postava na stanici má osobnú úlohu');
   assert.ok(data.npc.some(n => n.vzdialeny && /Metro 2/.test(n.domov)), 'postava z Metra 2');
@@ -25,7 +25,7 @@ test('databáza NPC: aspoň 30 unikátnych postáv, každá stanica má viacero,
 });
 
 test('generátor obyvateľov: stále rovnakí, bez duplicít, bez mien unikátnych postáv', () => {
-  for (const s of data.stanice) {
+  for (const s of data.stanice.filter(x => !x.kostra)) {
     const a = obyvatelia(s.id);
     assert.equal(a.length, 6);
     assert.equal(new Set(a.map(x => x.meno)).size, 6);
@@ -148,13 +148,13 @@ test('verbovanie, práca a bonus spoločníka', () => {
 
 test('cestovanie: len po spojeniach, čas, príchod raz', () => {
   const p = na(novaPostava(), 'andel');
-  assert.ok(cesta.zacni(p, 'kacerov').chyba, 'z Anděla priamo na Kačerov nie');
-  assert.ok(cesta.zacni(p, 'florenc').ok);
+  assert.ok(cesta.zacni(p, 'florenc').chyba, 'z Anděla na Florenc nie priamo – cez stanice linky B');
+  assert.ok(cesta.zacni(p, 'karlovo_namesti').ok);
   assert.match(cesta.dorazit(p).chyba, /nedorazil/);
   assert.ok(prieskum.zacni(p, 'kratky').chyba, 'počas cesty nie prieskum');
   db.prepare("UPDATE aktivity SET koniec = 0 WHERE hrac_id = ? AND typ = 'cesta'").run(p.hrac_id);
   assert.ok(cesta.dorazit(p).ok);
-  assert.equal(postava.nacitaj(p.hrac_id).stanica, 'florenc');
+  assert.equal(postava.nacitaj(p.hrac_id).stanica, 'karlovo_namesti');
   assert.ok(cesta.dorazit(postava.nacitaj(p.hrac_id)).chyba);
 });
 

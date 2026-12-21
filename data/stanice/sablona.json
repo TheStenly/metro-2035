@@ -1,0 +1,46 @@
+{
+  "_poznamka": "Šablóna pre stanice, ktoré ešte nie sú dokončené (data/stanice/kostry.json). Čo stanica v kostrách vyplní sama, prepíše šablónu. {nazov} sa nahradí názvom stanice.",
+  "stanica": {
+    "typ": "obytna",
+    "frakcia": null,
+    "popis": "Opustená stanica {nazov}. Svetlá nesvietia, na nástupišti sa usadil prach a ticho. Nikto tu nevládne – zatiaľ.",
+    "divoka": true,
+    "dielna": 0,
+    "prieskum": {
+      "nazov": "Okolie stanice {nazov}",
+      "popis": "Opustené nástupište, technické miestnosti a tunely na obe strany.",
+      "prostredie": "tunel",
+      "stretnutia": [
+        { "nepriatel": "potkan", "pocet": [1, 3], "vaha": 5 },
+        { "nepriatel": "bledak", "pocet": [1, 2], "vaha": 3 },
+        { "nepriatel": "hrabak", "pocet": [1, 1], "vaha": 2 },
+        { "nepriatel": "bandita_noz", "pocet": [1, 2], "vaha": 2 }
+      ],
+      "miesta": [
+        { "typ": "stanica", "nazov": "Opustené nástupište", "vaha": 5 },
+        { "typ": "tunel", "nazov": "Tunel k susednej stanici", "vaha": 4 },
+        { "typ": "technicka", "nazov": "Technické miestnosti", "vaha": 3 },
+        { "typ": "vlak", "nazov": "Odstavená súprava", "vaha": 2 },
+        { "typ": "kancelaria", "nazov": "Kancelária výpravcu", "vaha": 1, "pristup": { "skill": "technika", "dc": 13, "popis": "Zamknuté dvere" } }
+      ]
+    }
+  },
+  "obsadenie": {
+    "_poznamka": "Podmienky obsadenia neobsadenej stanice (dajú sa prepísať v kostre poľom 'obsadenie'). Obsadiť ju môže len vodca stanice (stáva sa súčasťou jeho ríše). prieskumov = koľko prieskumov musí na nej hráč dokončiť; cena = náboje z pokladnice hlavnej stanice; osadnici = koľko obyvateľov sa presťahuje z hlavnej stanice; minObyvatelov = koľko ich hlavná stanica musí mať.",
+    "prieskumov": 3,
+    "cena": 150,
+    "osadnici": 40,
+    "minObyvatelov": 250
+  },
+  "sprava": {
+    "_poznamka": "Počiatočný stav obsadenej stanice (správa stanice). Vedie ju vodca ríše priamo, kým nevymenuje správcu.",
+    "forma": "rada",
+    "rozpocet": 0,
+    "zaklad": { "sloboda": 50, "bezpecnost": 40, "rovnost": 50, "disciplina": 45, "solidarita": 55, "obchod": 40, "militarizacia": 35, "ideologia": 25, "dovera": 50, "zivotnaUroven": 35 },
+    "produkcia": { "jedlo": 1, "voda": 1, "energia": 0.6 },
+    "zasoby": { "jedlo": 100, "voda": 100, "energia": 50 },
+    "zakony": { "praca": "dobrovolna", "jedlo": "pridely", "obchod": "volny_obchod", "armada": "dobrovolnici", "vlastnictvo": "sukromne", "zbrane": "volne_zbrane", "cudzinci": "otvorena_stanica", "pohyb": "volny_pohyb", "tresty": "mierne", "rodiny": "bez_podpory", "prispevky": "ziadne", "protest": "povolene" },
+    "stavby": {}
+  },
+  "spojenie": { "_poznamka": "Predvolený úsek medzi susednými stanicami (prepíše data/stanice/spojenia.json → upravy).", "minuty": 3, "dc": 10 }
+}

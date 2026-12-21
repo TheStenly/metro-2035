@@ -37,7 +37,6 @@ Stav 2026-12-21: **hotové** (overené testami, simuláciou a prechodom v prehli
 - [~] Vzťahy (−100 až +100, spomienky), nálada, rozhovory s témami podľa dôvery. *(D20 vo vyjednávaní chýba)*
 - [x] Osobné úlohy NPC (28, s voľbami a rôznymi koncami).
 - [x] Verbovanie s požiadavkami, strop 3, mzda, pracoviská s produkciou, spoločník na prieskume.
-- [ ] Inventár a vybavenie NPC, hráč ich spravuje.
 - [ ] Simulácia stanice po cykloch (spotreba, morálka, drobné udalosti).
 
 **Hotové, keď:** hráč si s NPC vybuduje vzťah, splní jeho úlohu, naverbuje ho, vybaví ho a NPC odíde, ak mu hráč dlhodobo neplatí.
@@ -70,7 +69,8 @@ Stav 2026-12-21: **hotové** (overené testami, simuláciou a prechodom v prehli
 - [ ] Zásoby, stamina, survival stavy na výprave, nosnosť.
 - [x] Špeciálne lokácie s loot tabuľkami, požiadavkami na prístup (zámky, skryté miesta) a obnovou. *(nebezpečenstvo podľa lokality ešte chýba)*
 - [ ] Cestovanie medzi stanicami (úseky, náhodné udalosti) – oddelené rozhranie.
-- [~] 3–4 štartovacie stanice prepojené (cestovanie bez mapy, `data/stanice/spojenia.json`).
+- [x] Všetkých 58 staníc liniek A, B, C (4 hotové, 54 kostier na dokončenie), cestovanie po linkách, obsadzovanie opustených staníc – `docs/STANICE.md`.
+- [x] Inventár a vybavenie NPC, hráč ich spravuje (spoločníci, rekruti).
 - [ ] Denné úlohy.
 
 **Hotové, keď:** hráč naplánuje výpravu, odíde z hry, dostane notifikáciu o voľbe, vráti sa s korisťou a potom docestuje na inú stanicu s inou ponukou.

@@ -42,6 +42,16 @@ export function zobrazSpravu(s, obnovit = true, hlavicka = '') {
   const el = document.getElementById('sprava') || (() => { obsah().innerHTML = hlavicka + '<div id="sprava"></div>'; return document.getElementById('sprava'); })();
   if (!d) { el.innerHTML = '<section class="karta"><p class="slabe">Načítavam záznamy rady…</p></section>'; return; }
   if (d.chyba) { el.innerHTML = `<section class="karta"><p class="chyba">${esc(d.chyba)}</p></section>`; return; }
+  if (d.divoka) {   // neobsadená stanica: podmienky obsadenia
+    const mozem = d.podmienky.length && d.podmienky.every(x => x.splnene);
+    el.innerHTML = `<section class="karta"><h3>🏚 ${esc(d.nazov)} – ${d.obsadena ? 'osídlená' : 'neobsadená stanica'}</h3>
+      ${d.obsadena ? `<p><small>Stanicu osídlila ríša stanice ${esc(d.obsadena.hlavna)}.</small></p>` : `<p><small>Nikto tu nevládne. Kto stanicu pozná a má ľudí aj zásoby, môže ju osídliť – stane sa súčasťou jeho ríše.</small></p>
+      <ul class="drobny podmienky">${d.podmienky.map(x => `<li class="${x.splnene ? 'ok' : 'chyba'}">${x.splnene ? '✅' : '❌'} ${esc(x.text)}</li>`).join('')}</ul>
+      <button class="maly" data-obsadit ${mozem ? '' : 'disabled'}>Obsadiť stanicu</button>`}</section>`;
+    const b = el.querySelector('[data-obsadit]');
+    if (b) b.onclick = () => { if (confirm(`Vyslať ${d.obsadenie.osadnici} osadníkov a zaplatiť ${d.obsadenie.cena} 💰 z pokladnice?`)) urob('/stanica/obsadit', {}, s); };
+    return;
+  }
   const cipy = `<div class="cipy">${PODSEKCIE.map(([id, n]) => `<button class="cip ${podsekcia === id ? 'aktivny' : ''}" data-pod="${id}">${n}${id === 'udalosti' && d.udalosti.length ? ' ❗' : ''}${id === 'moc' && d.moc.mojeRozhodnutia.length ? ' ⚖️' : ''}${id === 'risa' && (d.rise.hrozby.length || d.rise.ponuky.length) ? ' ⚠️' : ''}${id === 'vlada' && d.navrhy.some(n2 => n2.mozemHlasovat) ? ' 🗳️' : ''}</button>`).join('')}</div>`;
   const obsahy = { prehlad, vlada, zakony, hodnoty, obyvatelia, ekonomika, investicie, bezpecnost, udalosti, diplomacia, vztahy, moc, risa, historia };
   el.innerHTML = `${mojeMiesto(d)}${cipy}${(obsahy[podsekcia] || prehlad)(d)}`;

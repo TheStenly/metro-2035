@@ -57,7 +57,7 @@ function pripoj(hlavna, stanica, sposob, t = cas.teraz()) {
   const v = vlastnostiSpravcu(sprava.vodcaStanice(stanica));
   db.prepare('INSERT INTO rise_stanice (stanica, hlavna, sposob, od, odvod, lojalita, poctivost, den) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
     .run(stanica, hlavna, sposob, t, RI().odvod.predvolene, v.lojalita, v.poctivost, Math.floor(t / (24 * HODINA())));
-  for (const s of [hlavna, stanica]) sprava.historia(s, 'rise', null, `${nazov(stanica)} je súčasťou ríše stanice ${nazov(hlavna)} (${{ pripojenie: 'dohodou', prevzatie: 'bez boja', obsadenie: 'obsadená silou', politika: 'politicky' }[sposob]}). Správca: ${sprava.menoKto(sprava.vodcaStanice(stanica))}.`, t);
+  for (const s of [hlavna, stanica]) sprava.historia(s, 'rise', null, `${nazov(stanica)} je súčasťou ríše stanice ${nazov(hlavna)} (${{ pripojenie: 'dohodou', prevzatie: 'bez boja', obsadenie: 'obsadená silou', politika: 'politicky', osidlenie: 'osídlená' }[sposob]}). Správca: ${sprava.menoKto(sprava.vodcaStanice(stanica))}.`, t);
   return true;
 }
 function odtrhni(stanica, dovod, t = cas.teraz()) {

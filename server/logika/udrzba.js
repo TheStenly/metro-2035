@@ -15,7 +15,7 @@ const npc = require('./npc');
 function spusti() {
   const vysledok = { stanice: 0, noviRekruti: 0, hraci: 0, spravy: [] };
   for (const s of data.stanice) {
-    if (!data.sprava.staniceSpravaPodlaId[s.id]) continue;
+    if (!sprava.konfig(s.id)) continue;   // neobsadené stanice nemajú správu
     sprava.aktualizuj(s.id);
     vysledok.noviRekruti += rekruti.doplnPonuku(s.id);
     vysledok.stanice++;

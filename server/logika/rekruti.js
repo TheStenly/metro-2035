@@ -327,7 +327,7 @@ function karta(r, moj = false) {
   };
 }
 function prehlad(p) {
-  if (data.sprava.staniceSpravaPodlaId[p.stanica]) doplnPonuku(p.stanica);
+  if (require('./sprava').konfig(p.stanica)) doplnPonuku(p.stanica);
   return {
     ponuka: ponukaStanice(p.stanica).map(r => karta(r)), moji: moji(p.hrac_id).map(r => karta(r, true)), max: R().maxNajatych,
     prace: povolenePrace().map(id => ({ id, nazov: nazovPrace(id) })),

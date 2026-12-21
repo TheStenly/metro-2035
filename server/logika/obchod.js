@@ -22,7 +22,7 @@ function chybajuci(stanicaId, sluzba) {
   return require('./npc').zije(n.id) ? null : n.meno;
 }
 const NAHR = () => data.npcPravidla.nahradnik;
-const nasobokObchodu = (p, k) => (chybajuci(p.stanica, 'obchod') ? NAHR().obchod[k] : 1);
+const nasobokObchodu = (p, k) => !stanica(p).obchodnik ? 1 : (chybajuci(p.stanica, 'obchod') ? NAHR().obchod[k] : 1);
 const zaokruhli = n => Math.max(1, Math.round(n));
 const E = () => data.ekonomika;
 
@@ -166,6 +166,7 @@ function liecenie(p) {
 }
 
 function prehlad(p) {
+  if (!stanica(p).obchodnik) return null;   // opustená stanica: obchodník ani lekár tu nie sú
   const s = stanica(p), st = postava.statistiky(p);
   const moje = inventar.riadky(p.hrac_id).filter(r => r.miesto !== 'vybava');
   return {

@@ -15,7 +15,7 @@ const najmiPrveho = p => { const r = rekruti.prehlad(p).ponuka[0]; assert.ok(rek
 const posunDni = (id, dni) => db.prepare('UPDATE rekruti SET mzda_cas = mzda_cas - ?, produkcia_cas = produkcia_cas - ? WHERE id = ?').run(dni * DEN, dni * DEN, id);
 
 test('ponuka: počet podľa stanice, skilly 2–4 v rozsahu 1–10, žiadne rovnaké mená', () => {
-  for (const s of data.stanice) {
+  for (const s of data.stanice.filter(x => !x.kostra)) {
     const p = na(novaPostava(), s.id);
     const v = rekruti.prehlad(p);
     assert.equal(v.ponuka.length, rekruti.cielPonuky(s.id));
@@ -128,7 +128,7 @@ test('hodinová údržba: prepočíta stanice, doplní rekrutov, strhne platy; p
   const id = najmiPrveho(p);
   posunDni(id, 1);
   const v = udrzba.spusti();
-  assert.equal(v.stanice, data.stanice.length);
+  assert.equal(v.stanice, data.stanice.filter(x => !x.kostra).length);
   assert.ok(v.hraci >= 1);
   assert.ok(rekruti.nacitaj(id).mzda_cas > rekruti.nacitaj(id).od - DEN, 'plat strhnutý');
   // Vlastné limity stanice z konfigurácie.

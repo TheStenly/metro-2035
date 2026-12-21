@@ -27,7 +27,8 @@ const data = {
   npc: nacitaj('npc/postavy.json').postavy,
   npcPravidla: nacitaj('npc/pravidla.json'),
   rekruti: nacitaj('npc/rekruti.json'),
-  spojenia: nacitaj('stanice/spojenia.json').spojenia,
+  linky: nacitaj('stanice/linky.json').linky,
+  sablonaStanice: nacitaj('stanice/sablona.json'),
   // Správa staníc (politika, zákony, stavby, udalosti, diplomacia).
   sprava: {
     hodnoty: nacitaj('sprava/hodnoty.json'),
@@ -64,7 +65,29 @@ data.KATEGORIE = ['zbrane', 'municia', 'brnenie', 'oblecenie', 'ochrana', 'batoh
 data.kvalityPodlaId = podlaId(data.kvality);
 data.nepriateliaPodlaId = podlaId(data.nepriatelia);
 data.koristPodlaId = podlaId(data.korist);
+// Stanice-kostry (len názov a linka): doplní ich šablóna. Čo kostra vyplní, prepíše šablónu.
+{
+  const sab = data.sablonaStanice, vypln = (t, n) => JSON.parse(JSON.stringify(t).replaceAll('{nazov}', n));
+  for (const k of nacitaj('stanice/kostry.json').stanice) {
+    const z = vypln(sab.stanica, k.nazov);
+    const st = { ...z, ...Object.fromEntries(Object.entries(k).filter(([key, v]) => !key.startsWith('_') && v !== '' && v !== null)), kostra: true };
+    st.obsadenie = { ...Object.fromEntries(Object.entries(sab.obsadenie).filter(([key]) => !key.startsWith('_'))), ...(k.obsadenie || {}) };
+    data.stanice.push(st);
+  }
+}
 data.stanicePodlaId = podlaId(data.stanice);
+// Spojenia: susedné stanice na každej linke (predvolený úsek), konkrétne úseky upravuje spojenia.json.
+{
+  const upravy = nacitaj('stanice/spojenia.json').upravy, Z = data.sablonaStanice.spojenie;
+  const najdi = (a, b) => upravy.find(u => (u.z === a && u.do === b) || (u.z === b && u.do === a));
+  data.spojenia = [];
+  for (const l of data.linky) for (let i = 0; i + 1 < l.stanice.length; i++) {
+    const a = l.stanice[i], b = l.stanice[i + 1], u = najdi(a, b);
+    data.spojenia.push({ z: a, do: b, linka: l.id, minuty: u?.minuty ?? Z.minuty, dc: u?.dc ?? Z.dc,
+      popis: u?.popis || `Úsek ${data.stanicePodlaId[a]?.nazov} – ${data.stanicePodlaId[b]?.nazov}.` });
+  }
+  data._zleUpravy = upravy.filter(u => !data.spojenia.some(x => (x.z === u.z && x.do === u.do) || (x.z === u.do && x.do === u.z)));
+}
 data.udalostiPodlaId = podlaId(data.udalosti);
 data.povolaniaPodlaId = podlaId(data.povolania.povolania);
 data.skillyPodlaId = podlaId(data.skilly.skilly);
@@ -152,6 +175,9 @@ for (const n of data.nepriatelia) {
   if (!data.koristPodlaId[n.korist]) chyby.push(`nepriatelia ${n.id}: neznáma tabuľka koristi "${n.korist}"`);
   if (n.vybava && !data.lokalityPodlaId[n.vybava.lokalita]) chyby.push(`nepriatelia ${n.id}: neznáma lokalita výbavy "${n.vybava.lokalita}"`);
 }
+for (const u of data._zleUpravy) chyby.push(`stanice/spojenia.json: úsek ${u.z} – ${u.do} nie sú susedné stanice na linke`);
+for (const l of data.linky) for (const id of l.stanice) if (!data.stanicePodlaId[id]) chyby.push(`stanice/linky.json ${l.id}: neznáma stanica "${id}"`);
+for (const s of data.stanice) if (!data.linky.some(l => l.stanice.includes(s.id))) chyby.push(`stanice ${s.id}: nie je na žiadnej linke (stanice/linky.json)`);
 for (const s of data.stanice) {
   (s.obchodnik?.ponuka || []).forEach(id => overPredmet(`stanice ${s.id} obchodnik`, id));
   (s.obchodnik?.vykupuje || []).forEach(k => { if (!data.KATEGORIE.includes(k)) chyby.push(`stanice ${s.id} obchodnik vykupuje: neznáma kategória "${k}"`); });
@@ -274,7 +300,7 @@ for (const u of data.udalosti) for (const v of u.volby) {
     }
   }
   for (const d of S.dohody) overE(`sprava/diplomacia.json ${d.id}`, Object.fromEntries(Object.entries(d.efekty).filter(([k]) => !['bezVstupneho', 'minVztah', 'zakazObchodu', 'clo'].includes(k))));
-  for (const st of data.stanice) if (!S.staniceSpravaPodlaId[st.id]) chyby.push(`sprava/stanice.json: chýba stanica "${st.id}"`);
+  for (const st of data.stanice) if (!st.kostra && !S.staniceSpravaPodlaId[st.id]) chyby.push(`sprava/stanice.json: chýba stanica "${st.id}"`);
   for (const k of ['skandal', 'vydieranie']) overSkill(`sprava/moc.json ${k}`, S.moc[k].skill);
   overSkill('sprava/moc.json tresty.poprava', S.moc.tresty.moznosti.poprava.utekSkill);
   for (const s of S.stanice.stanice) {

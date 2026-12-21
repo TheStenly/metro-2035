@@ -5,6 +5,7 @@ import { otvorPostavu } from './ludia.js';
 import { zobrazSpravu } from './sprava.js';
 import { vybavaHtml, napojVybavu } from './npcVybava.js';
 
+const OPUSTENA = '<section class="karta"><h3>🏚 Opustená stanica</h3><p class="slabe"><small>Nikto tu neobchoduje ani neošetruje. Stanicu môžeš preskúmať a po splnení podmienok obsadiť (záložka Správa).</small></p></section>';
 let pohlad = sessionStorage.getItem('stanicaPohlad') || 'zivot';   // život na stanici / správa stanice
 
 let zalozka = 'kupit';
@@ -120,7 +121,8 @@ export function zobrazStanicu(s) {
   }
   const [radaText, radaCiel, radaTlacidlo] = rada(s);
   let tovar = '';
-  if (zalozka === 'kupit') {
+  if (!o) tovar = '';
+  else if (zalozka === 'kupit') {
     tovar = o.ponuka.map(d => `<div class="riadok-predmetu" style="--q:${d.rarita.farba}">
       <span class="ikona">${esc(d.ikona)}</span><div><b>${esc(d.nazov)}</b><small>${esc(d.popis)}${d.poskodenie ? ` · poškodenie ${d.poskodenie[0]}–${d.poskodenie[1]}` : ''}${d.obrana ? ` · obrana +${d.obrana}` : ''} · ${d.vaha} kg${d.trh > 2 ? ` · <span class="chyba">dopyt ▲${d.trh} %</span>` : d.trh < -2 ? ` · lacnejšie ▼${-d.trh} %` : ''}</small></div>
       <button class="maly" data-kup="${d.id}" ${s.postava.naboje >= d.cena ? '' : 'disabled'}>💰 ${d.cena}</button></div>`).join('');
@@ -140,11 +142,8 @@ export function zobrazStanicu(s) {
       <button class="maly" data-oprav="${v.id}" ${s.postava.naboje >= v.cena ? '' : 'disabled'}>🔧 ${v.cena}</button></div>`; }).join('')
       : '<p class="slabe">Všetko je v poriadku, nič netreba opravovať.</p>';
   }
-  obsah().innerHTML = `
-    ${hlavicka}
-    ${ludiaNaStanici(s)}
-    <section class="karta rada"><b>🧭 Čo teraz?</b><p>${esc(radaText)}</p>${radaCiel ? `<button class="maly" data-ides="${radaCiel}">${esc(radaTlacidlo)}</button>` : ''}</section>
-    <section class="karta">
+  // Obchod a ošetrovňa (opustené stanice ich nemajú).
+  const obchodSekcia = () => `<section class="karta">
       <h3>🛒 ${esc(o.obchodnik.meno)}</h3><p class="slabe"><small>${esc(o.obchodnik.popis)}</small></p>
       ${o.zakony.zakaz ? `<p class="chyba"><small>${esc(o.zakony.zakaz)}</small></p>` : ''}
       ${o.zakony.nakup || o.zakony.vykup || o.zakony.dan ? `<p class="slabe"><small>Zákony stanice: ceny ${o.zakony.nakup >= 0 ? '+' : ''}${o.zakony.nakup} %, výkup ${o.zakony.vykup >= 0 ? '+' : ''}${o.zakony.vykup} %${o.zakony.clo ? ` (clo ${o.zakony.clo} %)` : ''}${o.zakony.dan ? ` · ${o.zakony.dan} % z nákupu ide do pokladnice` : ''}.</small></p>` : ''}
@@ -152,15 +151,21 @@ export function zobrazStanicu(s) {
       <div class="prepinac">${[['kupit', 'Kúpiť'], ['predat', 'Predať'], ['opravit', 'Opraviť'], ...(o.zberatel ? [['zberatel', 'Zberateľ']] : [])].map(([id, n]) => `<button data-zal="${id}" class="${zalozka === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
       <div class="zoznam">${tovar}</div>
       <p class="slabe"><small>Kúpené veci idú do batohu, a ak sa nezmestia, do skladu na stanici.</small></p>
-    </section>
-    ${dielna(s)}
-    ${rekruti(s)}
-    ${cestovanie(s)}
-    <section class="karta">
+    </section>`;
+  const osetrovnaSekcia = () => `<section class="karta">
       <h3>🩺 Ošetrovňa – ${esc(o.lekar.meno)}</h3>
       <p class="slabe"><small>Na stanici sa životy dopĺňajú samé (pomaly). Lekár ťa dá dokopy hneď${s.postava.zraneny ? ' a vylieči aj ťažké zranenie' : ''}.</small></p>
       <button ${o.lekar.cena > 0 && s.postava.naboje >= o.lekar.cena ? '' : 'disabled'} id="osetrit">${o.lekar.cena > 0 ? `Ošetriť za 💰 ${o.lekar.cena}` : 'Si zdravý'}</button>
     </section>`;
+  obsah().innerHTML = `
+    ${hlavicka}
+    ${ludiaNaStanici(s)}
+    <section class="karta rada"><b>🧭 Čo teraz?</b><p>${esc(radaText)}</p>${radaCiel ? `<button class="maly" data-ides="${radaCiel}">${esc(radaTlacidlo)}</button>` : ''}</section>
+    ${o ? obchodSekcia() : OPUSTENA}
+    ${dielna(s)}
+    ${rekruti(s)}
+    ${cestovanie(s)}
+    ${o ? osetrovnaSekcia() : ''}`;
   napojPohlad();
   const q = sel => obsah().querySelectorAll(sel);
   q('[data-zal]').forEach(b => { b.onclick = () => { zalozka = b.dataset.zal; zobrazStanicu(s); }; });
@@ -178,6 +183,6 @@ export function zobrazStanicu(s) {
   q('[data-rekrut-praca]').forEach(sel => { sel.onchange = () => { if (sel.value === 'prepustit' && !confirm('Naozaj prepustiť?')) return zobrazStanicu(s); akcia('/rekruti/prirad', { id: Number(sel.dataset.rekrutPraca), praca: sel.value }, r => r.sprava); }; });
   q('[data-zberatel]').forEach(b => { b.onclick = () => akcia('/obchod/zberatel', { predmet: Number(b.dataset.zberatel) }, r => r.sprava); });
   q('[data-vyrob]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/vyroba/vyrob', { recept: b.dataset.vyrob }, r => r.sprava); }; });
-  document.getElementById('dielnaPrepni').onclick = () => { dielnaOtvorena = !dielnaOtvorena; zobrazStanicu(s); };
-  document.getElementById('osetrit').onclick = () => akcia('/osetrovna', {}, r => `Ošetrený za ${r.cena} 💰`);
+  if (document.getElementById('dielnaPrepni')) document.getElementById('dielnaPrepni').onclick = () => { dielnaOtvorena = !dielnaOtvorena; zobrazStanicu(s); };
+  if (document.getElementById('osetrit')) document.getElementById('osetrit').onclick = () => akcia('/osetrovna', {}, r => `Ošetrený za ${r.cena} 💰`);
 }

@@ -41,6 +41,9 @@
 | 2026-12-21 | Úspešný atentát na hráča ho nezabije natrvalo (ťažké zranenie + strata funkcie). Trvalá smrť hráča len popravou za vlastný zlyhaný čin. | Aby sa hráč nedal vyradiť z hry bez vlastnej chyby. Navrhnuté autorovi, môže zmeniť. |
 | 2026-12-21 | Ríša patrí hlavnej stanici: kto ju vedie, vedie ríšu (aj NPC po prevrate). Vodca je vždy jeden, ostatné stanice vedú správcovia (NPC z rady alebo hráč-občan). | Voľba autora: „leader je vždy iba jeden“; ríša nezanikne, keď vodcu zvrhnú. |
 | 2026-12-21 | Stanica sa dá získať 4 spôsobmi: dohodou, bez boja pri zlej morálke, politicky (prevrat), silou (útok ohlásený 12 h vopred, pakty ho bránia). | Voľba autora: „ako by sa to dialo v realite“. Ohlásenie chráni hráčov, ktorí nie sú online. |
+| 2026-12-21 | Všetkých 58 staníc liniek A, B, C v hre. 54 ako kostry (názov + linka) so šablónou; dajú sa preskúmať a obsadiť (vodca stanice, 3 prieskumy, 150 💰, 40 osadníkov). Obsadená stanica sa pripojí k ríši. | Zadanie autora: „každá stanica preskúmateľná a obsaditeľná po splnení podmienok“, dokončí ich časom. |
+| 2026-12-21 | Cestovanie len medzi susednými stanicami na linkách (predtým priame skratky medzi štartovacími stanicami). Predvolený úsek 3 min, DC 10. | Keď sú v hre všetky stanice, skratky cez ne by nedávali zmysel. |
+| 2026-12-21 | Predmety NPC sú v tej istej tabuľke ako hráčove (vlastník npc:/rekrut:). Osobný predmet unikátnej postavy sa nedá vziať. | Jeden systém pre hráča aj NPC (pravidlo 8). |
 
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).
