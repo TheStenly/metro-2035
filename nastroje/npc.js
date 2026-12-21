@@ -3,6 +3,11 @@
 //   npm run npc -- historia            posledných 30 udalostí histórie sveta
 //   npm run npc -- ozivit ID           vráti mŕtvu alebo nezvestnú postavu (zapíše sa do histórie s vysvetlením)
 //   npm run npc -- zabit ID            trvalá smrť postavy so všetkými následkami (napr. po príbehovej udalosti)
+//   npm run npc -- udrzba              spustí hodinovú údržbu hneď (stanice, dopĺňanie rekrutov, platy)
+//   npm run npc -- doplnit [STANICA]   doplní ponuku rekrutov na cieľový počet (všetky stanice alebo jednu)
+//   npm run npc -- rekruti STANICA N   vygeneruje presne N nových rekrutov na stanicu
+//   npm run npc -- limity              limity a rýchlosť dopĺňania pre každú stanicu (nastavenie: data/npc/rekruti.json)
+//   npm run npc -- umrtia              prehľad úmrtí (unikátne postavy aj rekruti)
 // Pozor: smrť unikátnej postavy má byť trvalá. Oživenie použi len pri chybe hry alebo s vierohodným príbehom.
 
 const db = require('../server/db');
@@ -36,6 +41,34 @@ if (prikaz === 'zoznam') {
   const n = najdi();
   db.transakcia(() => npc.zabi(n.id, null, `${n.meno} zomrel(a). (zásah správcu hry)`));
   console.log(`${n.meno} je mŕtvy/mŕtva. Následky (nálada blízkych, zlyhané úlohy) sa uplatnili.`);
+} else if (prikaz === 'udrzba') {
+  const v = require('../server/logika/udrzba').spusti();
+  console.log(`Stanice: ${v.stanice}, noví rekruti: ${v.noviRekruti}, hráči s najatými ľuďmi: ${v.hraci}.`, v.spravy.join(' '));
+} else if (prikaz === 'doplnit') {
+  const rekruti = require('../server/logika/rekruti');
+  for (const s of data.stanice.filter(x => !id || x.id === id)) {
+    let n = 0;
+    db.transakcia(() => { while (rekruti.ponukaStanice(s.id).length < rekruti.cielPonuky(s.id)) { rekruti.generuj(s.id); n++; } });
+    console.log(`${s.nazov}: doplnených ${n}, v ponuke ${rekruti.ponukaStanice(s.id).length}.`);
+  }
+} else if (prikaz === 'rekruti') {
+  const n = Number(process.argv[4]);
+  if (!data.stanicePodlaId[id] || !(n > 0)) { console.log('Použitie: npm run npc -- rekruti STANICA POČET'); process.exit(1); }
+  require('../server/logika/rekruti').vygeneruj(id, n);
+  console.log(`Vygenerovaných ${n} rekrutov na stanici ${data.stanicePodlaId[id].nazov}.`);
+} else if (prikaz === 'limity') {
+  const rekruti = require('../server/logika/rekruti'), sprava = require('../server/logika/sprava');
+  console.log('stanica'.padEnd(16), 'obyv.', 'cieľ ponuky', 'v ponuke', 'najatí', 'šanca/h');
+  for (const s of data.stanice) {
+    const najati = db.prepare("SELECT COUNT(*) n FROM rekruti WHERE stanica = ? AND stav = 'najaty'").get(s.id).n;
+    console.log(s.id.padEnd(16), String(sprava.nacitajRiadok(s.id).obyvatelia).padEnd(5), String(rekruti.cielPonuky(s.id)).padEnd(11), String(rekruti.ponukaStanice(s.id).length).padEnd(8), String(najati).padEnd(6), (rekruti.sancaDoplnenia(s.id) * 100).toFixed(0) + ' %');
+  }
+  console.log('\nNastavenie: data/npc/rekruti.json (ponuka, doplnanie, obyvatelia, maxNajatych, lojalita, cena).');
+} else if (prikaz === 'umrtia') {
+  for (const h of db.prepare("SELECT * FROM svet_historia WHERE typ = 'smrt' ORDER BY id DESC LIMIT 50").all())
+    console.log(new Date(h.cas).toLocaleString('sk-SK'), h.text);
+  const r = db.prepare("SELECT stav, COUNT(*) n FROM rekruti WHERE stav IN ('mrtvy', 'odisiel', 'prebehol') GROUP BY stav").all();
+  console.log('Rekruti spolu:', r.map(x => `${x.stav} ${x.n}`).join(', ') || 'žiadne straty');
 } else {
-  console.log('Príkazy: zoznam | historia | ozivit ID | zabit ID');
+  console.log('Príkazy: zoznam | historia | ozivit ID | zabit ID | udrzba | doplnit [STANICA] | rekruti STANICA N | limity | umrtia');
 }

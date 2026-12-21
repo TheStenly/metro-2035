@@ -217,6 +217,9 @@ function hodinaStanice(st, t) {
   if (sp < M.odchodPod) percent -= Math.max(0, M.odchod - (e.rast || 0));
   if (sp > M.prichodNad && st.obyvatelia < kapacita(st, e)) percent += Math.max(0, M.prichod + (e.rast || 0));
   z.obyvatelia = (z.obyvatelia || 0) + st.obyvatelia * percent / 100 / 24;
+  // Dopĺňanie: keď populácia klesne pod minimum (smrť, odchod, vojna), prichádzajú ľudia – rýchlejšie na bezpečnú stanicu s jedlom.
+  const O = data.rekruti.obyvatelia, minimum = k.obyvatelia * O.minPodiel;
+  if (st.obyvatelia < minimum) z.obyvatelia += st.obyvatelia * O.zaHodinu * (st.hodnoty.bezpecnost / 50) * (dniZasob(st, 'jedlo') >= 1 ? 1 : 0.3);
   const ludia = Math.trunc(z.obyvatelia);
   if (ludia) {
     st.obyvatelia += ludia; z.obyvatelia -= ludia;

@@ -68,7 +68,8 @@ function generuj(stanica, t = cas.teraz()) {
 // ---------- Ponuka na stanici ----------
 function cielPonuky(stanica) {
   const P = R().ponuka, obyv = require('./sprava').nacitajRiadok(stanica).obyvatelia;
-  return obmedz(P.min + Math.floor(obyv / P.naObyvatelov), P.min, P.max);
+  const L = { min: P.min, max: P.max, ...(P.stanice?.[stanica] || {}) };   // vlastné limity stanice z konfigurácie
+  return obmedz(L.min + Math.floor(obyv / P.naObyvatelov), L.min, L.max);
 }
 // Šanca za hodinu, že pribudne rekrut – lepšia stanica priťahuje ľudí.
 function sancaDoplnenia(stanica) {

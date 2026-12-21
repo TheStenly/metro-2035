@@ -57,6 +57,14 @@ menia sa len úpravou dát. Inventár a výstroj NPC: ⏳ (zatiaľ len charakter
 ## Správa hry
 `npm run npc -- zoznam | historia | ozivit ID | zabit ID`
 
+## Tri úrovne NPC (zadanie „NPC, frakcie a politika“)
+| Úroveň | Stav | Kde |
+|---|---|---|
+| A) Unikátne postavy | ✅ | 35 postáv v `data/npc/postavy.json` (vyššie). Správanie vodcov frakcií: etapa 3. |
+| B) Obyvatelia | ✅ | Populácia je číslo v správe stanice (`sprava_stanice.obyvatelia`), jednotlivci sa negenerujú do DB. Pre atmosféru 6 obyvateľov na stanicu z generátora. Pod minimom (60 % počiatočnej) prichádzajú prisťahovalci. |
+| C) Rekruti | ✅ | `server/logika/rekruti.js`, nastavenie `data/npc/rekruti.json`. Ponuka 3–6, cena, plat, lojalita, práca, odchod/krádež/prebehnutie. |
+| Hodinová údržba | ✅ | `server/logika/udrzba.js` (spúšťa server). Správca: `npm run npc -- udrzba / doplnit / rekruti / limity / umrtia`. |
+
 ## Postavy
 
 35 unikátnych postáv: Anděl 7, Florenc 7, Hlavní nádraží 8, Kačerov 6 a 7 vzdialených (kryt CO pod Folimankou,

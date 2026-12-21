@@ -121,3 +121,22 @@ test('dopĺňanie za čas: ponuka sa doplní, starí čakatelia odídu', () => {
   assert.equal(rekruti.ponukaStanice('kacerov').length, rekruti.cielPonuky('kacerov'));
   assert.equal(rekruti.doplnPonuku('kacerov'), 0, 'bez uplynutého času nič');
 });
+
+test('hodinová údržba: prepočíta stanice, doplní rekrutov, strhne platy; populácia pod minimom rastie', () => {
+  const udrzba = require('../server/logika/udrzba');
+  const p = na(novaPostava(), 'andel', 2000);
+  const id = najmiPrveho(p);
+  posunDni(id, 1);
+  const v = udrzba.spusti();
+  assert.equal(v.stanice, data.stanice.length);
+  assert.ok(v.hraci >= 1);
+  assert.ok(rekruti.nacitaj(id).mzda_cas > rekruti.nacitaj(id).od - DEN, 'plat strhnutý');
+  // Vlastné limity stanice z konfigurácie.
+  data.rekruti.ponuka.stanice.andel = { min: 6, max: 6 };
+  assert.equal(rekruti.cielPonuky('andel'), 6);
+  delete data.rekruti.ponuka.stanice.andel;
+  // Populácia pod minimom: pribúdajú prisťahovalci.
+  db.prepare("UPDATE sprava_stanice SET obyvatelia = 100, cas = cas - ? WHERE stanica = 'kacerov'").run(48 * HODINA);
+  sprava.aktualizuj('kacerov');
+  assert.ok(sprava.nacitajRiadok('kacerov').obyvatelia > 100);
+});

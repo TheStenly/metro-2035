@@ -4,7 +4,10 @@
     "_poznamka": "Koľko rekrutov stanica ponúka: min + 1 za každých 'naObyvatelov' obyvateľov, najviac max.",
     "min": 3,
     "max": 6,
-    "naObyvatelov": 150
+    "naObyvatelov": 150,
+    "stanice": {
+      "_poznamka": "Voliteľné: vlastné limity pre konkrétnu stanicu, napr. \"florenc\": {\"min\": 4, \"max\": 8}."
+    }
   },
   "doplnanie": {
     "_poznamka": "Šanca za hodinu, že pribudne nový rekrut (ak je ponuka pod cieľom). Upravuje sa podľa stavu stanice: spokojnosť a bezpečnosť nad/pod 50, úroveň ubytovania, nedostatok jedla.",
@@ -312,5 +315,9 @@
     "dielna": "opravy",
     "osetrovna": "medicina",
     "kuchyna": "vyroba"
+  },
+  "udrzba": {
+    "_poznamka": "Hodinová údržba na serveri: prepočíta stanice, doplní rekrutov, strhne platy. 'minut' = ako často (reálne minúty pri rýchlosti 1). Vypnúť sa dá premennou prostredia METRO_BEZ_UDRZBY=1.",
+    "minut": 60
   }
 }

@@ -12,3 +12,5 @@ app.use((err, req, res, next) => {
   res.status(500).json({ chyba: 'Chyba servera. Skús to znova.' });
 });
 app.listen(PORT, '0.0.0.0', () => console.log(`Server beží na http://localhost:${PORT}`));
+// Hodinová údržba sveta: stanice žijú, rekruti sa dopĺňajú, platy sa strhávajú (aj keď nikto nie je prihlásený).
+require('./logika/udrzba').naplanuj();
