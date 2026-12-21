@@ -96,7 +96,7 @@
     "maxDni": 10
   },
   "tick": {
-    "maxHodin": 240
+    "maxHodin": 480
   },
   "npcHlasovanie": {
     "_poznamka": "NPC člen rady hlasuje podľa súčtu (zmena hodnoty × jeho preferencia) + postoj k vodcovi (ak navrhol vodca) + vzťah k navrhovateľovi / 25. Nad prahom ZA, pod −prahom PROTI, inak sa zdrží.",

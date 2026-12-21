@@ -1,7 +1,7 @@
 {
   "_poznamka": "Rozhodovacie udalosti stanice (v štýle Frostpunku). Systém každú hodinu zváži novú udalosť, ak stanica žiadnu nemá. podmienky: zasobyPod (zásoba na menej ako N dní spotreby), hodnotaPod/hodnotaNad, skupinaPod (spokojnosť skupiny), zakon (platí zákon), rozpocetNad, nahoda (len náhodne, nižšia šanca), len_nasledok (len ako následok inej). dosledky: hodnoty (šok), zasoby, rozpocet, obyvatelia, docasne (dočasné opatrenie), nasleduje (iná udalosť so šancou), zosadVodcu. Keď nikto s právomocou nerozhodne do 'lehota' hodín, rozhodne rada podľa svojich hodnôt (delegovanie).",
   "lehota": 12,
-  "sancaZaHodinu": 0.08,
+  "sancaZaHodinu": 0.015,
   "udalosti": [
     {
       "id": "nedostatok_jedla",

@@ -115,18 +115,45 @@
       "rezim": [
         {
           "od": 6,
-          "do": 20,
-          "cinnost": "obchoduje pri pulte"
+          "typ": "jedlo",
+          "miesto": "trh",
+          "text": "raňajkuje pri pulte"
+        },
+        {
+          "od": 6.5,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "obchoduje pri pulte"
+        },
+        {
+          "od": 13,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje a vyzvedá novinky"
+        },
+        {
+          "od": 14,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "obchoduje pri pulte"
         },
         {
           "od": 20,
-          "do": 22,
-          "cinnost": "počíta tržbu"
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "počíta tržbu"
         },
         {
-          "od": 22,
-          "do": 6,
-          "cinnost": "spí pri tovare"
+          "od": 21,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "hrá karty o drobné"
+        },
+        {
+          "od": 23,
+          "typ": "spanok",
+          "miesto": "trh",
+          "text": "spí pri tovare"
         }
       ],
       "dialog": {
@@ -248,7 +275,35 @@
           1
         ]
       ],
-      "osobnyPredmet": "osobne_pepa_hrdlicka"
+      "osobnyPredmet": "osobne_pepa_hrdlicka",
+      "rezimDni": {
+        "7": [
+          {
+            "od": 8,
+            "typ": "jedlo",
+            "miesto": "vyvarovna",
+            "text": "dlho raňajkuje"
+          },
+          {
+            "od": 9,
+            "typ": "praca",
+            "miesto": "trh",
+            "text": "nedeľný trh – zjednáva vo veľkom"
+          },
+          {
+            "od": 16,
+            "typ": "oddych",
+            "miesto": "krcma",
+            "text": "oslavuje tržbu"
+          },
+          {
+            "od": 22,
+            "typ": "spanok",
+            "miesto": "trh",
+            "text": "spí pri tovare"
+          }
+        ]
+      }
     },
     {
       "id": "alena_stastna",
@@ -365,19 +420,46 @@
       ],
       "rezim": [
         {
+          "od": 6.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "zje niečo v stoji"
+        },
+        {
           "od": 7,
-          "do": 19,
-          "cinnost": "ordinuje na ošetrovni"
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "ordinuje na ošetrovni"
+        },
+        {
+          "od": 13,
+          "typ": "jedlo",
+          "miesto": "osetrovna",
+          "text": "obeduje nad kartotékou"
+        },
+        {
+          "od": 13.5,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "ordinuje na ošetrovni"
         },
         {
           "od": 19,
-          "do": 23,
-          "cinnost": "robí inventúru liekov"
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "robí inventúru liekov"
+        },
+        {
+          "od": 21,
+          "typ": "oddych",
+          "miesto": "nastupiste",
+          "text": "sedí sama na lavičke a dýcha"
         },
         {
           "od": 23,
-          "do": 7,
-          "cinnost": "spí (keď ju nezobudia)"
+          "typ": "spanok",
+          "miesto": "osetrovna",
+          "text": "spí (keď ju nezobudia)"
         }
       ],
       "dialog": {
@@ -594,24 +676,52 @@
       ],
       "rezim": [
         {
+          "od": 6.5,
+          "typ": "jedlo",
+          "miesto": "kancelaria",
+          "text": "raňajkuje nad hláseniami"
+        },
+        {
           "od": 7,
-          "do": 12,
-          "cinnost": "úraduje v kancelárii"
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "úraduje v kancelárii"
         },
         {
           "od": 12,
-          "do": 18,
-          "cinnost": "obchádza stanicu"
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje medzi ľuďmi – kvôli dojmu"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "obchádza stanicu"
         },
         {
           "od": 18,
-          "do": 22,
-          "cinnost": "rokuje s radou stanice"
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "rokuje s radou stanice"
         },
         {
-          "od": 22,
-          "do": 7,
-          "cinnost": "spí"
+          "od": 20.5,
+          "typ": "jedlo",
+          "miesto": "kancelaria",
+          "text": "večeria s radou"
+        },
+        {
+          "od": 21.5,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "pripíja si s voličmi"
+        },
+        {
+          "od": 23,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
         }
       ],
       "dialog": {
@@ -728,7 +838,53 @@
           1
         ]
       ],
-      "osobnyPredmet": "osobne_jaroslav_bem"
+      "osobnyPredmet": "osobne_jaroslav_bem",
+      "rezimDni": {
+        "1": [
+          {
+            "od": 6.5,
+            "typ": "jedlo",
+            "miesto": "kancelaria",
+            "text": "raňajkuje"
+          },
+          {
+            "od": 7,
+            "typ": "praca",
+            "miesto": "nastupiste",
+            "text": "pondelňajšie zhromaždenie stanice"
+          },
+          {
+            "od": 10,
+            "typ": "praca",
+            "miesto": "kancelaria",
+            "text": "úraduje v kancelárii"
+          },
+          {
+            "od": 13,
+            "typ": "jedlo",
+            "miesto": "vyvarovna",
+            "text": "obeduje"
+          },
+          {
+            "od": 14,
+            "typ": "praca",
+            "miesto": "nastupiste",
+            "text": "obchádza stanicu"
+          },
+          {
+            "od": 20,
+            "typ": "oddych",
+            "miesto": "krcma",
+            "text": "pripíja si s voličmi"
+          },
+          {
+            "od": 23,
+            "typ": "spanok",
+            "miesto": "ubytovna",
+            "text": "spí"
+          }
+        ]
+      }
     },
     {
       "id": "bozena_kroupova",
@@ -838,18 +994,45 @@
       "rezim": [
         {
           "od": 5,
-          "do": 13,
-          "cinnost": "polieva huby v kotolni"
+          "typ": "praca",
+          "miesto": "pestovna",
+          "text": "polieva huby v kotolni"
+        },
+        {
+          "od": 9,
+          "typ": "jedlo",
+          "miesto": "pestovna",
+          "text": "raňajkuje medzi hubami"
+        },
+        {
+          "od": 9.5,
+          "typ": "praca",
+          "miesto": "pestovna",
+          "text": "zbiera úrodu"
         },
         {
           "od": 13,
-          "do": 19,
-          "cinnost": "varí a klebetí"
+          "typ": "praca",
+          "miesto": "vyvarovna",
+          "text": "varí z húb"
+        },
+        {
+          "od": 16,
+          "typ": "oddych",
+          "miesto": "nastupiste",
+          "text": "klebetí so susedkami"
         },
         {
           "od": 19,
-          "do": 5,
-          "cinnost": "spí"
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "večeria"
+        },
+        {
+          "od": 20,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
         }
       ],
       "dialog": {
@@ -1048,19 +1231,46 @@
       ],
       "rezim": [
         {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "zje porciu v stoji"
+        },
+        {
           "od": 6,
-          "do": 14,
-          "cinnost": "velí hliadke v tuneli"
+          "typ": "hliadka",
+          "miesto": "hliadka",
+          "text": "velí hliadke v tuneli"
         },
         {
           "od": 14,
-          "do": 18,
-          "cinnost": "cvičí regrútov"
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje so strážou"
+        },
+        {
+          "od": 15,
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "cvičí regrútov"
         },
         {
           "od": 18,
-          "do": 6,
-          "cinnost": "spí s lampou"
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "večeria"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "hliadka",
+          "text": "čistí zbraň pri vstupe do tunela"
+        },
+        {
+          "od": 21,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí s lampou"
         }
       ],
       "dialog": {
@@ -1178,7 +1388,8 @@
           1
         ]
       ],
-      "osobnyPredmet": "osobne_tomas_navratil"
+      "osobnyPredmet": "osobne_tomas_navratil",
+      "chronotyp": "skovranok"
     },
     {
       "id": "klara_doubkova",
@@ -1293,24 +1504,46 @@
       ],
       "rezim": [
         {
+          "od": 7,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje s deťmi"
+        },
+        {
           "od": 8,
-          "do": 13,
-          "cinnost": "učí deti"
+          "typ": "praca",
+          "miesto": "skola",
+          "text": "učí deti"
         },
         {
           "od": 13,
-          "do": 18,
-          "cinnost": "zbiera podpisy"
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 14,
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "zbiera podpisy"
         },
         {
           "od": 18,
-          "do": 22,
-          "cinnost": "schôdza opozície"
+          "typ": "praca",
+          "miesto": "krcma",
+          "text": "vedie schôdzu opozície"
         },
         {
-          "od": 22,
-          "do": 8,
-          "cinnost": "spí"
+          "od": 21,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "debatuje do noci"
+        },
+        {
+          "od": 23,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
         }
       ],
       "dialog": {
@@ -1402,7 +1635,47 @@
           3
         ]
       ],
-      "osobnyPredmet": "osobne_klara_doubkova"
+      "osobnyPredmet": "osobne_klara_doubkova",
+      "rezimDni": {
+        "6": [
+          {
+            "od": 8,
+            "typ": "jedlo",
+            "miesto": "vyvarovna",
+            "text": "raňajkuje"
+          },
+          {
+            "od": 9,
+            "typ": "praca",
+            "miesto": "nastupiste",
+            "text": "sobotné zhromaždenie opozície"
+          },
+          {
+            "od": 13,
+            "typ": "jedlo",
+            "miesto": "vyvarovna",
+            "text": "obeduje"
+          },
+          {
+            "od": 14,
+            "typ": "oddych",
+            "miesto": "skola",
+            "text": "opravuje zošity"
+          },
+          {
+            "od": 18,
+            "typ": "praca",
+            "miesto": "krcma",
+            "text": "vedie schôdzu opozície"
+          },
+          {
+            "od": 23,
+            "typ": "spanok",
+            "miesto": "ubytovna",
+            "text": "spí"
+          }
+        ]
+      }
     },
     {
       "id": "radek_mraz",
@@ -1512,18 +1785,39 @@
       "rezim": [
         {
           "od": 0,
-          "do": 10,
-          "cinnost": "je v tuneloch"
+          "typ": "hliadka",
+          "miesto": "tunel",
+          "text": "stopuje v tuneloch"
+        },
+        {
+          "od": 9,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "zje, čo nájde"
         },
         {
           "od": 10,
-          "do": 16,
-          "cinnost": "spí v kúte nástupišťa"
+          "typ": "spanok",
+          "miesto": "nastupiste",
+          "text": "spí v kúte nástupišťa"
         },
         {
-          "od": 16,
-          "do": 24,
-          "cinnost": "pripravuje sa na cestu"
+          "od": 17,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "mlčky večeria"
+        },
+        {
+          "od": 18,
+          "typ": "praca",
+          "miesto": "sklad",
+          "text": "pripravuje sa na cestu"
+        },
+        {
+          "od": 21,
+          "typ": "oddych",
+          "miesto": "nastupiste",
+          "text": "sedí sám a brúsi nôž"
         }
       ],
       "dialog": {
@@ -1626,7 +1920,8 @@
           2
         ]
       ],
-      "osobnyPredmet": "osobne_radek_mraz"
+      "osobnyPredmet": "osobne_radek_mraz",
+      "chronotyp": "sova"
     },
     {
       "id": "fanda_vozik",
@@ -1740,19 +2035,46 @@
       ],
       "rezim": [
         {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "trh",
+          "text": "raňajkuje pri voze"
+        },
+        {
           "od": 6,
-          "do": 18,
-          "cinnost": "obchoduje na tržnici"
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "obchoduje na tržnici"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje u Marie"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "obchoduje na tržnici"
         },
         {
           "od": 18,
-          "do": 21,
-          "cinnost": "chystá karavánu"
+          "typ": "praca",
+          "miesto": "sklad",
+          "text": "chystá karavánu"
         },
         {
-          "od": 21,
-          "do": 6,
-          "cinnost": "spí vo voze"
+          "od": 20,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "rozpráva historky z ciest"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "trh",
+          "text": "spí vo voze"
         }
       ],
       "dialog": {
@@ -1939,19 +2261,40 @@
       ],
       "rezim": [
         {
+          "od": 7.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "pije náhradnú kávu"
+        },
+        {
           "od": 8,
-          "do": 20,
-          "cinnost": "šije a obväzuje"
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "šije a obväzuje"
+        },
+        {
+          "od": 13,
+          "typ": "jedlo",
+          "miesto": "osetrovna",
+          "text": "obeduje medzi pacientmi"
+        },
+        {
+          "od": 13.5,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "šije a obväzuje"
         },
         {
           "od": 20,
-          "do": 24,
-          "cinnost": "pije v krčme"
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "pije v krčme a vtipkuje"
         },
         {
           "od": 0,
-          "do": 8,
-          "cinnost": "spí"
+          "typ": "spanok",
+          "miesto": "osetrovna",
+          "text": "spí"
         }
       ],
       "dialog": {
@@ -2038,7 +2381,8 @@
           2
         ]
       ],
-      "osobnyPredmet": "osobne_ludvik_kubat"
+      "osobnyPredmet": "osobne_ludvik_kubat",
+      "chronotyp": "sova"
     },
     {
       "id": "viktor_simek",
@@ -2157,24 +2501,46 @@
       ],
       "rezim": [
         {
+          "od": 8,
+          "typ": "jedlo",
+          "miesto": "kancelaria",
+          "text": "raňajkuje sám"
+        },
+        {
           "od": 9,
-          "do": 13,
-          "cinnost": "zasadá v obchodnej rade"
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "zasadá v obchodnej rade"
         },
         {
           "od": 13,
-          "do": 19,
-          "cinnost": "rokuje v kancelárii"
+          "typ": "jedlo",
+          "miesto": "kancelaria",
+          "text": "obeduje s obchodníkmi"
+        },
+        {
+          "od": 14,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "rokuje v kancelárii"
         },
         {
           "od": 19,
-          "do": 23,
-          "cinnost": "večera s dôležitými ľuďmi"
+          "typ": "jedlo",
+          "miesto": "kancelaria",
+          "text": "večera s dôležitými ľuďmi"
+        },
+        {
+          "od": 21,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "z kúta sleduje, kto s kým pije"
         },
         {
           "od": 23,
-          "do": 9,
-          "cinnost": "spí za zamknutými dverami"
+          "typ": "spanok",
+          "miesto": "kancelaria",
+          "text": "spí za zamknutými dverami"
         }
       ],
       "dialog": {
@@ -2399,19 +2765,52 @@
       ],
       "rezim": [
         {
+          "od": 4.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje narýchlo"
+        },
+        {
           "od": 5,
-          "do": 15,
-          "cinnost": "nosí náklad karavány"
+          "typ": "praca",
+          "miesto": "sklad",
+          "text": "nosí náklad karavány"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 12.5,
+          "typ": "praca",
+          "miesto": "sklad",
+          "text": "nosí náklad karavány"
         },
         {
           "od": 15,
-          "do": 18,
-          "cinnost": "trénuje"
+          "typ": "oddych",
+          "miesto": "nastupiste",
+          "text": "trénuje"
         },
         {
           "od": 18,
-          "do": 5,
-          "cinnost": "spí"
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "večeria"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "spieva s nosičmi"
+        },
+        {
+          "od": 21,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
         }
       ],
       "dialog": {
@@ -2494,7 +2893,8 @@
           3
         ]
       ],
-      "osobnyPredmet": "osobne_lenka_paurova"
+      "osobnyPredmet": "osobne_lenka_paurova",
+      "chronotyp": "skovranok"
     },
     {
       "id": "oto_fiala",
@@ -2610,18 +3010,33 @@
       "rezim": [
         {
           "od": 0,
-          "do": 6,
-          "cinnost": "pašuje v tuneloch"
+          "typ": "hliadka",
+          "miesto": "tunel",
+          "text": "pašuje v tuneloch"
         },
         {
           "od": 6,
-          "do": 14,
-          "cinnost": "spí (nikto nevie kde)"
+          "typ": "spanok",
+          "miesto": "tunel",
+          "text": "spí (nikto nevie kde)"
         },
         {
           "od": 14,
-          "do": 24,
-          "cinnost": "vysedáva v krčme a počúva"
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje na dlh"
+        },
+        {
+          "od": 15,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "vysedáva v krčme a počúva"
+        },
+        {
+          "od": 22,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "vybavuje „malé obchody“"
         }
       ],
       "dialog": {
@@ -2734,7 +3149,8 @@
           1
         ]
       ],
-      "osobnyPredmet": "osobne_oto_fiala"
+      "osobnyPredmet": "osobne_oto_fiala",
+      "chronotyp": "sova"
     },
     {
       "id": "marie_holubova",
@@ -2838,18 +3254,39 @@
       "rezim": [
         {
           "od": 4,
-          "do": 14,
-          "cinnost": "varí"
+          "typ": "praca",
+          "miesto": "vyvarovna",
+          "text": "varí"
+        },
+        {
+          "od": 11,
+          "typ": "praca",
+          "miesto": "vyvarovna",
+          "text": "vydáva obedy"
         },
         {
           "od": 14,
-          "do": 20,
-          "cinnost": "vydáva jedlo"
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "konečne si sadne a naje sa"
+        },
+        {
+          "od": 15,
+          "typ": "praca",
+          "miesto": "vyvarovna",
+          "text": "vydáva jedlo"
         },
         {
           "od": 20,
-          "do": 4,
-          "cinnost": "spí"
+          "typ": "oddych",
+          "miesto": "vyvarovna",
+          "text": "umýva kotly a spieva"
+        },
+        {
+          "od": 21,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
         }
       ],
       "dialog": {
@@ -2946,7 +3383,8 @@
           3
         ]
       ],
-      "osobnyPredmet": "osobne_marie_holubova"
+      "osobnyPredmet": "osobne_marie_holubova",
+      "chronotyp": "skovranok"
     },
     {
       "id": "zdenek_rataj",
@@ -3054,24 +3492,46 @@
       ],
       "rezim": [
         {
+          "od": 4.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje so strážou"
+        },
+        {
           "od": 5,
-          "do": 13,
-          "cinnost": "kontroluje stráže"
+          "typ": "hliadka",
+          "miesto": "hliadka",
+          "text": "kontroluje stráže"
         },
         {
           "od": 13,
-          "do": 17,
-          "cinnost": "cvičí strelbu"
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 14,
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "cvičí strelbu"
         },
         {
           "od": 17,
-          "do": 21,
-          "cinnost": "pri rádiu"
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "sedí pri rádiu"
+        },
+        {
+          "od": 20,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "večeria"
         },
         {
           "od": 21,
-          "do": 5,
-          "cinnost": "spí"
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
         }
       ],
       "dialog": {
@@ -3156,7 +3616,8 @@
           12
         ]
       ],
-      "osobnyPredmet": "osobne_zdenek_rataj"
+      "osobnyPredmet": "osobne_zdenek_rataj",
+      "chronotyp": "skovranok"
     },
     {
       "id": "roman_liska",
@@ -3261,19 +3722,40 @@
       ],
       "rezim": [
         {
+          "od": 9.5,
+          "typ": "jedlo",
+          "miesto": "trh",
+          "text": "raňajkuje za pultom"
+        },
+        {
           "od": 10,
-          "do": 22,
-          "cinnost": "obchoduje v hale"
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "obchoduje v hale"
+        },
+        {
+          "od": 15,
+          "typ": "jedlo",
+          "miesto": "trh",
+          "text": "obeduje, oči na tovare"
+        },
+        {
+          "od": 15.5,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "obchoduje v hale"
         },
         {
           "od": 22,
-          "do": 2,
-          "cinnost": "uzatvára „nočné obchody“"
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "uzatvára „nočné obchody“"
         },
         {
           "od": 2,
-          "do": 10,
-          "cinnost": "spí za zamknutou mrežou"
+          "typ": "spanok",
+          "miesto": "sklad",
+          "text": "spí za zamknutou mrežou"
         }
       ],
       "dialog": {
@@ -3311,7 +3793,11 @@
             "typ": "preskumaj",
             "stanica": "hlavni_nadrazi",
             "miesto": "Kancelárie železníc",
-            "text": "Prehľadaj kancelárie železníc, kde má Vondráček skrýšu."
+            "text": "Prehľadaj kancelárie železníc, kde má Vondráček skrýšu. Choď, keď Vondráček spí – v noci tam drží súd.",
+            "hodiny": [
+              4,
+              11
+            ]
           },
           {
             "typ": "volba",
@@ -3376,7 +3862,8 @@
           1
         ]
       ],
-      "osobnyPredmet": "osobne_roman_liska"
+      "osobnyPredmet": "osobne_roman_liska",
+      "chronotyp": "sova"
     },
     {
       "id": "ferdinand_vojtisek",
@@ -3480,19 +3967,40 @@
       ],
       "rezim": [
         {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "kaplnka",
+          "text": "raňajkuje s kňazom"
+        },
+        {
           "od": 6,
-          "do": 12,
-          "cinnost": "zbiera huby v tuneloch"
+          "typ": "praca",
+          "miesto": "tunel",
+          "text": "zbiera huby v tuneloch"
+        },
+        {
+          "od": 11,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
         },
         {
           "od": 12,
-          "do": 20,
-          "cinnost": "lieči"
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "lieči"
         },
         {
-          "od": 20,
-          "do": 6,
-          "cinnost": "spí"
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "kaplnka",
+          "text": "varí odvary a modlí sa"
+        },
+        {
+          "od": 21,
+          "typ": "spanok",
+          "miesto": "osetrovna",
+          "text": "spí"
         }
       ],
       "dialog": {
@@ -3573,7 +4081,8 @@
           2
         ]
       ],
-      "osobnyPredmet": "osobne_ferdinand_vojtisek"
+      "osobnyPredmet": "osobne_ferdinand_vojtisek",
+      "chronotyp": "skovranok"
     },
     {
       "id": "vlastimil_hejda",
@@ -3678,19 +4187,40 @@
       ],
       "rezim": [
         {
+          "od": 8,
+          "typ": "jedlo",
+          "miesto": "trh",
+          "text": "raňajkuje pri čaji"
+        },
+        {
           "od": 9,
-          "do": 19,
-          "cinnost": "triedi archív a vykupuje"
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "triedi archív a vykupuje"
+        },
+        {
+          "od": 13,
+          "typ": "jedlo",
+          "miesto": "trh",
+          "text": "obeduje nad knihou"
+        },
+        {
+          "od": 14,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "triedi archív a vykupuje"
         },
         {
           "od": 19,
-          "do": 23,
-          "cinnost": "číta pri sviečke"
+          "typ": "oddych",
+          "miesto": "trh",
+          "text": "číta pri sviečke"
         },
         {
           "od": 23,
-          "do": 9,
-          "cinnost": "spí medzi knihami"
+          "typ": "spanok",
+          "miesto": "trh",
+          "text": "spí medzi knihami"
         }
       ],
       "dialog": {
@@ -3893,19 +4423,40 @@
       ],
       "rezim": [
         {
+          "od": 9,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje medzi robotníkmi"
+        },
+        {
           "od": 10,
-          "do": 16,
-          "cinnost": "organizuje schôdze"
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "organizuje schôdze"
         },
         {
-          "od": 16,
-          "do": 22,
-          "cinnost": "hliadkuje s odborom"
+          "od": 14,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
         },
         {
-          "od": 22,
-          "do": 10,
-          "cinnost": "spí, vždy na inom mieste"
+          "od": 15,
+          "typ": "hliadka",
+          "miesto": "nastupiste",
+          "text": "hliadkuje s odborom"
+        },
+        {
+          "od": 21,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "hovorí k ľuďom v krčme"
+        },
+        {
+          "od": 23,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí, vždy na inom mieste"
         }
       ],
       "dialog": {
@@ -4027,7 +4578,8 @@
           1
         ]
       ],
-      "osobnyPredmet": "osobne_sarka_benesova"
+      "osobnyPredmet": "osobne_sarka_benesova",
+      "chronotyp": "sova"
     },
     {
       "id": "juraj_hudak",
@@ -4130,19 +4682,46 @@
       ],
       "rezim": [
         {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "zje dve porcie"
+        },
+        {
           "od": 6,
-          "do": 16,
-          "cinnost": "kope a nosí"
+          "typ": "praca",
+          "miesto": "tunel",
+          "text": "kope a nosí"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "tunel",
+          "text": "kope a nosí"
         },
         {
           "od": 16,
-          "do": 20,
-          "cinnost": "hliadkuje s odborom"
+          "typ": "hliadka",
+          "miesto": "nastupiste",
+          "text": "hliadkuje s odborom"
         },
         {
           "od": 20,
-          "do": 6,
-          "cinnost": "spí a spieva v spánku"
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "večeria"
+        },
+        {
+          "od": 21,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí a spieva v spánku"
         }
       ],
       "dialog": {
@@ -4220,7 +4799,8 @@
           3
         ]
       ],
-      "osobnyPredmet": "osobne_juraj_hudak"
+      "osobnyPredmet": "osobne_juraj_hudak",
+      "chronotyp": "skovranok"
     },
     {
       "id": "ivana_kovarova",
@@ -4329,8 +4909,33 @@
       "rezim": [
         {
           "od": 0,
-          "do": 24,
-          "cinnost": "sedí v kúte nástupišťa a pozoruje"
+          "typ": "spanok",
+          "miesto": "nastupiste",
+          "text": "drieme sediac v kúte"
+        },
+        {
+          "od": 7,
+          "typ": "oddych",
+          "miesto": "nastupiste",
+          "text": "sedí v kúte nástupišťa a pozoruje"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "kaplnka",
+          "text": "berie si polievku od kňaza"
+        },
+        {
+          "od": 13,
+          "typ": "oddych",
+          "miesto": "nastupiste",
+          "text": "sedí v kúte nástupišťa a pozoruje"
+        },
+        {
+          "od": 20,
+          "typ": "oddych",
+          "miesto": "nastupiste",
+          "text": "šepká si s tmou"
         }
       ],
       "dialog": {
@@ -4538,19 +5143,34 @@
       ],
       "rezim": [
         {
+          "od": 4,
+          "typ": "spanok",
+          "miesto": "kancelaria",
+          "text": "spí pod strážou"
+        },
+        {
+          "od": 11,
+          "typ": "jedlo",
+          "miesto": "krcma",
+          "text": "raňajkuje v krčme, ktorú „chráni“"
+        },
+        {
           "od": 12,
-          "do": 20,
-          "cinnost": "vyberá výpalné"
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "vyberá výpalné"
+        },
+        {
+          "od": 18,
+          "typ": "jedlo",
+          "miesto": "krcma",
+          "text": "večeria s bandou"
         },
         {
           "od": 20,
-          "do": 4,
-          "cinnost": "drží súd v kancelárii"
-        },
-        {
-          "od": 4,
-          "do": 12,
-          "cinnost": "spí pod strážou"
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "drží súd v kancelárii"
         }
       ],
       "dialog": {
@@ -4638,7 +5258,8 @@
           18
         ]
       ],
-      "osobnyPredmet": "osobne_max_vondracek"
+      "osobnyPredmet": "osobne_max_vondracek",
+      "chronotyp": "sova"
     },
     {
       "id": "benedikt_sykora",
@@ -4746,24 +5367,52 @@
       ],
       "rezim": [
         {
-          "od": 6,
-          "do": 10,
-          "cinnost": "slúži omšu"
+          "od": 5.5,
+          "typ": "modlitba",
+          "miesto": "kaplnka",
+          "text": "ranná modlitba"
         },
         {
-          "od": 10,
-          "do": 18,
-          "cinnost": "rozdáva polievku"
+          "od": 6,
+          "typ": "modlitba",
+          "miesto": "kaplnka",
+          "text": "slúži omšu"
+        },
+        {
+          "od": 8,
+          "typ": "jedlo",
+          "miesto": "kaplnka",
+          "text": "raňajkuje chlieb a čaj"
+        },
+        {
+          "od": 9,
+          "typ": "praca",
+          "miesto": "kaplnka",
+          "text": "rozdáva polievku"
+        },
+        {
+          "od": 15,
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "navštevuje chorých"
         },
         {
           "od": 18,
-          "do": 22,
-          "cinnost": "hrá šach s Mastičkárom"
+          "typ": "oddych",
+          "miesto": "kaplnka",
+          "text": "hrá šach s Mastičkárom"
+        },
+        {
+          "od": 21,
+          "typ": "modlitba",
+          "miesto": "kaplnka",
+          "text": "večerná modlitba"
         },
         {
           "od": 22,
-          "do": 6,
-          "cinnost": "spí v kaplnke"
+          "typ": "spanok",
+          "miesto": "kaplnka",
+          "text": "spí v kaplnke"
         }
       ],
       "dialog": {
@@ -4842,7 +5491,47 @@
           1
         ]
       ],
-      "osobnyPredmet": "osobne_benedikt_sykora"
+      "osobnyPredmet": "osobne_benedikt_sykora",
+      "rezimDni": {
+        "7": [
+          {
+            "od": 6,
+            "typ": "modlitba",
+            "miesto": "kaplnka",
+            "text": "nedeľná omša – kaplnka praská vo švíkoch"
+          },
+          {
+            "od": 10,
+            "typ": "jedlo",
+            "miesto": "kaplnka",
+            "text": "raňajkuje s veriacimi"
+          },
+          {
+            "od": 11,
+            "typ": "praca",
+            "miesto": "kaplnka",
+            "text": "rozdáva polievku"
+          },
+          {
+            "od": 16,
+            "typ": "oddych",
+            "miesto": "kaplnka",
+            "text": "hrá šach s Mastičkárom"
+          },
+          {
+            "od": 21,
+            "typ": "modlitba",
+            "miesto": "kaplnka",
+            "text": "večerná modlitba"
+          },
+          {
+            "od": 22,
+            "typ": "spanok",
+            "miesto": "kaplnka",
+            "text": "spí v kaplnke"
+          }
+        ]
+      }
     },
     {
       "id": "hynek_bartos",
@@ -4956,19 +5645,40 @@
       ],
       "rezim": [
         {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "dielna",
+          "text": "raňajkuje pri ponku"
+        },
+        {
           "od": 6,
-          "do": 18,
-          "cinnost": "pracuje v dielni"
+          "typ": "praca",
+          "miesto": "dielna",
+          "text": "pracuje v dielni"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "dielna",
+          "text": "obeduje, ani nezloží nástroj"
+        },
+        {
+          "od": 12.5,
+          "typ": "praca",
+          "miesto": "dielna",
+          "text": "pracuje v dielni"
         },
         {
           "od": 18,
-          "do": 22,
-          "cinnost": "kreslí plány drezíny"
+          "typ": "oddych",
+          "miesto": "dielna",
+          "text": "kreslí plány drezíny"
         },
         {
           "od": 22,
-          "do": 6,
-          "cinnost": "spí v dielni"
+          "typ": "spanok",
+          "miesto": "dielna",
+          "text": "spí v dielni"
         }
       ],
       "dialog": {
@@ -5178,13 +5888,39 @@
       "rezim": [
         {
           "od": 7,
-          "do": 19,
-          "cinnost": "ošetruje"
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "ošetruje"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje a vtipkuje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "ošetruje"
         },
         {
           "od": 19,
-          "do": 7,
-          "cinnost": "drží pohotovosť"
+          "typ": "jedlo",
+          "miesto": "osetrovna",
+          "text": "večeria"
+        },
+        {
+          "od": 20,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "drží pohotovosť"
+        },
+        {
+          "od": 1,
+          "typ": "spanok",
+          "miesto": "osetrovna",
+          "text": "drieme na lehátku (pohotovosť)"
         }
       ],
       "dialog": {
@@ -5391,19 +6127,40 @@
       ],
       "rezim": [
         {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "kancelaria",
+          "text": "raňajkuje nad tabuľkami"
+        },
+        {
           "od": 6,
-          "do": 14,
-          "cinnost": "kontroluje generátory"
+          "typ": "praca",
+          "miesto": "dielna",
+          "text": "kontroluje generátory"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "dielna",
+          "text": "kontroluje generátory"
         },
         {
           "od": 14,
-          "do": 20,
-          "cinnost": "technická rada"
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "vedie technickú radu"
         },
         {
           "od": 20,
-          "do": 6,
-          "cinnost": "spí (pri telefóne z meniarne)"
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí (pri telefóne z meniarne)"
         }
       ],
       "dialog": {
@@ -5493,7 +6250,8 @@
           2
         ]
       ],
-      "osobnyPredmet": "osobne_dana_vlckova"
+      "osobnyPredmet": "osobne_dana_vlckova",
+      "chronotyp": "skovranok"
     },
     {
       "id": "pavel_srutek",
@@ -5598,18 +6356,39 @@
       "rezim": [
         {
           "od": 6,
-          "do": 18,
-          "cinnost": "pracuje v dielni"
+          "typ": "praca",
+          "miesto": "dielna",
+          "text": "pracuje v dielni"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "dielna",
+          "text": "pracuje v dielni"
         },
         {
           "od": 18,
-          "do": 23,
-          "cinnost": "potajomky stavia kušu"
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "večeria"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "sklad",
+          "text": "potajomky stavia kušu"
         },
         {
           "od": 23,
-          "do": 6,
-          "cinnost": "spí"
+          "typ": "spanok",
+          "miesto": "dielna",
+          "text": "spí"
         }
       ],
       "dialog": {
@@ -5831,19 +6610,46 @@
       ],
       "rezim": [
         {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "nastupiste",
+          "text": "raňajkuje vo vozni"
+        },
+        {
           "od": 6,
-          "do": 14,
-          "cinnost": "kontroluje koľajisko"
+          "typ": "praca",
+          "miesto": "kolajisko",
+          "text": "kontroluje koľajisko"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "kolajisko",
+          "text": "kontroluje koľajisko"
         },
         {
           "od": 14,
-          "do": 20,
-          "cinnost": "pomáha Hynkovi s drezínou"
+          "typ": "praca",
+          "miesto": "dielna",
+          "text": "pomáha Hynkovi s drezínou"
         },
         {
           "od": 20,
-          "do": 6,
-          "cinnost": "spí v starom vozni"
+          "typ": "oddych",
+          "miesto": "kolajisko",
+          "text": "leští starý vozeň"
+        },
+        {
+          "od": 21,
+          "typ": "spanok",
+          "miesto": "kolajisko",
+          "text": "spí v starom vozni"
         }
       ],
       "dialog": {
@@ -6021,19 +6827,40 @@
       ],
       "rezim": [
         {
+          "od": 7,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
           "od": 8,
-          "do": 16,
-          "cinnost": "meria tunely"
+          "typ": "praca",
+          "miesto": "tunel",
+          "text": "meria tunely"
         },
         {
           "od": 16,
-          "do": 22,
-          "cinnost": "kreslí mapy"
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "neskoro obeduje"
+        },
+        {
+          "od": 17,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "kreslí mapy"
         },
         {
           "od": 22,
-          "do": 8,
-          "cinnost": "spí"
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "vymieňa informácie pri pohári"
+        },
+        {
+          "od": 0,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
         }
       ],
       "dialog": {
@@ -6146,7 +6973,8 @@
           1
         ]
       ],
-      "osobnyPredmet": "osobne_eva_machova"
+      "osobnyPredmet": "osobne_eva_machova",
+      "chronotyp": "sova"
     },
     {
       "id": "arnost_vacek",
@@ -6154,7 +6982,7 @@
       "vek": 74,
       "pohlavie": "muž",
       "stanica": null,
-      "domov": "kryt civilnej ochrany pod Folimankou",
+      "domov": "Protiatómový kryt pod Pankrácom",
       "frakcia": null,
       "dolezitost": "klucova",
       "typ": "Vojenský veliteľ",
@@ -6250,9 +7078,28 @@
       ],
       "rezim": [
         {
-          "od": 0,
-          "do": 24,
-          "cinnost": "velí bunkru"
+          "od": 5,
+          "typ": "praca",
+          "miesto": "mimo",
+          "text": "velí bunkru"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "mimo",
+          "text": "obeduje s posádkou"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "mimo",
+          "text": "velí bunkru"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "mimo",
+          "text": "spí v bunkri"
         }
       ],
       "dialog": {
@@ -6298,7 +7145,50 @@
           3
         ]
       ],
-      "osobnyPredmet": "osobne_arnost_vacek"
+      "osobnyPredmet": "osobne_arnost_vacek",
+      "rezimDni": {
+        "1": [
+          {
+            "od": 5,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "ide tunelom na Kačerov"
+          },
+          {
+            "od": 9,
+            "typ": "praca",
+            "miesto": "trh",
+            "text": "vyjednáva o zásobách pre bunker",
+            "kde": "kacerov"
+          },
+          {
+            "od": 14,
+            "typ": "jedlo",
+            "miesto": "vyvarovna",
+            "text": "obeduje s veliteľmi stanice",
+            "kde": "kacerov"
+          },
+          {
+            "od": 15,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "vracia sa do bunkra"
+          },
+          {
+            "od": 19,
+            "typ": "praca",
+            "miesto": "mimo",
+            "text": "velí bunkru"
+          },
+          {
+            "od": 22,
+            "typ": "spanok",
+            "miesto": "mimo",
+            "text": "spí v bunkri"
+          }
+        ]
+      },
+      "domovStanica": "pankrac"
     },
     {
       "id": "tichy",
@@ -6306,7 +7196,7 @@
       "vek": null,
       "pohlavie": "muž",
       "stanica": null,
-      "domov": "Metro 2 (neznáme)",
+      "domov": "Metro 2 – druhá sieť pod Hlavným nádražím",
       "frakcia": null,
       "dolezitost": "klucova",
       "typ": "Záhada",
@@ -6389,9 +7279,29 @@
       "vztahy": [],
       "rezim": [
         {
-          "od": 0,
-          "do": 24,
-          "cinnost": "neznáme"
+          "od": 4,
+          "typ": "spanok",
+          "miesto": "mimo",
+          "text": "spí niekde v druhej sieti"
+        },
+        {
+          "od": 14,
+          "typ": "praca",
+          "miesto": "mimo",
+          "text": "chodí chodbami druhej siete"
+        },
+        {
+          "od": 23,
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "mlčky vymieňa na konci nástupišťa",
+          "kde": "hlavni_nadrazi"
+        },
+        {
+          "od": 2,
+          "typ": "cesta",
+          "miesto": "mimo",
+          "text": "mizne v šachte"
         }
       ],
       "dialog": {
@@ -6418,7 +7328,8 @@
           1
         ]
       ],
-      "osobnyPredmet": "osobne_tichy"
+      "osobnyPredmet": "osobne_tichy",
+      "domovStanica": "hlavni_nadrazi"
     },
     {
       "id": "hedvika_mala",
@@ -6426,7 +7337,7 @@
       "vek": 68,
       "pohlavie": "žena",
       "stanica": null,
-      "domov": "Vyšehrad (linka C)",
+      "domov": "Vyšehradská pevnosť",
       "frakcia": null,
       "dolezitost": "vyznamna",
       "typ": "Diplomat",
@@ -6510,9 +7421,28 @@
       "vztahy": [],
       "rezim": [
         {
-          "od": 0,
-          "do": 24,
-          "cinnost": "cestuje medzi stanicami"
+          "od": 7,
+          "typ": "praca",
+          "miesto": "mimo",
+          "text": "prijíma poslov v pevnosti"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "mimo",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "mimo",
+          "text": "píše listy staniciam"
+        },
+        {
+          "od": 21,
+          "typ": "spanok",
+          "miesto": "mimo",
+          "text": "spí v pevnosti"
         }
       ],
       "dialog": {
@@ -6552,7 +7482,92 @@
           2
         ]
       ],
-      "osobnyPredmet": "osobne_hedvika_mala"
+      "osobnyPredmet": "osobne_hedvika_mala",
+      "rezimDni": {
+        "3": [
+          {
+            "od": 6,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "cestuje na Kačerov"
+          },
+          {
+            "od": 10,
+            "typ": "praca",
+            "miesto": "kancelaria",
+            "text": "rokuje s vedením stanice",
+            "kde": "kacerov"
+          },
+          {
+            "od": 13,
+            "typ": "jedlo",
+            "miesto": "vyvarovna",
+            "text": "obeduje s radou",
+            "kde": "kacerov"
+          },
+          {
+            "od": 14,
+            "typ": "praca",
+            "miesto": "nastupiste",
+            "text": "počúva ľudí na nástupišti",
+            "kde": "kacerov"
+          },
+          {
+            "od": 18,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "vracia sa na Vyšehrad"
+          },
+          {
+            "od": 22,
+            "typ": "spanok",
+            "miesto": "mimo",
+            "text": "spí v pevnosti"
+          }
+        ],
+        "5": [
+          {
+            "od": 6,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "cestuje na Florenc"
+          },
+          {
+            "od": 10,
+            "typ": "praca",
+            "miesto": "kancelaria",
+            "text": "rokuje s obchodnou radou",
+            "kde": "florenc"
+          },
+          {
+            "od": 13,
+            "typ": "jedlo",
+            "miesto": "vyvarovna",
+            "text": "obeduje",
+            "kde": "florenc"
+          },
+          {
+            "od": 14,
+            "typ": "praca",
+            "miesto": "trh",
+            "text": "prechádza sa trhom a počúva",
+            "kde": "florenc"
+          },
+          {
+            "od": 18,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "vracia sa na Vyšehrad"
+          },
+          {
+            "od": 22,
+            "typ": "spanok",
+            "miesto": "mimo",
+            "text": "spí v pevnosti"
+          }
+        ]
+      },
+      "domovStanica": "vysehrad"
     },
     {
       "id": "bohumil_kaspar",
@@ -6560,7 +7575,7 @@
       "vek": 70,
       "pohlavie": "muž",
       "stanica": null,
-      "domov": "Dejvická (linka A)",
+      "domov": "Laboratórium pod Dejvickou",
       "frakcia": null,
       "dolezitost": "vyznamna",
       "typ": "Vedec",
@@ -6645,9 +7660,28 @@
       "vztahy": [],
       "rezim": [
         {
-          "od": 0,
-          "do": 24,
-          "cinnost": "pracuje v laboratóriu"
+          "od": 9,
+          "typ": "praca",
+          "miesto": "mimo",
+          "text": "pracuje v laboratóriu"
+        },
+        {
+          "od": 14,
+          "typ": "jedlo",
+          "miesto": "mimo",
+          "text": "zabudne obedovať"
+        },
+        {
+          "od": 15,
+          "typ": "praca",
+          "miesto": "mimo",
+          "text": "pracuje v laboratóriu"
+        },
+        {
+          "od": 2,
+          "typ": "spanok",
+          "miesto": "mimo",
+          "text": "zaspí nad mikroskopom"
         }
       ],
       "dialog": {
@@ -6697,7 +7731,52 @@
           1
         ]
       ],
-      "osobnyPredmet": "osobne_bohumil_kaspar"
+      "osobnyPredmet": "osobne_bohumil_kaspar",
+      "rezimDni": {
+        "6": [
+          {
+            "od": 6,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "cestuje na Hlavné nádražie"
+          },
+          {
+            "od": 11,
+            "typ": "praca",
+            "miesto": "trh",
+            "text": "vykupuje sklo a chemikálie",
+            "kde": "hlavni_nadrazi"
+          },
+          {
+            "od": 14,
+            "typ": "jedlo",
+            "miesto": "vyvarovna",
+            "text": "obeduje a zabudne zaplatiť",
+            "kde": "hlavni_nadrazi"
+          },
+          {
+            "od": 15,
+            "typ": "praca",
+            "miesto": "trh",
+            "text": "vyzvedá u antikvára staré knihy",
+            "kde": "hlavni_nadrazi"
+          },
+          {
+            "od": 19,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "vracia sa do laboratória"
+          },
+          {
+            "od": 2,
+            "typ": "spanok",
+            "miesto": "mimo",
+            "text": "zaspí nad mikroskopom"
+          }
+        ]
+      },
+      "chronotyp": "sova",
+      "domovStanica": "dejvicka"
     },
     {
       "id": "zuzana_pospisilova",
@@ -6705,7 +7784,7 @@
       "vek": 58,
       "pohlavie": "žena",
       "stanica": null,
-      "domov": "Můstek (linky A a B)",
+      "domov": "Sklady pod Můstkom",
       "frakcia": null,
       "dolezitost": "vyznamna",
       "typ": "Obchodník",
@@ -6789,9 +7868,28 @@
       "vztahy": [],
       "rezim": [
         {
-          "od": 0,
-          "do": 24,
-          "cinnost": "riadi sklady"
+          "od": 6,
+          "typ": "praca",
+          "miesto": "mimo",
+          "text": "riadi sklady"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "mimo",
+          "text": "obeduje v sklade"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "mimo",
+          "text": "riadi sklady"
+        },
+        {
+          "od": 21,
+          "typ": "spanok",
+          "miesto": "mimo",
+          "text": "spí pri sklade"
         }
       ],
       "dialog": {
@@ -6831,7 +7929,92 @@
           2
         ]
       ],
-      "osobnyPredmet": "osobne_zuzana_pospisilova"
+      "osobnyPredmet": "osobne_zuzana_pospisilova",
+      "rezimDni": {
+        "2": [
+          {
+            "od": 5,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "vedie náklad na Florenc"
+          },
+          {
+            "od": 9,
+            "typ": "praca",
+            "miesto": "trh",
+            "text": "predáva vo veľkom",
+            "kde": "florenc"
+          },
+          {
+            "od": 13,
+            "typ": "jedlo",
+            "miesto": "vyvarovna",
+            "text": "obeduje u Marie",
+            "kde": "florenc"
+          },
+          {
+            "od": 14,
+            "typ": "praca",
+            "miesto": "trh",
+            "text": "uzatvára dodávky",
+            "kde": "florenc"
+          },
+          {
+            "od": 18,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "vracia sa na Můstek"
+          },
+          {
+            "od": 22,
+            "typ": "spanok",
+            "miesto": "mimo",
+            "text": "spí pri sklade"
+          }
+        ],
+        "5": [
+          {
+            "od": 5,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "vedie náklad na Anděl"
+          },
+          {
+            "od": 9,
+            "typ": "praca",
+            "miesto": "trh",
+            "text": "predáva vo veľkom",
+            "kde": "andel"
+          },
+          {
+            "od": 13,
+            "typ": "jedlo",
+            "miesto": "vyvarovna",
+            "text": "obeduje",
+            "kde": "andel"
+          },
+          {
+            "od": 14,
+            "typ": "praca",
+            "miesto": "trh",
+            "text": "uzatvára dodávky",
+            "kde": "andel"
+          },
+          {
+            "od": 18,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "vracia sa na Můstek"
+          },
+          {
+            "od": 22,
+            "typ": "spanok",
+            "miesto": "mimo",
+            "text": "spí pri sklade"
+          }
+        ]
+      },
+      "domovStanica": "mustek"
     },
     {
       "id": "lojza_hruby",
@@ -6839,7 +8022,7 @@
       "vek": 60,
       "pohlavie": "muž",
       "stanica": null,
-      "domov": "opustené stanice za Palmovkou (linka B)",
+      "domov": "Brloh v tuneli za Smíchovským nádražím",
       "frakcia": null,
       "dolezitost": "bezna",
       "typ": "Lovec",
@@ -6923,9 +8106,22 @@
       "vztahy": [],
       "rezim": [
         {
-          "od": 0,
-          "do": 24,
-          "cinnost": "loví v tuneloch"
+          "od": 20,
+          "typ": "hliadka",
+          "miesto": "mimo",
+          "text": "loví v tuneloch"
+        },
+        {
+          "od": 6,
+          "typ": "spanok",
+          "miesto": "mimo",
+          "text": "spí v brlohu"
+        },
+        {
+          "od": 14,
+          "typ": "praca",
+          "miesto": "mimo",
+          "text": "sťahuje kože a brúsi zbrane"
         }
       ],
       "dialog": {
@@ -6962,7 +8158,51 @@
           2
         ]
       ],
-      "osobnyPredmet": "osobne_lojza_hruby"
+      "osobnyPredmet": "osobne_lojza_hruby",
+      "rezimDni": {
+        "6": [
+          {
+            "od": 6,
+            "typ": "spanok",
+            "miesto": "mimo",
+            "text": "spí v brlohu"
+          },
+          {
+            "od": 12,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "nesie kože na Anděl"
+          },
+          {
+            "od": 14,
+            "typ": "praca",
+            "miesto": "trh",
+            "text": "predáva kože a mäso",
+            "kde": "andel"
+          },
+          {
+            "od": 18,
+            "typ": "oddych",
+            "miesto": "krcma",
+            "text": "pije a mlčí",
+            "kde": "andel"
+          },
+          {
+            "od": 21,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "vracia sa na lov"
+          },
+          {
+            "od": 22,
+            "typ": "hliadka",
+            "miesto": "mimo",
+            "text": "loví v tuneloch"
+          }
+        ]
+      },
+      "chronotyp": "sova",
+      "domovStanica": "smichovske_nadrazi"
     },
     {
       "id": "kristyna_malkova",
@@ -6970,7 +8210,7 @@
       "vek": 42,
       "pohlavie": "žena",
       "stanica": null,
-      "domov": "Smíchovské nádraží (linka B)",
+      "domov": "Kanály pod Florencom",
       "frakcia": null,
       "dolezitost": "bezna",
       "typ": "Pašerák",
@@ -7059,9 +8299,22 @@
       ],
       "rezim": [
         {
-          "od": 0,
-          "do": 24,
-          "cinnost": "na cestách"
+          "od": 6,
+          "typ": "spanok",
+          "miesto": "mimo",
+          "text": "spí v úkryte v kanáloch"
+        },
+        {
+          "od": 14,
+          "typ": "praca",
+          "miesto": "mimo",
+          "text": "pripravuje zásielky liekov"
+        },
+        {
+          "od": 21,
+          "typ": "cesta",
+          "miesto": "mimo",
+          "text": "na ceste tunelmi"
         }
       ],
       "dialog": {
@@ -7099,7 +8352,92 @@
           2
         ]
       ],
-      "osobnyPredmet": "osobne_kristyna_malkova"
+      "osobnyPredmet": "osobne_kristyna_malkova",
+      "rezimDni": {
+        "2": [
+          {
+            "od": 6,
+            "typ": "spanok",
+            "miesto": "mimo",
+            "text": "spí v úkryte v kanáloch"
+          },
+          {
+            "od": 14,
+            "typ": "praca",
+            "miesto": "mimo",
+            "text": "pripravuje zásielky liekov"
+          },
+          {
+            "od": 22,
+            "typ": "praca",
+            "miesto": "trh",
+            "text": "potichu predáva lieky",
+            "kde": "hlavni_nadrazi"
+          },
+          {
+            "od": 3,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "mizne v tuneli"
+          }
+        ],
+        "4": [
+          {
+            "od": 6,
+            "typ": "spanok",
+            "miesto": "mimo",
+            "text": "spí v úkryte v kanáloch"
+          },
+          {
+            "od": 14,
+            "typ": "praca",
+            "miesto": "mimo",
+            "text": "pripravuje zásielky liekov"
+          },
+          {
+            "od": 22,
+            "typ": "praca",
+            "miesto": "osetrovna",
+            "text": "prináša lieky sanitárovi",
+            "kde": "kacerov"
+          },
+          {
+            "od": 3,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "mizne v tuneli"
+          }
+        ],
+        "6": [
+          {
+            "od": 6,
+            "typ": "spanok",
+            "miesto": "mimo",
+            "text": "spí v úkryte v kanáloch"
+          },
+          {
+            "od": 14,
+            "typ": "praca",
+            "miesto": "mimo",
+            "text": "pripravuje zásielky liekov"
+          },
+          {
+            "od": 22,
+            "typ": "praca",
+            "miesto": "trh",
+            "text": "potichu predáva lieky",
+            "kde": "florenc"
+          },
+          {
+            "od": 3,
+            "typ": "cesta",
+            "miesto": "mimo",
+            "text": "mizne v kanáli"
+          }
+        ]
+      },
+      "chronotyp": "sova",
+      "domovStanica": "florenc"
     }
   ]
 }

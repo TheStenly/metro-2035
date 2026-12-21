@@ -24,6 +24,35 @@ function chybajuci(stanicaId, sluzba) {
 const NAHR = () => data.npcPravidla.nahradnik;
 const nasobokObchodu = (p, k) => !stanica(p).obchodnik ? 1 : (chybajuci(p.stanica, 'obchod') ? NAHR().obchod[k] : 1);
 const zaokruhli = n => Math.max(1, Math.round(n));
+
+// ---------- Otváracie hodiny (denný cyklus NPC) ----------
+// Mimo hodín obchodníka alebo lekára môžeš zaklopať: zaplatíš príplatok a spiaca postava bude mrzutá
+// (vzťah sa zhorší raz za herný deň). Náhradník za mŕtvu postavu má otvorené stále.
+function mimoHodin(p, typ) {
+  if (!data.stanicePodlaId[p.stanica][typ === 'obchod' ? 'obchodnik' : typ] || chybajuci(p.stanica, typ)) return null;
+  const s = require('./den').sluzba(p.stanica, typ);
+  return s.otvorene ? null : s;
+}
+const nasobokHodin = (p, typ) => { const s = mimoHodin(p, typ); return s ? 1 + s.priplatok / 100 : 1; };
+function zaklop(p, typ) {
+  const s = mimoHodin(p, typ);
+  if (!s?.vztah) return;
+  const den = cas.hodiny().den;
+  if (db.prepare('INSERT OR IGNORE INTO udrzba VALUES (?, ?)').run(`zaklop:${p.hrac_id}:${s.npc.id}:${den}`, cas.teraz()).changes)
+    require('./npc').zmenVztah(p.hrac_id, s.npc.id, s.vztah);
+}
+// Kedy služba znova otvorí (hľadá sa dopredu po polhodinách herného času).
+function otvoriO(n) {
+  const den = require('./den'), krok = cas.svetMinut(30);
+  for (let i = 1, t = cas.teraz() + krok; i <= 48; i++, t += krok) if (den.teraz(n, t)?.otvorene) return t;
+  return null;
+}
+function hodinyPrehlad(p, typ) {
+  const s = mimoHodin(p, typ);
+  if (!s) return { otvorene: true };
+  const o = otvoriO(s.npc);
+  return { otvorene: false, meno: s.npc.meno, text: s.v.text, spi: s.v.spi, priplatok: s.priplatok, otvori: o ? { cas: o, hodiny: cas.hodiny(o).text } : null };
+}
 const E = () => data.ekonomika;
 
 // Dopyt: stanica a jej frakcia platia viac za to, čo potrebujú.
@@ -51,13 +80,13 @@ function trh(stanicaId, id) {
 
 function cenaNakup(p, id) {
   const o = stanica(p).obchodnik, b = postava.bonusy(p), d = inventar.def(id);
-  return zaokruhli(d.cena * o.prirazka * nasobokObchodu(p, 'prirazka') * sprava.obchodPre(p, d.kategoria).nakup * dopyt(p.stanica, d.kategoria) * trh(p.stanica, id) * (1 - (b.cenaNakup || 0) / 100));
+  return zaokruhli(nasobokHodin(p, 'obchod') * d.cena * o.prirazka * nasobokObchodu(p, 'prirazka') * sprava.obchodPre(p, d.kategoria).nakup * dopyt(p.stanica, d.kategoria) * trh(p.stanica, id) * (1 - (b.cenaNakup || 0) / 100));
 }
 function cenaVykup(p, r) {
   const d = inventar.def(r.definicia), o = stanica(p).obchodnik, b = postava.bonusy(p);
   const q = d.stack ? 1 : data.kvalityPodlaId[r.kvalita]?.nasobokCeny || 1;
   const st = loot.stavRiadku(r);
-  return Math.max(1, Math.floor(d.cena * q * o.vykupnaCena * nasobokObchodu(p, 'vykup') * sprava.obchodPre(p, d.kategoria).vykup * (st ? st.cena : 1) * dopyt(p.stanica, d.kategoria) * trh(p.stanica, r.definicia) * (1 + (b.cenaPredaj || 0) / 100)));
+  return Math.max(1, Math.floor(d.cena * q * o.vykupnaCena / nasobokHodin(p, 'obchod') * nasobokObchodu(p, 'vykup') * sprava.obchodPre(p, d.kategoria).vykup * (st ? st.cena : 1) * dopyt(p.stanica, d.kategoria) * trh(p.stanica, r.definicia) * (1 + (b.cenaPredaj || 0) / 100)));
 }
 // Zberateľ: platí zberateľskú hodnotu × stav × jeho násobok (+ bonus vyjednávania z povolania).
 function cenaZberatel(p, r) {
@@ -71,7 +100,7 @@ function cenaOpravy(p, r) {
   const chyba = 1 - r.zivotnost / d.zivotnost;
   if (chyba <= 0) return 0;
   const q = data.kvalityPodlaId[r.kvalita]?.nasobokCeny || 1;
-  return zaokruhli(d.cena * q * chyba * 0.5 * (o.opravaNasobok || 1) * nasobokObchodu(p, 'oprava') * sprava.nasobokSluzby(p, 'opravaCena') * Math.max(0.1, 1 - (b.oprava || 0) / 100));
+  return zaokruhli(nasobokHodin(p, 'obchod') * d.cena * q * chyba * 0.5 * (o.opravaNasobok || 1) * nasobokObchodu(p, 'oprava') * sprava.nasobokSluzby(p, 'opravaCena') * Math.max(0.1, 1 - (b.oprava || 0) / 100));
 }
 const vykupuje = (p, id) => stanica(p).obchodnik.vykupuje.includes(inventar.def(id).kategoria);
 
@@ -93,6 +122,7 @@ function kup(p, id, n = 1) {
     inventar.pridaj(p.hrac_id, id, n - zmesti, 'sklad');
     zmenTrh(p.stanica, id, -n);
     sprava.priNakupe(p, spolu, inventar.def(id).kategoria);   // daň / clo do pokladnice stanice
+    zaklop(p, 'obchod');
     return { ok: true, cena: spolu, doSkladu: n - zmesti };
   });
 }
@@ -112,6 +142,7 @@ function predaj(p, predmetId, n = 1) {
     db.prepare('UPDATE postavy SET naboje = naboje + ? WHERE hrac_id = ?').run(spolu, p.hrac_id);
     postava.trenujSkill(p.hrac_id, 'obchod', spolu >= 20);
     if (spolu >= 10) postava.pridajXp(p.hrac_id, Math.floor(spolu / 10));   // XP aj za obchod (nielen za boj)
+    zaklop(p, 'obchod');
     return { ok: true, cena: spolu };
   });
 }
@@ -144,6 +175,7 @@ function oprav(p, predmetId) {
     db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ?').run(cena, p.hrac_id);
     db.prepare('UPDATE predmety SET zivotnost = ? WHERE id = ?').run(inventar.def(r.definicia).zivotnost, r.id);
     postava.pridajXp(p.hrac_id, 2);
+    zaklop(p, 'obchod');
     return { ok: true, cena };
   });
 }
@@ -153,7 +185,7 @@ function cenaLiecenia(p, st) {
   const l = stanica(p).lekar, nasobok = chybajuci(p.stanica, 'lekar') ? NAHR().lekar.cena : 1;
   const chyba = Math.max(0, st.maxZivoty - p.zivoty);
   const zakon = sprava.nasobokSluzby(p, 'lekarCena');   // nemocnica, štrajk lekárov
-  return chyba <= 0 && !st.zraneny ? 0 : Math.max(1, Math.round(chyba * l.cenaZaZivot * nasobok * zakon)) + (st.zraneny ? 10 : 0);
+  return chyba <= 0 && !st.zraneny ? 0 : Math.round((Math.max(1, Math.round(chyba * l.cenaZaZivot * nasobok * zakon)) + (st.zraneny ? 10 : 0)) * nasobokHodin(p, 'lekar'));
 }
 function liecenie(p) {
   const st = postava.statistiky(p), l = stanica(p).lekar;
@@ -162,6 +194,7 @@ function liecenie(p) {
   const cena = cenaLiecenia(p, st);
   if (p.naboje < cena) return { chyba: `Ošetrenie stojí ${cena} nábojov.` };
   db.prepare('UPDATE postavy SET naboje = naboje - ?, zivoty = ?, zraneny_do = 0, krvacanie = 0 WHERE hrac_id = ?').run(cena, st.maxZivoty, p.hrac_id);
+  zaklop(p, 'lekar');
   return { ok: true, cena };
 }
 
@@ -180,7 +213,8 @@ function prehlad(p) {
     zakony: (() => { const o = sprava.obchodPre(p); return { zakaz: o.zakaz, clo: o.clo, dan: o.dan, nakup: Math.round((o.nakup - 1) * 100), vykup: Math.round((o.vykup - 1) * 100) }; })(),
     dopyt: Object.entries(s.dopyt || {}).filter(([, v]) => v > 1).map(([k]) => k),
     opravy: inventar.riadky(p.hrac_id).filter(r => r.zivotnost !== null && cenaOpravy(p, r) > 0).map(r => ({ id: r.id, cena: cenaOpravy(p, r) })),
-    lekar: { meno: chybajuci(p.stanica, 'lekar') ? NAHR().lekar.meno : s.lekar.meno, cena: cenaLiecenia(p, st) },
+    lekar: { meno: chybajuci(p.stanica, 'lekar') ? NAHR().lekar.meno : s.lekar.meno, cena: cenaLiecenia(p, st), hodiny: hodinyPrehlad(p, 'lekar') },
+    hodiny: hodinyPrehlad(p, 'obchod'),
   };
 }
 

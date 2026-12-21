@@ -66,6 +66,8 @@ function stav(hracId) {
   const s = data.stanicePodlaId[p.stanica];
   return {
     cas: cas.teraz(),
+    // Herné hodiny: klient ich ďalej počíta sám (pomer = koľko herných sekúnd ubehne za skutočnú).
+    hodiny: (({ o, ...h }) => ({ ...h, pomer: cas.pomer() * cas.rychlost() }))(cas.hodiny()),
     postava: postava.prehlad(p),
     povolanie: data.povolaniaPodlaId[p.povolanie],
     schopnostiData: data.boj.schopnosti,
@@ -79,6 +81,8 @@ function stav(hracId) {
     cesta: cesta.prehlad(p),
     ludia: npc.katalog(p),
     rekruti: rekruti.prehlad(p),
+    klebetyCena: npc.cenaKlebiet(p.stanica),
+    ktoKde: require('../logika/den').naStanicke(p.stanica, hracId).map(g => ({ miesto: g.miesto, ludia: g.ludia.map(x => ({ id: x.id, meno: x.meno, portret: x.portret, text: x.text, ikona: x.ikona, spi: x.spi, pozna: x.pozna })) })),
     osadnici: require('../logika/obsadenie').verbovaniePrehlad(p),
     obyvatelia: require('../logika/obyvatelia').obyvatelia(p.stanica),
     kronika: loot.posledneNalezy(10).map(n => ({ cas: n.cas, hrac: n.meno, predmet: data.predmetyPodlaId[n.definicia]?.nazov, ikona: data.predmetyPodlaId[n.definicia]?.ikona,
@@ -162,6 +166,7 @@ r.post('/npc/vybava', vyzadujPrihlasenie, akcia(naStanici((p, b) => {
   return { chyba: 'Neznáma akcia.' };
 })));
 r.post('/klebety', vyzadujPrihlasenie, akcia(naStanici(p => npc.klebety(p))));
+r.post('/rekruti/zmena', vyzadujPrihlasenie, akcia(naStanici((p, b) => rekruti.zmena(p, b.id, b.zmena))));
 r.post('/rekruti/prirad', vyzadujPrihlasenie, akcia(naStanici((p, b) => rekruti.prirad(p, b.id, b.praca))));
 r.post('/sprava/vodca/odstup', vyzadujPrihlasenie, spr(p => sprava.odstupVodcu(p)));
 // Cesty k moci (výzva, škandál, vydieranie, prevrat, atentát) a tresty.

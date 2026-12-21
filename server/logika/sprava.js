@@ -16,7 +16,8 @@ const kocky = require('./kocky');
 
 const S = () => data.sprava;
 const P = () => data.sprava.pravidla;
-const HODINA = () => cas.minut(60);
+const HODINA = () => cas.svetMinut(60);     // herná hodina (svet stanice beží rýchlejšie, pozri cas.js)
+const HODINA_SKUT = () => cas.minut(60);    // skutočná hodina: lehoty na reakciu hráča (hlasovanie, udalosti, občianstvo)
 const HODNOTY = () => S().hodnoty.hodnoty.map(h => h.id);
 const ZASOBY = ['jedlo', 'voda', 'energia'];
 const obmedz = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
@@ -185,7 +186,7 @@ function aktualizuj(stanica) {
       if (JSON.stringify(st) !== pred) uloz(st);
       return st;
     }
-    if (hodin > P().tick.maxHodin) { st.cas = teraz - P().tick.maxHodin * H; hodin = P().tick.maxHodin; }   // dlhá pauza: prepočítaj len posledných 10 dní
+    if (hodin > P().tick.maxHodin) { st.cas = teraz - P().tick.maxHodin * H; hodin = P().tick.maxHodin; }   // dlhá pauza: prepočítaj len posledných 20 herných dní
     skontrolujVodcu(stanica);
     for (let i = 0; i < hodin; i++) {
       st.cas += H;
@@ -261,7 +262,7 @@ function terminy(st, t) {
   }
   for (const n of db.prepare("SELECT * FROM sprava_navrhy WHERE stanica = ? AND stav = 'hlasuje' AND koniec <= ?").all(st.stanica, t)) uzavri(n.id, true, st);
   for (const u of db.prepare("SELECT * FROM sprava_udalosti WHERE stanica = ? AND stav = 'otvorena'").all(st.stanica))
-    if (u.vznik + u.lehota * HODINA() <= t) vyries(st, u, null, t);
+    if (u.vznik + u.lehota * HODINA_SKUT() <= t) vyries(st, u, null, t);
 }
 
 // ---------- Udalosti ----------
@@ -280,7 +281,7 @@ function splna(st, u, e) {
 function mozno_udalost(st, e, t) {
   const U = S().udalosti;
   if (!kocky.sanca(U.sancaZaHodinu * require('./rise').nasobokUdalosti(st.stanica))) return;   // väčšia ríša = viac žiadostí
-  const nedavne = new Set(db.prepare('SELECT udalost FROM sprava_udalosti WHERE stanica = ? AND vznik > ?').all(st.stanica, t - 72 * HODINA()).map(r => r.udalost));
+  const nedavne = new Set(db.prepare('SELECT udalost FROM sprava_udalosti WHERE stanica = ? AND vznik > ?').all(st.stanica, t - 72 * HODINA_SKUT()).map(r => r.udalost));
   const mozne = U.udalosti.filter(u => u.vaha > 0 && !nedavne.has(u.id) && splna(st, u, e));
   if (!mozne.length) return;
   let r = kocky.medzi([1, mozne.reduce((a, u) => a + u.vaha, 0)]);
@@ -422,7 +423,7 @@ function zmenObcianstvo(p) {
   if (!konfig(stanica)) return { chyba: 'Táto stanica občianstvo neudeľuje.' };
   if (p.obcan === stanica) return { chyba: 'Tu už si občan.' };
   const k = P().obcianstvo.zmenaKazdychHodin;
-  if (p.obcan_cas && cas.teraz() - p.obcan_cas < k * HODINA()) return { chyba: `Občianstvo sa dá meniť najviac raz za ${k} hodín.` };
+  if (p.obcan_cas && cas.teraz() - p.obcan_cas < k * HODINA_SKUT()) return { chyba: `Občianstvo sa dá meniť najviac raz za ${k} hodín.` };
   return db.transakcia(() => {
     const stara = p.obcan;
     if (stara && konfig(stara)) opustiFunkcie(stara, p);
@@ -556,7 +557,7 @@ function navrhni(p, b) {
   return db.transakcia(() => {
     const t = cas.teraz();
     const id = Number(db.prepare('INSERT INTO sprava_navrhy (stanica, typ, obsah, navrhol, cas, koniec) VALUES (?, ?, ?, ?, ?, ?)')
-      .run(stanica, typ, JSON.stringify(obsah), k, t, t + P().hlasovanie.hodin * HODINA()).lastInsertRowid);
+      .run(stanica, typ, JSON.stringify(obsah), k, t, t + P().hlasovanie.hodin * HODINA_SKUT()).lastInsertRowid);
     historia(stanica, 'navrh', k, `${p.meno} podal návrh: ${text}.`);
     db.prepare('INSERT INTO sprava_hlasy VALUES (?, ?, 1, ?, ?)').run(id, k, 'navrhovateľ', t);
     hlasujuNpc(stanica, id);
@@ -969,7 +970,7 @@ function prehlad(p, stanica = p.stanica) {
     }),
     udalosti: otvUdalosti.map(u => {
       const d = S().udalostiPodlaId[u.udalost];
-      return { id: u.id, nazov: d.nazov, text: d.text, oblast: d.oblast, lehota: u.vznik + u.lehota * HODINA(), kto: S().pravidla.funkcie.filter(f => f.prava.includes('udalost') || f.prava.includes(`udalost:${d.oblast}`)).map(f => f.nazov),
+      return { id: u.id, nazov: d.nazov, text: d.text, oblast: d.oblast, lehota: u.vznik + u.lehota * HODINA_SKUT(), kto: S().pravidla.funkcie.filter(f => f.prava.includes('udalost') || f.prava.includes(`udalost:${d.oblast}`)).map(f => f.nazov),
         moznosti: d.moznosti.map(m => ({ id: m.id, text: m.text, mozne: !(m.vyzaduje?.rozpocet > st.rozpocet), dosledky: [
           ...popisHodnot(m.dosledky.hodnoty),
           ...(m.dosledky.rozpocet ? [`pokladnica ${m.dosledky.rozpocet > 0 ? '+' : ''}${m.dosledky.rozpocet} 💰`] : []),

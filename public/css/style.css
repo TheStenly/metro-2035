@@ -286,3 +286,26 @@ p.chyba { color: #d07a3a; }
 .npc-vybava .riadok-predmetu > div { flex: 1; font-size: 0.85rem; }
 .mini-slot { font-size: 0.7rem; min-width: 4.5rem; }
 .zlate { color: var(--zlato); }
+
+/* Herné hodiny a noc na stanici (denný cyklus) */
+.hud-cas { font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.noc { background-color: #0e0b09; }
+body.noc .karta { filter: brightness(0.86); }
+body.noc #hlavicka { box-shadow: inset 0 -1px 0 #2a2119; }
+.kto-kde .miesto-skupina { margin-top: 8px; }
+.kto-kde .miesto-skupina > small { color: var(--slabe); display: block; margin-bottom: 4px; }
+.kto-kde .clovek { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 0; color: inherit; text-align: left; padding: 4px 0; font: inherit; }
+.kto-kde .clovek > div { display: flex; flex-direction: column; min-width: 0; }
+.kto-kde .clovek small { color: var(--slabe); }
+.kto-kde .clovek.spi { opacity: 0.55; }
+.zatvorene { border-left: 3px solid var(--zlato); padding-left: 8px; margin: 6px 0; }
+.rozvrh-den { list-style: none; padding: 0; margin: 4px 0; }
+.rozvrh-den li { display: flex; gap: 8px; padding: 2px 0; }
+.rozvrh-den li b { min-width: 46px; font-variant-numeric: tabular-nums; color: var(--zlato); }
+.rozvrh-den li.teraz { background: var(--karta2); border-radius: 4px; }
+@media (max-width: 440px) {
+  .logo { font-size: 0.95rem; }
+  #hud { gap: 0.45rem; font-size: 0.8rem; }
+  .hud-hp { width: 58px; }
+}
+@media (max-width: 370px) { .logo span { display: none; } }

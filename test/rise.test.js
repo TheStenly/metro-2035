@@ -10,7 +10,7 @@ const moc = require('../server/logika/moc');
 const rekruti = require('../server/logika/rekruti');
 const cas = require('../server/logika/cas');
 
-const HODINA = cas.minut(60);
+const HODINA = cas.svetMinut(60);   // herná hodina (denné odvody bežia v hernom čase)
 function kocky(k20 = []) {
   const povodne = crypto.randomInt;
   crypto.randomInt = (a, b) => (a === 1 && b === 21 ? (k20.length ? k20.shift() : 10) : a);

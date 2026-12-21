@@ -6,6 +6,21 @@ process.on('exit', () => { for (const k of ['', '-wal', '-shm']) fs.rmSync(subor
 
 const db = require('../server/db');
 const data = require('../server/data');
+
+// Herné hodiny v testoch: pripneme ich na najbližší herný utorok 14:00 (NPC sú v práci na staniciach),
+// aby výsledky nezáviseli od toho, kedy sa testy spúšťajú. Iný čas sa dá skúsiť cez nastavHodinu().
+const cas = require('../server/logika/cas');
+function nastavHodinu(hodina, denTyzdna = 2) {
+  process.env.METRO_POSUN_MS = '0';
+  const krok = cas.svetMinut(1);
+  let t = Date.now() + krok;
+  for (let i = 0; i < 8 * 1440; i++, t += krok) {
+    const h = cas.hodiny(t);
+    if (h.denTyzdna === denTyzdna && h.minutaDna === hodina * 60) break;
+  }
+  process.env.METRO_POSUN_MS = String(t - Date.now() + 1);
+}
+nastavHodinu(14);
 const postava = require('../server/logika/postava');
 
 let n = 0;
@@ -21,4 +36,4 @@ function novaPostava(uprav = {}) {
   if (r.chyba) throw new Error(r.chyba);
   return postava.nacitaj(id);
 }
-module.exports = { db, data, postava, volby, novaPostava };
+module.exports = { db, data, postava, volby, novaPostava, nastavHodinu };

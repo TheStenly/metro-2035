@@ -27,6 +27,7 @@ const data = {
   npc: nacitaj('npc/postavy.json').postavy,
   npcPravidla: nacitaj('npc/pravidla.json'),
   rekruti: nacitaj('npc/rekruti.json'),
+  rozvrhy: nacitaj('npc/rozvrhy.json'),
   linky: nacitaj('stanice/linky.json').linky,
   sablonaStanice: nacitaj('stanice/sablona.json'),
   // Správa staníc (politika, zákony, stavby, udalosti, diplomacia).
@@ -318,6 +319,35 @@ for (const u of data.udalosti) for (const v of u.volby) {
     for (const x of [v.a, v.b]) if (!data.stanicePodlaId[x]) chyby.push(`sprava/stanice.json vztahy: neznáma stanica "${x}"`);
     for (const d of v.dohody) if (!S.dohodyPodlaId[d]?.obojstranna) chyby.push(`sprava/stanice.json vztahy: dohoda "${d}" musí byť obojstranná`);
   }
+}
+
+// Denné rozvrhy NPC (data/npc/rozvrhy.json + rezim v postavách).
+{
+  const RZ = data.rozvrhy;
+  const overBloky = (kde, bloky) => {
+    if (!Array.isArray(bloky) || !bloky.length) return chyby.push(`${kde}: rozvrh je prázdny`);
+    for (const b of bloky) {
+      if (typeof b.od !== 'number' || b.od < 0 || b.od >= 24) chyby.push(`${kde}: zlá hodina "od" ${b.od}`);
+      if (!RZ.cinnosti[b.typ]) chyby.push(`${kde}: neznámy typ činnosti "${b.typ}"`);
+      if (b.miesto !== '@praca' && !RZ.miesta[b.miesto]) chyby.push(`${kde}: neznáme miesto "${b.miesto}"`);
+      if (b.kde && !data.stanicePodlaId[b.kde]) chyby.push(`${kde}: neznáma stanica "${b.kde}"`);
+      if (!b.text) chyby.push(`${kde}: blok bez textu`);
+    }
+    if (new Set(bloky.map(b => b.od)).size !== bloky.length) chyby.push(`${kde}: dva bloky začínajú v rovnakú hodinu`);
+  };
+  for (const n of data.npc) {
+    overBloky(`npc/postavy.json ${n.id} rezim`, n.rezim);
+    for (const [d, b] of Object.entries(n.rezimDni || {})) {
+      if (!/^[1-7]$/.test(d)) chyby.push(`npc/postavy.json ${n.id}: rezimDni "${d}" (deň 1–7)`);
+      overBloky(`npc/postavy.json ${n.id} rezimDni ${d}`, b);
+    }
+    if (n.chronotyp && !(n.chronotyp in RZ.chronotypy)) chyby.push(`npc/postavy.json ${n.id}: neznámy chronotyp "${n.chronotyp}"`);
+    for (const k of n.uloha?.kroky || []) if (k.hodiny && (!Array.isArray(k.hodiny) || k.hodiny.length !== 2 || k.hodiny.some(x => !Number.isInteger(x) || x < 0 || x > 24))) chyby.push(`npc/postavy.json ${n.id}: krok úlohy má zlé "hodiny" (napr. [23, 2])`);
+    if (n.domovStanica && !data.stanicePodlaId[n.domovStanica]) chyby.push(`npc/postavy.json ${n.id}: neznáma domovStanica "${n.domovStanica}"`);
+  }
+  for (const z of ['denna', 'nocna', 'odpocinok']) overBloky(`npc/rozvrhy.json rekruti.${z}`, RZ.rekruti[z]);
+  for (const [pr, m] of Object.entries(RZ.rekruti.miestoPrace)) if (!RZ.miesta[m]) chyby.push(`npc/rozvrhy.json rekruti.miestoPrace ${pr}: neznáme miesto "${m}"`);
+  for (const s of data.stanice) for (const m of Object.keys(s.priestory || {})) if (!RZ.miesta[m]) chyby.push(`stanica ${s.id}: neznámy priestor "${m}"`);
 }
 
 if (chyby.length) {

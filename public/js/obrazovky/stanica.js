@@ -67,6 +67,8 @@ function rekruti(s) {
     <p class="slabe"><small>Plat sa strháva každý deň. Nezaplatený človek stráca lojalitu – potom odíde, kradne alebo prebehne.</small></p>
     ${R.moji.map(r => `<div class="rekrut">${portret(r.portret, 44)}<div><b>${esc(r.meno)}</b> <small class="slabe">${esc(r.povolanie)}${r.zraneny ? ' · 🩹 zranený' : ''}</small>
       <small>${skilly(r)}</small><small>${loj(r)} · plat ${r.plat} 💰/deň · ${esc(r.pracaNazov)}</small>
+      ${r.teraz ? `<small class="slabe">Teraz: ${esc(r.teraz.ikona)} ${esc(r.teraz.text)} · ${esc(r.teraz.miesto.nazov)}</small>` : ''}
+      ${!['sprievod', 'odpocinok'].includes(r.praca) ? `<select data-rekrut-zmena="${r.id}"><option value="denna" ${r.zmena !== 'nocna' ? 'selected' : ''}>☀️ Denná zmena</option><option value="nocna" ${r.zmena === 'nocna' ? 'selected' : ''}>🌙 Nočná zmena (viac vyrobí, +plat)</option></select>` : ''}
       <select data-rekrut-praca="${r.id}">${R.prace.map(x => `<option value="${x.id}" ${x.id === r.praca ? 'selected' : ''}>${esc(x.nazov)}</option>`).join('')}<option value="prepustit">Prepustiť</option></select>
       <details ${otvoreny.has(r.id) ? 'open' : ''} data-rekrut-detail="${r.id}"><summary><small>Príbeh a výbava</small></summary>
         <p><small><i>${esc(r.oSebe.zvlastnost)}</i> ${esc(r.oSebe.teraz)}</small></p>
@@ -90,9 +92,14 @@ function osadnici(s) {
     ${O.osadnici ? '<button class="maly vedlajsie" data-osadnici-prepust>Rozpustiť osadníkov</button>' : ''}</section>`;
 }
 function ludiaNaStanici(s) {
-  const tu = s.ludia.postavy.filter(n => n.tu);
-  if (!tu.length) return '';
-  return `<section class="karta"><h3>👥 Ľudia na stanici</h3><button class="maly vedlajsie" data-klebety>🍺 Vypočuť klebety (3 💰)</button><div class="ludia-riadok">${tu.map(n => `<button class="npc-mini" data-npc="${n.id}">${portret(n.portret, 44)}<small>${esc(n.meno.replace(/ „.*“/, '').split(' ').slice(-1)[0])}</small>${n.pozna !== 'stretnuta' ? '<i class="odznak">?</i>' : ''}</button>`).join('')}</div></section>`;
+  // Kto je kde na stanici a čo robí (denný cyklus). Spoločníci sú s tebou.
+  const moji = s.ludia.postavy.filter(n => n.tu && n.spolocnik?.moj);
+  const skupiny = [...(moji.length ? [{ miesto: { ikona: '🎒', nazov: 'S tebou' }, ludia: moji.map(n => ({ ...n, text: 'je s tebou', ikona: '' })) }] : []), ...(s.ktoKde || [])];
+  if (!skupiny.length) return '<section class="karta"><h3>👥 Ľudia na stanici</h3><p class="slabe"><small>Nikoho známeho tu teraz nevidno.</small></p></section>';
+  const kratke = m => esc(m.replace(/ „.*“/, ''));
+  return `<section class="karta kto-kde"><h3>👥 Kto je kde</h3><button class="maly vedlajsie" data-klebety>🍺 Vypočuť klebety (${s.klebetyCena} 💰)</button>
+    ${skupiny.map(g => `<div class="miesto-skupina"><small>${esc(g.miesto.ikona)} ${esc(g.miesto.nazov)}</small>
+      ${g.ludia.map(n => `<button class="clovek ${n.spi ? 'spi' : ''}" data-npc="${n.id}">${portret(n.portret, 36)}<div><b>${kratke(n.meno)}${n.pozna !== 'stretnuta' ? ' <i class="odznak">?</i>' : ''}</b><small>${esc(n.ikona)} ${esc(n.text)}</small></div></button>`).join('')}</div>`).join('')}</section>`;
 }
 function zobrazCestu(s) {
   const c = s.cesta.aktivna, rozdiel = s.cas - Date.now();
@@ -152,9 +159,11 @@ export function zobrazStanicu(s) {
       <button class="maly" data-oprav="${v.id}" ${s.postava.naboje >= v.cena ? '' : 'disabled'}>🔧 ${v.cena}</button></div>`; }).join('')
       : '<p class="slabe">Všetko je v poriadku, nič netreba opravovať.</p>';
   }
-  // Obchod a ošetrovňa (opustené stanice ich nemajú).
+  // Obchod a ošetrovňa (opustené stanice ich nemajú). Mimo otváracích hodín sa platí príplatok.
+  const zatvorene = h => (h && !h.otvorene ? `<p class="zatvorene"><small>🌙 ${esc(h.meno)} teraz ${esc(h.text)}. ${h.spi ? 'Môžeš zaklopať' : 'Obslúžia ťa aj tak'} – za príplatok ${h.priplatok} %${h.spi ? ' a bude mrzutý' : ''}.${h.otvori ? ` Zvyčajne otvára okolo ${h.otvori.hodiny}.` : ''}</small></p>` : '');
   const obchodSekcia = () => `<section class="karta">
       <h3>🛒 ${esc(o.obchodnik.meno)}</h3><p class="slabe"><small>${esc(o.obchodnik.popis)}</small></p>
+      ${zatvorene(o.hodiny)}
       ${o.zakony.zakaz ? `<p class="chyba"><small>${esc(o.zakony.zakaz)}</small></p>` : ''}
       ${o.zakony.nakup || o.zakony.vykup || o.zakony.dan ? `<p class="slabe"><small>Zákony stanice: ceny ${o.zakony.nakup >= 0 ? '+' : ''}${o.zakony.nakup} %, výkup ${o.zakony.vykup >= 0 ? '+' : ''}${o.zakony.vykup} %${o.zakony.clo ? ` (clo ${o.zakony.clo} %)` : ''}${o.zakony.dan ? ` · ${o.zakony.dan} % z nákupu ide do pokladnice` : ''}.</small></p>` : ''}
       ${o.dopyt.length ? `<p class="slabe"><small>Stanica teraz potrebuje: ${o.dopyt.map(k => KAT[k] || k).join(', ')} – platí za to viac.</small></p>` : ''}
@@ -164,6 +173,7 @@ export function zobrazStanicu(s) {
     </section>`;
   const osetrovnaSekcia = () => `<section class="karta">
       <h3>🩺 Ošetrovňa – ${esc(o.lekar.meno)}</h3>
+      ${zatvorene(o.lekar.hodiny)}
       <p class="slabe"><small>Na stanici sa životy dopĺňajú samé (pomaly). Lekár ťa dá dokopy hneď${s.postava.zraneny ? ' a vylieči aj ťažké zranenie' : ''}.</small></p>
       <button ${o.lekar.cena > 0 && s.postava.naboje >= o.lekar.cena ? '' : 'disabled'} id="osetrit">${o.lekar.cena > 0 ? `Ošetriť za 💰 ${o.lekar.cena}` : 'Si zdravý'}</button>
     </section>`;
@@ -188,6 +198,7 @@ export function zobrazStanicu(s) {
   q('[data-cesta]').forEach(b => { b.onclick = () => akcia('/cesta/zacni', { ciel: b.dataset.cesta }, r => r.sprava); });
   q('[data-rekrut-detail]').forEach(d => { d.ontoggle = () => { const id = Number(d.dataset.rekrutDetail); d.open ? otvoreny.add(id) : otvoreny.delete(id); }; });
   q('[data-rozhovor]').forEach(b => { b.onclick = () => akcia('/rekruti/rozhovor', { id: Number(b.dataset.rozhovor) }, r => r.sprava); });
+  q('[data-rekrut-zmena]').forEach(sel => { sel.onchange = () => akcia('/rekruti/zmena', { id: Number(sel.dataset.rekrutZmena), zmena: sel.value }, r => r.sprava); });
   q('[data-verbuj]').forEach(b => { b.onclick = () => akcia('/osadnici/verbuj', { pocet: Number(document.getElementById('verbuj-n').value) }, r => r.sprava); });
   q('[data-osadnici-prepust]').forEach(b => { b.onclick = () => { if (confirm('Rozpustiť všetkých osadníkov? Peniaze sa nevrátia.')) akcia('/osadnici/prepust', {}, r => r.sprava); }; });
   q('[data-klebety]').forEach(b => { b.onclick = () => akcia('/klebety', {}, r => r.sprava); });

@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const crypto = require('crypto');
-const { db, data, postava, novaPostava } = require('./pomocnik');
+const { db, data, postava, novaPostava, nastavHodinu } = require('./pomocnik');
 const npc = require('../server/logika/npc');
 const inventar = require('../server/logika/inventar');
 const cesta = require('../server/logika/cesta');
@@ -111,7 +111,11 @@ test('úloha s prieskumom a voľbou; smrť je trvalá a pre celý svet', () => {
   vztah(q, 'roman_liska', 30);
   npc.prijmiUlohu(q, 'roman_liska');
   npc.poPrieskume(q.hrac_id, 'hlavni_nadrazi', 'Kancelárie železníc', null);
+  assert.equal(uloha(q, 'roman_liska').krok, 0, 'krok viazaný na čas (4–11) sa poobede nesplní');
+  nastavHodinu(8);
+  npc.poPrieskume(q.hrac_id, 'hlavni_nadrazi', 'Kancelárie železníc', null);
   assert.equal(uloha(q, 'roman_liska').krok, 1);
+  nastavHodinu(14);
   db.prepare("UPDATE npc_stav SET stav = 'zivy' WHERE npc = 'juraj_hudak'").run();   // pre ostatné testy
 });
 

@@ -85,9 +85,50 @@ stretnúť ich pôjde, keď cestovanie dosiahne ich stanice.
 | Dary | ✅ | Darovaná vec prejde do vecí postavy. |
 | Nálezy o NPC v koristi | ⏳ | Listy a denníky o konkrétnych postavách v lokalitách. |
 
+## Herný čas a denný cyklus (2026-12-21)
+**Herný čas** (`server/logika/cas.js`, `data/pravidla/cas.json`):
+- Herný svet beží **6× rýchlejšie** (`pomer`). Herný deň trvá 4 skutočné hodiny, týždeň 28 hodín.
+- V hlavičke hry sú herné hodiny (deň v týždni a čas). V noci (22–6) stanica stmavne.
+- **V hernom čase** beží: hodiny, rozvrhy NPC, prepočet staníc (zásoby, pokladnica, hodnoty, migrácia, stavby), denné odvody ríše, hojenie a nálada NPC.
+- **V skutočnom čase** beží všetko, na čo hráč čaká alebo musí reagovať:
+  - prieskum, cesta a hojenie hráča,
+  - mzdy a výroba vlastných ľudí,
+  - lehoty (hlasovanie, udalosti, ohlásený útok, voľba trestu, väzenie),
+  - cooldowny.
+- Šanca na udalosť stanice je 6× nižšia, aby ich za skutočný deň nebolo viac ako predtým.
+
+**Denný cyklus NPC** (`server/logika/den.js`, `data/npc/rozvrhy.json`):
+- Každá hlavná postava má v `data/npc/postavy.json` rozvrh `rezim`. Blok vyzerá takto: `{ od, typ, miesto, text, kde? }` a trvá do začiatku ďalšieho bloku.
+  - Typy činnosti: spánok, jedlo, práca, oddych, modlitba, hliadka, cesta.
+  - Miesta: ubytovne, trh, dielňa, ošetrovňa, vývarovňa, krčma, kaplnka, kancelária, škola, pestovňa, sklad, koľajisko, hliadka, tunel, mimo.
+  - Iný rozvrh pre konkrétny deň dáš do `rezimDni` (napr. nedeľná omša, pondelňajšie zhromaždenie).
+  - `chronotyp` (ranné vtáča / nočná sova) posunie celý deň.
+  - Každý deň sa rozvrh náhodne posunie o ±30 min. Je to deterministické, takže všetci hráči vidia to isté.
+- Nič sa neukladá. Server vždy vypočíta, kde postava práve je.
+- **Výnimky:** zranená postava leží na ošetrovni. Keď na stanici chýba jedlo, ľudia hladujú. Spoločník je s hráčom.
+- **Dopady na hru:**
+  - Obchodník a lekár majú otváracie hodiny. Mimo nich môžeš zaklopať: obchod je o 25 % drahší, lekár o 50 %. Spiaca postava je mrzutá (−1 vzťah raz za herný deň).
+  - Rozhovor: spiacu postavu zobudíš (−2 vzťah, žiadny denný bonus). Pri oddychu je postava zhovorčivejšia (+1).
+  - Postava v tuneli alebo na ceste nie je na stanici.
+  - Klebety sú lacnejšie, keď niekto sedí v krčme.
+  - Pátranie a atentát sú ľahšie, keď cieľ spí. Nočná hliadka na stanici ich sťaží.
+  - Krok úlohy môže mať `hodiny: [od, do]`. Napríklad Romanova úloha sa dá splniť len 4–11, keď Vondráček spí.
+- **Rekruti** majú dennú alebo nočnú zmenu. Nočná zmena vyrobí o 20 % viac a má plat +1 💰/deň.
+- **Vzdialené postavy (7)** žijú mimo staníc (`domov`, `domovStanica`). Na stanice chodia podľa rozvrhu:
+  - Tichý každú noc na Hlavné nádražie,
+  - Zuzana v utorok na Florenc a v piatok na Anděl,
+  - Hedvika v stredu na Kačerov a v piatok na Florenc,
+  - Arnošt v pondelok na Kačerov,
+  - Bohumil v sobotu na Hlavné nádražie,
+  - Lojza v sobotu na Anděl,
+  - Kristýna v noci v utorok, štvrtok a sobotu.
+
+  Doma ich stretneš pri prieskume ich domovskej stanice (šanca 35 %).
+- V profile postavy, s ktorou si sa stretol, je jej **zvyčajný deň**. Na stanici je prehľad **Kto je kde**.
+
 ## Ďalšie kroky
 1. Inventár a výstroj NPC (rovnaký systém ako hráč – CLAUDE.md pravidlo 8).
 2. Spoločník ako účastník boja (so skupinami).
 3. Vyjednávanie, vyhrážky a prosby s hodom D20 v rozhovore.
 4. NPC v politike: funkcie, hlasovanie, opozícia.
-5. Autonómia: cesty medzi stanicami, zmena práce, vlastné plány, udalostná simulácia.
+5. Autonómia: zmena práce, vlastné plány, udalostná simulácia. *(Denný cyklus a návštevy staníc sú hotové.)*

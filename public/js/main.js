@@ -44,12 +44,33 @@ export async function odhlas() {
   zmazToken(); stav = null; sessionStorage.clear(); vykresli();
 }
 
+// Herné hodiny: server pošle čas pri načítaní stavu, ďalej ich počítame sami (herný čas beží rýchlejšie).
+let hodinyOd = { h: null, lokalne: 0 };
+function herneHodiny() {
+  const h = stav?.hodiny;
+  if (!h) return null;
+  if (hodinyOd.h !== h) hodinyOd = { h, lokalne: Date.now() };
+  const m = Math.floor(h.minutaDna + ((Date.now() - hodinyOd.lokalne) * h.pomer) / 60000);
+  const dni = Math.floor(m / 1440), md = ((m % 1440) + 1440) % 1440;
+  const hodina = Math.floor(md / 60);
+  return { den: h.den + dni, denTyzdna: ((h.denTyzdna - 1 + dni) % 7) + 1, text: `${String(hodina).padStart(2, '0')}:${String(md % 60).padStart(2, '0')}`, noc: hodina >= 22 || hodina < 6 };
+}
+const DNI = ['po', 'ut', 'st', 'št', 'pi', 'so', 'ne'];
+function tikHodin() {
+  const el = document.getElementById('hud-cas'), h = herneHodiny();
+  if (!h) return;
+  if (el) el.textContent = `${h.noc ? '🌙' : '☀️'} ${DNI[h.denTyzdna - 1]} ${h.text}`;
+  document.body.classList.toggle('noc', h.noc);
+}
+setInterval(tikHodin, 2500);
+
 function hud() {
   const el = document.getElementById('hud');
   if (!stav?.postava) { el.innerHTML = ''; return; }
   const p = stav.postava;
-  el.innerHTML = `<span title="Úroveň">⭐ ${p.uroven}</span><span title="Armádne náboje">💰 ${p.naboje}</span>
+  el.innerHTML = `<span id="hud-cas" class="hud-cas" title="Herný čas (deň v hre trvá 4 hodiny)"></span><span title="Úroveň">⭐ ${p.uroven}</span><span title="Armádne náboje">💰 ${p.naboje}</span>
     <span class="hud-hp" title="Životy">${pruh(p.zivoty, p.maxZivoty, 'hp')}</span>`;
+  tikHodin();
 }
 
 function lista() {

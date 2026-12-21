@@ -112,7 +112,7 @@ function patraj(p, ciel) {
   const l = lehota(p, 'skandal'); if (l) return { chyba: `Ďalšie pátranie o ${l} h.` };
   return db.transakcia(() => {
     if (!db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ? AND naboje >= ?').run(S.cena, p.hrac_id, S.cena).changes) return { chyba: `Pátranie stojí ${S.cena} 💰 (úplatky, informátori).` };
-    const h = postava().hodNaSkill(p, S.skill, S.dc, 'pátranie po škandále');
+    const h = postava().hodNaSkill(p, S.skill, S.dc + require('./den').upravaDc(p.stanica, ciel).dc, 'pátranie po škandále');
     const sila = S.sila[h.vysledok];
     zapisCin(p, 'skandal', ciel, { vysledok: h.vysledok, sila });
     if (!sila) {
@@ -271,7 +271,7 @@ function prevrat(p) {
 // ---------- 5) Atentát ----------
 function dcAtentatu(stanica) {
   const A = M().atentat, st = sprava.nacitajRiadok(stanica);
-  return Math.round(A.dcZaklad + st.hodnoty.bezpecnost * A.dcBezpecnost);
+  return Math.round(A.dcZaklad + st.hodnoty.bezpecnost * A.dcBezpecnost) + require('./den').upravaDc(stanica, sprava.vodcaStanice(stanica)).dc;   // v noci, keď vodca spí, je to ľahšie
 }
 function atentat(p) {
   const z = overZaklad(p); if (z) return { chyba: z };

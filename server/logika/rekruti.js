@@ -208,6 +208,20 @@ function prirad(p, id, praca) {
 }
 const nazovPrace = pr => (pr === 'odpocinok' ? 'Odpočíva' : pr === 'sprievod' ? 'Ide s tebou na výpravy' : data.npcPravidla.prace[pr]?.nazov || R().stanicaPrace[pr]?.nazov || pr);
 
+// Nočná zmena je lepšie platená.
+const platZaDen = r => r.plat + (r.zmena === 'nocna' ? data.rozvrhy.nocnaZmena.priplatok : 0);
+// Denná alebo nočná zmena (len pre prácu na stanici, nie pre sprievod či odpočinok).
+function zmena(p, id, z) {
+  const r = nacitaj(id);
+  if (!r || r.stav !== 'najaty' || r.hrac_id !== p.hrac_id) return { chyba: 'Tento človek pre teba nepracuje.' };
+  if (!['denna', 'nocna'].includes(z)) return { chyba: 'Zmena je denná alebo nočná.' };
+  return db.transakcia(() => {
+    dopocitaj(p.hrac_id);   // doterajšia výroba a plat ešte podľa starej zmeny
+    db.prepare('UPDATE rekruti SET zmena = ? WHERE id = ?').run(z, id);
+    return { ok: true, sprava: `${meno(r)}: ${z === 'nocna' ? `nočná zmena (výroba +${Math.round((data.rozvrhy.nocnaZmena.vyroba - 1) * 100)} %, plat +${data.rozvrhy.nocnaZmena.priplatok} 💰/deň)` : 'denná zmena'}.` };
+  });
+}
+
 // Plat, lojalita a výroba za uplynulý čas (pri každom načítaní stavu hráča aj z hodinovej údržby).
 function dopocitaj(hracId) {
   const L = R().lojalita, vysledky = [], postava = require('./postava'), inventar = require('./inventar');
@@ -216,7 +230,8 @@ function dopocitaj(hracId) {
     const dni = Math.floor((t - r.mzda_cas) / DEN());
     let loj = r.lojalita, odisiel = false;
     for (let d = 0; d < dni && !odisiel; d++) {
-      const zaplatene = db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ? AND naboje >= ?').run(r.plat, hracId, r.plat).changes;
+      const plat = platZaDen(r);
+      const zaplatene = db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ? AND naboje >= ?').run(plat, hracId, plat).changes;
       loj += zaplatene ? L.zaplateny : L.nezaplateny;
       const obcan = db.prepare('SELECT obcan FROM postavy WHERE hrac_id = ?').get(hracId)?.obcan;
       if (obcan && require('./sprava').hodnotyBezPrepoctu(obcan)?.spokojnost < 35) loj += L.zlaStanica;
@@ -255,7 +270,8 @@ function dopocitaj(hracId) {
       const zv = JSON.parse(r.zvysok);
       if (prac && r.zraneny_do <= t) {
         const skill = JSON.parse(r.skilly)[R().praceZoSkillu[r.praca]] || 1;
-        const ucinnost = (0.4 + skill / 10) * (r.praca === 'dielna' && require('./npcVybava').maNaradie('rekrut:' + r.id) ? 1.25 : 1);   // náradie v dielni
+        const ucinnost = (0.4 + skill / 10) * (r.praca === 'dielna' && require('./npcVybava').maNaradie('rekrut:' + r.id) ? 1.25 : 1)   // náradie v dielni
+          * (r.zmena === 'nocna' ? data.rozvrhy.nocnaZmena.vyroba : 1);   // nočná zmena vyrobí viac
         for (const [id, zaHod] of Object.entries(prac.produkcia)) {
           const spolu = (zv[id] || 0) + zaHod * Math.floor(hodin) * ucinnost, cele = Math.floor(spolu);
           zv[id] = spolu - cele;
@@ -316,7 +332,8 @@ function karta(r, moj = false) {
     id: r.id, meno: meno(r), vek: r.vek, pohlavie: r.pohlavie, povolanie: p.nazov, portret: JSON.parse(r.portret),
     skilly: Object.entries(sk).map(([id, v]) => ({ id, nazov: nazovSkillu(id), hodnota: v })),
     specializacia: data.npcPravidla.specializacie[p.specializacia].popis, lojalita: Math.round(r.lojalita), zdravie: r.zdravie,
-    zraneny: r.zraneny_do > cas.teraz(), cena: r.cena, plat: r.plat, praca: r.praca, pracaNazov: nazovPrace(r.praca),
+    zraneny: r.zraneny_do > cas.teraz(), cena: r.cena, plat: moj ? platZaDen(r) : r.plat, praca: r.praca, pracaNazov: nazovPrace(r.praca), zmena: r.zmena,
+    teraz: moj ? require('./den').rekrut(r) : null,
     stanica: data.stanicePodlaId[r.stanica]?.nazov,
     // Čo o sebe povie hneď, a čo prezradil v rozhovoroch.
     oSebe: { teraz: pb.teraz, zvlastnost: pb.zvlastnost },
@@ -334,4 +351,4 @@ function prehlad(p) {
   };
 }
 
-module.exports = { rozhovor, generujPribeh, generuj, doplnPonuku, vygeneruj, cielPonuky, sancaDoplnenia, najmi, prirad, dopocitaj, bonusSprievodu, poPrieskume, efektyStanice, prehlad, moji, meno, nacitaj, ponukaStanice };
+module.exports = { zmena, nazovPrace, rozhovor, generujPribeh, generuj, doplnPonuku, vygeneruj, cielPonuky, sancaDoplnenia, najmi, prirad, dopocitaj, bonusSprievodu, poPrieskume, efektyStanice, prehlad, moji, meno, nacitaj, ponukaStanice };

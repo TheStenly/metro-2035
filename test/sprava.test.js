@@ -8,11 +8,12 @@ const obchod = require('../server/logika/obchod');
 const npc = require('../server/logika/npc');
 const cas = require('../server/logika/cas');
 
-const HODINA = cas.minut(60);
+const HODINA = cas.minut(60);            // skutočná hodina (lehoty)
+const HERNA = cas.svetMinut(60);         // herná hodina (prepočet stanice)
 const obcanom = (p, stanica) => { db.prepare('UPDATE postavy SET stanica = ?, obcan = ? WHERE hrac_id = ?').run(stanica, stanica, p.hrac_id); return postava.nacitaj(p.hrac_id); };
 const vplyvom = (p, stanica, v) => { db.prepare('INSERT OR REPLACE INTO sprava_vplyv (hrac_id, stanica, hodnota) VALUES (?, ?, ?)').run(p.hrac_id, stanica, v); };
 const vRade = (stanica, vplyv = 60) => { const p = obcanom(novaPostava(), stanica); vplyvom(p, stanica, vplyv); assert.ok(sprava.vstupDoRady(p).ok); return postava.nacitaj(p.hrac_id); };
-const posunCas = (stanica, hodin) => db.prepare('UPDATE sprava_stanice SET cas = cas - ? WHERE stanica = ?').run(hodin * HODINA, stanica);
+const posunCas = (stanica, hodin) => db.prepare('UPDATE sprava_stanice SET cas = cas - ? WHERE stanica = ?').run(hodin * HERNA, stanica);
 const zakon = (stanica, oblast) => sprava.zakonyStanice(stanica)[oblast];
 const posledny = stanica => db.prepare('SELECT * FROM sprava_navrhy WHERE stanica = ? ORDER BY id DESC').get(stanica);
 

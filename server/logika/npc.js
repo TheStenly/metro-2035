@@ -31,7 +31,7 @@ function stavNpc(id) {
   }
   r.nalada = JSON.parse(r.nalada);
   // Štatistická simulácia nálady: každú hodinu sa vráti o kus bližšie k základu.
-  const hodin = cas.uplynuloMinut(cas.teraz() - r.cas) / HODINA;
+  const hodin = cas.svetUplynulo(cas.teraz() - r.cas) / HODINA;   // nálada sa vracia v hernom čase
   if (hodin >= 1) {
     const z = zakladNalady(def(id)), krok = Math.floor(hodin) * P().nalada.navratZaHodinu;
     for (const k of Object.keys(z)) {
@@ -98,14 +98,24 @@ function poznana(hracId, n) {
 }
 
 // Aktuálna činnosť podľa denného režimu (pražský čas).
-function hodinaVPrahe() {
-  return Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Europe/Prague' }).format(new Date())) % 24;
+function rozvrhPrehlad(n) {
+  const h = cas.hodiny(), RZ = data.rozvrhy;
+  const den = d => (n.rezimDni?.[d] || n.rezim).slice().sort((a, b) => a.od - b.od).map(b => ({
+    od: `${String(Math.floor(b.od)).padStart(2, '0')}:${b.od % 1 ? '30' : '00'}`, text: b.text, ikona: RZ.cinnosti[b.typ].ikona,
+    miesto: b.kde ? `${(RZ.miesta[b.miesto] || RZ.miesta.mimo).nazov}, ${data.stanicePodlaId[b.kde].nazov}` : (RZ.miesta[b.miesto] || RZ.miesta.mimo).nazov }));
+  const ine = Object.keys(n.rezimDni || {}).map(d => ({ den: cas.DNI[d - 1], bloky: den(d) }));
+  return { dnes: cas.DNI[h.denTyzdna - 1], bloky: den(h.denTyzdna), ineDni: ine, chronotyp: n.chronotyp || null };
 }
-function cinnost(n) {
-  const h = hodinaVPrahe();
-  const r = n.rezim.find(x => (x.od <= x.do ? h >= x.od && h < x.do : h >= x.od || h < x.do));
-  return r ? r.cinnost : 'nevedno';
+// Krok úlohy môže mať 'hodiny': [od, do] – splní sa len v tom hernom čase (napr. o polnoci pri kaplnke).
+function vCase(k) {
+  if (!k?.hodiny) return true;
+  const [od, dok] = k.hodiny, h = cas.hodiny().hodina;
+  return od <= dok ? h >= od && h < dok : h >= od || h < dok;
 }
+const textCasu = k => (k?.hodiny ? ` (len medzi ${k.hodiny[0]}:00 a ${k.hodiny[1]}:00)` : '');
+
+// Čo postava práve robí – podľa denného rozvrhu (server/logika/den.js).
+const cinnost = n => require('./den').teraz(n);
 
 // ---------- Spoločníci ----------
 const spolocnik = id => db.prepare('SELECT * FROM npc_spolocnici WHERE npc = ?').get(id);
@@ -114,7 +124,7 @@ const spolocnici = hracId => db.prepare('SELECT * FROM npc_spolocnici WHERE hrac
 function kdeJe(n, hracId) {
   const s = spolocnik(n.id);
   if (s) return db.prepare('SELECT stanica FROM postavy WHERE hrac_id = ?').get(s.hrac_id)?.stanica;
-  return stavNpc(n.id).stanica;
+  return cinnost(n)?.stanica || null;   // podľa denného rozvrhu (v tuneli, na ceste alebo doma mimo stanice = nikde)
 }
 
 // Bonus spoločníka na prieskume (pridáva sa k bonusom postavy, rovnako ako výbava).
@@ -150,7 +160,7 @@ function poPrieskume(hracId, stanica, miesto, koniecBoja) {
   // úlohy typu „preskúmaj miesto“
   for (const u of db.prepare("SELECT * FROM npc_ulohy WHERE hrac_id = ? AND stav = 'aktivna'").all(hracId)) {
     const k = def(u.npc).uloha.kroky[u.krok];
-    if (k?.typ === 'preskumaj' && k.stanica === stanica && k.miesto === miesto) posunKrok(hracId, u.npc, u.krok);
+    if (k?.typ === 'preskumaj' && k.stanica === stanica && k.miesto === miesto && vCase(k)) posunKrok(hracId, u.npc, u.krok);
   }
   const id = sprievod(hracId);
   if (!id) return null;
@@ -160,11 +170,26 @@ function poPrieskume(hracId, stanica, miesto, koniecBoja) {
   if (koniecBoja === 'prehra') {
     zmenNaladu(id, { strach: S.strachZaPorazku, moral: -10 });
     if (kocky.sanca(0.4 * vyb.nasobokZranenia('npc:' + id))) {   // brnenie chráni
-      db.prepare("UPDATE npc_stav SET stav = 'zraneny', zraneny_do = ? WHERE npc = ?").run(cas.teraz() + cas.minut(S.zranenieHodin * HODINA), id);
+      db.prepare("UPDATE npc_stav SET stav = 'zraneny', zraneny_do = ? WHERE npc = ?").run(cas.teraz() + cas.svetMinut(S.zranenieHodin * HODINA), id);
       zmenVztah(hracId, id, -3, 'Bol zranený, keď s tebou prehral boj.');
       return `${def(id).meno} bol v boji zranený.`;
     }
   } else if (koniecBoja === 'vyhra') zmenNaladu(id, { moral: S.moralZaVyhru, strach: -5 });
+  return null;
+}
+
+// Vzdialená postava žije mimo staníc. Pri prieskume okolia jej domovskej stanice ju môžeš stretnúť doma –
+// ak tam práve je (nie je na ceste ani na návšteve inej stanice).
+function stretnutieDoma(hracId, stanica) {
+  for (const n of data.npc.filter(x => x.vzdialeny && x.domovStanica === stanica && zije(x.id) && !spolocnik(x.id))) {
+    const c = cinnost(n);
+    if (!c || c.stanica || c.typ === 'cesta' || !kocky.sanca(data.rozvrhy.stretnutie.sanca)) continue;
+    const novy = stretni(hracId, n.id);
+    if (novy) postava.zapisDennik(hracId, `Pri prieskume si stretol: ${n.meno} (${n.povolanie}, ${n.domov}).`);
+    return novy
+      ? `V tme si narazil na postavu menom ${n.meno} – ${c.text}. Teraz už vieš, kto to je; v profile uvidíš, kedy chodí na stanice.`
+      : `Znova si stretol postavu menom ${n.meno} – ${c.text}.`;
+  }
   return null;
 }
 
@@ -218,11 +243,14 @@ function dopocitajPracu(hracId) {
 function overPritomnost(p, id) {
   const n = def(id);
   if (!n) return { chyba: 'Takú postavu nepoznáš.' };
-  if (n.vzdialeny) return { chyba: `${n.meno} žije ďaleko (${n.domov}). Zatiaľ o ňom len počuješ.` };
   const st = stavNpc(id);
   if (st.stav === 'mrtvy') return { chyba: `${n.meno} je mŕtvy.` };
   if (st.stav === 'zmizly') return { chyba: `${n.meno} zmizol. Nikto nevie kam.` };
-  if (kdeJe(n, p.hrac_id) !== p.stanica) return { chyba: `${n.meno} nie je na tejto stanici.` };
+  if (kdeJe(n, p.hrac_id) !== p.stanica) {
+    const c = spolocnik(id) ? null : cinnost(n);
+    if (n.vzdialeny && !c?.stanica) return { chyba: `${n.meno} žije mimo staníc (${n.domov}). Stretneš ho, keď príde na niektorú stanicu.` };
+    return { chyba: `${n.meno} teraz nie je na tejto stanici${c && !c.stanica ? ` (${c.text})` : ''}.` };
+  }
   return { n, st };
 }
 
@@ -235,14 +263,18 @@ function rozhovor(p, id, temaId = null) {
     const novy = stretni(p.hrac_id, id);
     const r = vztahRiadok(p.hrac_id, id);
     const R = P().rozhovor;
-    if (!novy && cas.uplynuloMinut(cas.teraz() - r.rozhovor) >= R.denMinut && r.hodnota > -30) zmenVztah(p.hrac_id, id, R.denne);
+    // Denný cyklus: spiacu postavu zobudíš (horší vzťah), pri oddychu je zhovorčivejšia.
+    const c = spolocnik(id) ? null : cinnost(n), RZ = data.rozvrhy.rozhovor;
+    let uvod = '';
+    if (c?.spi) { zmenVztah(p.hrac_id, id, RZ.spanokVztah); uvod = `Zobudil si ${n.pohlavie === 'žena' ? 'ju' : 'ho'}. `; }
+    if (!novy && !c?.spi && cas.uplynuloMinut(cas.teraz() - r.rozhovor) >= R.denMinut && r.hodnota > -30) zmenVztah(p.hrac_id, id, R.denne + (c?.typ === 'oddych' ? RZ.oddychBonus : 0));
     db.prepare('UPDATE npc_vztahy SET rozhovor = ? WHERE hrac_id = ? AND npc = ?').run(cas.teraz(), p.hrac_id, id);
     if (novy) postava.zapisDennik(p.hrac_id, `Zoznámil si sa: ${n.meno} (${n.povolanie}, ${data.stanicePodlaId[n.stanica]?.nazov || n.domov}).`);
     // úlohy iných NPC, ktoré čakajú na rozhovor s touto postavou
     const posuny = [];
     for (const u of db.prepare("SELECT * FROM npc_ulohy WHERE hrac_id = ? AND stav = 'aktivna'").all(p.hrac_id)) {
       const k = def(u.npc).uloha.kroky[u.krok];
-      if (k?.typ === 'rozhovor' && k.npc === id) { posunKrok(p.hrac_id, u.npc, u.krok); posuny.push(def(u.npc).uloha.nazov); }
+      if (k?.typ === 'rozhovor' && k.npc === id && vCase(k)) { posunKrok(p.hrac_id, u.npc, u.krok); posuny.push(def(u.npc).uloha.nazov); }
     }
     const h = hodnotaVztahu(p.hrac_id, id);
     let odpoved = null;
@@ -253,7 +285,7 @@ function rozhovor(p, id, temaId = null) {
       odpoved = t.odpoved;
     }
     const pozdrav = h < -10 ? n.dialog.pozdrav.nepriatel : h >= 30 ? n.dialog.pozdrav.priatel : n.dialog.pozdrav.neutral;
-    return { ok: true, novy, odpoved, pozdrav, posuny, sprava: odpoved || pozdrav };
+    return { ok: true, novy, odpoved, pozdrav: uvod + pozdrav, posuny, sprava: uvod + (odpoved || pozdrav) };
   });
 }
 
@@ -388,6 +420,7 @@ function pokracujUlohu(p, id, volba = null) {
   if (!n?.uloha || !u || u.stav !== 'aktivna') return { chyba: 'Takú rozpracovanú úlohu nemáš.' };
   const o = overPritomnost(p, id);
   const k = n.uloha.kroky[u.krok];
+  if (!vCase(k)) return { chyba: `Tento krok sa dá splniť len v čase ${k.hodiny[0]}:00 – ${k.hodiny[1]}:00. Teraz je ${cas.hodiny().text}.` };
   return db.transakcia(() => {
     switch (k.typ) {
       case 'doniest': {
@@ -506,8 +539,8 @@ function profil(p, n, plny = true) {
     frakcia: n.frakcia ? data.frakciePodlaId[n.frakcia] : null, pozna, stav: st.stav,
     vztah: v ? { hodnota: h, ...urovenVztahu(h) } : { hodnota: 0, id: 'neznamy', nazov: 'Neznámy' },
     spolocnik: S ? (S.hrac_id === p.hrac_id ? { praca: S.praca, moj: true } : { moj: false }) : null,
-    tu: !n.vzdialeny && kdeJe(n, p.hrac_id) === p.stanica && zije(n.id),
-    cinnost: zije(n.id) ? cinnost(n) : null,
+    tu: kdeJe(n, p.hrac_id) === p.stanica && zije(n.id),
+    cinnost: zije(n.id) && !S ? cinnost(n) : null,
     kategorie: Object.entries(KATEGORIE_KATALOGU).filter(([, f]) => f(n)).map(([k]) => k).concat(n.nepriatel ? ['nepriatelia'] : []),
     uloha: ulohaRiadok(p.hrac_id, n.id)?.stav || null,
     verbovatelny: !!n.verbovanie,
@@ -545,12 +578,14 @@ function profil(p, n, plny = true) {
     skrytychTajomstiev: n.tajomstva.filter(t => !poznaTajomstvo(p.hrac_id, n, t, h)).length,
     vztahy: pozna === 'stretnuta' && h >= 10 ? n.vztahy.map(x => ({ ...x, meno: def(x.npc).meno, stav: stavNpc(x.npc).stav })) : [],
     spomienky: v ? JSON.parse(v.spomienky) : [],
+    // Zvyčajný deň postavy (dnešný rozvrh) – vieš ho, keď ste sa stretli. Pomáha nájsť ju v správny čas.
+    rozvrh: pozna === 'stretnuta' ? rozvrhPrehlad(n) : null,
     temy: pozna === 'stretnuta' ? n.dialog.temy.map(t => ({ id: t.id, otazka: t.otazka, dostupna: h >= t.dovera })) : [],
     uloha: n.uloha ? {
       nazov: n.uloha.nazov, popis: h >= (n.uloha.dovera || 0) || u ? n.uloha.popis : null, potrebnaDovera: n.uloha.dovera || 0,
       stav: u?.stav || null, koniec: u?.koniec || null, krok: u?.krok ?? null,
       kroky: u ? n.uloha.kroky.slice(0, Math.min(n.uloha.kroky.length, u.krok + 1)).map((k, i) => ({
-        text: k.text, hotovo: i < u.krok || u.stav !== 'aktivna', typ: k.typ,
+        text: k.text + textCasu(k), hotovo: i < u.krok || u.stav !== 'aktivna', typ: k.typ,
         moznosti: k.typ === 'volba' && i === u.krok && u.stav === 'aktivna' ? k.moznosti.map((m, j) => ({ index: j, text: m.text })) : null,
         pocet: k.typ === 'doniest' ? { mas: mnozstvoVsade(p.hrac_id, k.predmet), treba: k.pocet } : null,
       })) : [],
@@ -578,6 +613,11 @@ function skillyNpc(n) {
 const poznatky = (hracId, npc) => Object.fromEntries(db.prepare('SELECT diel, zdroj FROM npc_poznatky WHERE hrac_id = ? AND npc = ?').all(hracId, npc).map(r => [r.diel, r.zdroj]));
 const pridajPoznatok = (hracId, npc, diel, zdroj) => db.prepare('INSERT OR IGNORE INTO npc_poznatky VALUES (?, ?, ?, ?, ?)').run(hracId, npc, diel, zdroj, cas.teraz());
 // Klebety: obyvateľ stanice za pár nábojov (drink) prezradí kus príbehu niektorej postavy zo stanice, ktorý ešte nepoznáš.
+// Večer v krčme sa klebetí ľahšie: keď tam niekto sedí, pohárik vyjde lacnejšie.
+function cenaKlebiet(stanica) {
+  const K = P().klebety, krcma = require('./den').naStanicke(stanica).some(g => g.miesto.id === 'krcma');
+  return Math.max(1, K.cena - (krcma ? data.rozvrhy.klebety.zlavaKrcma : 0));
+}
 function klebety(p) {
   const K = P().klebety, kl = `klebety:${p.hrac_id}:${p.stanica}`;
   const posledne = db.prepare('SELECT cas FROM udrzba WHERE kluc = ?').get(kl)?.cas;
@@ -590,7 +630,8 @@ function klebety(p) {
     for (const [k, t] of Object.entries(n.zivotopis)) if (h < Z[k] && !poz[k] && !K.nikdy.includes(k)) moznosti.push({ n, k, t });
   }
   return db.transakcia(() => {
-    if (!db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ? AND naboje >= ?').run(K.cena, p.hrac_id, K.cena).changes) return { chyba: `Za pohárik pre klebetníkov treba ${K.cena} 💰.` };
+    const cena = cenaKlebiet(p.stanica);
+    if (!db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ? AND naboje >= ?').run(cena, p.hrac_id, cena).changes) return { chyba: `Za pohárik pre klebetníkov treba ${cena} 💰.` };
     db.prepare('INSERT INTO udrzba VALUES (?, ?) ON CONFLICT (kluc) DO UPDATE SET cas = excluded.cas').run(kl, cas.teraz());
     if (!moznosti.length) return { ok: true, sprava: 'Ľudia opakujú len to, čo už vieš.' };
     const x = moznosti[kocky.medzi([0, moznosti.length - 1])];
@@ -604,7 +645,7 @@ function klebety(p) {
 // Katalóg: postavy, ktoré hráč pozná (stretol alebo o nich počul), plus kto je práve na stanici.
 function katalog(p) {
   db.transakcia(() => dopocitajPracu(p.hrac_id));
-  const znami = data.npc.filter(n => poznana(p.hrac_id, n) || (!n.vzdialeny && kdeJe(n, p.hrac_id) === p.stanica && zije(n.id)));
+  const znami = data.npc.filter(n => poznana(p.hrac_id, n) || (kdeJe(n, p.hrac_id) === p.stanica && zije(n.id)));
   return {
     postavy: znami.map(n => profil(p, n, false)),
     neznamych: data.npc.length - znami.length,
@@ -616,7 +657,7 @@ function katalog(p) {
 function detail(p, id) {
   const n = def(id);
   if (!n) return { chyba: 'Takú postavu nepoznáš.' };
-  if (!poznana(p.hrac_id, n) && !(kdeJe(n, p.hrac_id) === p.stanica && !n.vzdialeny)) return { chyba: 'O tejto postave ešte nič nevieš.' };
+  if (!poznana(p.hrac_id, n) && !(kdeJe(n, p.hrac_id) === p.stanica)) return { chyba: 'O tejto postave ešte nič nevieš.' };
   return { ok: true, profil: profil(p, n, true) };
 }
 
@@ -624,5 +665,5 @@ module.exports = {
   stavNpc, zmenNaladu, zije, historia, hodnotaVztahu, urovenVztahu, zmenVztah, stretni, cinnost, poznana,
   rozhovor, daruj, prijmiUlohu, pokracujUlohu, naverbuj, prirad, podmienkyVerbovania,
   bonusSpolocnika, spojEfekty, skillyNpc, klebety, poznatky, odmietaPrieskum, poPrieskume, dopocitajPracu, sprievod, spolocnici,
-  zabi, zmizni, katalog, detail, profil, aplikujEfekty,
+  zabi, zmizni, katalog, detail, profil, aplikujEfekty, spolocnik, kdeJe, cenaKlebiet, stretnutieDoma, vCase,
 };

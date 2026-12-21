@@ -1,0 +1,72 @@
+{
+  "_poznamka": "Denný cyklus NPC (beží v hernom čase, pozri data/pravidla/cas.json). Rozvrh každej hlavnej postavy je v data/npc/postavy.json: 'rezim' = bloky dňa {od (hodina, môže byť 6.5), typ, miesto, text, kde?}, blok trvá do začiatku ďalšieho (cez polnoc dokola). 'rezimDni' = iný rozvrh pre konkrétne dni týždňa (1 = pondelok … 7 = nedeľa). 'kde' = ID stanice, keď je postava na návšteve inde (vzdialené postavy); miesto 'mimo' = nie je na stanici (doma v tuneli, v kanáloch…). 'chronotyp' posunie celý deň (skovranok skôr, sova neskôr). Každý deň sa rozvrh ešte náhodne posunie o najviac 'variacia' minút (rovnako pre všetkých hráčov). miesta = priestory stanice (stanica ich môže pomenovať po svojom v data/stanice/stanice.json → priestory). cinnosti = typy blokov: hovori = dá sa s ním rozprávať, pritomny = je na stanici, otvorene = obchod/ošetrovňa je otvorená. rekruti = rozvrh najatých ľudí podľa zmeny (praca = ich pridelená práca). sluzby = príplatok mimo otváracích hodín (% ceny) a o koľko sa zhorší vzťah, keď postavu zobudíš. rozhovor = vzťah pri rozhovore so spiacim / bonus pri oddychu. klebety = zľava, keď je večer niekto v krčme. moc = úprava hodu pri pátraní a atentáte (cieľ spí / niekto drží nočnú hliadku). nocnaZmena = rekrut v noci: výroba × a príplatok k platu. stretnutie = šanca stretnúť vzdialenú postavu doma pri prieskume jej stanice.",
+  "variacia": 30,
+  "chronotypy": {
+    "skovranok": -45,
+    "sova": 60
+  },
+  "miesta": {
+    "ubytovna": { "nazov": "Ubytovne", "ikona": "🛏" },
+    "nastupiste": { "nazov": "Nástupište", "ikona": "🚇" },
+    "trh": { "nazov": "Trh", "ikona": "🏪" },
+    "dielna": { "nazov": "Dielňa", "ikona": "🛠" },
+    "osetrovna": { "nazov": "Ošetrovňa", "ikona": "🩺" },
+    "vyvarovna": { "nazov": "Vývarovňa", "ikona": "🍲" },
+    "krcma": { "nazov": "Krčma", "ikona": "🍺" },
+    "kaplnka": { "nazov": "Kaplnka", "ikona": "🕯" },
+    "kancelaria": { "nazov": "Kancelária rady", "ikona": "🏛" },
+    "skola": { "nazov": "Škola", "ikona": "📚" },
+    "pestovna": { "nazov": "Pestovňa húb", "ikona": "🍄" },
+    "sklad": { "nazov": "Sklad", "ikona": "📦" },
+    "kolajisko": { "nazov": "Koľajisko", "ikona": "🛤" },
+    "hliadka": { "nazov": "Hliadka pri tuneli", "ikona": "🔦" },
+    "tunel": { "nazov": "V tuneloch", "ikona": "🌑" },
+    "mimo": { "nazov": "Mimo stanice", "ikona": "🌫" }
+  },
+  "cinnosti": {
+    "spanok": { "nazov": "Spí", "ikona": "💤", "hovori": false, "pritomny": true, "otvorene": false },
+    "jedlo": { "nazov": "Je", "ikona": "🍲", "hovori": true, "pritomny": true, "otvorene": false },
+    "praca": { "nazov": "Pracuje", "ikona": "🔨", "hovori": true, "pritomny": true, "otvorene": true },
+    "oddych": { "nazov": "Oddychuje", "ikona": "🎲", "hovori": true, "pritomny": true, "otvorene": false },
+    "modlitba": { "nazov": "Modlí sa", "ikona": "🕯", "hovori": true, "pritomny": true, "otvorene": false },
+    "hliadka": { "nazov": "Na hliadke", "ikona": "🔦", "hovori": true, "pritomny": true, "otvorene": false },
+    "cesta": { "nazov": "Na ceste", "ikona": "🚶", "hovori": false, "pritomny": false, "otvorene": false }
+  },
+  "rekruti": {
+    "miestoPrace": { "zber": "tunel", "dielna": "dielna", "osetrovna": "osetrovna", "kuchyna": "vyvarovna", "straz": "hliadka", "stanica": "nastupiste", "odpocinok": "ubytovna" },
+    "denna": [
+      { "od": 6, "typ": "jedlo", "miesto": "vyvarovna", "text": "raňajkuje" },
+      { "od": 7, "typ": "praca", "miesto": "@praca", "text": "@praca" },
+      { "od": 12, "typ": "jedlo", "miesto": "vyvarovna", "text": "obeduje" },
+      { "od": 13, "typ": "praca", "miesto": "@praca", "text": "@praca" },
+      { "od": 18.5, "typ": "jedlo", "miesto": "vyvarovna", "text": "večeria" },
+      { "od": 19.5, "typ": "oddych", "miesto": "krcma", "text": "oddychuje medzi ľuďmi" },
+      { "od": 22, "typ": "spanok", "miesto": "ubytovna", "text": "spí" }
+    ],
+    "nocna": [
+      { "od": 18, "typ": "jedlo", "miesto": "vyvarovna", "text": "raňajkuje pred nočnou" },
+      { "od": 19, "typ": "praca", "miesto": "@praca", "text": "@praca (nočná zmena)" },
+      { "od": 0, "typ": "jedlo", "miesto": "vyvarovna", "text": "polnočná polievka" },
+      { "od": 1, "typ": "praca", "miesto": "@praca", "text": "@praca (nočná zmena)" },
+      { "od": 6.5, "typ": "jedlo", "miesto": "vyvarovna", "text": "večeria po zmene" },
+      { "od": 7.5, "typ": "oddych", "miesto": "nastupiste", "text": "sedí na nástupišti" },
+      { "od": 9, "typ": "spanok", "miesto": "ubytovna", "text": "spí po nočnej" }
+    ],
+    "odpocinok": [
+      { "od": 8, "typ": "jedlo", "miesto": "vyvarovna", "text": "raňajkuje" },
+      { "od": 9, "typ": "oddych", "miesto": "nastupiste", "text": "flákajú sa po stanici" },
+      { "od": 13, "typ": "jedlo", "miesto": "vyvarovna", "text": "obeduje" },
+      { "od": 14, "typ": "oddych", "miesto": "krcma", "text": "vysedáva v krčme" },
+      { "od": 23, "typ": "spanok", "miesto": "ubytovna", "text": "spí" }
+    ]
+  },
+  "nocnaZmena": { "vyroba": 1.2, "priplatok": 1 },
+  "sluzby": {
+    "obchod": { "priplatok": 25, "vztahSpanok": -1 },
+    "lekar": { "priplatok": 50, "vztahSpanok": -1 }
+  },
+  "rozhovor": { "spanokVztah": -2, "oddychBonus": 1 },
+  "klebety": { "zlavaKrcma": 1 },
+  "moc": { "cielSpi": 2, "nocnaHliadka": -2 },
+  "stretnutie": { "sanca": 0.35 }
+}

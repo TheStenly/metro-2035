@@ -16,7 +16,8 @@ const kocky = require('./kocky');
 const sprava = require('./sprava');
 
 const RI = () => data.sprava.rise;
-const HODINA = () => cas.minut(60);
+const HODINA = () => cas.minut(60);        // skutočná hodina: ohlásenie útoku, cooldowny
+const DEN_SVETA = () => cas.svetMinut(24 * 60);   // herný deň: odvody, lojalita správcov
 const obmedz = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
 const nazov = id => data.stanicePodlaId[id]?.nazov || id;
 const postava = () => require('./postava');
@@ -56,7 +57,7 @@ function pripoj(hlavna, stanica, sposob, t = cas.teraz()) {
   db.prepare('DELETE FROM rise WHERE hlavna = ?').run(stanica);
   const v = vlastnostiSpravcu(sprava.vodcaStanice(stanica));
   db.prepare('INSERT INTO rise_stanice (stanica, hlavna, sposob, od, odvod, lojalita, poctivost, den) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-    .run(stanica, hlavna, sposob, t, RI().odvod.predvolene, v.lojalita, v.poctivost, Math.floor(t / (24 * HODINA())));
+    .run(stanica, hlavna, sposob, t, RI().odvod.predvolene, v.lojalita, v.poctivost, Math.floor(t / DEN_SVETA()));
   for (const s of [hlavna, stanica]) sprava.historia(s, 'rise', null, `${nazov(stanica)} je súčasťou ríše stanice ${nazov(hlavna)} (${{ pripojenie: 'dohodou', prevzatie: 'bez boja', obsadenie: 'obsadená silou', politika: 'politicky', osidlenie: 'osídlená' }[sposob]}). Správca: ${sprava.menoKto(sprava.vodcaStanice(stanica))}.`, t);
   prevezmiZakony(hlavna, stanica, t);
   return true;
@@ -131,7 +132,7 @@ const nasobokUdalosti = stanica => 1 + RI().velkost.udalosti * (pocetStanic(stan
 function denne(st, t) {
   const c = clenstvo(st.stanica);
   if (!c) return;
-  const den = Math.floor(t / (24 * HODINA()));
+  const den = Math.floor(t / DEN_SVETA());
   if (den <= c.den) return;
   const S = RI().spravca, L = S.lojalita;
   const odvod = Math.floor(st.rozpocet * c.odvod / 100);

@@ -37,7 +37,8 @@ Stav 2026-12-21: **hotové** (overené testami, simuláciou a prechodom v prehli
 - [~] Vzťahy (−100 až +100, spomienky), nálada, rozhovory s témami podľa dôvery. *(D20 vo vyjednávaní chýba)*
 - [x] Osobné úlohy NPC (28, s voľbami a rôznymi koncami).
 - [x] Verbovanie s požiadavkami, strop 3, mzda, pracoviská s produkciou, spoločník na prieskume.
-- [ ] Simulácia stanice po cykloch (spotreba, morálka, drobné udalosti).
+- [x] Simulácia stanice po cykloch (spotreba, morálka, drobné udalosti) – v hernom čase (6× rýchlejšie).
+- [x] Denný cyklus NPC: spánok, jedlo, práca, oddych, otváracie hodiny, návštevy vzdialených postáv, nočné zmeny rekrutov. Pozri `docs/NPC.md`.
 
 **Hotové, keď:** hráč si s NPC vybuduje vzťah, splní jeho úlohu, naverbuje ho, vybaví ho a NPC odíde, ak mu hráč dlhodobo neplatí.
 
