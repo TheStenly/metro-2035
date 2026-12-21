@@ -20,6 +20,7 @@ function spusti() {
     vysledok.noviRekruti += rekruti.doplnPonuku(s.id);
     vysledok.stanice++;
   }
+  require('./moc').spracujTresty();   // tresty po lehote, prepustenie z väzenia
   const hraci = db.prepare("SELECT DISTINCT hrac_id FROM rekruti WHERE stav = 'najaty' UNION SELECT DISTINCT hrac_id FROM npc_spolocnici").all();
   for (const { hrac_id } of hraci) {
     db.transakcia(() => {

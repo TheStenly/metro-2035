@@ -319,7 +319,11 @@ function podpora(stanica, kandidat, okrem) {
     if (m === kandidat) { za++; continue; }
     const id = m.slice(4);
     let skore = 0;
-    if (kandidat.startsWith('hrac:')) skore = (db.prepare('SELECT hodnota FROM npc_vztahy WHERE hrac_id = ? AND npc = ?').get(Number(kandidat.slice(5)), id)?.hodnota || 0) / 20;
+    if (kandidat.startsWith('hrac:')) {
+      skore = (db.prepare('SELECT hodnota FROM npc_vztahy WHERE hrac_id = ? AND npc = ?').get(Number(kandidat.slice(5)), id)?.hodnota || 0) / 20;
+      // Záväzok z vydierania: musí podporiť vydierača.
+      if (db.prepare('SELECT 1 FROM moc_zavazky WHERE kto = ? AND hrac_id = ? AND stanica = ? AND do > ?').get(m, Number(kandidat.slice(5)), stanica, cas.teraz())) skore = 99;
+    }
     else {
       const c = kandidat.slice(4), a = pref(id), b = pref(c);
       skore = Object.keys(a).reduce((x, h) => x + a[h] * (b[h] || 0), 0) / 3 + (data.npcPodlaId[id].vztahy.some(v => v.npc === c) ? 1 : 0);
@@ -349,11 +353,12 @@ function nastavVodcu(stanica, kto, t = cas.teraz()) {
   // Nový vodca nemôže zároveň zastávať inú funkciu.
   db.prepare("DELETE FROM sprava_funkcie WHERE stanica = ? AND funkcia != 'vodca' AND kto = ?").run(stanica, kto);
 }
-function zosadVodcu(stanica, t = cas.teraz()) {
+function zosadVodcu(stanica, t = cas.teraz(), dovod = 'odstúpil pod tlakom') {
   const stary = vodcaStanice(stanica), novy = nahradnyVodca(stanica, stary);
-  if (!novy) return;
+  if (!novy) return null;
   nastavVodcu(stanica, novy, t);
-  historia(stanica, 'vodca', null, `${menoKto(stary)} odstúpil pod tlakom. Stanicu vedie ${menoKto(novy)}.`, t);
+  historia(stanica, 'vodca', null, `${menoKto(stary)} ${dovod}. Stanicu vedie ${menoKto(novy)}.`, t);
+  return novy;
 }
 // Mŕtvy alebo nezvestný NPC vodca: nastúpi ďalší z rady.
 function skontrolujVodcu(stanica) {
@@ -951,6 +956,7 @@ function prehlad(p, stanica = p.stanica) {
       ponuky: db.prepare("SELECT * FROM sprava_dohody WHERE stav = 'ponuka' AND (od = ? OR pre = ?)").all(stanica, stanica).map(d => ({ id: d.id, od: nazovStanice(d.od), pre: nazovStanice(d.pre), prichadzajuca: d.pre === stanica, nazov: S().dohodyPodlaId[d.typ].nazov })),
       druhy: S().dohody.map(d => ({ id: d.id, nazov: d.nazov, ikona: d.ikona, popis: d.popis, obojstranna: d.obojstranna, minVztah: d.minVztah, vztah: d.vztah })),
     },
+    moc: require('./moc').prehlad(p, stanica),
     opravnenia: {
       navrh: vysvetliPravo('navrh'), stavba: vysvetliPravo('stavba'), udalost: vysvetliPravo('udalost'), diplomacia: vysvetliPravo('diplomacia'), menovanie: vysvetliPravo('menovanie'),
     },
@@ -967,5 +973,5 @@ function prehlad(p, stanica = p.stanica) {
 module.exports = {
   aktualizuj, prehlad, zmenObcianstvo, vstupDoRady, odstupZRady, menuj, navrhni, hlasuj, uzavri, daruj, darujSuroviny, stavba, rozhodni,
   navrhniDohodu, prijmiDohodu, zrusDohodu, obchodPre, priNakupe, nasobokSluzby, danZKoristi, cestaUprava, poplatokOdchod, vstupne, pripisNaboje,
-  bonusObcana, hodnotyBezPrepoctu, pridajVplyv, odstupVodcu, nahradnyVodca, podpora, vodcaStanice, clenoviaRady, spustUdalost, vztah, zakonyStanice, nacitajRiadok, skupiny, efektyPre, ktoHrac, ktoNpc,
+  bonusObcana, hodnotyBezPrepoctu, pridajVplyv, odstupVodcu, nastavVodcu, zosadVodcu, opustiFunkcie, historia, menoKto, uloz, konfig, vplyv, nahradnyVodca, podpora, vodcaStanice, clenoviaRady, spustUdalost, vztah, zakonyStanice, nacitajRiadok, skupiny, efektyPre, ktoHrac, ktoNpc,
 };

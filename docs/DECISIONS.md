@@ -36,6 +36,9 @@
 | 2026-12-21 | Smer: RPG postava ostáva, k vedeniu staníc a neskôr ríše sa prepracuje postupne (nie prestavba na Travian). | Rozhodol autor. |
 | 2026-12-21 | Vodca sa nevolí. Miesto sa uvoľní len smrťou alebo odstúpením (sám tlačidlom, pri 48 h nízkej podpory alebo po povstaní). Nástupcu určí podpora NPC v rade (aj hráč). | Rozhodol autor; zadanie „NPC, frakcie a politika“ §3. |
 | 2026-12-21 | Rekruti: ako jednotlivci sa ukladajú len najímateľní ľudia, obyvatelia sú číslo. Výroba rekrutov používa pravidlá prác unikátnych spoločníkov × skill. Na výpravu ide len jeden sprievod. Stráž a práca pre stanicu majú strop. | Šetrí databázu, žiadna duplicitná mechanika, stanica sa nedá „kúpiť“ rekrutmi. |
+| 2026-12-21 | Cesty k moci: výzva (podpora väčšiny NPC v rade), škandál (pátranie alebo tajomstvo od NPC), vydieranie, prevrat, atentát. Ochranné lehoty proti opakovaniu. | Zadanie §3, voľba autora (všetky štyri cesty). |
+| 2026-12-21 | Trest za zlyhaný čin vyberá obeť: vyhnanstvo so zranením, väzenie, poprava (posledný hod na útek, inak trvalá smrť postavy; účet zostáva). Hráč má 12 h, inak vyhnanstvo. NPC vyberá podľa povahy (prísni popravujú atentátnikov). | Voľba autora: „kombinácia všetkých 3, vyberá ten, na koho bol atentát spáchaný“. |
+| 2026-12-21 | Úspešný atentát na hráča ho nezabije natrvalo (ťažké zranenie + strata funkcie). Trvalá smrť hráča len popravou za vlastný zlyhaný čin. | Aby sa hráč nedal vyradiť z hry bez vlastnej chyby. Navrhnuté autorovi, môže zmeniť. |
 
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).

@@ -18,6 +18,9 @@ function zacni(p, ciel) {
   if (aktivna(p.hrac_id)) return { chyba: 'Už cestuješ.' };
   if (require('./prieskum').aktivna(p.hrac_id)) return { chyba: 'Najprv dokonči prieskum.' };
   if (require('./boj').nacitaj(p.hrac_id)) return { chyba: 'Práve bojuješ.' };
+  const moc = require('./moc'), obm = moc.obmedzenie(p);
+  if (obm) return { chyba: obm };
+  if (moc.vyhnany(p.hrac_id, ciel)) return { chyba: `Zo stanice ${data.stanicePodlaId[ciel].nazov} ťa vyhnali. Pri bráne by ťa zastrelili.` };
   const st = postava.statistiky(p);
   if (p.zivoty < st.maxZivoty * 0.25) return { chyba: 'Si príliš zranený na cestu.' };
   if (require('./inventar').nesena(p.hrac_id) > st.nosnost) return { chyba: 'Nesieš priveľa. Daj niečo do skladu.' };

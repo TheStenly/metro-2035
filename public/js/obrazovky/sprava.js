@@ -10,7 +10,7 @@ let data = null, nacitavam = false, otvorenaOblast = null;
 const PODSEKCIE = [
   ['prehlad', 'Prehľad'], ['vlada', 'Vláda'], ['zakony', 'Zákony'], ['hodnoty', 'Hodnoty'], ['obyvatelia', 'Obyvatelia'],
   ['ekonomika', 'Ekonomika'], ['investicie', 'Investície'], ['bezpecnost', 'Bezpečnosť'], ['udalosti', 'Udalosti'],
-  ['diplomacia', 'Diplomacia'], ['vztahy', 'Vzťahy'], ['historia', 'História'],
+  ['diplomacia', 'Diplomacia'], ['vztahy', 'Vzťahy'], ['moc', 'Cesty k moci'], ['historia', 'História'],
 ];
 const ZASOBA = { jedlo: ['🍄', 'Jedlo'], voda: ['💧', 'Voda'], energia: ['🔌', 'Energia'] };
 const STAV_SKUPINY = { podpora: ['podporuje vedenie', 'var(--zelena)'], neutralni: ['čaká, čo bude', 'var(--slabe)'], protest: ['protestuje', 'var(--zlato)'], strajk: ['štrajkuje', 'var(--cervena)'] };
@@ -42,8 +42,8 @@ export function zobrazSpravu(s, obnovit = true, hlavicka = '') {
   const el = document.getElementById('sprava') || (() => { obsah().innerHTML = hlavicka + '<div id="sprava"></div>'; return document.getElementById('sprava'); })();
   if (!d) { el.innerHTML = '<section class="karta"><p class="slabe">Načítavam záznamy rady…</p></section>'; return; }
   if (d.chyba) { el.innerHTML = `<section class="karta"><p class="chyba">${esc(d.chyba)}</p></section>`; return; }
-  const cipy = `<div class="cipy">${PODSEKCIE.map(([id, n]) => `<button class="cip ${podsekcia === id ? 'aktivny' : ''}" data-pod="${id}">${n}${id === 'udalosti' && d.udalosti.length ? ' ❗' : ''}${id === 'vlada' && d.navrhy.some(n2 => n2.mozemHlasovat) ? ' 🗳️' : ''}</button>`).join('')}</div>`;
-  const obsahy = { prehlad, vlada, zakony, hodnoty, obyvatelia, ekonomika, investicie, bezpecnost, udalosti, diplomacia, vztahy, historia };
+  const cipy = `<div class="cipy">${PODSEKCIE.map(([id, n]) => `<button class="cip ${podsekcia === id ? 'aktivny' : ''}" data-pod="${id}">${n}${id === 'udalosti' && d.udalosti.length ? ' ❗' : ''}${id === 'moc' && d.moc.mojeRozhodnutia.length ? ' ⚖️' : ''}${id === 'vlada' && d.navrhy.some(n2 => n2.mozemHlasovat) ? ' 🗳️' : ''}</button>`).join('')}</div>`;
+  const obsahy = { prehlad, vlada, zakony, hodnoty, obyvatelia, ekonomika, investicie, bezpecnost, udalosti, diplomacia, vztahy, moc, historia };
   el.innerHTML = `${mojeMiesto(d)}${cipy}${(obsahy[podsekcia] || prehlad)(d)}`;
   napoj(el, d, s);
 }
@@ -195,6 +195,31 @@ const vztahy = d => `<section class="karta"><h3>Vzťahy s ostatnými stanicami</
   <small class="slabe">${esc(s.forma)} · ${esc(s.vodca)}${s.dohody.length ? ' · ' + s.dohody.map(x => x.ikona + ' ' + x.nazov).join(', ') : ''}</small>`).join('')}
   <p class="slabe"><small>Vzťahy menia dohody, embargá a clá. Obojstranné dohody vyžadujú dobrý vzťah.</small></p></section>`;
 
+// Cesty k moci: výzva, škandál, vydieranie, prevrat, atentát. Každá akcia ukazuje šancu a riziko.
+function moc(d) {
+  const m = d.moc, L = m.lehoty || {};
+  const lehota = t => (L[t] ? ` (o ${L[t]} h)` : '');
+  const trest = Object.entries(m.tresty).filter(([k]) => !k.startsWith('_')).map(([, t]) => `<li><b>${esc(t.nazov)}</b> – ${esc(t.popis)}</li>`).join('');
+  return `${m.mojeRozhodnutia.map(t => `<section class="karta upozornenie"><h3>⚖️ Rozhodni o treste</h3><p><small>${esc(t.kto)} sa ťa pokúsil zvrhnúť (${esc(t.cin)}). Ak nerozhodneš do ${trvanie(t.lehota - Date.now())}, bude vyhnaný.</small></p>
+      <div class="tlacidla">${Object.entries(m.tresty).filter(([k]) => !k.startsWith('_')).map(([id, x]) => `<button class="maly ${id === 'poprava' ? 'nebezpecne' : ''}" data-trest="${t.id}" data-volba="${id}">${esc(x.nazov)}</button>`).join('')}</div></section>`).join('')}
+    ${m.vyhnanstva.length ? `<section class="karta"><p class="chyba"><small>Si vyhnaný: ${m.vyhnanstva.map(v => `${esc(v.stanica)} (ešte ${trvanie(v.do - Date.now())})`).join(', ')}.</small></p></section>` : ''}
+    ${m.mojeTresty.filter(t => t.vysledok).slice(0, 2).map(t => `<section class="karta"><small class="slabe">${esc(t.vysledok)}</small></section>`).join('')}
+    <section class="karta"><h3>Cesty k moci</h3><p><small>Vodca sa nevolí. Kto chce vládnuť, musí ho prinútiť odstúpiť, alebo ho zvrhnúť. Pri neúspechu o tvojom treste rozhodne ten, na koho si útočil:</small></p><ul class="drobny">${trest}</ul>
+      ${m.zaklad ? `<p class="chyba"><small>${esc(m.zaklad)}</small></p>` : ''}</section>
+    ${m.zaklad ? '' : `
+    <section class="karta"><h3>🤝 Podpora a výzva na odstúpenie</h3><p><small>Podporuje ťa ${m.podpora.za} z ${m.podpora.z} NPC v rade (na výzvu treba ${m.vyzvaTreba}). Podporu získaš dobrým vzťahom (dary, úlohy) alebo vydieraním.</small></p>
+      <button class="maly" data-moc="vyzva" ${m.vRade && m.podpora.za >= m.vyzvaTreba && !L.vyzva ? '' : 'disabled'}>Vyzvať ${esc(m.vodca)} na odstúpenie${lehota('vyzva')}</button>${m.vRade ? '' : '<small class="slabe">Vyzvať vodcu môže len člen rady.</small>'}</section>
+    <section class="karta"><h3>📰 Škandály</h3><p><small>Pátranie stojí ${m.skandal.cena} 💰, šanca niečo nájsť ${m.skandal.sanca} %. Pri veľkom neúspechu sa cieľ dozvie, že sa na neho vypytuješ. Tajomstvá, ktoré ti prezradili NPC z rady, sa objavia tu samy.</small></p>
+      <div class="dar"><select id="mocCiel">${m.ciele.map(c => `<option value="${esc(c.kto)}">${c.vodca ? '👑 ' : ''}${esc(c.meno)}</option>`).join('')}</select><button class="maly" data-moc="patraj" ${L.skandal ? 'disabled' : ''}>Pátrať${lehota('skandal')}</button></div>
+      ${m.kompromaty.map(k => `<div class="moznost"><b>${k.vodca ? '👑 ' : ''}${esc(k.ciel)}</b> <small class="slabe">sila ${k.sila}</small><small>${esc(k.text)}</small>
+        <div class="tlacidla"><button class="maly" data-zverejni="${k.id}">Zverejniť</button>${k.vodca ? `<button class="maly vedlajsie" data-vydieraj="${k.id}" data-poz="odstup" ${L.vydieranie ? 'disabled' : ''}>Vydierať: nech odstúpi</button>` : ''}${k.npc && !k.vodca ? `<button class="maly vedlajsie" data-vydieraj="${k.id}" data-poz="podpora" ${L.vydieranie ? 'disabled' : ''}>Vydierať: nech ma podporí</button>` : ''}</div></div>`).join('')}
+      <small class="slabe">Zverejnenie zníži dôveru vo vedenie (pri vodcovi ho tlačí k odstúpeniu). Vydieranie je hod na vyjednávanie – pri neúspechu ťa cieľ prezradí a potrestá.</small></section>
+    <section class="karta"><h3>⚔️ Prevrat</h3><p><small>Tvoji ľudia: ${m.prevrat.ludi} (treba aspoň ${m.prevrat.minLudi}). Sila ${m.prevrat.sila} proti obrane ${m.prevrat.obrana} (obe strany hádžu k20). Šanca na úspech: <b>${m.prevrat.sanca} %</b>. Spojenci v rade zvyšujú silu, opevnenie a stráž obranu. Pri neúspechu môžu tvoji ľudia padnúť.</small></p>
+      <button class="maly nebezpecne" data-moc="prevrat" ${m.prevrat.ludi >= m.prevrat.minLudi && !L.prevrat ? '' : 'disabled'}>Spustiť prevrat${lehota('prevrat')}</button></section>
+    <section class="karta"><h3>🗡️ Atentát</h3><p><small>Plíženie a úder. Šanca na úspech: <b>${m.atentat.sanca} %</b>. Aj pri úspechu ťa spoznajú s pravdepodobnosťou ${m.atentat.odhalenie} %. NPC vodca zomrie natrvalo, hráč prežije ťažko zranený a stratí funkciu. Nástupcu vyberie rada – nemusíš to byť ty.</small></p>
+      <button class="maly nebezpecne" data-moc="atentat" ${L.atentat ? 'disabled' : ''}>Pokúsiť sa o atentát${lehota('atentat')}</button></section>`}`;
+}
+
 const historia = d => `<section class="karta"><h3>📜 História rozhodnutí</h3><p class="slabe"><small>Záznamy sa nedajú zmeniť ani zmazať.</small></p>
   ${d.historia.map(h => `<p class="historia-riadok"><small><span class="slabe">${new Date(h.cas).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}</span> ${esc(h.text)}</small></p>`).join('')}</section>`;
 
@@ -217,5 +242,13 @@ function napoj(el, d, s) {
   q('[data-dar-sur]').forEach(b => { b.onclick = () => urob('/sprava/dar-surovin', { predmet: Number(b.dataset.darSur), mnozstvo: Number(b.dataset.n) }, s); });
   q('[data-dohoda]').forEach(b => { b.onclick = () => urob('/sprava/dohoda', { ciel: b.dataset.dohoda, typ: el.querySelector(`[data-dohoda-typ="${b.dataset.dohoda}"]`).value }, s); });
   q('[data-odpoved]').forEach(b => { b.onclick = () => urob('/sprava/dohoda/odpoved', { id: Number(b.dataset.odpoved), prijat: b.dataset.prijat === '1' }, s); });
+  q('[data-moc]').forEach(b => { b.onclick = () => {
+    const co = b.dataset.moc;
+    if (['prevrat', 'atentat'].includes(co) && !confirm(co === 'prevrat' ? 'Spustiť prevrat? Pri neúspechu ťa potrestajú.' : 'Pokúsiť sa o atentát? Pri neúspechu môže byť trestom aj poprava.')) return;
+    urob('/moc/' + co, co === 'patraj' ? { ciel: document.getElementById('mocCiel').value } : {}, s);
+  }; });
+  q('[data-zverejni]').forEach(b => { b.onclick = () => urob('/moc/zverejni', { id: Number(b.dataset.zverejni) }, s); });
+  q('[data-vydieraj]').forEach(b => { b.onclick = () => urob('/moc/vydieraj', { id: Number(b.dataset.vydieraj), poziadavka: b.dataset.poz }, s); });
+  q('[data-trest]').forEach(b => { b.onclick = () => { if (b.dataset.volba !== 'poprava' || confirm('Poprava znamená možnú trvalú smrť jeho postavy. Naozaj?')) urob('/moc/trest', { id: Number(b.dataset.trest), volba: b.dataset.volba }, s); }; });
   q('[data-zrus]').forEach(b => { b.onclick = () => { if (confirm('Zrušiť dohodu? Zhorší to vzťahy.')) urob('/sprava/dohoda/zrus', { id: Number(b.dataset.zrus) }, s); }; });
 }

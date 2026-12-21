@@ -18,6 +18,7 @@ const npc = require('../logika/npc');
 const cesta = require('../logika/cesta');
 const sprava = require('../logika/sprava');
 const rekruti = require('../logika/rekruti');
+const moc = require('../logika/moc');
 
 const r = express.Router();
 
@@ -97,7 +98,7 @@ const akcia = fn => (req, res) => {
   res.json({ ...v, stav: stav(req.hracId) });
 };
 const vBoji = p => !!boj.nacitaj(p.hrac_id);
-const naStanici = fn => (p, b) => (vBoji(p) ? { chyba: 'Práve bojuješ.' } : cesta.aktivna(p.hrac_id) ? { chyba: 'Práve cestuješ.' } : prieskum.aktivna(p.hrac_id) && prieskum.aktivna(p.hrac_id).stav !== 'prebieha' ? { chyba: 'Najprv dokonči prieskum.' } : fn(p, b));
+const naStanici = fn => (p, b) => (moc.obmedzenie(p) ? { chyba: moc.obmedzenie(p) } : vBoji(p) ? { chyba: 'Práve bojuješ.' } : cesta.aktivna(p.hrac_id) ? { chyba: 'Práve cestuješ.' } : prieskum.aktivna(p.hrac_id) && prieskum.aktivna(p.hrac_id).stav !== 'prebieha' ? { chyba: 'Najprv dokonči prieskum.' } : fn(p, b));
 
 r.post('/atribut', vyzadujPrihlasenie, akcia((p, b) => postava.zlepsiAtribut(p, b.atribut)));
 r.post('/schopnost', vyzadujPrihlasenie, akcia((p, b) => postava.zlepsiSchopnost(p, b.vetva)));
@@ -146,6 +147,14 @@ const spr = fn => akcia((p, b) => db.transakcia(() => fn(p, b)));
 r.post('/rekruti/najmi', vyzadujPrihlasenie, akcia(naStanici((p, b) => rekruti.najmi(p, b.id))));
 r.post('/rekruti/prirad', vyzadujPrihlasenie, akcia(naStanici((p, b) => rekruti.prirad(p, b.id, b.praca))));
 r.post('/sprava/vodca/odstup', vyzadujPrihlasenie, spr(p => sprava.odstupVodcu(p)));
+// Cesty k moci (výzva, škandál, vydieranie, prevrat, atentát) a tresty.
+r.post('/moc/vyzva', vyzadujPrihlasenie, akcia(naStanici(p => moc.vyzva(p))));
+r.post('/moc/patraj', vyzadujPrihlasenie, akcia(naStanici((p, b) => moc.patraj(p, b.ciel))));
+r.post('/moc/zverejni', vyzadujPrihlasenie, akcia(naStanici((p, b) => moc.zverejni(p, b.id))));
+r.post('/moc/vydieraj', vyzadujPrihlasenie, akcia(naStanici((p, b) => moc.vydieraj(p, b.id, b.poziadavka))));
+r.post('/moc/prevrat', vyzadujPrihlasenie, akcia(naStanici(p => moc.prevrat(p))));
+r.post('/moc/atentat', vyzadujPrihlasenie, akcia(naStanici(p => moc.atentat(p))));
+r.post('/moc/trest', vyzadujPrihlasenie, akcia((p, b) => moc.zvolTrest(p, b.id, b.volba)));
 r.post('/sprava/obcianstvo', vyzadujPrihlasenie, spr(naStanici(p => sprava.zmenObcianstvo(p))));
 r.post('/sprava/rada/vstup', vyzadujPrihlasenie, spr(p => sprava.vstupDoRady(p)));
 r.post('/sprava/rada/odstup', vyzadujPrihlasenie, spr(p => sprava.odstupZRady(p)));

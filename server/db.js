@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 5;
+const VERZIA = 6;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -363,6 +363,62 @@ db.exec(`
   );
   CREATE INDEX IF NOT EXISTS rekruti_stanica ON rekruti (stanica, stav);
   CREATE INDEX IF NOT EXISTS rekruti_hrac ON rekruti (hrac_id, stav);
+`);
+db.exec(`
+  -- ---------- Cesty k moci (verzia 6) ----------
+  -- Kompromitujúci materiál, ktorý hráč získal (pátraním alebo z tajomstiev NPC).
+  CREATE TABLE IF NOT EXISTS moc_kompromaty (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    stanica TEXT NOT NULL,
+    ciel    TEXT NOT NULL,                  -- 'npc:<id>' alebo 'hrac:<id>'
+    sila    INTEGER NOT NULL,
+    text    TEXT NOT NULL,
+    cas     INTEGER NOT NULL,
+    stav    TEXT NOT NULL DEFAULT 'ma' CHECK (stav IN ('ma', 'zverejneny', 'pouzity'))
+  );
+  -- Každý pokus o moc (pre ochranné lehoty a históriu).
+  CREATE TABLE IF NOT EXISTS moc_ciny (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    stanica TEXT NOT NULL,
+    typ     TEXT NOT NULL,
+    ciel    TEXT,
+    cas     INTEGER NOT NULL,
+    vysledok TEXT
+  );
+  -- Tresty za zlyhané činy. Vyberá obeť; stav ide len dopredu.
+  CREATE TABLE IF NOT EXISTS moc_tresty (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    stanica TEXT NOT NULL,
+    cin     TEXT NOT NULL,
+    obet    TEXT NOT NULL,                  -- kto vyberá trest
+    cas     INTEGER NOT NULL,
+    lehota  INTEGER NOT NULL,
+    stav    TEXT NOT NULL DEFAULT 'caka' CHECK (stav IN ('caka', 'vykonany')),
+    volba   TEXT,
+    vysledok TEXT
+  );
+  CREATE TABLE IF NOT EXISTS moc_vyhnanstvo (
+    hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    stanica TEXT NOT NULL,
+    do      INTEGER NOT NULL,
+    PRIMARY KEY (hrac_id, stanica)
+  );
+  CREATE TABLE IF NOT EXISTS moc_vazenie (
+    hrac_id INTEGER PRIMARY KEY REFERENCES hraci(id) ON DELETE CASCADE,
+    stanica TEXT NOT NULL,
+    do      INTEGER NOT NULL
+  );
+  -- Záväzky z vydierania: NPC alebo hráč musí podporovať vydierača (pri nástupníctve, v hlasovaní).
+  CREATE TABLE IF NOT EXISTS moc_zavazky (
+    kto     TEXT NOT NULL,
+    hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    stanica TEXT NOT NULL,
+    do      INTEGER NOT NULL,
+    PRIMARY KEY (kto, hrac_id, stanica)
+  );
 `);
 // Občianstvo: domovská stanica hráča (môže byť iná, než kde práve je). Existujúcim postavám = kde sú.
 if (!stlpce('postavy').includes('obcan')) {

@@ -37,6 +37,17 @@ Stav: ✅ hotové · 🟡 čiastočne · ⏳ čaká
 | 9 | Panel STANICA | ✅ | Záložka Správa: Prehľad, Vláda, Zákony, Hodnoty, Obyvatelia, Ekonomika, Investície, Bezpečnosť, Udalosti, Diplomacia, Vzťahy, História. |
 | 10 | Prepojenie | 🟡 | Hotové: NPC, obchod, výroba (výskum), XP (škola), cesty, korisť, ošetrovňa. ⏳ Frakcie, vojna, zásobovanie karavánami. |
 
+## Cesty k moci (`server/logika/moc.js`, nastavenie `data/sprava/moc.json`)
+| Cesta | Stav | Ako |
+|---|---|---|
+| Výzva na odstúpenie | ✅ | Člen rady s podporou ≥ polovice NPC v rade. NPC vodca odstúpi so šancou podľa dôvery, hráč vodca stratí dôveru ľudí. |
+| Škandál | ✅ | Pátranie (25 💰, hod na prieskum) alebo tajomstvo prezradené NPC → kompromitujúci materiál. Zverejnenie: dôvera dole, vodca bližšie k odstúpeniu, člen rady odíde z rady. |
+| Vydieranie | ✅ | Hod na vyjednávanie: vodca odstúpi / NPC ťa 7 dní podporuje. Neúspech: prezradí ťa a potrestá. |
+| Prevrat | ✅ | Aspoň 2 najatí ľudia; sila (ľudia, spojenci v rade) vs obrana (bezpečnosť, opevnenie, stráž, verní). Úspech: vedieš stanicu. |
+| Atentát | ✅ | Plíženie + úder. NPC zomrie natrvalo, hráč prežije zranený bez funkcie. Aj úspech môže byť odhalený. |
+| Tresty | ✅ | Vyberá obeť: vyhnanstvo, väzenie, poprava (možná trvalá smrť). |
+| Voľby s kampaňou | ⏳ | Pri demokracii po uvoľnení miesta (neskôr). |
+
 ## Ako pridať obsah
 - Zákon: `data/sprava/zakony.json` (hodnoty + efekty, plusy a mínusy).
 - Stavba: `data/sprava/stavby.json`. Udalosť: `data/sprava/udalosti.json`. Forma vlády: `data/sprava/formy.json`.

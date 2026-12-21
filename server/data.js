@@ -39,6 +39,7 @@ const data = {
     pravidla: nacitaj('sprava/pravidla.json'),
     stanice: nacitaj('sprava/stanice.json'),
     dohody: nacitaj('sprava/diplomacia.json').dohody,
+    moc: nacitaj('sprava/moc.json'),
   },
   kvality: nacitaj('pravidla/kvalita.json').kvality,
   kocky: nacitaj('pravidla/kocky.json'),
@@ -273,6 +274,8 @@ for (const u of data.udalosti) for (const v of u.volby) {
   }
   for (const d of S.dohody) overE(`sprava/diplomacia.json ${d.id}`, Object.fromEntries(Object.entries(d.efekty).filter(([k]) => !['bezVstupneho', 'minVztah', 'zakazObchodu', 'clo'].includes(k))));
   for (const st of data.stanice) if (!S.staniceSpravaPodlaId[st.id]) chyby.push(`sprava/stanice.json: chýba stanica "${st.id}"`);
+  for (const k of ['skandal', 'vydieranie']) overSkill(`sprava/moc.json ${k}`, S.moc[k].skill);
+  overSkill('sprava/moc.json tresty.poprava', S.moc.tresty.moznosti.poprava.utekSkill);
   for (const s of S.stanice.stanice) {
     const kde = `sprava/stanice.json ${s.id}`;
     if (!data.stanicePodlaId[s.id]) chyby.push(`${kde}: neznáma stanica`);

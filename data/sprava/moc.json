@@ -1,0 +1,94 @@
+{
+  "_poznamka": "Cesty k moci na stanici (zadanie „NPC, frakcie a politika“ §3). Všetky čísla sa dajú ladiť tu. Hody sú D20 + bonus postavy vs DC.",
+  "vyzva": {
+    "_poznamka": "Výzva na odstúpenie: treba podporu aspoň 'minPodiel' NPC v rade (bez vodcu). NPC vodca odstúpi so šancou zaklad + (50 − dôvera)/100. Hráčovi vodcovi klesne dôvera a pribudne nízka podpora.",
+    "minPodiel": 0.5,
+    "zaklad": 0.35,
+    "odmietnutieDovera": -8,
+    "odmietnutieHodin": 12,
+    "cooldownHodin": 24
+  },
+  "skandal": {
+    "_poznamka": "Pátranie po škandále vodcu alebo člena rady (skill prieskum). Úspech dá kompromitujúci materiál so silou podľa výsledku. Zverejnenie zníži dôveru stanice a podporu cieľa.",
+    "cena": 25,
+    "skill": "prieskum",
+    "dc": 14,
+    "sila": {
+      "ciastocny": 10,
+      "uspech": 18,
+      "kritickyUspech": 28
+    },
+    "cooldownHodin": 8,
+    "tajomstvoSila": 25
+  },
+  "vydieranie": {
+    "_poznamka": "Vydieranie kompromitujúcim materiálom (skill vyjednavanie, DC = zaklad + vzdor cieľa − sila/5). Úspech: vodca odstúpi / člen rady ťa podporí. Neúspech: cieľ to zverejní proti tebe.",
+    "skill": "vyjednavanie",
+    "dcZaklad": 15,
+    "zavazokHodin": 168,
+    "cooldownHodin": 24
+  },
+  "prevrat": {
+    "_poznamka": "Sila útočníka = k20 + bojové skilly najatých (straz/sprievod/odpocinok) / 2 + spojenci v rade × silaSpojenec + bonus boja postavy. Obrana = k20 + zaklad + bezpečnosť/5 + militarizácia/10 + opevnenie × 2 + stráž stanice × 2 + verní v rade × 3.",
+    "silaSpojenec": 4,
+    "zaklad": 8,
+    "minLudi": 2,
+    "cooldownHodin": 72,
+    "hodnoty": {
+      "dovera": -15,
+      "sloboda": -8,
+      "disciplina": 5
+    },
+    "vztahyRady": -25
+  },
+  "atentat": {
+    "_poznamka": "Hod na plíženie (DC = dcZaklad + bezpečnosť × dcBezpecnost); pri úspechu ešte hod na boj zblízka (DC dcBoj). Aj úspešný atentát môže byť odhalený.",
+    "dcZaklad": 13,
+    "dcBezpecnost": 0.08,
+    "dcBoj": 13,
+    "odhalenieSanca": 0.35,
+    "cooldownHodin": 72,
+    "zranenieHracaHodin": 24
+  },
+  "tresty": {
+    "_poznamka": "Trest za zlyhaný čin vyberá obeť (hráč do 'lehota' hodín, inak platí vyhnanstvo; NPC podľa povahy). Poprava = posledný hod na útek do tunelov, pri neúspechu trvalá smrť postavy.",
+    "lehota": 12,
+    "moznosti": {
+      "vyhnanstvo": {
+        "nazov": "Vyhnanstvo a zranenie",
+        "popis": "Ťažko zranený, vyhnaný zo stanice, stratí občianstvo, vplyv a miesto v rade.",
+        "hodin": 72,
+        "zranenieHodin": 12
+      },
+      "vazenie": {
+        "nazov": "Väzenie",
+        "popis": "Sedí v cele (nemôže cestovať, skúmať ani obchodovať), potom je vyhnaný.",
+        "hodin": 24
+      },
+      "poprava": {
+        "nazov": "Poprava",
+        "popis": "Posledný hod na útek do tunelov. Pri neúspechu trvalá smrť postavy.",
+        "utekSkill": "prezitie",
+        "utekDc": 16
+      }
+    },
+    "npcVolba": {
+      "_poznamka": "Ako vyberá NPC: prísni (disciplína ≥ 2 v hodnotách alebo autokracia / vojenská rada) popravujú atentátnikov a väznia pučistov; slobodomyseľní (sloboda alebo solidarita ≥ 2) vyháňajú; ostatní väznia.",
+      "prisni": {
+        "atentat": "poprava",
+        "prevrat": "vazenie",
+        "vydieranie": "vazenie"
+      },
+      "mierni": {
+        "atentat": "vyhnanstvo",
+        "prevrat": "vyhnanstvo",
+        "vydieranie": "vyhnanstvo"
+      },
+      "ostatni": {
+        "atentat": "vazenie",
+        "prevrat": "vazenie",
+        "vydieranie": "vyhnanstvo"
+      }
+    }
+  }
+}
