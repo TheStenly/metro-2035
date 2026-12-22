@@ -67,7 +67,7 @@ menia sa len úpravou dát. Inventár a výstroj NPC: ⏳ (zatiaľ len charakter
 
 ## Postavy
 
-45 unikátnych postáv: Anděl 7, Můstek 10, Hlavní nádraží 8, Kačerov 6, Florenc 4, Muzeum 4 a 6 vzdialených (kryt CO pod Folimankou,
+63 unikátnych postáv: Anděl 7, Můstek 10, Hlavní nádraží 8, Kačerov 6, Florenc 4, Muzeum 4, Náměstí Republiky 4, Vyšehrad 4, Pankrác 4, Smíchovské nádraží 2, Vltavská 2, Jiřího z Poděbrad 2 a 6 vzdialených (kryt CO pod Folimankou,
 Metro 2, Vyšehrad, Dejvická, opustené stanice za Palmovkou, Smíchovské nádraží). Od 2026-12-22 je Florenc hlavná stanica Železného poriadku – pôvodní obyvatelia Florenca (Fanda, Kubát, Šimek…) odišli na Můstek k Cechu. 28 rôznych typov osobnosti.
 Mená, frakcie a udalosti sú vymyslené, stanice sú skutočné. Vzdialené postavy zatiaľ len poznáš z rozprávania –
 stretnúť ich pôjde, keď cestovanie dosiahne ich stanice.

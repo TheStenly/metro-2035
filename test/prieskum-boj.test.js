@@ -69,6 +69,7 @@ test('boj: akcie, akčné body, automatický boj až do konca', () => {
 
 test('boj: prehra = 1 život, zranenie, strata časti batohu', () => {
   const p = novaPostava();
+  db.prepare("DELETE FROM predmety WHERE hrac_id = ? AND definicia = 'srot'").run(p.hrac_id);
   inventar.pridaj(p.hrac_id, 'srot', 10);
   db.prepare('UPDATE postavy SET zivoty = 1 WHERE hrac_id = ?').run(p.hrac_id);
   boj.zacni(p.hrac_id, [{ nepriatel: 'hrabak', pocet: 3 }], { typ: 'test' });

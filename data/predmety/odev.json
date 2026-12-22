@@ -23,6 +23,10 @@
       ],
       "recyklacia": {
         "textil": 2
+      },
+      "kresba": {
+        "tvar": "mikina",
+        "farba": "#5b6b4a"
       }
     },
     {
@@ -39,10 +43,10 @@
       "cena": 20,
       "zivotnost": 90,
       "ikona": "👖",
-      "popis": "+1 k opravám (veľa vreciek na náradie).",
+      "popis": "+1 k technike (veľa vreciek na náradie).",
       "efekt": {
         "kocka": {
-          "opravy": 1
+          "technika": 1
         }
       },
       "pribeh": "Modré montérky dopravného podniku. Po vojne najrozšírenejší odev v depe.",
@@ -54,6 +58,10 @@
       ],
       "recyklacia": {
         "textil": 3
+      },
+      "kresba": {
+        "tvar": "kombinezon",
+        "farba": "#3e5a7a"
       }
     },
     {
@@ -78,6 +86,10 @@
       ],
       "recyklacia": {
         "textil": 4
+      },
+      "kresba": {
+        "tvar": "kabat",
+        "farba": "#6b5a3a"
       }
     },
     {
@@ -102,6 +114,10 @@
       ],
       "recyklacia": {
         "koza": 2
+      },
+      "kresba": {
+        "tvar": "bunda",
+        "farba": "#4a3020"
       }
     },
     {
@@ -129,6 +145,10 @@
       "recyklacia": {
         "zelezo": 4,
         "koza": 1
+      },
+      "kresba": {
+        "tvar": "vesta",
+        "farba": "#7a7a78"
       }
     },
     {
@@ -155,6 +175,10 @@
       "recyklacia": {
         "textil": 3,
         "kevlar": 2
+      },
+      "kresba": {
+        "tvar": "vesta",
+        "farba": "#2e3a4a"
       }
     },
     {
@@ -181,6 +205,10 @@
       "recyklacia": {
         "guma": 3,
         "textil": 2
+      },
+      "kresba": {
+        "tvar": "kombinezon",
+        "farba": "#8a8a3a"
       }
     },
     {
@@ -206,6 +234,10 @@
       "recyklacia": {
         "guma": 1,
         "plast": 2
+      },
+      "kresba": {
+        "tvar": "kombinezon",
+        "farba": "#6a6a5a"
       }
     },
     {
@@ -230,6 +262,10 @@
       ],
       "recyklacia": {
         "plast": 2
+      },
+      "kresba": {
+        "tvar": "helma",
+        "farba": "#b0402f"
       }
     },
     {
@@ -254,6 +290,10 @@
       ],
       "recyklacia": {
         "ocel": 2
+      },
+      "kresba": {
+        "tvar": "prilba",
+        "farba": "#4a5a3a"
       }
     },
     {
@@ -278,6 +318,10 @@
       ],
       "recyklacia": {
         "hlinik": 1
+      },
+      "kresba": {
+        "tvar": "hrniec",
+        "farba": "#8a8a88"
       }
     },
     {
@@ -304,6 +348,10 @@
       "recyklacia": {
         "guma": 1,
         "sklo": 1
+      },
+      "kresba": {
+        "tvar": "plynova",
+        "farba": "#4a5040"
       }
     },
     {
@@ -328,6 +376,10 @@
       ],
       "recyklacia": {
         "plast": 1
+      },
+      "kresba": {
+        "tvar": "handra",
+        "farba": "#7a6a50"
       }
     },
     {
@@ -387,10 +439,10 @@
       "cena": 12,
       "zivotnost": 60,
       "ikona": "🧤",
-      "popis": "+1 k opravám (pevný úchop).",
+      "popis": "+1 k technike (pevný úchop).",
       "efekt": {
         "kocka": {
-          "opravy": 1
+          "technika": 1
         }
       },
       "pribeh": "Kožené dlane, látkový chrbát. Klasika zo stavebnín.",
@@ -507,6 +559,10 @@
       ],
       "recyklacia": {
         "textil": 1
+      },
+      "kresba": {
+        "tvar": "vrece",
+        "farba": "#8a7a5a"
       }
     },
     {
@@ -533,6 +589,10 @@
       "recyklacia": {
         "textil": 1,
         "plast": 1
+      },
+      "kresba": {
+        "tvar": "ruksak",
+        "farba": "#3a5a8a"
       }
     },
     {
@@ -558,6 +618,10 @@
       ],
       "recyklacia": {
         "textil": 3
+      },
+      "kresba": {
+        "tvar": "ruksak",
+        "farba": "#6a4a2a"
       }
     },
     {
@@ -584,6 +648,10 @@
       "recyklacia": {
         "textil": 3,
         "hlinik": 1
+      },
+      "kresba": {
+        "tvar": "ruksak",
+        "farba": "#4a5a3a"
       }
     },
     {

@@ -1,289 +1,1860 @@
 {
-  "_poznamka": "Tvorba postavy (GAME_DESIGN §2.1). zivoty = predvojnový život (+1 atribút, +skilly, štartový predmet). prveRoky = 3 udalosti z prvých rokov v podzemí; každá možnosť dá body štartovacím staniciam (stanica s najviac bodmi vyhrá, pri remíze prvá v zozname), reputáciu a prípadne rys. rysy = osobné rysy (efekty ako pri povolaniach). startNaboje = štartové náboje.",
-  "startNaboje": 40,
-  "startVybava": {
-    "telo": "mikina",
-    "batoh": "vrece",
-    "chladna": "noz"
+ "_poznamka": "Tvorba postavy (životný príbeh po krokoch). Všetko je tu, kód netreba meniť: nový vek do 'veky', nový krok do 'kroky' (poradie = poradie na obrazovke), nová možnosť do 'moznosti' daného kroku. Krok s 'veky' sa zobrazí len pre tieto veky. Krok s 'vyvazeny': true musí mať v každej možnosti presne +1 k jednej vlastnosti a spolu +2 do zručností – server to skontroluje pri štarte. Krok s 'typ': 'start' určuje stanicu a štartový balíček ('balicky'). Možnosť: atributy, zrucnosti (stupne), povaha { svedomie, poriadok } (−1/0/+1), reputacia { frakcia: n }, naboje. Texty sú { sk, en }; na frakciu sa odkazuj {id}. Povaha: prvý typ z 'povahy', ktorého podmienky súčty spĺňajú (posledný je bez podmienok). 'rysy' sú len pre staré postavy.",
+ "startNaboje": 10,
+ "meno": {
+  "min": 2,
+  "max": 20
+ },
+ "fazy": [
+  {
+   "id": "ty",
+   "nazov": {
+    "sk": "Ty",
+    "en": "You"
+   }
   },
-  "startInventar": {
-    "obvaz": 2,
-    "hubova_polievka": 2
+  {
+   "id": "pred_vojnou",
+   "nazov": {
+    "sk": "Pred vojnou",
+    "en": "Before the war"
+   }
   },
-  "zivoty": [
-    {
-      "id": "vojak",
-      "nazov": "Vojak",
-      "popis": "Odslúžil si si svoje. Vieš, z ktorej strany sa drží zbraň.",
-      "atribut": "vydrz",
-      "skilly": {
-        "strelba": 10,
-        "boj_zblizka": 5
-      },
-      "predmet": "helma_hasicska"
-    },
-    {
-      "id": "lekar",
-      "nazov": "Lekár",
-      "popis": "Nemocnica, nočné služby, káva z automatu.",
-      "atribut": "inteligencia",
-      "skilly": {
-        "medicina": 15
-      },
-      "predmet": "obvaz"
-    },
-    {
-      "id": "inzinier",
-      "nazov": "Inžinier",
-      "popis": "Mosty, rozvádzače, výpočty. Teraz opravuješ generátory.",
-      "atribut": "inteligencia",
-      "skilly": {
-        "technika": 10,
-        "opravy": 5
-      },
-      "predmet": "pacidlo"
-    },
-    {
-      "id": "robotnik",
-      "nazov": "Robotník",
-      "popis": "Lešenie, cement, ťažké vrecia. Ruky ťa poslúchajú.",
-      "atribut": "sila",
-      "skilly": {
-        "opravy": 5,
-        "zber": 10
-      },
-      "predmet": "rukavice_pracovne"
-    },
-    {
-      "id": "student",
-      "nazov": "Študent",
-      "popis": "Prednášky, knižnice a pivo. Rýchlo sa učíš.",
-      "atribut": "vnimanie",
-      "skilly": {
-        "prieskum": 10,
-        "technika": 5
-      },
-      "predmet": "baterka"
-    },
-    {
-      "id": "obchodnik",
-      "nazov": "Obchodník",
-      "popis": "Kúpiť lacno, predať draho. Toto sa nezmenilo.",
-      "atribut": "charizma",
-      "skilly": {
-        "obchod": 10,
-        "vyjednavanie": 5
-      },
-      "predmet": "konzerva"
-    },
-    {
-      "id": "policajt",
-      "nazov": "Policajt",
-      "popis": "Hliadky, výsluchy, papierovanie. Vieš čítať ľudí.",
-      "atribut": "vola",
-      "skilly": {
-        "strelba": 5,
-        "vyjednavanie": 10
-      },
-      "predmet": "pistol_stara"
-    },
-    {
-      "id": "zlodej",
-      "nazov": "Zlodej",
-      "popis": "Zámky, vrecká, tiene. Nikdy ťa nechytili. Skoro.",
-      "atribut": "obratnost",
-      "skilly": {
-        "plizenie": 10,
-        "technika": 5
-      },
-      "predmet": "pacidlo"
-    }
-  ],
-  "prveRoky": [
-    {
-      "id": "uzavretie",
-      "nazov": "Keď sa zatvorili brány",
-      "text": "Sirény, panika, ľudia na eskalátoroch. Hermetické brány metra sa začínajú zatvárať. Čo robíš?",
-      "moznosti": [
-        {
-          "id": "pomahal",
-          "text": "Pomáhaš ľuďom dostať sa dnu, kým sa brány nezavrú.",
-          "stanice": {
-            "andel": 2,
-            "mustek": 1
-          },
-          "skilly": {
-            "medicina": 3
-          }
-        },
-        {
-          "id": "zasoby",
-          "text": "Bežíš do obchodu na stanici a berieš, čo uneseš.",
-          "stanice": {
-            "hlavni_nadrazi": 2
-          },
-          "skilly": {
-            "zber": 5
-          },
-          "naboje": 15
-        },
-        {
-          "id": "technici",
-          "text": "Ideš za technikmi, ktorí spúšťajú vzduchotechniku.",
-          "stanice": {
-            "kacerov": 2
-          },
-          "skilly": {
-            "technika": 5
-          }
-        }
-      ]
-    },
-    {
-      "id": "hlad",
-      "nazov": "Prvá zima",
-      "text": "Druhý rok. Zásoby dochádzajú, ľudia sa hádajú o každú konzervu.",
-      "moznosti": [
-        {
-          "id": "karavany",
-          "text": "Pridáš sa ku karavánam, ktoré nosia tovar medzi stanicami.",
-          "stanice": {
-            "mustek": 2
-          },
-          "skilly": {
-            "obchod": 5,
-            "prezitie": 3
-          }
-        },
-        {
-          "id": "huby",
-          "text": "Pomáhaš zakladať hubové farmy na nástupišti.",
-          "stanice": {
-            "andel": 2
-          },
-          "skilly": {
-            "vyroba": 5,
-            "prezitie": 3
-          }
-        },
-        {
-          "id": "cierny_trh",
-          "text": "Vymieňaš, prepašuješ, sľubuješ. Prežiješ lepšie ako ostatní.",
-          "stanice": {
-            "hlavni_nadrazi": 2
-          },
-          "skilly": {
-            "vyjednavanie": 5,
-            "plizenie": 3
-          },
-          "rys": "prefikany"
-        }
-      ]
-    },
-    {
-      "id": "tunel",
-      "nazov": "Tunel",
-      "text": "Piaty rok. Z tunela sa vráti len polovica hliadky. Ty si medzi nimi.",
-      "moznosti": [
-        {
-          "id": "bojoval",
-          "text": "Kryl si ostatným chrbát, kým utekali.",
-          "stanice": {
-            "mustek": 1,
-            "kacerov": 1
-          },
-          "skilly": {
-            "strelba": 5
-          },
-          "rys": "pevna_ruka"
-        },
-        {
-          "id": "ukryl",
-          "text": "Schoval si sa v technickej šachte a počkal, kým to prejde.",
-          "stanice": {
-            "kacerov": 2
-          },
-          "skilly": {
-            "plizenie": 5
-          },
-          "rys": "nocna_mora"
-        },
-        {
-          "id": "zachranil",
-          "text": "Vláčil si zraneného veliteľa dva kilometre.",
-          "stanice": {
-            "andel": 2
-          },
-          "skilly": {
-            "prezitie": 5
-          },
-          "rys": "tvrdohlavy",
-          "reputacia": {
-            "strazny_rad": 10
-          }
-        }
-      ]
-    }
-  ],
-  "rysy": [
-    {
-      "id": "prefikany",
-      "nazov": "Prefíkaný",
-      "popis": "+2 k vyjednávaniu a obchodu.",
-      "efekt": {
-        "kocka": {
-          "vyjednavanie": 2,
-          "obchod": 2
-        }
-      }
-    },
-    {
-      "id": "pevna_ruka",
-      "nazov": "Pevná ruka",
-      "popis": "+1 k útoku strelnými zbraňami.",
-      "efekt": {
-        "utokStrelny": 1
-      }
-    },
-    {
-      "id": "nocna_mora",
-      "nazov": "Nočná mora",
-      "popis": "Spíš zle, ale počuješ všetko: +2 k prieskumu, +1 iniciatíva.",
-      "efekt": {
-        "kocka": {
-          "prieskum": 2
-        },
-        "iniciativa": 1
-      }
-    },
-    {
-      "id": "tvrdohlavy",
-      "nazov": "Tvrdohlavý",
-      "popis": "Len tak sa nevzdáš: +8 max. životov.",
-      "efekt": {
-        "zivoty": 8
-      }
-    }
-  ],
-  "zaciatok": {
-    "_poznamka": "Posledný krok tvorby: kde postava začína. 'pribeh' = stanica podľa volieb z prvých rokov (predvolené), 'nahodne' = náhodná obývaná stanica, 'frakcia:<id>' = hlavná stanica frakcie (postava je hneď jej členom), 'banditi' = banditská stanica (v stanice.json 'banditska': true) pre záporné postavy.",
-    "pribeh": {
-      "nazov": "Podľa príbehu",
-      "popis": "Začneš tam, kam ťa zaviedli prvé roky po katastrofe."
-    },
-    "nahodne": {
-      "nazov": "Kdekoľvek v metre",
-      "popis": "Osud ťa vyhodí na náhodnej obývanej stanici."
-    },
-    "frakcia": {
-      "popis": "Začneš na hlavnej stanici frakcie ako jej nováčik.",
-      "reputacia": 20
-    },
-    "banditi": {
-      "nazov": "Medzi banditmi",
-      "popis": "Začneš na stanici, kde vládne čierny trh a nôž. Veľké frakcie ti neveria.",
-      "reputacia": -10,
-      "naboje": 15
-    }
+  {
+   "id": "2013",
+   "nazov": {
+    "sk": "2013",
+    "en": "2013"
+   }
+  },
+  {
+   "id": "metro",
+   "nazov": {
+    "sk": "Roky v metre",
+    "en": "Years in the metro"
+   }
+  },
+  {
+   "id": "2035",
+   "nazov": {
+    "sk": "2035",
+    "en": "2035"
+   }
   }
+ ],
+ "obrazovky": {
+  "vzhlad": {
+   "faza": "ty",
+   "otazka": {
+    "sk": "Ako vyzeráš?",
+    "en": "What do you look like?"
+   },
+   "popis": {
+    "sk": "Oblečenie, masku a prilbu ti nakreslí výbava. Zamknuté veci odomknú úspechy.",
+    "en": "Clothes, mask and helmet come from your gear. Locked options are unlocked by achievements."
+   }
+  },
+  "vek": {
+   "faza": "ty",
+   "otazka": {
+    "sk": "Koľko máš rokov v roku 2035?",
+    "en": "How old are you in 2035?"
+   },
+   "popis": {
+    "sk": "Mladý má lepšie telo, starší viac skúseností. Vek určí, koľko etáp pred vojnou si prežil.",
+    "en": "The young have better bodies, the old more experience. Age decides how many pre-war stages you lived through."
+   }
+  },
+  "meno": {
+   "faza": "2035",
+   "otazka": {
+    "sk": "Kto si?",
+    "en": "Who are you?"
+   },
+   "popis": {
+    "sk": "Meno, pod ktorým ťa poznajú v podzemí.",
+    "en": "The name they know you by underground."
+   }
+  }
+ },
+ "veky": [
+  {
+   "id": "30",
+   "vek": 30,
+   "nazov": {
+    "sk": "30 rokov",
+    "en": "30 years"
+   },
+   "text": {
+    "sk": "Narodil si sa v roku 2005. Keď padli bomby, mal si osem a myslel si, že je to cvičenie. Metro je jediný domov, ktorý si naozaj pamätáš.",
+    "en": "Born in 2005. When the bombs fell you were eight and thought it was a drill. The metro is the only home you really remember."
+   },
+   "atributy": {
+    "sila": 1,
+    "obratnost": 1
+   }
+  },
+  {
+   "id": "40",
+   "vek": 40,
+   "nazov": {
+    "sk": "40 rokov",
+    "en": "40 years"
+   },
+   "text": {
+    "sk": "Narodil si sa v roku 1995. Bomby padli tesne po maturite. Diplom ti nikto nepýta.",
+    "en": "Born in 1995. The bombs fell right after your final exams. Nobody ever asked for your diploma."
+   },
+   "atributy": {
+    "sila": 1
+   }
+  },
+  {
+   "id": "50",
+   "vek": 50,
+   "nazov": {
+    "sk": "50 rokov",
+    "en": "50 years"
+   },
+   "text": {
+    "sk": "Narodil si sa v roku 1985. Mal si prácu, nájom a plány. Plány zhoreli prvé.",
+    "en": "Born in 1985. You had a job, rent and plans. The plans burned first."
+   }
+  },
+  {
+   "id": "62",
+   "vek": 62,
+   "nazov": {
+    "sk": "62 rokov",
+    "en": "62 years"
+   },
+   "text": {
+    "sk": "Narodil si sa v roku 1973. Kolená vŕzgajú, ale nikto ťa neprekvapí. Mladí ťa volajú „dedo“. Za chrbtom.",
+    "en": "Born in 1973. Your knees creak, but nothing surprises you. The young call you 'grandpa'. Behind your back."
+   },
+   "atributy": {
+    "sila": -1,
+    "obratnost": -1
+   },
+   "zrucnosti": {
+    "vsimavost": 1,
+    "vyjednavanie": 1,
+    "prezitie": 1
+   }
+  }
+ ],
+ "kroky": [
+  {
+   "id": "povod",
+   "faza": "pred_vojnou",
+   "vyvazeny": true,
+   "otazka": {
+    "sk": "Odkiaľ pochádza tvoja rodina?",
+    "en": "Where does your family come from?"
+   },
+   "moznosti": [
+    {
+     "id": "stara_prazska",
+     "nazov": {
+      "sk": "Stará pražská rodina",
+      "en": "Old Prague family"
+     },
+     "text": {
+      "sk": "Byt na Vinohradoch so štvormetrovými stropmi, babka, ktorá hodnotila tvoje držanie tela, a porcelán, na ktorý nikto nesmel siahnuť. Naučil si sa zdvorilo pozerať na ľudí zhora.",
+      "en": "A flat in Vinohrady with four-metre ceilings, a grandmother who graded your posture, and porcelain nobody was allowed to touch. You learned to look down on people politely."
+     },
+     "atributy": {
+      "charizma": 1
+     },
+     "zrucnosti": {
+      "vyjednavanie": 1,
+      "obchod": 1
+     },
+     "povaha": {
+      "svedomie": -1,
+      "poriadok": 1
+     }
+    },
+    {
+     "id": "panelak",
+     "nazov": {
+      "sk": "Dieťa z paneláku",
+      "en": "Tower-block kid"
+     },
+     "text": {
+      "sk": "Deviate poschodie paneláku na Južnom Meste. Výťah naposledy fungoval počas Spartakiády. Naučil si sa liezť, utekať a klamať domovníkovi.",
+      "en": "Ninth floor of a tower block in Jižní Město. The lift last worked during the Spartakiad. You learned to climb, run and lie to the caretaker."
+     },
+     "atributy": {
+      "obratnost": 1
+     },
+     "zrucnosti": {
+      "boj_zblizka": 1,
+      "zakradanie": 1
+     },
+     "povaha": {
+      "poriadok": -1
+     }
+    },
+    {
+     "id": "dieta_vojaka",
+     "nazov": {
+      "sk": "Dieťa vojaka",
+      "en": "Soldier's child"
+     },
+     "text": {
+      "sk": "Otec bol dôstojník, takže ste sa sťahovali každé dva roky a ponožky si musel skladať do dokonalých štvorcov. Pušku si vedel rozobrať skôr, než bicykel jazdiť.",
+      "en": "Your father was an officer, so you moved every two years and folded your socks into perfect squares. You could strip a rifle before you could ride a bike."
+     },
+     "atributy": {
+      "sila": 1
+     },
+     "zrucnosti": {
+      "strelba": 2
+     },
+     "povaha": {
+      "poriadok": 1
+     }
+    },
+    {
+     "id": "pristahovalci",
+     "nazov": {
+      "sk": "Prisťahovalci",
+      "en": "Newcomers"
+     },
+     "text": {
+      "sk": "Tvoja rodina prišla do Prahy za prácou z druhého konca republiky, s dvoma kuframi a pohárom uhoriek. Ako cudzinec si sa naučil čítať ľudí a deliť sa.",
+      "en": "Your family came to Prague for work from the far end of the country, with two suitcases and a jar of pickles. As an outsider you learned to read people and to share."
+     },
+     "atributy": {
+      "intelekt": 1
+     },
+     "zrucnosti": {
+      "prezitie": 1,
+      "obchod": 1
+     },
+     "povaha": {
+      "svedomie": 1
+     }
+    },
+    {
+     "id": "chatari",
+     "nazov": {
+      "sk": "Chatári",
+      "en": "Cottage folk"
+     },
+     "text": {
+      "sk": "Drevená chata za poslednou zastávkou autobusu, záhrada, pes a les plný húb. Mestských ľudí považuješ za zmäkčilých. Väčšinou máš pravdu.",
+      "en": "A wooden cottage past the last bus stop, a garden, a dog and a forest full of mushrooms. You think city people are soft. You are mostly right."
+     },
+     "atributy": {
+      "sila": 1
+     },
+     "zrucnosti": {
+      "prezitie": 1,
+      "vsimavost": 1
+     },
+     "povaha": {
+      "svedomie": 1,
+      "poriadok": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "detstvo",
+   "faza": "pred_vojnou",
+   "vyvazeny": true,
+   "otazka": {
+    "sk": "Ako si prežil detstvo?",
+    "en": "How did you survive childhood?"
+   },
+   "moznosti": [
+    {
+     "id": "kral_dvora",
+     "nazov": {
+      "sk": "Kráľ dvora",
+      "en": "King of the courtyard"
+     },
+     "text": {
+      "sk": "Garáže, pivnice a strechy boli tvoje kráľovstvo. Spory sa riešili rýchlo, väčšinou päsťami, niekedy tehlou.",
+      "en": "Garages, cellars and rooftops were your kingdom. Disputes were settled fast, mostly with fists, sometimes with a brick."
+     },
+     "atributy": {
+      "sila": 1
+     },
+     "zrucnosti": {
+      "boj_zblizka": 1,
+      "zakradanie": 1
+     },
+     "povaha": {
+      "svedomie": -1,
+      "poriadok": -1
+     }
+    },
+    {
+     "id": "radiokruzok",
+     "nazov": {
+      "sk": "Bifľoš z rádiokrúžku",
+      "en": "Radio-club nerd"
+     },
+     "text": {
+      "sk": "Spájkovačka, krabica sovietskych tranzistorov a rádio, ktoré chytalo nadávajúcich taxikárov. Rodičia prestali rátať vyhodené poistky.",
+      "en": "A soldering iron, a box of Soviet transistors and a radio that picked up swearing taxi drivers. Your parents stopped counting blown fuses."
+     },
+     "atributy": {
+      "intelekt": 1
+     },
+     "zrucnosti": {
+      "technika": 2
+     },
+     "povaha": {
+      "poriadok": 1
+     }
+    },
+    {
+     "id": "zus",
+     "nazov": {
+      "sk": "Prežil si ľudovú školu umenia",
+      "en": "Survived art school"
+     },
+     "text": {
+      "sk": "Klavír trikrát do týždňa a učiteľka s pravítkom. Naučil si sa vystupovať pred ľuďmi a usmievať sa, aj keď vo vnútri umieraš.",
+      "en": "Piano three times a week and a teacher with a ruler. You learned to perform in front of people and smile while dying inside."
+     },
+     "atributy": {
+      "charizma": 1
+     },
+     "zrucnosti": {
+      "vyjednavanie": 2
+     },
+     "povaha": {
+      "svedomie": 1
+     }
+    },
+    {
+     "id": "trh",
+     "nazov": {
+      "sk": "Pomocník na trhu",
+      "en": "Market helper"
+     },
+     "text": {
+      "sk": "Každé leto si strýkovi na trhu ťahal prepravky. Vieš, kedy zákazník blafuje, a ako predať mierne nahnitú paradajku ako „domácu“.",
+      "en": "Every summer you hauled crates at your uncle's market stall. You know when a customer is bluffing and how to sell a slightly rotten tomato as 'home-grown'."
+     },
+     "atributy": {
+      "charizma": 1
+     },
+     "zrucnosti": {
+      "obchod": 2
+     },
+     "povaha": {
+      "svedomie": -1
+     }
+    },
+    {
+     "id": "sportova_skola",
+     "nazov": {
+      "sk": "Športová škola",
+      "en": "Sports school"
+     },
+     "text": {
+      "sk": "Zápasenie, plávanie a tréner, ktorý reval hlasnejšie ako siréna. Telo si to stále pamätá. Kolená tiež.",
+      "en": "Wrestling, swimming and a coach who roared louder than a siren. Your body still remembers. So do your knees."
+     },
+     "atributy": {
+      "obratnost": 1
+     },
+     "zrucnosti": {
+      "boj_zblizka": 1,
+      "prezitie": 1
+     },
+     "povaha": {
+      "poriadok": 1
+     }
+    },
+    {
+     "id": "babkina_sestricka",
+     "nazov": {
+      "sk": "Babkina malá sestrička",
+      "en": "Grandma's little nurse"
+     },
+     "text": {
+      "sk": "Popoludnia si babke pomáhal s liekmi, potom susedom s ich liekmi a raz aj susedovej koze. Celý blok ti dlhoval láskavosť.",
+      "en": "In the afternoons you helped grandma with her pills, then the neighbours with theirs, and once the neighbour's goat. The whole block owed you a favour."
+     },
+     "atributy": {
+      "intelekt": 1
+     },
+     "zrucnosti": {
+      "medicina": 2
+     },
+     "povaha": {
+      "svedomie": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "mladost",
+   "faza": "pred_vojnou",
+   "vyvazeny": true,
+   "veky": [
+    "40",
+    "50",
+    "62"
+   ],
+   "otazka": {
+    "sk": "Čo sa stalo po škole?",
+    "en": "What happened after school?"
+   },
+   "moznosti": [
+    {
+     "id": "technika",
+     "nazov": {
+      "sk": "Technická univerzita",
+      "en": "Technical university"
+     },
+     "text": {
+      "sk": "Prednášky z mechaniky, noci nad výkresmi a internát, kde sa všetko opravovalo izolepou a optimizmom.",
+      "en": "Mechanics lectures, nights over blueprints and a dorm where everything was fixed with duct tape and optimism."
+     },
+     "atributy": {
+      "intelekt": 1
+     },
+     "zrucnosti": {
+      "technika": 2
+     },
+     "povaha": {
+      "poriadok": 1
+     }
+    },
+    {
+     "id": "lekarska",
+     "nazov": {
+      "sk": "Lekárska fakulta",
+      "en": "Medical school"
+     },
+     "text": {
+      "sk": "Šesť rokov anatómie, nočných služieb a lacnej kávy. Krv ťa už nevzruší. Väčšina ľudí tiež nie.",
+      "en": "Six years of anatomy, night shifts and cheap coffee. Blood no longer excites you. Neither do most people."
+     },
+     "atributy": {
+      "intelekt": 1
+     },
+     "zrucnosti": {
+      "medicina": 2
+     },
+     "povaha": {
+      "svedomie": 1
+     }
+    },
+    {
+     "id": "zakladna_sluzba",
+     "nazov": {
+      "sk": "Základná služba",
+      "en": "Military service"
+     },
+     "text": {
+      "sk": "Dva roky v kasárňach niekde na severe všetkého. Strieľaj, pochoduj, drž hubu, opakuj. Vrátil si sa s fúzami a pohľadom do diaľky.",
+      "en": "Two years in barracks somewhere north of everything. Shoot, march, shut up, repeat. You came back with a moustache and a thousand-yard stare."
+     },
+     "atributy": {
+      "sila": 1
+     },
+     "zrucnosti": {
+      "strelba": 1,
+      "prezitie": 1
+     },
+     "povaha": {
+      "poriadok": 1
+     }
+    },
+    {
+     "id": "uciliste",
+     "nazov": {
+      "sk": "Učilište",
+      "en": "Trade school"
+     },
+     "text": {
+      "sk": "Zváranie, sústruhy a autodielňa. Spolužiaci boli tvrdí a majstri ešte tvrdší. Jednému dodnes chýba prst. Nie tvojou vinou. Väčšinou.",
+      "en": "Welding, lathes and a car workshop. Classmates were tough and the masters tougher. One of them is still missing a finger. Not your fault. Mostly."
+     },
+     "atributy": {
+      "obratnost": 1
+     },
+     "zrucnosti": {
+      "technika": 1,
+      "boj_zblizka": 1
+     }
+    },
+    {
+     "id": "seda_ekonomika",
+     "nazov": {
+      "sk": "Šedá ekonomika",
+      "en": "Grey economy"
+     },
+     "text": {
+      "sk": "Žiadna škola, veľa „biznisu“. Dovoz, vývoz a občasný šprint pred policajtmi. Tvoj životopis by bol veľmi krátky a veľmi nelegálny.",
+      "en": "No school, lots of 'business'. Import, export and the occasional sprint from the police. Your CV would be very short and very illegal."
+     },
+     "atributy": {
+      "obratnost": 1
+     },
+     "zrucnosti": {
+      "obchod": 1,
+      "zakradanie": 1
+     },
+     "povaha": {
+      "svedomie": -1,
+      "poriadok": -1
+     }
+    },
+    {
+     "id": "punk",
+     "nazov": {
+      "sk": "Punková kapela",
+      "en": "Punk band"
+     },
+     "text": {
+      "sk": "Tri akordy, jeden zosilňovač a kopa názorov na vládu. Hrali ste v pivniciach, čo sa ukázalo ako výborný tréning.",
+      "en": "Three chords, one amplifier and plenty of opinions about the government. You played in cellars, which turned out to be excellent training."
+     },
+     "atributy": {
+      "charizma": 1
+     },
+     "zrucnosti": {
+      "vyjednavanie": 1,
+      "zakradanie": 1
+     },
+     "povaha": {
+      "svedomie": 1,
+      "poriadok": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "povolanie",
+   "faza": "pred_vojnou",
+   "vyvazeny": true,
+   "veky": [
+    "50",
+    "62"
+   ],
+   "otazka": {
+    "sk": "Čím si sa živil, keď ešte svietilo slnko?",
+    "en": "What did you do for a living while the sun still shone?"
+   },
+   "moznosti": [
+    {
+     "id": "zachranar",
+     "nazov": {
+      "sk": "Záchranár",
+      "en": "Paramedic"
+     },
+     "text": {
+      "sk": "Dvanásťhodinové služby v zápchach, pri nehodách a infarktoch. Vieš pracovať rýchlo, pod tlakom, aj keď na teba niekto kričí kvôli parkovaniu.",
+      "en": "Twelve-hour shifts in traffic jams, at crashes and heart attacks. You can work fast and under pressure, even while someone yells at you about parking."
+     },
+     "atributy": {
+      "obratnost": 1
+     },
+     "zrucnosti": {
+      "medicina": 2
+     },
+     "povaha": {
+      "svedomie": 1
+     },
+     "reputacia": {
+      "ruda_zastava": 5
+     }
+    },
+    {
+     "id": "technik_metra",
+     "nazov": {
+      "sk": "Technik metra",
+      "en": "Metro technician"
+     },
+     "text": {
+      "sk": "Udržiaval si v chode eskalátory, čerpadlá a vzduchotechniku pražského metra. Každú rúru tu dole poznáš lepšie ako vlastný byt.",
+      "en": "You kept the escalators, pumps and ventilation of the Prague metro running. You know every pipe down here better than your own flat."
+     },
+     "atributy": {
+      "intelekt": 1
+     },
+     "zrucnosti": {
+      "technika": 2
+     },
+     "povaha": {
+      "poriadok": 1
+     },
+     "reputacia": {
+      "strazny_rad": 5
+     }
+    },
+    {
+     "id": "dopravak",
+     "nazov": {
+      "sk": "Dopravný policajt",
+      "en": "Traffic cop"
+     },
+     "text": {
+      "sk": "Pruhovaná plácačka, radar a pozoruhodný talent „vyriešiť to na mieste“. Ľudia ťa poslúchali. Radi ťa nemali.",
+      "en": "A striped paddle, a speed gun and a remarkable talent for 'settling it on the spot'. People obeyed you. They did not like you."
+     },
+     "atributy": {
+      "sila": 1
+     },
+     "zrucnosti": {
+      "strelba": 1,
+      "vyjednavanie": 1
+     },
+     "povaha": {
+      "svedomie": -1,
+      "poriadok": 1
+     },
+     "reputacia": {
+      "strazny_rad": 5
+     }
+    },
+    {
+     "id": "predavac",
+     "nazov": {
+      "sk": "Predavač elektroniky",
+      "en": "Electronics seller"
+     },
+     "text": {
+      "sk": "Stánok na veľkej ázijskej tržnici plný telefónov, káblov a nabíjačiek pochybného pôvodu. Pokazený kazeťák si vedel predať tomu istému zákazníkovi dvakrát.",
+      "en": "A stall at the big Asian market full of phones, cables and chargers of dubious origin. You could sell the same broken tape deck to the same customer twice."
+     },
+     "atributy": {
+      "charizma": 1
+     },
+     "zrucnosti": {
+      "obchod": 2
+     },
+     "povaha": {
+      "svedomie": -1,
+      "poriadok": -1
+     },
+     "reputacia": {
+      "cech": 5
+     }
+    },
+    {
+     "id": "ucitel",
+     "nazov": {
+      "sk": "Učiteľ dejepisu",
+      "en": "History teacher"
+     },
+     "text": {
+      "sk": "Deviataci, každý jeden deň. Ak prežiješ tridsať pubertiakov, schôdza stanice je hračka. A vieš, ako padá každá ríša.",
+      "en": "Ninth-graders, every single day. If you survive thirty teenagers, a station assembly is child's play. And you know how every empire falls."
+     },
+     "atributy": {
+      "charizma": 1
+     },
+     "zrucnosti": {
+      "vyjednavanie": 1,
+      "vsimavost": 1
+     },
+     "povaha": {
+      "svedomie": 1
+     },
+     "reputacia": {
+      "ruda_zastava": 5
+     }
+    },
+    {
+     "id": "kancelaria",
+     "nazov": {
+      "sk": "Kancelárska krysa",
+      "en": "Office rat"
+     },
+     "text": {
+      "sk": "Tabuľky, porady a káva z automatu. Najnebezpečnejšia vec v tvojom živote bola tlačiareň. Dodnes ťa straší v snoch.",
+      "en": "Spreadsheets, meetings and vending-machine coffee. The most dangerous thing in your life was the printer. It still haunts your dreams."
+     },
+     "atributy": {
+      "intelekt": 1
+     },
+     "zrucnosti": {
+      "technika": 1,
+      "obchod": 1
+     },
+     "reputacia": {
+      "cech": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "bomby",
+   "faza": "2013",
+   "vyvazeny": true,
+   "otazka": {
+    "sk": "Kde si bol, keď padli bomby?",
+    "en": "Where were you when the bombs fell?"
+   },
+   "moznosti": [
+    {
+     "id": "ranny_vlak",
+     "nazov": {
+      "sk": "V rannom vlaku",
+      "en": "On the morning train"
+     },
+     "text": {
+      "sk": "Špička. Vlak zastal v tuneli, zhasli svetlá a niekto sa rozplakal. Hore si sa už nikdy nevrátil. Lístok ti technicky stále platí.",
+      "en": "Rush hour. The train stopped in the tunnel, the lights went out and someone started crying. You never went back up. Technically, your ticket is still valid."
+     },
+     "atributy": {
+      "sila": 1
+     },
+     "zrucnosti": {
+      "prezitie": 1,
+      "vsimavost": 1
+     }
+    },
+    {
+     "id": "utek",
+     "nazov": {
+      "sk": "Útek po ulici",
+      "en": "Running down the street"
+     },
+     "text": {
+      "sk": "Sirény, potom záblesk. Šprintoval si k najbližšiemu vchodu a cestou odstrčil zopár ľudí. Stihol si to, keď sa zatvárali pancierové dvere. Oni nie.",
+      "en": "Sirens, then a flash. You sprinted for the nearest entrance and shoved a few people aside on the way. You made it as the blast doors closed. They did not."
+     },
+     "atributy": {
+      "obratnost": 1
+     },
+     "zrucnosti": {
+      "prezitie": 1,
+      "zakradanie": 1
+     },
+     "povaha": {
+      "svedomie": -1,
+      "poriadok": -1
+     }
+    },
+    {
+     "id": "nemocnica",
+     "nazov": {
+      "sk": "Na službe v nemocnici",
+      "en": "On duty at the hospital"
+     },
+     "text": {
+      "sk": "Keď to udrelo, bol si v suteréne. Dvoch pacientov si odniesol na chrbte do metra a vrátil sa po tretieho. Medailu ti nikto nedal.",
+      "en": "When it hit, you were in the basement. You carried two patients into the metro on your back and went back for a third. Nobody gave you a medal."
+     },
+     "atributy": {
+      "sila": 1
+     },
+     "zrucnosti": {
+      "medicina": 1,
+      "prezitie": 1
+     },
+     "povaha": {
+      "svedomie": 1
+     }
+    },
+    {
+     "id": "kasarne",
+     "nazov": {
+      "sk": "V kasárňach",
+      "en": "In the barracks"
+     },
+     "text": {
+      "sk": "Poplach, výdaj zbraní, rozkaz strážiť vchody. Splnil si ho. Svojím spôsobom ho plníš dodnes.",
+      "en": "Alarm, weapons issued, orders to guard the entrances. You followed them. In a way, you still do."
+     },
+     "atributy": {
+      "sila": 1
+     },
+     "zrucnosti": {
+      "strelba": 1,
+      "boj_zblizka": 1
+     },
+     "povaha": {
+      "poriadok": 1
+     }
+    },
+    {
+     "id": "doma",
+     "nazov": {
+      "sk": "Doma",
+      "en": "At home"
+     },
+     "text": {
+      "sk": "Raňajky, rádio, potom ticho. Dole si priviedol len časť rodiny. Nehovoríš o tom. Zato sa rozprávaš s mačkou, ktorá prežila zo vzdoru.",
+      "en": "Breakfast, the radio, then silence. You only got part of your family down. You don't talk about it. You do talk to the cat, which survived out of spite."
+     },
+     "atributy": {
+      "charizma": 1
+     },
+     "zrucnosti": {
+      "vyjednavanie": 1,
+      "medicina": 1
+     },
+     "povaha": {
+      "svedomie": 1
+     }
+    },
+    {
+     "id": "supermarket",
+     "nazov": {
+      "sk": "V supermarkete",
+      "en": "In the supermarket"
+     },
+     "text": {
+      "sk": "Keď sa rozozvučali sirény, držal si košík. Držal si ho aj vtedy, keď si došiel do metra, len bol oveľa plnší. Pokladníčka ťa nikdy nedobehla.",
+      "en": "When the sirens went off, you were holding a basket. You were still holding it when you reached the metro, only much fuller. The cashier never caught up."
+     },
+     "atributy": {
+      "obratnost": 1
+     },
+     "zrucnosti": {
+      "obchod": 1,
+      "prezitie": 1
+     },
+     "povaha": {
+      "svedomie": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "metro",
+   "faza": "metro",
+   "vyvazeny": true,
+   "otazka": {
+    "sk": "Ako si prežil prvé roky pod zemou?",
+    "en": "How did you survive the first years underground?"
+   },
+   "moznosti": [
+    {
+     "id": "hliadka",
+     "nazov": {
+      "sk": "Hliadka v tuneli",
+      "en": "Tunnel patrol"
+     },
+     "text": {
+      "sk": "Táborák, puška a tma na konci tunela. Videl si veci, o ktorých nehovoríš, a pár takých, ktorým sám neveríš.",
+      "en": "A campfire, a rifle and darkness at the end of the tunnel. You have seen things you don't talk about, and a few you don't believe yourself."
+     },
+     "atributy": {
+      "sila": 1
+     },
+     "zrucnosti": {
+      "strelba": 1,
+      "vsimavost": 1
+     },
+     "povaha": {
+      "poriadok": 1
+     },
+     "reputacia": {
+      "strazny_rad": 15,
+      "cech": -5
+     }
+    },
+    {
+     "id": "pasera",
+     "nazov": {
+      "sk": "Pašerák",
+      "en": "Smuggler"
+     },
+     "text": {
+      "sk": "Nosil si tovar medzi stanicami. Poznáš skratky, úplatky a vieš, ktorí strážnici berú platbu v hubovej pálenke.",
+      "en": "You carried goods between stations. You know the shortcuts, the bribes and which guards take payment in mushroom moonshine."
+     },
+     "atributy": {
+      "obratnost": 1
+     },
+     "zrucnosti": {
+      "obchod": 1,
+      "zakradanie": 1
+     },
+     "povaha": {
+      "svedomie": -1,
+      "poriadok": -1
+     },
+     "reputacia": {
+      "cech": 15,
+      "strazny_rad": -5
+     }
+    },
+    {
+     "id": "sirotinec",
+     "nazov": {
+      "sk": "Dobrovoľník v sirotinci",
+      "en": "Orphanage volunteer"
+     },
+     "text": {
+      "sk": "Staral si sa o deti, ktoré prežili bomby. Volali ťa „ujo“ alebo „teta“ a kradli ti topánky. Ľudia si tvoju láskavosť pamätajú.",
+      "en": "You looked after the children who survived the bombs. They called you 'uncle' or 'auntie' and stole your shoes. People remember your kindness."
+     },
+     "atributy": {
+      "charizma": 1
+     },
+     "zrucnosti": {
+      "medicina": 1,
+      "vyjednavanie": 1
+     },
+     "povaha": {
+      "svedomie": 1
+     },
+     "reputacia": {
+      "ruda_zastava": 15,
+      "cech": -5
+     }
+    },
+    {
+     "id": "hubar",
+     "nazov": {
+      "sk": "Pestovateľ húb",
+      "en": "Mushroom grower"
+     },
+     "text": {
+      "sk": "Vlhko, smrad a nekonečné rady húb. Nudná práca, ale bez teba by stanica hladovala. Hubára má rád každý. Objať ho nechce nikto.",
+      "en": "Damp, stench and endless rows of mushrooms. Boring work, but without you the station would starve. Everyone likes the mushroom grower. Nobody wants to hug him."
+     },
+     "atributy": {
+      "intelekt": 1
+     },
+     "zrucnosti": {
+      "prezitie": 1,
+      "technika": 1
+     },
+     "povaha": {
+      "svedomie": 1,
+      "poriadok": 1
+     },
+     "reputacia": {
+      "strazny_rad": 3,
+      "cech": 3,
+      "ruda_zastava": 3
+     }
+    },
+    {
+     "id": "pustovnik",
+     "nazov": {
+      "sk": "Pustovník z bočných tunelov",
+      "en": "Hermit of the side tunnels"
+     },
+     "text": {
+      "sk": "Ľuďom si neveril, tak si žil sám v opustených chodbách so zásobou konzerv a veľmi silným názorom na všetkých. Nikto ťa nepozná. Tak ti to vyhovuje.",
+      "en": "You didn't trust people, so you lived alone in abandoned corridors with a stash of tins and very strong opinions about everyone. Nobody knows you. That suits you fine."
+     },
+     "atributy": {
+      "obratnost": 1
+     },
+     "zrucnosti": {
+      "zakradanie": 1,
+      "vsimavost": 1
+     },
+     "povaha": {
+      "svedomie": -1,
+      "poriadok": -1
+     },
+     "naboje": 15
+    }
+   ]
+  },
+  {
+   "id": "vojny",
+   "faza": "metro",
+   "vyvazeny": true,
+   "otazka": {
+    "sk": "Vojny staníc 2020–2034: na čej strane si bol, keď sa stanice bili?",
+    "en": "Station wars 2020–2034: whose side were you on when the stations fought?"
+   },
+   "moznosti": [
+    {
+     "id": "ruda",
+     "nazov": {
+      "sk": "Pod vlajkou frakcie {ruda_zastava}",
+      "en": "Under the {ruda_zastava} banner"
+     },
+     "text": {
+      "sk": "Nosil si vrecia s pieskom a neskôr pušku pre frakciu {ruda_zastava}. Pamätajú si to. {zelezny_poriadok} tiež.",
+      "en": "You hauled sandbags and later carried a rifle for {ruda_zastava}. They remember. So does {zelezny_poriadok}."
+     },
+     "atributy": {
+      "sila": 1
+     },
+     "zrucnosti": {
+      "strelba": 1,
+      "prezitie": 1
+     },
+     "povaha": {
+      "poriadok": 1
+     },
+     "reputacia": {
+      "ruda_zastava": 15,
+      "zelezny_poriadok": -15
+     }
+    },
+    {
+     "id": "rad",
+     "nazov": {
+      "sk": "Hliadky frakcie {strazny_rad}",
+      "en": "Patrols with {strazny_rad}"
+     },
+     "text": {
+      "sk": "Nočné hliadky, studený čaj a veľa salutovania. Naučil si sa sledovať tmavé kúty.",
+      "en": "Night patrols, cold tea and a lot of saluting. You learned to watch the dark corners."
+     },
+     "atributy": {
+      "obratnost": 1
+     },
+     "zrucnosti": {
+      "vsimavost": 1,
+      "strelba": 1
+     },
+     "povaha": {
+      "svedomie": 1
+     },
+     "reputacia": {
+      "strazny_rad": 15,
+      "nezavisli": -10
+     }
+    },
+    {
+     "id": "liga",
+     "nazov": {
+      "sk": "Karavány frakcie {cech}",
+      "en": "Caravans of {cech}"
+     },
+     "text": {
+      "sk": "Strážil si vozíky s hubami a filtrami medzi stanicami. Zaplatil každý, skôr či neskôr.",
+      "en": "You guarded carts of mushrooms and filters between stations. Everyone paid, sooner or later."
+     },
+     "atributy": {
+      "charizma": 1
+     },
+     "zrucnosti": {
+      "obchod": 1,
+      "vyjednavanie": 1
+     },
+     "reputacia": {
+      "cech": 15,
+      "ruda_zastava": -5
+     }
+    },
+    {
+     "id": "risa",
+     "nazov": {
+      "sk": "Robil si pre frakciu {zelezny_poriadok}",
+      "en": "You worked for {zelezny_poriadok}"
+     },
+     "text": {
+      "sk": "Nie si na to hrdý. Držal si hlavu dole a ústa zavreté. Ostatní si to aj tak všimli.",
+      "en": "You are not proud of it. You kept your head down and your mouth shut. The others noticed anyway."
+     },
+     "atributy": {
+      "sila": 1
+     },
+     "zrucnosti": {
+      "boj_zblizka": 1,
+      "zakradanie": 1
+     },
+     "povaha": {
+      "svedomie": -1,
+      "poriadok": 1
+     },
+     "reputacia": {
+      "zelezny_poriadok": 15,
+      "ruda_zastava": -15,
+      "strazny_rad": -10
+     }
+    },
+    {
+     "id": "nezavisli",
+     "nazov": {
+      "sk": "S nezávislými",
+      "en": "With the independents"
+     },
+     "text": {
+      "sk": "Žiadne vlajky, žiadne prísahy. Malé partie, rýchle obchody a ešte rýchlejšie odchody.",
+      "en": "No flags, no oaths. Small crews, quick deals and even quicker exits."
+     },
+     "atributy": {
+      "obratnost": 1
+     },
+     "zrucnosti": {
+      "zakradanie": 1,
+      "obchod": 1
+     },
+     "povaha": {
+      "poriadok": -1
+     },
+     "reputacia": {
+      "nezavisli": 15,
+      "strazny_rad": -5
+     }
+    },
+    {
+     "id": "bokom",
+     "nazov": {
+      "sk": "Držal si sa bokom",
+      "en": "You kept out of it"
+     },
+     "text": {
+      "sk": "Vojny prídu a odídu. Opravoval si pumpy, pestoval huby a dýchal ďalej.",
+      "en": "Wars come and go. You fixed pumps, grew mushrooms and kept breathing."
+     },
+     "atributy": {
+      "intelekt": 1
+     },
+     "zrucnosti": {
+      "technika": 1,
+      "prezitie": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "rok2035",
+   "faza": "2035",
+   "typ": "start",
+   "otazka": {
+    "sk": "Kde ťa zastihne rok 2035?",
+    "en": "Where does 2035 find you?"
+   },
+   "moznosti": [
+    {
+     "id": "muzeum",
+     "nazov": {
+      "sk": "Civilista na Múzeu",
+      "en": "Civilian at Muzeum"
+     },
+     "text": {
+      "sk": "Pod ochranou frakcie {ruda_zastava}. Bezpečné múry, málo výbavy.",
+      "en": "Under the protection of {ruda_zastava}. Safe walls, little gear."
+     },
+     "stanica": "muzeum",
+     "balicek": "civil",
+     "reputacia": {
+      "ruda_zastava": 5
+     }
+    },
+    {
+     "id": "florenc",
+     "nazov": {
+      "sk": "Civilista na Florenci",
+      "en": "Civilian at Florenc"
+     },
+     "text": {
+      "sk": "Stanica frakcie {zelezny_poriadok}. Rady, pravidlá a polievka.",
+      "en": "A {zelezny_poriadok} station. Queues, rules and soup."
+     },
+     "stanica": "florenc",
+     "balicek": "civil",
+     "reputacia": {
+      "zelezny_poriadok": 5
+     }
+    },
+    {
+     "id": "namesti_republiky",
+     "nazov": {
+      "sk": "Civilista na Náměstí Republiky",
+      "en": "Civilian at Náměstí Republiky"
+     },
+     "text": {
+      "sk": "Trh frakcie {cech}. Všetko má cenu, aj ty.",
+      "en": "The {cech} market. Everything has a price, including you."
+     },
+     "stanica": "namesti_republiky",
+     "balicek": "civil",
+     "reputacia": {
+      "cech": 5
+     }
+    },
+    {
+     "id": "andel",
+     "nazov": {
+      "sk": "Civilista na Anděli",
+      "en": "Civilian at Anděl"
+     },
+     "text": {
+      "sk": "Slobodná stanica bez vlajky. Hlučná a preplnená.",
+      "en": "A free station with no flag. Loud and overcrowded."
+     },
+     "stanica": "andel",
+     "balicek": "civil"
+    },
+    {
+     "id": "vysehrad",
+     "nazov": {
+      "sk": "Civilista na Vyšehrade",
+      "en": "Civilian at Vyšehrad"
+     },
+     "text": {
+      "sk": "Veriaci, ktorí odpustia skoro všetko.",
+      "en": "Believers who forgive almost everything."
+     },
+     "stanica": "vysehrad",
+     "balicek": "civil"
+    },
+    {
+     "id": "pankrac",
+     "nazov": {
+      "sk": "Civilista na Pankráci",
+      "en": "Civilian at Pankrác"
+     },
+     "text": {
+      "sk": "Papiere, pečiatky a mýto pri bráne.",
+      "en": "Papers, stamps and a toll at the gate."
+     },
+     "stanica": "pankrac",
+     "balicek": "civil"
+    },
+    {
+     "id": "smichovske_nadrazi",
+     "nazov": {
+      "sk": "Preživší na Smíchovskom nádraží",
+      "en": "Survivor at Smíchovské nádraží"
+     },
+     "text": {
+      "sk": "Skoro prázdna stanica s pár obchodníkmi. Lepšia výbava, žiadne bezpečie.",
+      "en": "An almost empty station with a few traders. Better gear, no safety."
+     },
+     "stanica": "smichovske_nadrazi",
+     "balicek": "divocina"
+    },
+    {
+     "id": "vltavska",
+     "nazov": {
+      "sk": "Preživší na Vltavskej",
+      "en": "Survivor at Vltavská"
+     },
+     "text": {
+      "sk": "Vlhko, ticho a ďaleko od každého, kto by pomohol.",
+      "en": "Damp, silent and far from anyone who could help."
+     },
+     "stanica": "vltavska",
+     "balicek": "divocina"
+    },
+    {
+     "id": "jiriho_z_podebrad",
+     "nazov": {
+      "sk": "Preživší na Jiřího z Poděbrad",
+      "en": "Survivor at Jiřího z Poděbrad"
+     },
+     "text": {
+      "sk": "Hŕstka ľudí a jeden tvrdohlavý obchodník.",
+      "en": "A handful of people and one stubborn trader."
+     },
+     "stanica": "jiriho_z_podebrad",
+     "balicek": "divocina"
+    }
+   ]
+  }
+ ],
+ "balicky": {
+  "civil": {
+   "nazov": {
+    "sk": "Civil",
+    "en": "Civilian"
+   },
+   "popis": {
+    "sk": "Bezpečie, slabá výbava.",
+    "en": "Safety, poor gear."
+   },
+   "vybava": {
+    "chladna": "noz",
+    "batoh": "vrece",
+    "nastroj": "baterka"
+   },
+   "inventar": {
+    "hubova_polievka": 3,
+    "konzerva": 1,
+    "obvaz": 3,
+    "latka": 1,
+    "srot": 1
+   }
+  },
+  "divocina": {
+   "nazov": {
+    "sk": "Divočina",
+    "en": "Wilderness"
+   },
+   "popis": {
+    "sk": "Lepšia výbava, žiadne bezpečie.",
+    "en": "Better gear, no safety."
+   },
+   "vybava": {
+    "hlavna": "pistol_stara",
+    "chladna": "noz",
+    "batoh": "batoh_turisticky",
+    "nastroj": "baterka"
+   },
+   "inventar": {
+    "strelivo_pistol": 18,
+    "hubova_polievka": 1,
+    "obvaz": 1
+   }
+  }
+ },
+ "osi": {
+  "svedomie": {
+   "nazov": {
+    "sk": "Svedomie",
+    "en": "Conscience"
+   },
+   "min": {
+    "sk": "sebec",
+    "en": "selfish"
+   },
+   "max": {
+    "sk": "dobrák",
+    "en": "kind-hearted"
+   }
+  },
+  "poriadok": {
+   "nazov": {
+    "sk": "Poriadok",
+    "en": "Order"
+   },
+   "min": {
+    "sk": "živel",
+    "en": "wild"
+   },
+   "max": {
+    "sk": "podľa pravidiel",
+    "en": "by the rules"
+   }
+  }
+ },
+ "povahy": [
+  {
+   "id": "svatec",
+   "nazov": {
+    "sk": "Svätec z tunela",
+    "en": "Tunnel Saint"
+   },
+   "popis": {
+    "sk": "Pomôžeš každému a ešte mu vysvetlíš, ako to robiť správne. Ľudia ťa majú radi. Trochu ťa aj podozrievajú.",
+    "en": "You help everyone and then explain how to do it properly. People love you. They also suspect you a little."
+   },
+   "svedomie": {
+    "od": 2
+   },
+   "poriadok": {
+    "od": 1
+   }
+  },
+  {
+   "id": "dobrak_vytrznik",
+   "nazov": {
+    "sk": "Dobrák výtržník",
+    "en": "Good-hearted Hooligan"
+   },
+   "popis": {
+    "sk": "Dobré srdce, zlé spôsoby. Ukradneš chlieb a rozdáš ho deťom. Potom niekoho zmlátiš.",
+    "en": "A good heart with bad manners. You steal bread and hand it to the children. Then you punch someone."
+   },
+   "svedomie": {
+    "od": 2
+   },
+   "poriadok": {
+    "do": 0
+   }
+  },
+  {
+   "id": "maly_tyran",
+   "nazov": {
+    "sk": "Malý tyran",
+    "en": "Petty Tyrant"
+   },
+   "popis": {
+    "sk": "Poriadok musí byť. Hlavne ten tvoj. Pravidlá miluješ, najmä keď ich píšeš ty.",
+    "en": "There must be order. Preferably yours. You love rules, especially the ones you write."
+   },
+   "svedomie": {
+    "do": -2
+   },
+   "poriadok": {
+    "od": 1
+   }
+  },
+  {
+   "id": "mily_potkan",
+   "nazov": {
+    "sk": "Milý potkan",
+    "en": "Lovable Rat"
+   },
+   "popis": {
+    "sk": "Usmievaš sa, kým ti niekto pozerá do vrecka. Potom už len do svojho.",
+    "en": "You smile while someone is watching your pocket. After that, only your own."
+   },
+   "svedomie": {
+    "do": -2
+   },
+   "poriadok": {
+    "do": 0
+   }
+  },
+  {
+   "id": "sivy",
+   "nazov": {
+    "sk": "Sivý preživší",
+    "en": "Grey Survivor"
+   },
+   "popis": {
+    "sk": "Nie si hrdina ani zloduch. Si ten, kto je ráno ešte nažive.",
+    "en": "Neither hero nor villain. You're the one who is still alive in the morning."
+   }
+  }
+ ],
+ "vzhlad": {
+  "_poznamka": "Vzhľad celej postavy. Kreslí sa v poradí: pozadie (vrstvy s 'zaTelom'), batoh z výbavy, zaklad.telo, oblečenie a brnenie z výbavy, zaklad.hlava, ostatné vrstvy v poradí zo zoznamu, maska a prilba z výbavy. Každá možnosť má SVG útržok (viewBox 0 0 100 150). V texte sa doplní {plet}, {obrys}, {vlasy} (farba vlasov z vybraných vlasov – 'premenne') a pri výbave {farba}. Možnosť s 'uspech' je zamknutá, kým hráč nezíska daný úspech (data/hrac/uspechy.json). Novú možnosť pridáš sem; novú vrstvu tiež (a kód netreba meniť). Výbava: predmet v odev.json má 'kresba': { tvar, farba }, tvary sú v 'vybava'. Ak existuje obrázok public/obrazky/vzhlad/<vrstva>-<id>.png, použije sa namiesto SVG.",
+  "viewBox": "0 0 100 150",
+  "farby": {
+   "plet": "#c89b7b",
+   "obrys": "#1b1612",
+   "vlasy": "#3a2c22"
+  },
+  "zaklad": {
+   "telo": "<path d=\"M36 108 L34 148 L47 148 L50 116 L53 148 L66 148 L64 108Z\" fill=\"#3d3a35\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><path d=\"M32 144 h16 v5 h-16Z M52 144 h16 v5 h-16Z\" fill=\"#2a2420\"/><path d=\"M22 62 Q16 85 18 112 L25 112 Q26 88 31 70Z M78 62 Q84 85 82 112 L75 112 Q74 88 69 70Z\" fill=\"#5b5248\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><circle cx=\"21.5\" cy=\"114\" r=\"4\" fill=\"{plet}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><circle cx=\"78.5\" cy=\"114\" r=\"4\" fill=\"{plet}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><rect x=\"45\" y=\"50\" width=\"10\" height=\"10\" fill=\"{plet}\"/><path d=\"M24 62 Q50 52 76 62 L70 110 L30 110Z\" fill=\"#6b6257\" stroke=\"{obrys}\" stroke-width=\"1.2\"/>",
+   "hlava": "<ellipse cx=\"34.5\" cy=\"38\" rx=\"3\" ry=\"4.5\" fill=\"{plet}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><ellipse cx=\"65.5\" cy=\"38\" rx=\"3\" ry=\"4.5\" fill=\"{plet}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><ellipse cx=\"50\" cy=\"36\" rx=\"15.5\" ry=\"18.5\" fill=\"{plet}\" stroke=\"{obrys}\" stroke-width=\"1.3\"/>"
+  },
+  "vrstvy": [
+   {
+    "id": "pozadie",
+    "nazov": {
+     "sk": "Pozadie",
+     "en": "Background"
+    },
+    "zaTelom": true,
+    "moznosti": [
+     {
+      "id": "tunel",
+      "nazov": {
+       "sk": "Tunel",
+       "en": "Tunnel"
+      },
+      "svg": "<rect width=\"100\" height=\"150\" fill=\"#1d1916\"/><path d=\"M0 150 V60 Q50 0 100 60 V150Z\" fill=\"#2a241f\"/><path d=\"M8 150 V66 Q50 14 92 66 V150Z\" fill=\"#141110\"/><path d=\"M0 140 H100 M0 146 H100\" stroke=\"#3a322b\" stroke-width=\"2\"/>"
+     },
+     {
+      "id": "nastupiste",
+      "nazov": {
+       "sk": "Nástupište",
+       "en": "Platform"
+      },
+      "svg": "<rect width=\"100\" height=\"150\" fill=\"#2b2620\"/><path d=\"M0 120 H100 V150 H0Z\" fill=\"#3a332b\"/><path d=\"M0 120 H100\" stroke=\"#8a6a3a\" stroke-width=\"2\"/><g fill=\"#3a332b\"><rect x=\"6\" y=\"20\" width=\"10\" height=\"100\"/><rect x=\"84\" y=\"20\" width=\"10\" height=\"100\"/></g>"
+     },
+     {
+      "id": "ohen",
+      "nazov": {
+       "sk": "Pri ohni",
+       "en": "By the fire"
+      },
+      "svg": "<rect width=\"100\" height=\"150\" fill=\"#1a1410\"/><circle cx=\"50\" cy=\"160\" r=\"90\" fill=\"#5a2e14\" opacity=\".6\"/><circle cx=\"50\" cy=\"165\" r=\"55\" fill=\"#a0521e\" opacity=\".35\"/>"
+     },
+     {
+      "id": "depo",
+      "nazov": {
+       "sk": "Depo",
+       "en": "Depot"
+      },
+      "svg": "<rect width=\"100\" height=\"150\" fill=\"#22262a\"/><rect x=\"0\" y=\"70\" width=\"100\" height=\"45\" fill=\"#3a4148\"/><g fill=\"#1b1f23\"><rect x=\"6\" y=\"78\" width=\"14\" height=\"12\"/><rect x=\"26\" y=\"78\" width=\"14\" height=\"12\"/><rect x=\"60\" y=\"78\" width=\"14\" height=\"12\"/><rect x=\"80\" y=\"78\" width=\"14\" height=\"12\"/></g><path d=\"M0 130 H100 M0 136 H100\" stroke=\"#55595e\" stroke-width=\"2\"/>"
+     },
+     {
+      "id": "zatopene",
+      "nazov": {
+       "sk": "Zatopený tunel",
+       "en": "Flooded tunnel"
+      },
+      "svg": "<rect width=\"100\" height=\"150\" fill=\"#16201f\"/><path d=\"M0 118 Q25 112 50 118 T100 118 V150 H0Z\" fill=\"#23403c\" opacity=\".8\"/>"
+     },
+     {
+      "id": "povrch",
+      "nazov": {
+       "sk": "Mŕtva Praha",
+       "en": "Dead Prague"
+      },
+      "svg": "<rect width=\"100\" height=\"150\" fill=\"#4a4036\"/><circle cx=\"78\" cy=\"24\" r=\"10\" fill=\"#c9a24a\" opacity=\".5\"/><path d=\"M0 110 V70 H12 V52 H22 V80 H34 V40 H44 V90 H60 V60 H70 V76 H84 V48 H100 V110Z\" fill=\"#2a241f\"/><rect y=\"110\" width=\"100\" height=\"40\" fill=\"#3a3129\"/>",
+      "uspech": "vzacny_nalez"
+     }
+    ]
+   },
+   {
+    "id": "oci",
+    "nazov": {
+     "sk": "Oči",
+     "en": "Eyes"
+    },
+    "moznosti": [
+     {
+      "id": "pokojne",
+      "nazov": {
+       "sk": "Pokojné",
+       "en": "Calm"
+      },
+      "svg": "<g fill=\"{obrys}\"><circle cx=\"44\" cy=\"34\" r=\"1.8\"/><circle cx=\"56\" cy=\"34\" r=\"1.8\"/></g>"
+     },
+     {
+      "id": "prizmurene",
+      "nazov": {
+       "sk": "Prižmúrené",
+       "en": "Squinting"
+      },
+      "svg": "<path d=\"M41 34 h6 M53 34 h6\" stroke=\"{obrys}\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>"
+     },
+     {
+      "id": "zamracene",
+      "nazov": {
+       "sk": "Zamračené",
+       "en": "Frowning"
+      },
+      "svg": "<g fill=\"{obrys}\"><ellipse cx=\"44\" cy=\"34.5\" rx=\"2.4\" ry=\"1.5\"/><ellipse cx=\"56\" cy=\"34.5\" rx=\"2.4\" ry=\"1.5\"/></g><path d=\"M40 29.5 l7 2 M60 29.5 l-7 2\" stroke=\"{obrys}\" stroke-width=\"1.6\"/>"
+     },
+     {
+      "id": "bystre",
+      "nazov": {
+       "sk": "Bystré",
+       "en": "Sharp"
+      },
+      "svg": "<g fill=\"{obrys}\"><circle cx=\"44\" cy=\"34\" r=\"2.2\"/><circle cx=\"56\" cy=\"34\" r=\"2.2\"/></g><circle cx=\"44.7\" cy=\"33.3\" r=\".7\" fill=\"#fff\"/><circle cx=\"56.7\" cy=\"33.3\" r=\".7\" fill=\"#fff\"/>"
+     },
+     {
+      "id": "unavene",
+      "nazov": {
+       "sk": "Unavené",
+       "en": "Tired"
+      },
+      "svg": "<g fill=\"{obrys}\"><circle cx=\"44\" cy=\"34\" r=\"1.8\"/><circle cx=\"56\" cy=\"34\" r=\"1.8\"/></g><path d=\"M41 37 q3 1.5 6 0 M53 37 q3 1.5 6 0\" stroke=\"#6b4a3a\" stroke-width=\"1\" fill=\"none\"/>"
+     },
+     {
+      "id": "jazva",
+      "nazov": {
+       "sk": "Jazva cez oko",
+       "en": "Scarred eye"
+      },
+      "svg": "<circle cx=\"44\" cy=\"34\" r=\"1.8\" fill=\"{obrys}\"/><path d=\"M52 34 h8\" stroke=\"{obrys}\" stroke-width=\"1.5\"/><path d=\"M58 27 L52 42\" stroke=\"#7a2f25\" stroke-width=\"1.6\"/>",
+      "uspech": "prvy_boj"
+     }
+    ]
+   },
+   {
+    "id": "nos",
+    "nazov": {
+     "sk": "Nos",
+     "en": "Nose"
+    },
+    "moznosti": [
+     {
+      "id": "rovny",
+      "nazov": {
+       "sk": "Rovný",
+       "en": "Straight"
+      },
+      "svg": "<path d=\"M50 35 L48.5 42 Q50 43.2 51.8 42.2\" stroke=\"{obrys}\" stroke-width=\"1.1\" fill=\"none\"/>"
+     },
+     {
+      "id": "zlomeny",
+      "nazov": {
+       "sk": "Zlomený",
+       "en": "Broken"
+      },
+      "svg": "<path d=\"M50 35 L51.5 38 L48.5 42 Q50 43.5 52 42.2\" stroke=\"{obrys}\" stroke-width=\"1.1\" fill=\"none\"/>"
+     },
+     {
+      "id": "velky",
+      "nazov": {
+       "sk": "Veľký",
+       "en": "Big"
+      },
+      "svg": "<path d=\"M50 34 Q47 41 47 43 Q50 45 53 43 Q53 41 50 34\" stroke=\"{obrys}\" stroke-width=\"1.1\" fill=\"none\"/>"
+     },
+     {
+      "id": "maly",
+      "nazov": {
+       "sk": "Malý",
+       "en": "Small"
+      },
+      "svg": "<path d=\"M49.5 39 Q49 42 51 42\" stroke=\"{obrys}\" stroke-width=\"1.1\" fill=\"none\"/>"
+     },
+     {
+      "id": "orli",
+      "nazov": {
+       "sk": "Orlí",
+       "en": "Hooked"
+      },
+      "svg": "<path d=\"M50 34 Q53.5 38 51 42 Q49.5 43 48.5 42\" stroke=\"{obrys}\" stroke-width=\"1.1\" fill=\"none\"/>"
+     }
+    ]
+   },
+   {
+    "id": "usta",
+    "nazov": {
+     "sk": "Ústa",
+     "en": "Mouth"
+    },
+    "moznosti": [
+     {
+      "id": "neutralne",
+      "nazov": {
+       "sk": "Neutrálne",
+       "en": "Neutral"
+      },
+      "svg": "<path d=\"M45 47.5 Q50 48.8 55 47.5\" stroke=\"{obrys}\" stroke-width=\"1.3\" fill=\"none\"/>"
+     },
+     {
+      "id": "usmev",
+      "nazov": {
+       "sk": "Úsmev",
+       "en": "Smile"
+      },
+      "svg": "<path d=\"M44.5 46.5 Q50 51 55.5 46.5\" stroke=\"{obrys}\" stroke-width=\"1.3\" fill=\"none\"/>"
+     },
+     {
+      "id": "zamracene",
+      "nazov": {
+       "sk": "Zamračené",
+       "en": "Grim"
+      },
+      "svg": "<path d=\"M45 49 Q50 46.5 55 49\" stroke=\"{obrys}\" stroke-width=\"1.3\" fill=\"none\"/>"
+     },
+     {
+      "id": "usklabok",
+      "nazov": {
+       "sk": "Úškľabok",
+       "en": "Smirk"
+      },
+      "svg": "<path d=\"M45 48 Q51 49 55.5 45.5\" stroke=\"{obrys}\" stroke-width=\"1.3\" fill=\"none\"/>"
+     },
+     {
+      "id": "zlaty_zub",
+      "nazov": {
+       "sk": "Zlatý zub",
+       "en": "Gold tooth"
+      },
+      "svg": "<path d=\"M44.5 46.5 Q50 51 55.5 46.5Z\" stroke=\"{obrys}\" stroke-width=\"1.2\" fill=\"#3a1f18\"/><rect x=\"51\" y=\"47\" width=\"2\" height=\"2\" fill=\"#d9b44a\"/>",
+      "uspech": "clen_frakcie"
+     }
+    ]
+   },
+   {
+    "id": "brada",
+    "nazov": {
+     "sk": "Brada",
+     "en": "Beard"
+    },
+    "moznosti": [
+     {
+      "id": "ziadna",
+      "nazov": {
+       "sk": "Bez brady",
+       "en": "Clean-shaven"
+      },
+      "svg": ""
+     },
+     {
+      "id": "strnisko",
+      "nazov": {
+       "sk": "Strnisko",
+       "en": "Stubble"
+      },
+      "svg": "<path d=\"M37 42 Q38 54 50 55.5 Q62 54 63 42 Q60 51 50 52 Q40 51 37 42Z\" fill=\"{vlasy}\" opacity=\".35\"/>"
+     },
+     {
+      "id": "fuzy",
+      "nazov": {
+       "sk": "Fúzy",
+       "en": "Moustache"
+      },
+      "svg": "<path d=\"M44 44.5 Q50 42.5 56 44.5 Q54 46.5 50 45.5 Q46 46.5 44 44.5Z\" fill=\"{vlasy}\"/>"
+     },
+     {
+      "id": "briadka",
+      "nazov": {
+       "sk": "Briadka",
+       "en": "Goatee"
+      },
+      "svg": "<path d=\"M46 50 Q50 53 54 50 L53 56 Q50 58 47 56Z\" fill=\"{vlasy}\"/>"
+     },
+     {
+      "id": "plna",
+      "nazov": {
+       "sk": "Plná",
+       "en": "Full"
+      },
+      "svg": "<path d=\"M35 38 Q35 58 50 60 Q65 58 65 38 Q62 52 56 50 Q50 52 44 50 Q38 52 35 38Z\" fill=\"{vlasy}\"/>"
+     },
+     {
+      "id": "divoka",
+      "nazov": {
+       "sk": "Divoká",
+       "en": "Wild"
+      },
+      "svg": "<path d=\"M34 36 Q32 64 50 68 Q68 64 66 36 Q62 54 56 51 Q50 53 44 51 Q38 54 34 36Z\" fill=\"{vlasy}\"/>"
+     },
+     {
+      "id": "vodcovska",
+      "nazov": {
+       "sk": "Vodcovská",
+       "en": "Chieftain's"
+      },
+      "svg": "<path d=\"M35 38 Q35 58 50 60 Q65 58 65 38 Q62 52 56 50 Q50 52 44 50 Q38 52 35 38Z\" fill=\"{vlasy}\"/><path d=\"M48 58 L47 74 L50 78 L53 74 L52 58Z\" fill=\"{vlasy}\"/><path d=\"M47.5 66 h5 M47.5 70 h5\" stroke=\"#d9b44a\" stroke-width=\"1.2\"/>",
+      "uspech": "vodca"
+     }
+    ]
+   },
+   {
+    "id": "vlasy",
+    "nazov": {
+     "sk": "Vlasy",
+     "en": "Hair"
+    },
+    "moznosti": [
+     {
+      "id": "hola",
+      "nazov": {
+       "sk": "Holá hlava",
+       "en": "Bald"
+      },
+      "svg": "",
+      "premenne": {
+       "vlasy": "#3a2c22"
+      }
+     },
+     {
+      "id": "kratke",
+      "nazov": {
+       "sk": "Krátke tmavé",
+       "en": "Short dark"
+      },
+      "svg": "<path d=\"M34.5 33 Q34 15 50 15 Q66 15 65.5 33 Q62 22 50 21 Q38 22 34.5 33Z\" fill=\"{vlasy}\"/>",
+      "premenne": {
+       "vlasy": "#2b211b"
+      }
+     },
+     {
+      "id": "strapate",
+      "nazov": {
+       "sk": "Strapaté hnedé",
+       "en": "Messy brown"
+      },
+      "svg": "<path d=\"M33 36 Q30 12 50 12 Q70 12 67 36 L63 26 L59 30 L56 23 L50 28 L45 22 L41 30 L37 25Z\" fill=\"{vlasy}\"/>",
+      "premenne": {
+       "vlasy": "#5a3b24"
+      }
+     },
+     {
+      "id": "dlhe",
+      "nazov": {
+       "sk": "Dlhé ryšavé",
+       "en": "Long red"
+      },
+      "svg": "<path d=\"M33 34 Q32 13 50 13 Q68 13 67 34 L70 70 Q64 50 62 30 Q50 22 38 30 Q36 50 30 70Z\" fill=\"{vlasy}\"/>",
+      "premenne": {
+       "vlasy": "#8a4a24"
+      }
+     },
+     {
+      "id": "jezko",
+      "nazov": {
+       "sk": "Šedivý ježko",
+       "en": "Grey crew cut"
+      },
+      "svg": "<path d=\"M35 30 Q36 16 50 16 Q64 16 65 30 Q60 21 50 20.5 Q40 21 35 30Z\" fill=\"{vlasy}\"/><path d=\"M38 22 v-3 M42 19 v-3 M46 18 v-3 M50 17.5 v-3 M54 18 v-3 M58 19 v-3 M62 22 v-3\" stroke=\"{vlasy}\" stroke-width=\"1.5\"/>",
+      "premenne": {
+       "vlasy": "#8a8580"
+      }
+     },
+     {
+      "id": "vrkoc",
+      "nazov": {
+       "sk": "Plavý vrkoč",
+       "en": "Blond braid"
+      },
+      "svg": "<path d=\"M34 32 Q34 14 50 14 Q66 14 66 32 Q62 21 50 20 Q38 21 34 32Z\" fill=\"{vlasy}\"/><path d=\"M64 26 Q72 40 68 62 L64 62 Q67 42 61 28Z\" fill=\"{vlasy}\"/>",
+      "premenne": {
+       "vlasy": "#b8964a"
+      }
+     },
+     {
+      "id": "ciro",
+      "nazov": {
+       "sk": "Červené číro",
+       "en": "Red mohawk"
+      },
+      "svg": "<rect x=\"46\" y=\"8\" width=\"8\" height=\"14\" rx=\"3\" fill=\"{vlasy}\"/>",
+      "uspech": "prvy_boj",
+      "premenne": {
+       "vlasy": "#8a2a24"
+      }
+     }
+    ]
+   }
+  ],
+  "vybava": {
+   "_poznamka": "Tvary oblečenia podľa slotu výbavy. Predmet si tvar vyberie v odev.json ('kresba': { 'tvar': 'mikina', 'farba': '#…' }).",
+   "batoh": {
+    "vrece": "<path d=\"M64 58 Q92 66 88 108 Q76 116 68 104Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/>",
+    "ruksak": "<rect x=\"19\" y=\"58\" width=\"62\" height=\"52\" rx=\"8\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/>"
+   },
+   "telo": {
+    "mikina": "<path d=\"M23 62 Q50 52 77 62 L71 112 L29 112Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><path d=\"M22 62 Q16 85 18 110 L25 110 Q26 88 31 70Z M78 62 Q84 85 82 110 L75 110 Q74 88 69 70Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><path d=\"M42 56 Q50 64 58 56\" stroke=\"{obrys}\" fill=\"none\"/>",
+    "kabat": "<path d=\"M22 62 Q50 52 78 62 L75 130 L25 130Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><path d=\"M22 62 Q16 85 18 110 L25 110 Q26 88 31 70Z M78 62 Q84 85 82 110 L75 110 Q74 88 69 70Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><path d=\"M50 58 V130\" stroke=\"{obrys}\"/>",
+    "kombinezon": "<path d=\"M24 62 Q50 52 76 62 L70 110 L66 146 L53 146 L50 116 L47 146 L34 146 L30 110Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><path d=\"M22 62 Q16 85 18 110 L25 110 Q26 88 31 70Z M78 62 Q84 85 82 110 L75 110 Q74 88 69 70Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/>"
+   },
+   "brnenie": {
+    "vesta": "<path d=\"M28 64 Q50 58 72 64 L69 104 L31 104Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><path d=\"M34 74 h32 M34 86 h32\" stroke=\"{obrys}\" stroke-width=\".8\" opacity=\".6\"/>",
+    "bunda": "<path d=\"M22 62 Q50 52 78 62 L73 110 L27 110Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><path d=\"M22 62 Q16 85 18 110 L25 110 Q26 88 31 70Z M78 62 Q84 85 82 110 L75 110 Q74 88 69 70Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><path d=\"M40 56 L50 70 L60 56\" stroke=\"{obrys}\" fill=\"none\"/>"
+   },
+   "maska": {
+    "plynova": "<path d=\"M36 32 Q36 52 50 56 Q64 52 64 32 Q50 26 36 32Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><circle cx=\"44\" cy=\"36\" r=\"4\" fill=\"#2e3a3a\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><circle cx=\"56\" cy=\"36\" r=\"4\" fill=\"#2e3a3a\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><circle cx=\"50\" cy=\"52\" r=\"5\" fill=\"#3a3530\" stroke=\"{obrys}\" stroke-width=\"1.2\"/>",
+    "handra": "<path d=\"M35 40 Q50 36 65 40 L63 54 Q50 60 37 54Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/>"
+   },
+   "hlava": {
+    "prilba": "<path d=\"M32 30 Q32 12 50 12 Q68 12 68 30 L70 32 H30Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/>",
+    "helma": "<path d=\"M33 28 Q33 11 50 11 Q67 11 67 28Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><path d=\"M28 28 Q50 34 72 28 L72 31 Q50 37 28 31Z\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/>",
+    "hrniec": "<rect x=\"34\" y=\"12\" width=\"32\" height=\"18\" rx=\"3\" fill=\"{farba}\" stroke=\"{obrys}\" stroke-width=\"1.2\"/><rect x=\"29\" y=\"16\" width=\"6\" height=\"3\" fill=\"{farba}\"/><rect x=\"65\" y=\"16\" width=\"6\" height=\"3\" fill=\"{farba}\"/>"
+   }
+  }
+ },
+ "rysy": [
+  {
+   "id": "prefikany",
+   "nazov": "Prefíkaný",
+   "popis": "+2 k vyjednávaniu a obchodu.",
+   "efekt": {
+    "kocka": {
+     "vyjednavanie": 2,
+     "obchod": 2
+    }
+   }
+  },
+  {
+   "id": "pevna_ruka",
+   "nazov": "Pevná ruka",
+   "popis": "+1 k útoku strelnými zbraňami.",
+   "efekt": {
+    "utokStrelny": 1
+   }
+  },
+  {
+   "id": "nocna_mora",
+   "nazov": "Nočná mora",
+   "popis": "Spíš zle, ale počuješ všetko: +2 k prieskumu, +1 iniciatíva.",
+   "efekt": {
+    "kocka": {
+     "vsimavost": 2
+    },
+    "iniciativa": 1
+   }
+  },
+  {
+   "id": "tvrdohlavy",
+   "nazov": "Tvrdohlavý",
+   "popis": "Len tak sa nevzdáš: +8 max. životov.",
+   "efekt": {
+    "zivoty": 8
+   }
+  }
+ ]
 }

@@ -607,14 +607,15 @@ function profil(p, n, plny = true) {
 }
 
 // Schopnosti unikátnej postavy v tom istom tvare ako hráč a rekruti (skilly 1–10), odvodené z jej štatistík (1–20).
-const SKILLY_ZO_STATISTIK = { boj_zblizka: 'boj', strelba: 'boj', technika: 'technika', opravy: 'remeslo', vyroba: 'remeslo', medicina: 'medicina',
-  obchod: 'obchod', vyjednavanie: 'vyjednavanie', plizenie: 'plizenie', prezitie: 'prezitie', prieskum: 'vnimanie', zber: 'prezitie' };
+const SKILLY_ZO_STATISTIK = { boj_zblizka: 'boj', strelba: 'boj', technika: 'technika', medicina: 'medicina',
+  obchod: 'obchod', vyjednavanie: 'vyjednavanie', zakradanie: 'zakradanie', prezitie: 'prezitie', vsimavost: 'vsimavost' };
 function skillyNpc(n) {
   const s = {};
   for (const [sk, st] of Object.entries(SKILLY_ZO_STATISTIK)) s[sk] = Math.max(1, Math.min(10, Math.round(n.statistiky[st] / 2)));
   if (n.specializacia === 'strelec') s.strelba = Math.min(10, s.strelba + 2);
-  if (n.specializacia === 'pestovatel') s.zber = Math.min(10, s.zber + 2);
-  if (n.specializacia === 'kuchar') s.vyroba = Math.min(10, s.vyroba + 2);
+  if (n.specializacia === 'pestovatel') s.prezitie = Math.min(10, s.prezitie + 2);
+  if (n.specializacia === 'kuchar') s.technika = Math.min(10, Math.max(s.technika, Math.round(n.statistiky.remeslo / 2)) + 2);
+  s.technika = Math.max(s.technika, Math.min(10, Math.round(n.statistiky.remeslo / 2)));   // remeslo sa počíta do techniky
   return s;
 }
 

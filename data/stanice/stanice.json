@@ -112,7 +112,7 @@
       "nazov": "Kryt CO pod obchodným domom",
       "vaha": 0.4,
       "pristup": {
-       "skill": "prieskum",
+       "skill": "vsimavost",
        "dc": 17,
        "popis": "Skrytý vstup za stenou"
       },
@@ -731,6 +731,719 @@
     "jedlo": 1.2,
     "naradie": 1.15,
     "lieky": 1.1
+   }
+  },
+  {
+   "id": "namesti_republiky",
+   "nazov": "Náměstí Republiky",
+   "linka": "B",
+   "typ": "obchodna",
+   "frakcia": "cech",
+   "popis": "Trh {cech} medzi Můstkom a Florencom. Stánky z vagónov, váhy z lekární a krik, ktorý neutíchne ani v noci. Všetko má cenu – a keď nevieš akú, povedia ti ju trikrát vyššiu.",
+   "obchodnik": {
+    "meno": "Bára Kosová",
+    "popis": "Kúpi čokoľvek, predá všetko. Úsmev má zadarmo, všetko ostatné nie.",
+    "ponuka": [
+     "obvaz",
+     "hubova_polievka",
+     "konzerva",
+     "strelivo_pistol",
+     "strelivo_broky",
+     "noz",
+     "trubka",
+     "pistol_stara",
+     "revolver",
+     "mikina",
+     "monterky",
+     "vrece",
+     "batoh_skolsky",
+     "batoh_turisticky",
+     "baterka",
+     "celovka",
+     "voda_filtrovana",
+     "chlieb_hubovy",
+     "filter_domaci",
+     "maska_domaca",
+     "rukavice_pracovne",
+     "kladivo",
+     "klieste",
+     "caj_cierny"
+    ],
+    "vykupuje": [
+     "suroviny",
+     "jedlo",
+     "zbrane",
+     "oblecenie",
+     "brnenie",
+     "batohy",
+     "naradie",
+     "municia",
+     "lieky"
+    ],
+    "prirazka": 1.1,
+    "vykupnaCena": 0.45
+   },
+   "lekar": {
+    "meno": "Lekárnik Holeček",
+    "cenaZaZivot": 1.2
+   },
+   "prieskum": {
+    "nazov": "Palladium a Prašná brána",
+    "popis": "Zavalené obchodné centrum nad stanicou, pivnice Starého Mesta a technické chodby pod Prašnou bránou.",
+    "prostredie": "pivnice",
+    "stretnutia": [
+     {
+      "nepriatel": "potkan",
+      "pocet": [
+       1,
+       3
+      ],
+      "vaha": 5
+     },
+     {
+      "nepriatel": "bandita_noz",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 3
+     },
+     {
+      "nepriatel": "bledak",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 2
+     }
+    ],
+    "miesta": [
+     {
+      "typ": "obchod",
+      "nazov": "Zavalené Palladium",
+      "vaha": 5
+     },
+     {
+      "typ": "pivnica",
+      "nazov": "Staromestské pivnice",
+      "vaha": 4
+     },
+     {
+      "typ": "sklad",
+      "nazov": "Sklady trhu",
+      "vaha": 3
+     },
+     {
+      "typ": "kancelaria",
+      "nazov": "Banka pri Obecnom dome",
+      "vaha": 1,
+      "pristup": {
+       "skill": "technika",
+       "dc": 15,
+       "popis": "Trezorové dvere"
+      }
+     },
+     {
+      "typ": "bunker",
+      "nazov": "Kryt pod Prašnou bránou",
+      "vaha": 0.4,
+      "pristup": {
+       "skill": "vsimavost",
+       "dc": 17,
+       "popis": "Zamurovaný vstup v pivnici"
+      },
+      "skryte": true
+     }
+    ]
+   },
+   "dielna": 1,
+   "dopyt": {
+    "lieky": 1.2,
+    "jedlo": 1.0,
+    "zbrane": 1.1
+   }
+  },
+  {
+   "id": "vysehrad",
+   "nazov": "Vyšehrad",
+   "linka": "C",
+   "typ": "obytna",
+   "frakcia": null,
+   "popis": "Stanica pod skalou a pevnosťou. Ľudia sa tu modlia v bočnej chodbe, kde zo stropu kvapká voda, a každému cudzincovi ponúknu polievku. Odpustia skoro všetko. Skoro.",
+   "obchodnik": {
+    "meno": "Brat Ondřej",
+    "popis": "Mních, ktorý vedie sklad obce. Zjednáva pokorne, ale tvrdo.",
+    "ponuka": [
+     "obvaz",
+     "obvaz_sterilny",
+     "hubova_polievka",
+     "chlieb_hubovy",
+     "huby_susene",
+     "voda_filtrovana",
+     "bylinna_mast",
+     "caj_cierny",
+     "kabat_presivany",
+     "vrece",
+     "baterka",
+     "lampa_karbidka",
+     "noz",
+     "trubka",
+     "maska_domaca"
+    ],
+    "vykupuje": [
+     "suroviny",
+     "jedlo",
+     "oblecenie",
+     "naradie",
+     "lieky"
+    ],
+    "prirazka": 1.0,
+    "vykupnaCena": 0.4
+   },
+   "lekar": {
+    "meno": "Sestra Magdaléna",
+    "cenaZaZivot": 0.8
+   },
+   "prieskum": {
+    "nazov": "Nuselský most a kazematy",
+    "popis": "Duté telo Nuselského mosta nad stanicou, kazematy pevnosti a kanál k Botiču.",
+    "prostredie": "tunel",
+    "stretnutia": [
+     {
+      "nepriatel": "potkan",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 4
+     },
+     {
+      "nepriatel": "bledak",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 3
+     },
+     {
+      "nepriatel": "hrabak",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 1
+     }
+    ],
+    "miesta": [
+     {
+      "typ": "technicka",
+      "nazov": "Dutina Nuselského mosta",
+      "vaha": 5
+     },
+     {
+      "typ": "bunker",
+      "nazov": "Kazematy",
+      "vaha": 3
+     },
+     {
+      "typ": "kancelaria",
+      "nazov": "Kongresové centrum",
+      "vaha": 2
+     },
+     {
+      "typ": "sklad",
+      "nazov": "Sklady pevnosti",
+      "vaha": 2
+     },
+     {
+      "typ": "lekaren",
+      "nazov": "Kláštorná lekáreň",
+      "vaha": 1,
+      "pristup": {
+       "skill": "technika",
+       "dc": 14,
+       "popis": "Zhrdzavená mreža"
+      }
+     }
+    ]
+   },
+   "dielna": 0,
+   "dopyt": {
+    "lieky": 1.1,
+    "jedlo": 0.9,
+    "zbrane": 0.8
+   }
+  },
+  {
+   "id": "pankrac",
+   "nazov": "Pankrác",
+   "linka": "C",
+   "typ": "obytna",
+   "frakcia": null,
+   "popis": "Stanica úradníkov. Pri bráne mýto, pri mýte formulár, pri formulári pečiatka. Kto nemá papiere, nemá nič – ale aspoň vie presne, prečo.",
+   "obchodnik": {
+    "meno": "Úradná výdajňa",
+    "popis": "Predaj len na poukaz. Poukaz sa dá kúpiť. Hneď vedľa.",
+    "ponuka": [
+     "obvaz",
+     "hubova_polievka",
+     "konzerva",
+     "suchare_armadne",
+     "strelivo_pistol",
+     "noz",
+     "pistol_stara",
+     "monterky",
+     "vesta_policajna",
+     "batoh_skolsky",
+     "baterka",
+     "multimeter",
+     "voda_filtrovana",
+     "filter_tovarensky",
+     "kladivo",
+     "skrutkovace"
+    ],
+    "vykupuje": [
+     "suroviny",
+     "jedlo",
+     "zbrane",
+     "oblecenie",
+     "brnenie",
+     "batohy",
+     "naradie",
+     "municia",
+     "lieky"
+    ],
+    "prirazka": 1.3,
+    "vykupnaCena": 0.45
+   },
+   "lekar": {
+    "meno": "MUDr. Šindelářová",
+    "cenaZaZivot": 1.3
+   },
+   "prieskum": {
+    "nazov": "Pankrácka pláň a väznica",
+    "popis": "Pivnice výškových budov, garáže pod pláňou a múry starej väznice.",
+    "prostredie": "garaze",
+    "stretnutia": [
+     {
+      "nepriatel": "potkan",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 4
+     },
+     {
+      "nepriatel": "bandita_pistol",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 2
+     },
+     {
+      "nepriatel": "bandita_noz",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 2
+     },
+     {
+      "nepriatel": "bledak",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 2
+     }
+    ],
+    "miesta": [
+     {
+      "typ": "garaz",
+      "nazov": "Podzemné garáže pod pláňou",
+      "vaha": 5
+     },
+     {
+      "typ": "kancelaria",
+      "nazov": "Úrady vo výškovej budove",
+      "vaha": 4
+     },
+     {
+      "typ": "vojensky_sklad",
+      "nazov": "Sklad väzenskej stráže",
+      "vaha": 1,
+      "pristup": {
+       "skill": "technika",
+       "dc": 16,
+       "popis": "Pancierové dvere"
+      }
+     },
+     {
+      "typ": "byt",
+      "nazov": "Byty na Pankráci",
+      "vaha": 3
+     },
+     {
+      "typ": "bunker",
+      "nazov": "Archív pod súdom",
+      "vaha": 0.4,
+      "pristup": {
+       "skill": "vsimavost",
+       "dc": 16,
+       "popis": "Dvere bez kľučky"
+      },
+      "skryte": true
+     }
+    ]
+   },
+   "dielna": 1,
+   "dopyt": {
+    "lieky": 1.1,
+    "jedlo": 1.0,
+    "zbrane": 1.2
+   }
+  },
+  {
+   "id": "smichovske_nadrazi",
+   "nazov": "Smíchovské nádraží",
+   "linka": "B",
+   "typ": "slum",
+   "frakcia": null,
+   "mala": true,
+   "popis": "Koncová stanica pri starom nádraží. Pár stánkov, veľa prázdnych lavíc a vietor z tunelov k depu. Bezpečie tu nekúpiš – len lepšiu zbraň.",
+   "obchodnik": {
+    "meno": "Vlasta z vlaku",
+    "popis": "Predáva zo starého vozňa. Ceny píše kriedou a zmýva ich, keď sa jej nepáčiš.",
+    "ponuka": [
+     "obvaz",
+     "hubova_polievka",
+     "konzerva",
+     "strelivo_pistol",
+     "strelivo_broky",
+     "noz",
+     "maceta",
+     "pistol_rurkova",
+     "brokovnica_rurkova",
+     "vrece",
+     "batoh_turisticky",
+     "baterka",
+     "maska_stara",
+     "filter_domaci",
+     "potkan_pecony",
+     "palenka_hubova"
+    ],
+    "vykupuje": [
+     "suroviny",
+     "jedlo",
+     "zbrane",
+     "oblecenie",
+     "brnenie",
+     "batohy",
+     "naradie",
+     "municia",
+     "lieky"
+    ],
+    "prirazka": 1.25,
+    "vykupnaCena": 0.5
+   },
+   "lekar": {
+    "meno": "Felčiar z vozňa",
+    "cenaZaZivot": 1.6
+   },
+   "prieskum": {
+    "nazov": "Nádražie a koľajisko",
+    "popis": "Vlaková hala, odstavené súpravy na koľajisku a tunel k depu.",
+    "prostredie": "depo",
+    "stretnutia": [
+     {
+      "nepriatel": "potkan",
+      "pocet": [
+       1,
+       3
+      ],
+      "vaha": 4
+     },
+     {
+      "nepriatel": "bledak",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 3
+     },
+     {
+      "nepriatel": "hrabak",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 2
+     },
+     {
+      "nepriatel": "bandita_pistol",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 2
+     }
+    ],
+    "miesta": [
+     {
+      "typ": "vlak",
+      "nazov": "Odstavené rýchliky",
+      "vaha": 5
+     },
+     {
+      "typ": "depo",
+      "nazov": "Rušňové depo",
+      "vaha": 3
+     },
+     {
+      "typ": "sklad",
+      "nazov": "Nákladná rampa",
+      "vaha": 3
+     },
+     {
+      "typ": "kancelaria",
+      "nazov": "Výpravňa",
+      "vaha": 1,
+      "pristup": {
+       "skill": "technika",
+       "dc": 13,
+       "popis": "Zamknutá výpravňa"
+      }
+     }
+    ]
+   },
+   "dielna": 0,
+   "dopyt": {
+    "lieky": 1.3,
+    "jedlo": 1.2,
+    "zbrane": 1.0
+   }
+  },
+  {
+   "id": "vltavska",
+   "nazov": "Vltavská",
+   "linka": "C",
+   "typ": "slum",
+   "frakcia": null,
+   "mala": true,
+   "popis": "Stanica pri rieke. Steny sa potia, na podlahe stojí voda a ozvena znie dvakrát. Pár ľudí tu žije, lebo ich odinakiaľ vyhodili. Pomoc je ďaleko.",
+   "obchodnik": {
+    "meno": "Rybár Kubeš",
+    "popis": "Predáva, čo vytiahne z vody. Na otázky, čo to je, neodpovedá.",
+    "ponuka": [
+     "obvaz",
+     "hubova_polievka",
+     "konzerva",
+     "strelivo_pistol",
+     "noz",
+     "trubka",
+     "pistol_rurkova",
+     "gumaky",
+     "vrece",
+     "baterka",
+     "voda_filtrovana",
+     "filter_domaci",
+     "huby_cerstve"
+    ],
+    "vykupuje": [
+     "suroviny",
+     "jedlo",
+     "naradie",
+     "municia",
+     "lieky"
+    ],
+    "prirazka": 1.3,
+    "vykupnaCena": 0.5
+   },
+   "lekar": {
+    "meno": "Babka Rosová",
+    "cenaZaZivot": 1.5
+   },
+   "prieskum": {
+    "nazov": "Zaplavené brehy Holešovíc",
+    "popis": "Zatopené chodby k rieke, tržnica pod vodou a kanály pod Holešovicami.",
+    "prostredie": "tunel",
+    "stretnutia": [
+     {
+      "nepriatel": "potkan",
+      "pocet": [
+       2,
+       3
+      ],
+      "vaha": 4
+     },
+     {
+      "nepriatel": "bledak",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 3
+     },
+     {
+      "nepriatel": "hrabak",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 2
+     }
+    ],
+    "miesta": [
+     {
+      "typ": "tunel",
+      "nazov": "Zaplavená chodba k rieke",
+      "vaha": 5
+     },
+     {
+      "typ": "obchod",
+      "nazov": "Holešovická tržnica",
+      "vaha": 3
+     },
+     {
+      "typ": "technicka",
+      "nazov": "Čerpacia stanica",
+      "vaha": 2,
+      "pristup": {
+       "skill": "technika",
+       "dc": 14,
+       "popis": "Zaseknutý ventil"
+      }
+     },
+     {
+      "typ": "sklad",
+      "nazov": "Mrazírne tržnice",
+      "vaha": 2
+     }
+    ]
+   },
+   "dielna": 0,
+   "dopyt": {
+    "lieky": 1.4,
+    "jedlo": 1.2,
+    "zbrane": 1.1
+   }
+  },
+  {
+   "id": "jiriho_z_podebrad",
+   "nazov": "Jiřího z Poděbrad",
+   "linka": "A",
+   "typ": "obytna",
+   "frakcia": null,
+   "mala": true,
+   "popis": "Hlboká stanica pod námestím s kostolom. Hŕstka ľudí, jeden tvrdohlavý obchodník a ticho, v ktorom počuješ vlastné srdce. Kto tu zostal, ten tu zostane.",
+   "obchodnik": {
+    "meno": "Pán Vaňura",
+    "popis": "Starý obchodník, ktorý odmietol odísť. Neznižuje ceny. Nikdy. Z princípu.",
+    "ponuka": [
+     "obvaz",
+     "hubova_polievka",
+     "konzerva",
+     "strelivo_pistol",
+     "noz",
+     "kabat_presivany",
+     "vrece",
+     "baterka",
+     "lampa_karbidka",
+     "caj_cierny",
+     "suchare_armadne",
+     "filter_domaci",
+     "skrutkovace"
+    ],
+    "vykupuje": [
+     "suroviny",
+     "jedlo",
+     "naradie",
+     "municia",
+     "lieky",
+     "oblecenie"
+    ],
+    "prirazka": 1.35,
+    "vykupnaCena": 0.4
+   },
+   "lekar": {
+    "meno": "Pani Doležalová",
+    "cenaZaZivot": 1.4
+   },
+   "prieskum": {
+    "nazov": "Vinohrady nad stanicou",
+    "popis": "Pivnice činžiakov, kostolná krypta a staré byty na Vinohradoch.",
+    "prostredie": "pivnice",
+    "stretnutia": [
+     {
+      "nepriatel": "potkan",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 4
+     },
+     {
+      "nepriatel": "bledak",
+      "pocet": [
+       1,
+       2
+      ],
+      "vaha": 3
+     },
+     {
+      "nepriatel": "bandita_noz",
+      "pocet": [
+       1,
+       1
+      ],
+      "vaha": 2
+     }
+    ],
+    "miesta": [
+     {
+      "typ": "byt",
+      "nazov": "Vinohradské byty",
+      "vaha": 5
+     },
+     {
+      "typ": "pivnica",
+      "nazov": "Pivnice činžiakov",
+      "vaha": 4
+     },
+     {
+      "typ": "skola",
+      "nazov": "Gymnázium na námestí",
+      "vaha": 2
+     },
+     {
+      "typ": "lekaren",
+      "nazov": "Lekáreň U Anjela",
+      "vaha": 1,
+      "pristup": {
+       "skill": "technika",
+       "dc": 14,
+       "popis": "Zamknutá roleta"
+      }
+     },
+     {
+      "typ": "bunker",
+      "nazov": "Krypta pod kostolom",
+      "vaha": 0.4,
+      "pristup": {
+       "skill": "vsimavost",
+       "dc": 16,
+       "popis": "Kameň, ktorý sa dá posunúť"
+      },
+      "skryte": true
+     }
+    ]
+   },
+   "dielna": 0,
+   "dopyt": {
+    "lieky": 1.3,
+    "jedlo": 1.1,
+    "zbrane": 1.0
    }
   }
  ]

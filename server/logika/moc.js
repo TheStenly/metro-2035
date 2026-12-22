@@ -279,7 +279,7 @@ function atentat(p) {
   const l = lehota(p, 'atentat'); if (l) return { chyba: `Ďalší pokus je možný o ${l} h.` };
   return db.transakcia(() => {
     const stanica = p.stanica, vodca = sprava.vodcaStanice(stanica);
-    const h1 = postava().hodNaSkill(p, 'plizenie', dcAtentatu(stanica), 'atentát – priblížiť sa');
+    const h1 = postava().hodNaSkill(p, 'zakradanie', dcAtentatu(stanica), 'atentát – priblížiť sa');
     const h2 = kocky.uspel(h1.vysledok) ? postava().hodNaSkill(p, 'boj_zblizka', A.dcBoj, 'atentát – úder') : null;
     const uspech = h2 && kocky.uspel(h2.vysledok);
     zapisCin(p, 'atentat', vodca, { h1: h1.vysledok, h2: h2?.vysledok, uspech });
@@ -408,7 +408,7 @@ function prehlad(p, stanica) {
   // Šanca prevratu: P(k20 + sila > k20 + obrana)
   let vyhry = 0; for (let a = 1; a <= 20; a++) for (let b = 1; b <= 20; b++) if (a + pr.sila > b + obrana) vyhry++;
   const atDc = dcAtentatu(stanica);
-  const sPliz = sanca(postava().bonusHodu(p, 'plizenie').spolu, atDc), sBoj = sanca(postava().bonusHodu(p, 'boj_zblizka').spolu, M().atentat.dcBoj);
+  const sPliz = sanca(postava().bonusHodu(p, 'zakradanie').spolu, atDc), sBoj = sanca(postava().bonusHodu(p, 'boj_zblizka').spolu, M().atentat.dcBoj);
   return {
     zaklad, vodca: sprava.menoKto(vodca), jaVodca: vodca === ja,
     podpora: sp, vyzvaTreba: Math.ceil(sp.z * M().vyzva.minPodiel), vRade: sprava.clenoviaRady(stanica).includes(ja) && p.obcan === stanica,

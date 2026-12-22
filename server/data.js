@@ -16,6 +16,7 @@ const data = {
   skilly: nacitaj('hrac/skilly.json'),
   povolania: nacitaj('hrac/povolania.json'),
   tvorba: nacitaj('hrac/tvorba.json'),
+  uspechy: nacitaj('hrac/uspechy.json'),
   // Všetky súbory v data/predmety/ sa spoja do jedného zoznamu (nový súbor stačí pridať).
   predmety: fs.readdirSync(path.join(DATA, 'predmety')).filter(f => f.endsWith('.json')).sort()
     .flatMap(f => nacitaj('predmety/' + f).predmety.map(p => ({ ...p, _subor: f }))),
@@ -65,6 +66,7 @@ const data = {
   // Aj texty postáv a staníc môžu odkazovať na frakcie cez {id}.
   data.npc = dopln(data.npc);
   data.stanice = dopln(data.stanice);
+  data.tvorba = dopln(data.tvorba);
   data.frakcieInfo = dopln({ vysvetlenieVztahov: F.vysvetlenieVztahov, hrozby: F.hrozby, mier: F.mier, konflikty: F.konflikty, urovne: F.urovne, typyVztahov: F.typyVztahov, tajomstvoOd: F.tajomstvoOd });
 }
 data.predmetyPodlaId = podlaId(data.predmety);
@@ -105,6 +107,7 @@ data.povolaniaPodlaId = podlaId(data.povolania.povolania);
 data.skillyPodlaId = podlaId(data.skilly.skilly);
 data.atributyPodlaId = podlaId(data.atributy.atributy);
 data.rysyPodlaId = podlaId(data.tvorba.rysy);
+data.uspechyPodlaId = podlaId(data.uspechy.uspechy);
 data.frakciePodlaId = podlaId(data.frakcie);
 data.schopnostiPodlaId = podlaId(data.boj.schopnosti);
 data.SLOTY = ['hlava', 'maska', 'telo', 'brnenie', 'ruky', 'nohy', 'batoh', 'hlavna', 'chladna', 'nastroj'];
@@ -137,22 +140,56 @@ for (const p of data.povolania.povolania) {
   for (const v of p.vetvy) v.stupne.forEach((st, i) => overEfekt(`hrac/povolania.json ${p.id}/${v.id}/${i + 1}`, st.efekt));
 }
 for (const r of data.tvorba.rysy) overEfekt(`hrac/tvorba.json rys ${r.id}`, r.efekt);
-for (const z of data.tvorba.zivoty) {
-  if (!data.atributyPodlaId[z.atribut]) chyby.push(`hrac/tvorba.json ${z.id}: neznámy atribút "${z.atribut}"`);
-  Object.keys(z.skilly || {}).forEach(s => overSkill(`hrac/tvorba.json ${z.id}`, s));
-  if (z.predmet) overPredmet(`hrac/tvorba.json ${z.id}`, z.predmet);
+// Tvorba postavy: kroky, veky, možnosti, balíčky, povahy a vzhľad (hrac/tvorba.json).
+{
+  const T = data.tvorba, kde0 = 'hrac/tvorba.json';
+  const text = (kde, t) => { if (!t?.sk || !t?.en) chyby.push(`${kde}: text potrebuje "sk" aj "en"`); };
+  const overBonusy = (kde, m) => {
+    Object.keys(m.atributy || {}).forEach(a => { if (!data.atributyPodlaId[a]) chyby.push(`${kde}: neznáma vlastnosť "${a}"`); });
+    Object.keys(m.zrucnosti || {}).forEach(s => overSkill(kde, s));
+    Object.keys(m.reputacia || {}).forEach(f => { if (!data.frakciePodlaId[f]) chyby.push(`${kde}: neznáma frakcia "${f}"`); });
+    for (const [os, n] of Object.entries(m.povaha || {})) if (!T.osi[os] || ![-1, 0, 1].includes(n)) chyby.push(`${kde}: povaha "${os}" musí byť os z 'osi' a hodnota −1, 0 alebo +1`);
+  };
+  const veky = new Set(T.veky.map(v => v.id));
+  for (const v of T.veky) { text(`${kde0} vek ${v.id}`, v.nazov); overBonusy(`${kde0} vek ${v.id}`, v); }
+  const kroky = new Set();
+  for (const k of T.kroky) {
+    const kde = `${kde0} krok ${k.id}`;
+    if (kroky.has(k.id)) chyby.push(`${kde}: id je dvakrát`); kroky.add(k.id);
+    if (!T.fazy.some(f => f.id === k.faza)) chyby.push(`${kde}: neznáma fáza "${k.faza}"`);
+    (k.veky || []).forEach(v => { if (!veky.has(v)) chyby.push(`${kde}: neznámy vek "${v}"`); });
+    text(kde, k.otazka);
+    const ids = new Set();
+    for (const m of k.moznosti) {
+      const kdeM = `${kde}/${m.id}`;
+      if (ids.has(m.id)) chyby.push(`${kdeM}: id je dvakrát`); ids.add(m.id);
+      text(kdeM, m.nazov); text(kdeM, m.text); overBonusy(kdeM, m);
+      if (k.vyvazeny) {
+        const atr = Object.values(m.atributy || {}), zr = Object.values(m.zrucnosti || {}).reduce((x, y) => x + y, 0);
+        if (atr.length !== 1 || atr[0] !== 1 || zr !== 2) chyby.push(`${kdeM}: vyvážená možnosť dáva presne +1 k jednej vlastnosti a spolu +2 do zručností`);
+      }
+      if (k.typ === 'start') {
+        if (!data.stanicePodlaId[m.stanica]) chyby.push(`${kdeM}: neznáma stanica "${m.stanica}"`);
+        else if (data.stanicePodlaId[m.stanica].kostra) chyby.push(`${kdeM}: stanica "${m.stanica}" je len kostra – na štart musí byť dokončená`);
+        if (!T.balicky[m.balicek]) chyby.push(`${kdeM}: neznámy balíček "${m.balicek}"`);
+      }
+    }
+  }
+  if (T.kroky.filter(k => k.typ === 'start').length !== 1) chyby.push(`${kde0}: práve jeden krok musí mať "typ": "start"`);
+  for (const [id, b] of Object.entries(T.balicky)) {
+    for (const [slot, p] of Object.entries(b.vybava)) {
+      overPredmet(`${kde0} balíček ${id}`, p);
+      if (data.predmetyPodlaId[p] && data.predmetyPodlaId[p].slot !== slot) chyby.push(`${kde0} balíček ${id}: "${p}" nepatrí do slotu "${slot}"`);
+    }
+    Object.keys(b.inventar).forEach(p => overPredmet(`${kde0} balíček ${id}`, p));
+  }
+  if (T.povahy.at(-1).svedomie || T.povahy.at(-1).poriadok) chyby.push(`${kde0}: posledná povaha musí byť bez podmienok`);
+  for (const v of T.vzhlad.vrstvy) for (const m of v.moznosti) if (m.uspech && !data.uspechyPodlaId[m.uspech]) chyby.push(`${kde0} vzhľad ${v.id}/${m.id}: neznámy úspech "${m.uspech}"`);
+  for (const v of T.vzhlad.vrstvy) if (v.moznosti[0].uspech) chyby.push(`${kde0} vzhľad ${v.id}: prvá možnosť nesmie byť zamknutá`);
+  for (const p of data.predmety) if (p.kresba && !T.vzhlad.vybava[p.slot]?.[p.kresba.tvar]) chyby.push(`predmety ${p.id}: neznámy tvar kresby "${p.kresba.tvar}" pre slot "${p.slot}"`);
 }
-for (const u of data.tvorba.prveRoky) for (const m of u.moznosti) {
-  Object.keys(m.stanice || {}).forEach(s => { if (!data.stanicePodlaId[s]) chyby.push(`hrac/tvorba.json ${u.id}/${m.id}: neznáma stanica "${s}"`); });
-  Object.keys(m.skilly || {}).forEach(s => overSkill(`hrac/tvorba.json ${u.id}/${m.id}`, s));
-  if (m.rys && !data.rysyPodlaId[m.rys]) chyby.push(`hrac/tvorba.json ${u.id}/${m.id}: neznámy rys "${m.rys}"`);
-  Object.keys(m.reputacia || {}).forEach(f => { if (!data.frakciePodlaId[f]) chyby.push(`hrac/tvorba.json ${u.id}/${m.id}: neznáma frakcia "${f}"`); });
-}
-for (const [slot, id] of Object.entries(data.tvorba.startVybava)) {
-  overPredmet('hrac/tvorba.json startVybava', id);
-  if (data.predmetyPodlaId[id] && data.predmetyPodlaId[id].slot !== slot) chyby.push(`hrac/tvorba.json startVybava: "${id}" nepatrí do slotu "${slot}"`);
-}
-Object.keys(data.tvorba.startInventar).forEach(id => overPredmet('hrac/tvorba.json startInventar', id));
+for (const p of data.povolania.povolania) (p.zrucnosti || []).forEach(s => overSkill(`hrac/povolania.json ${p.id} zrucnosti`, s));
+
 for (const p of data.predmety) {
   if (p.slot && !data.SLOTY.includes(p.slot)) chyby.push(`predmety ${p.id}: neznámy slot "${p.slot}"`);
   if (p.strelivo) overPredmet(`predmety ${p.id} strelivo`, p.strelivo);
@@ -213,7 +250,7 @@ for (const u of data.udalosti) for (const v of u.volby) {
 }
 // ---------- NPC ----------
 {
-  const NP = data.npcPravidla, STAT = ['sila', 'obratnost', 'vydrz', 'inteligencia', 'vnimanie', 'charizma', 'technika', 'medicina', 'boj', 'obchod', 'remeslo', 'plizenie', 'prezitie', 'vyjednavanie', 'vedenie'];
+  const NP = data.npcPravidla, STAT = ['sila', 'obratnost', 'intelekt', 'charizma', 'vsimavost', 'technika', 'medicina', 'boj', 'obchod', 'remeslo', 'zakradanie', 'prezitie', 'vyjednavanie', 'vedenie'];
   for (const sp of Object.values(NP.specializacie)) overEfekt('npc/pravidla.json specializacie', sp.efekt);
   for (const pr of Object.values(NP.prace)) Object.keys(pr.produkcia).forEach(id => overPredmet('npc/pravidla.json prace', id));
   const mena = new Set(), texty = new Set(), povahy = new Set(), ids = new Set();

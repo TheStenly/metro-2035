@@ -24,11 +24,15 @@ nastavHodinu(14);
 const postava = require('../server/logika/postava');
 
 let n = 0;
-// Platné voľby tvorby postavy (prvé možnosti, 20 bodov rozdelených po 3 + 2).
+// Platné voľby tvorby postavy: vek 50 (všetky kroky), v každom kroku prvá možnosť, štart na Anděli (civil).
+// uprav: { vek, kroky: { krok: možnosť }, stanica: 'mustek' (vyberie možnosť roku 2035 s touto stanicou), meno, vzhlad }
 function volby(uprav = {}) {
-  const prveRoky = Object.fromEntries(data.tvorba.prveRoky.map(u => [u.id, u.moznosti[0].id]));
-  const atributy = { sila: 3, obratnost: 3, vydrz: 3, inteligencia: 3, vnimanie: 3, charizma: 3, vola: 2 };
-  return { meno: 'Tester', portret: {}, zivot: data.tvorba.zivoty[0].id, prveRoky, povolanie: 'vojak', atributy, ...uprav };
+  const { stanica = 'andel', kroky = {}, ...ine } = uprav;
+  const vek = ine.vek || '50';
+  const k = Object.fromEntries(data.tvorba.kroky.map(x => [x.id, x.moznosti[0].id]));
+  const start = data.tvorba.kroky.find(x => x.typ === 'start');
+  k[start.id] = (start.moznosti.find(m => m.stanica === stanica) || start.moznosti[0]).id;
+  return { meno: 'Tester', vzhlad: {}, vek, kroky: { ...k, ...kroky }, ...ine };
 }
 function novaPostava(uprav = {}) {
   const id = Number(db.prepare('INSERT INTO hraci (meno, heslo_hash, vytvorene) VALUES (?, ?, ?)').run(`t${++n}_${Date.now()}`, 'x', Date.now()).lastInsertRowid);

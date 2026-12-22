@@ -371,6 +371,7 @@ function nastavVodcu(stanica, kto, t = cas.teraz()) {
   db.prepare("INSERT INTO sprava_funkcie VALUES (?, 'vodca', ?, ?) ON CONFLICT (stanica, funkcia) DO UPDATE SET kto = excluded.kto, od = excluded.od").run(stanica, kto, t);
   // Nový vodca nemôže zároveň zastávať inú funkciu.
   db.prepare("DELETE FROM sprava_funkcie WHERE stanica = ? AND funkcia != 'vodca' AND kto = ?").run(stanica, kto);
+  if (kto?.startsWith('hrac:')) require('./uspechy').udalost(Number(kto.slice(5)), 'vodca');
 }
 function zosadVodcu(stanica, t = cas.teraz(), dovod = 'odstúpil pod tlakom') {
   const stary = vodcaStanice(stanica), novy = nahradnyVodca(stanica, stary);

@@ -459,6 +459,24 @@
         "farba": "#5aa4a4"
       },
       "uvitanie": null
+    },
+    {
+      "id": "nezavisli",
+      "nazov": "Banditi a nezávislí",
+      "typ": "mensia",
+      "vlada": null,
+      "nastupnictvo": null,
+      "vztahy": {
+        "strazny_rad": "vojna",
+        "cech": "obchod"
+      },
+      "tajomstvo": null,
+      "hud": {
+        "znak": "Prekrížené nože na handre",
+        "ikona": "🗡️",
+        "farba": "#9a6a4a"
+      },
+      "uvitanie": null
     }
   ],
   "konflikty": [

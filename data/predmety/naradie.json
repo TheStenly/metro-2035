@@ -41,7 +41,7 @@
       "vaha": 0.4,
       "objem": 0.32000000000000006,
       "ikona": "🔦",
-      "popis": "Ruší postih tmy v boji, +1 k prieskumu.",
+      "popis": "Ruší postih tmy v boji, +1 k všímavosti.",
       "pribeh": "Stačí stískať. Zvuk, ktorý v tuneli znamená „neboj, to som ja“.",
       "lokality": [
         "byt",
@@ -56,7 +56,7 @@
       "slot": "nastroj",
       "efekt": {
         "kocka": {
-          "prieskum": 1
+          "vsimavost": 1
         },
         "svetlo": 1
       }
@@ -98,7 +98,7 @@
       "vaha": 0.2,
       "objem": 0.2,
       "ikona": "🔦",
-      "popis": "Ruší postih tmy, +2 k prieskumu.",
+      "popis": "Ruší postih tmy, +2 k všímavosti.",
       "pribeh": "Turistická čelovka. Kým vydrží batéria, máš voľné ruky aj svetlo.",
       "lokality": [
         "obchod",
@@ -111,7 +111,7 @@
       "slot": "nastroj",
       "efekt": {
         "kocka": {
-          "prieskum": 2
+          "vsimavost": 2
         },
         "svetlo": 1
       }

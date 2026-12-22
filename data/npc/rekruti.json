@@ -100,15 +100,11 @@
       "nazov": "farmár hubiek",
       "specializacia": "pestovatel",
       "skilly": {
-        "zber": [
-          3,
-          8
-        ],
-        "vyroba": [
+        "prezitie": [
           1,
           4
         ],
-        "prezitie": [
+        "technika": [
           1,
           4
         ]
@@ -143,17 +139,13 @@
       "nazov": "mechanik",
       "specializacia": "technik",
       "skilly": {
-        "opravy": [
-          4,
-          9
-        ],
         "technika": [
-          3,
-          8
-        ],
-        "vyroba": [
           2,
           6
+        ],
+        "vsimavost": [
+          1,
+          4
         ]
       },
       "vaha": {
@@ -247,7 +239,7 @@
           4,
           9
         ],
-        "zber": [
+        "prezitie": [
           1,
           4
         ]
@@ -292,7 +284,7 @@
           4,
           9
         ],
-        "plizenie": [
+        "zakradanie": [
           2,
           7
         ],
@@ -375,10 +367,6 @@
       "nazov": "kopáč",
       "specializacia": "nosic",
       "skilly": {
-        "zber": [
-          2,
-          6
-        ],
         "prezitie": [
           3,
           7
@@ -418,11 +406,11 @@
       "nazov": "kuchár",
       "specializacia": "kuchar",
       "skilly": {
-        "vyroba": [
+        "technika": [
           3,
           8
         ],
-        "zber": [
+        "prezitie": [
           1,
           5
         ]
@@ -456,11 +444,11 @@
       "nazov": "stopár",
       "specializacia": "prieskumnik",
       "skilly": {
-        "prieskum": [
+        "vsimavost": [
           4,
           9
         ],
-        "plizenie": [
+        "zakradanie": [
           3,
           7
         ],
@@ -500,10 +488,10 @@
   ],
   "praceZoSkillu": {
     "_poznamka": "Ktorý skill rekruta určuje účinnosť práce (výroba = pravidlá prác z npc/pravidla.json × (0.4 + skill/10)).",
-    "zber": "zber",
-    "dielna": "opravy",
+    "zber": "prezitie",
+    "dielna": "technika",
     "osetrovna": "medicina",
-    "kuchyna": "vyroba"
+    "kuchyna": "technika"
   },
   "udrzba": {
     "_poznamka": "Hodinová údržba na serveri: prepočíta stanice, doplní rekrutov, strhne platy. 'minut' = ako často (reálne minúty pri rýchlosti 1). Vypnúť sa dá premennou prostredia METRO_BEZ_UDRZBY=1.",

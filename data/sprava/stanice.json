@@ -545,6 +545,424 @@
           }
         }
       ]
+    },
+    {
+      "id": "namesti_republiky",
+      "forma": "obchodna_republika",
+      "vodca": "bara_kosova",
+      "obyvatelia": 300,
+      "rozpocet": 220,
+      "zaklad": {
+        "sloboda": 55,
+        "bezpecnost": 50,
+        "rovnost": 50,
+        "disciplina": 50,
+        "solidarita": 40,
+        "obchod": 70,
+        "militarizacia": 40,
+        "ideologia": 30,
+        "dovera": 50,
+        "zivotnaUroven": 50
+      },
+      "produkcia": {
+        "jedlo": 6.5,
+        "voda": 6.5,
+        "energia": 4.3
+      },
+      "zasoby": {
+        "jedlo": 720,
+        "voda": 720,
+        "energia": 360
+      },
+      "zakony": {
+        "praca": "dobrovolna",
+        "jedlo": "volny_predaj",
+        "obchod": "trhovy_poplatok",
+        "armada": "profesionalna_straz",
+        "vlastnictvo": "sukromne",
+        "zbrane": "registracia",
+        "cudzinci": "vstupne",
+        "pohyb": "volny_pohyb",
+        "tresty": "mierne",
+        "rodiny": "bez_podpory",
+        "prispevky": "obranna_dan",
+        "protest": "povolene"
+      },
+      "stavby": {
+        "trhovisko": 2,
+        "ubytovanie": 1
+      },
+      "rada": [
+        {
+          "npc": "bara_kosova",
+          "preferencie": {
+            "obchod": 2,
+            "sloboda": 1,
+            "rovnost": -1
+          }
+        },
+        {
+          "npc": "matej_soucek",
+          "preferencie": {
+            "bezpecnost": 2,
+            "militarizacia": 1
+          }
+        },
+        {
+          "npc": "hana_brezinova",
+          "preferencie": {
+            "solidarita": 2,
+            "rovnost": 1,
+            "obchod": -1
+          }
+        },
+        {
+          "npc": "jindrich_holecek",
+          "preferencie": {
+            "zivotnaUroven": 2,
+            "obchod": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "vysehrad",
+      "forma": "rada",
+      "vodca": "krystof_valenta",
+      "obyvatelia": 260,
+      "rozpocet": 90,
+      "zaklad": {
+        "sloboda": 50,
+        "bezpecnost": 50,
+        "rovnost": 50,
+        "disciplina": 50,
+        "solidarita": 70,
+        "obchod": 35,
+        "militarizacia": 25,
+        "ideologia": 60,
+        "dovera": 60,
+        "zivotnaUroven": 45
+      },
+      "produkcia": {
+        "jedlo": 5.7,
+        "voda": 5.7,
+        "energia": 3.7
+      },
+      "zasoby": {
+        "jedlo": 624,
+        "voda": 624,
+        "energia": 312
+      },
+      "zakony": {
+        "praca": "dobrovolna",
+        "jedlo": "pridely_deti",
+        "obchod": "volny_obchod",
+        "armada": "dobrovolnici",
+        "vlastnictvo": "spolocne",
+        "zbrane": "registracia",
+        "cudzinci": "otvorena_stanica",
+        "pohyb": "volny_pohyb",
+        "tresty": "mierne",
+        "rodiny": "podpora_rodin",
+        "prispevky": "ziadne",
+        "protest": "povolene"
+      },
+      "stavby": {
+        "farmy": 1,
+        "nemocnica": 1
+      },
+      "rada": [
+        {
+          "npc": "krystof_valenta",
+          "preferencie": {
+            "solidarita": 2,
+            "ideologia": 2,
+            "militarizacia": -1
+          }
+        },
+        {
+          "npc": "magdalena_vrana",
+          "preferencie": {
+            "zivotnaUroven": 2,
+            "solidarita": 1
+          }
+        },
+        {
+          "npc": "ondrej_bily",
+          "preferencie": {
+            "obchod": 1,
+            "zivotnaUroven": 1
+          }
+        },
+        {
+          "npc": "petr_zeman",
+          "preferencie": {
+            "bezpecnost": 2,
+            "disciplina": 1,
+            "ideologia": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pankrac",
+      "forma": "technokracia",
+      "vodca": "rudolf_mares",
+      "obyvatelia": 340,
+      "rozpocet": 260,
+      "zaklad": {
+        "sloboda": 35,
+        "bezpecnost": 60,
+        "rovnost": 50,
+        "disciplina": 70,
+        "solidarita": 50,
+        "obchod": 55,
+        "militarizacia": 40,
+        "ideologia": 30,
+        "dovera": 40,
+        "zivotnaUroven": 45
+      },
+      "produkcia": {
+        "jedlo": 7.4,
+        "voda": 7.4,
+        "energia": 4.9
+      },
+      "zasoby": {
+        "jedlo": 816,
+        "voda": 816,
+        "energia": 408
+      },
+      "zakony": {
+        "praca": "pracovne_body",
+        "jedlo": "pridely",
+        "obchod": "trhovy_poplatok",
+        "armada": "profesionalna_straz",
+        "vlastnictvo": "sukromne",
+        "zbrane": "registracia",
+        "cudzinci": "vstupne",
+        "pohyb": "povolenky",
+        "tresty": "prisne",
+        "rodiny": "bez_podpory",
+        "prispevky": "vysoka_dan",
+        "protest": "zakazane"
+      },
+      "stavby": {
+        "policia": 1,
+        "generator": 1,
+        "skola": 1
+      },
+      "rada": [
+        {
+          "npc": "rudolf_mares",
+          "preferencie": {
+            "disciplina": 2,
+            "obchod": 1,
+            "sloboda": -1
+          }
+        },
+        {
+          "npc": "blanka_sindelarova",
+          "preferencie": {
+            "zivotnaUroven": 2,
+            "solidarita": 1
+          }
+        },
+        {
+          "npc": "karel_novy",
+          "preferencie": {
+            "sloboda": 2,
+            "dovera": 1,
+            "disciplina": -2
+          }
+        },
+        {
+          "npc": "zdenka_horakova",
+          "preferencie": {
+            "bezpecnost": 2,
+            "disciplina": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "smichovske_nadrazi",
+      "forma": "autokracia",
+      "vodca": "vlasta_kratka",
+      "obyvatelia": 45,
+      "rozpocet": 40,
+      "zaklad": {
+        "sloboda": 70,
+        "bezpecnost": 30,
+        "rovnost": 50,
+        "disciplina": 25,
+        "solidarita": 50,
+        "obchod": 45,
+        "militarizacia": 40,
+        "ideologia": 30,
+        "dovera": 40,
+        "zivotnaUroven": 30
+      },
+      "produkcia": {
+        "jedlo": 1.0,
+        "voda": 1.0,
+        "energia": 0.6
+      },
+      "zasoby": {
+        "jedlo": 108,
+        "voda": 108,
+        "energia": 54
+      },
+      "zakony": {
+        "praca": "dobrovolna",
+        "jedlo": "volny_predaj",
+        "obchod": "volny_obchod",
+        "armada": "dobrovolnici",
+        "vlastnictvo": "sukromne",
+        "zbrane": "volne_zbrane",
+        "cudzinci": "otvorena_stanica",
+        "pohyb": "volny_pohyb",
+        "tresty": "verejne",
+        "rodiny": "bez_podpory",
+        "prispevky": "ziadne",
+        "protest": "povolene"
+      },
+      "stavby": {},
+      "rada": [
+        {
+          "npc": "vlasta_kratka",
+          "preferencie": {
+            "obchod": 2,
+            "sloboda": 1
+          }
+        },
+        {
+          "npc": "jan_benes",
+          "preferencie": {
+            "bezpecnost": 2,
+            "solidarita": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "vltavska",
+      "forma": "rada",
+      "vodca": "tomas_kubes",
+      "obyvatelia": 35,
+      "rozpocet": 25,
+      "zaklad": {
+        "sloboda": 50,
+        "bezpecnost": 30,
+        "rovnost": 50,
+        "disciplina": 50,
+        "solidarita": 60,
+        "obchod": 35,
+        "militarizacia": 40,
+        "ideologia": 30,
+        "dovera": 55,
+        "zivotnaUroven": 25
+      },
+      "produkcia": {
+        "jedlo": 0.8,
+        "voda": 0.8,
+        "energia": 0.5
+      },
+      "zasoby": {
+        "jedlo": 84,
+        "voda": 84,
+        "energia": 42
+      },
+      "zakony": {
+        "praca": "dobrovolna",
+        "jedlo": "pridely",
+        "obchod": "volny_obchod",
+        "armada": "dobrovolnici",
+        "vlastnictvo": "spolocne",
+        "zbrane": "volne_zbrane",
+        "cudzinci": "otvorena_stanica",
+        "pohyb": "volny_pohyb",
+        "tresty": "mierne",
+        "rodiny": "bez_podpory",
+        "prispevky": "ziadne",
+        "protest": "povolene"
+      },
+      "stavby": {},
+      "rada": [
+        {
+          "npc": "tomas_kubes",
+          "preferencie": {
+            "solidarita": 2,
+            "obchod": 1
+          }
+        },
+        {
+          "npc": "jarmila_rosova",
+          "preferencie": {
+            "zivotnaUroven": 2,
+            "solidarita": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "jiriho_z_podebrad",
+      "forma": "rada",
+      "vodca": "frantisek_vanura",
+      "obyvatelia": 40,
+      "rozpocet": 60,
+      "zaklad": {
+        "sloboda": 50,
+        "bezpecnost": 40,
+        "rovnost": 50,
+        "disciplina": 55,
+        "solidarita": 50,
+        "obchod": 50,
+        "militarizacia": 40,
+        "ideologia": 35,
+        "dovera": 50,
+        "zivotnaUroven": 35
+      },
+      "produkcia": {
+        "jedlo": 0.9,
+        "voda": 0.9,
+        "energia": 0.6
+      },
+      "zasoby": {
+        "jedlo": 96,
+        "voda": 96,
+        "energia": 48
+      },
+      "zakony": {
+        "praca": "dobrovolna",
+        "jedlo": "volny_predaj",
+        "obchod": "volny_obchod",
+        "armada": "dobrovolnici",
+        "vlastnictvo": "sukromne",
+        "zbrane": "registracia",
+        "cudzinci": "otvorena_stanica",
+        "pohyb": "volny_pohyb",
+        "tresty": "mierne",
+        "rodiny": "bez_podpory",
+        "prispevky": "ziadne",
+        "protest": "povolene"
+      },
+      "stavby": {},
+      "rada": [
+        {
+          "npc": "frantisek_vanura",
+          "preferencie": {
+            "obchod": 2,
+            "disciplina": 1
+          }
+        },
+        {
+          "npc": "ludmila_dolezalova",
+          "preferencie": {
+            "zivotnaUroven": 2,
+            "solidarita": 1
+          }
+        }
+      ]
     }
   ],
   "vztahy": {
@@ -629,6 +1047,56 @@
       {
         "a": "muzeum",
         "b": "andel",
+        "hodnota": -10,
+        "dohody": []
+      },
+      {
+        "a": "namesti_republiky",
+        "b": "mustek",
+        "hodnota": 40,
+        "dohody": [
+          "obchodna_dohoda"
+        ]
+      },
+      {
+        "a": "namesti_republiky",
+        "b": "florenc",
+        "hodnota": -40,
+        "dohody": []
+      },
+      {
+        "a": "vysehrad",
+        "b": "pankrac",
+        "hodnota": -25,
+        "dohody": []
+      },
+      {
+        "a": "vysehrad",
+        "b": "andel",
+        "hodnota": 20,
+        "dohody": []
+      },
+      {
+        "a": "pankrac",
+        "b": "kacerov",
+        "hodnota": 10,
+        "dohody": []
+      },
+      {
+        "a": "smichovske_nadrazi",
+        "b": "andel",
+        "hodnota": 10,
+        "dohody": []
+      },
+      {
+        "a": "vltavska",
+        "b": "florenc",
+        "hodnota": -20,
+        "dohody": []
+      },
+      {
+        "a": "jiriho_z_podebrad",
+        "b": "muzeum",
         "hodnota": -10,
         "dohody": []
       }

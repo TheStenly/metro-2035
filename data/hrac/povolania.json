@@ -1,5 +1,5 @@
 {
-  "_poznamka": "Povolania (GAME_DESIGN §3). Etapa 1: Vojak, Technik, Medik, Stalker. Pasívny bonus platí hneď. Body schopností: 1 za každú úroveň. Stupne vo vetve sa kupujú po poradí. EFEKTY: utok (+k hodu na zásah), utokZblizka, utokStrelny, poskodenie (+%), krit (kritický zásah už od 20 − krit), zivoty (+max HP), obrana (+AC), iniciativa, liecenie (+% z liekov a stabilizácie), kocka {skill: +n} k hodom k20, korist (+% šanca na dvojitú korisť), nosnost (+kg), cenaNakup (−%), cenaPredaj (+%), oprava (−% ceny opráv), schopnost (id aktívnej schopnosti v boji, pozri pravidla/boj.json schopnosti). Zmena povolania stojí zmenaCena nábojov a vráti body.",
+  "_poznamka": "Povolania (GAME_DESIGN §3). Etapa 1: Vojak, Technik, Medik, Stalker. Pasívny bonus platí hneď. Body schopností: 1 za každú úroveň. Stupne vo vetve sa kupujú po poradí. EFEKTY: utok (+k hodu na zásah), utokZblizka, utokStrelny, poskodenie (+%), krit (kritický zásah už od 20 − krit), zivoty (+max HP), obrana (+AC), iniciativa, liecenie (+% z liekov a stabilizácie), kocka {skill: +n} k hodom k20, korist (+% šanca na dvojitú korisť), nosnost (+kg), cenaNakup (−%), cenaPredaj (+%), oprava (−% ceny opráv), schopnost (id aktívnej schopnosti v boji, pozri pravidla/boj.json schopnosti). Zmena povolania stojí zmenaCena nábojov a vráti body. Povolanie sa pri tvorbe postavy nevyberá: dostaneš to, ktorého 'zrucnosti' máš v priemere najvyššie (pri zhode vyhrá skoršie v zozname). Nové povolanie pridáš sem aj s jeho zručnosťami.",
   "zmenaCena": 150,
   "povolania": [
     {
@@ -88,6 +88,10 @@
             }
           ]
         }
+      ],
+      "zrucnosti": [
+        "strelba",
+        "boj_zblizka"
       ]
     },
     {
@@ -97,12 +101,11 @@
       "popis": "Opraví, čo je pokazené, otvorí, čo je zamknuté. Lacnejšie opravy, lepšie ceny.",
       "pasivne": {
         "kocka": {
-          "technika": 2,
-          "opravy": 2
+          "technika": 2
         },
         "oprava": 20
       },
-      "pasivnePopis": "+2 k technike a opravám, opravy o 20 % lacnejšie",
+      "pasivnePopis": "+2 k technike, opravy o 20 % lacnejšie",
       "vetvy": [
         {
           "id": "opravy",
@@ -117,10 +120,10 @@
             {
               "efekt": {
                 "kocka": {
-                  "opravy": 2
+                  "technika": 2
                 }
               },
-              "popis": "+2 k opravám"
+              "popis": "+2 k technike"
             },
             {
               "efekt": {
@@ -137,10 +140,10 @@
             {
               "efekt": {
                 "kocka": {
-                  "vyroba": 2
+                  "technika": 2
                 }
               },
-              "popis": "+2 k výrobe"
+              "popis": "+2 k technike"
             },
             {
               "efekt": {
@@ -182,6 +185,9 @@
             }
           ]
         }
+      ],
+      "zrucnosti": [
+        "technika"
       ]
     },
     {
@@ -274,6 +280,9 @@
             }
           ]
         }
+      ],
+      "zrucnosti": [
+        "medicina"
       ]
     },
     {
@@ -283,12 +292,12 @@
       "popis": "Vidí, čo ostatní prejdú. Nájde skrytú korisť a vyhne sa prepadnutiu.",
       "pasivne": {
         "kocka": {
-          "prieskum": 2,
-          "plizenie": 1
+          "vsimavost": 2,
+          "zakradanie": 1
         },
         "korist": 10
       },
-      "pasivnePopis": "+2 k prieskumu, +1 k plíženiu, +10 % šanca na dvojitú korisť",
+      "pasivnePopis": "+2 k všímavosti, +1 k zakrádaniu, +10 % šanca na dvojitú korisť",
       "vetvy": [
         {
           "id": "prieskum",
@@ -297,10 +306,10 @@
             {
               "efekt": {
                 "kocka": {
-                  "prieskum": 2
+                  "vsimavost": 2
                 }
               },
-              "popis": "+2 k prieskumu"
+              "popis": "+2 k všímavosti"
             },
             {
               "efekt": {
@@ -349,10 +358,10 @@
             {
               "efekt": {
                 "kocka": {
-                  "plizenie": 2
+                  "zakradanie": 2
                 }
               },
-              "popis": "+2 k plíženiu"
+              "popis": "+2 k zakrádaniu"
             },
             {
               "efekt": {
@@ -368,6 +377,11 @@
             }
           ]
         }
+      ],
+      "zrucnosti": [
+        "vsimavost",
+        "zakradanie",
+        "prezitie"
       ]
     }
   ]

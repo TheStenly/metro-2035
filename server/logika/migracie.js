@@ -17,6 +17,45 @@ function zalozSpravuZnova(stanica) {
   db.prepare('DELETE FROM sprava_stanice WHERE stanica = ?').run(stanica);
 }
 
+// Pomenovaní obyvatelia stanice z kartotéky, ak tam ešte nikto nie je (len pre uloženú hru, ktorá už má obyvateľov).
+function nasadObyvatelov(stanice, t) {
+  const O = require('./obyvatelia');
+  if (!db.prepare('SELECT 1 FROM obyvatelia LIMIT 1').get()) return;
+  const mena = new Set(db.prepare('SELECT meno FROM obyvatelia').all().map(r => r.meno));
+  for (const s of stanice) {
+    if (db.prepare("SELECT 1 FROM obyvatelia WHERE stanica = ? AND stav = 'zivy'").get(s)) continue;
+    for (const x of O.kartoteka()[s] || []) {
+      if (mena.has(x.meno)) continue;
+      const { id, meno, ...udaje } = x;
+      db.prepare('INSERT OR IGNORE INTO obyvatelia (kod, meno, stanica, domov, stav, zdroj, data, od) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run(id, meno, s, s, 'zivy', 'generator', JSON.stringify(udaje), t);
+    }
+  }
+}
+
+// Staré vlastnosti (7, stupnica 1–20) → nové (4, stupnica 1–10). Modifikátor k hodom zostane rovnaký (staré 10 = nové 3).
+function noveAtributy(a) {
+  const prevod = x => Math.max(1, Math.min(data.atributy.max, (x ?? 10) - 7));
+  return { sila: prevod(a.sila), obratnost: prevod(a.obratnost), intelekt: prevod(Math.max(a.inteligencia ?? 10, a.vnimanie ?? 10)), charizma: prevod(a.charizma) };
+}
+// Staré zručnosti (12) → nové (9): Opravy a Výroba → Technika, Zber → Prežitie, Prieskum → Všímavosť, Plíženie → Zakrádanie.
+function noveSkilly(s) {
+  const n = { ...s };
+  const zluc = (ciel, ...zdroje) => { n[ciel] = Math.max(n[ciel] || 0, ...zdroje.map(z => s[z] || 0)); for (const z of zdroje) delete n[z]; };
+  zluc('technika', 'opravy', 'vyroba'); zluc('prezitie', 'zber'); zluc('vsimavost', 'prieskum'); zluc('zakradanie', 'plizenie');
+  for (const k of Object.keys(n)) if (!data.skillyPodlaId[k]) delete n[k];
+  return n;
+}
+// Starý portrét (čísla) → nový vzhľad (id možností). Zamknuté možnosti sa preskočia.
+function novyVzhlad(p) {
+  const v = {};
+  for (const vr of data.tvorba.vzhlad.vrstvy) {
+    const volne = vr.moznosti.filter(m => !m.uspech);
+    const i = Number({ oci: p.oci, brada: p.brada, vlasy: p.vlasy, nos: p.tvar, usta: p.jazva, pozadie: p.spina }[vr.id]) || 0;
+    v[vr.id] = volne[i % volne.length].id;
+  }
+  return v;
+}
+
 const MIGRACIE = [
   {
     // 2026-12-22: tri hlavné stanice frakcií. Florenc obsadil Železný poriadok, ľudia Cechu odišli na Můstek,
@@ -36,19 +75,32 @@ const MIGRACIE = [
       historia('florenc', `Florenc obsadil ${data.frakciePodlaId.zelezny_poriadok.nazov}. Obchodníci a ich ľudia odišli na Můstek.`);
       historia('mustek', `${data.frakciePodlaId.cech.nazov} urobil z Můstku svoje sídlo. Prišli sem obchodníci z Florenca.`);
       historia('muzeum', `${data.frakciePodlaId.ruda_zastava.nazov} vyhlásila Muzeum za svoje sídlo.`);
-      // Pomenovaní obyvatelia nových hlavných staníc (z kartotéky), ak tam ešte nikto nie je.
-      const O = require('./obyvatelia');
-      if (db.prepare('SELECT 1 FROM obyvatelia LIMIT 1').get()) {
-        const mena = new Set(db.prepare('SELECT meno FROM obyvatelia').all().map(r => r.meno));
-        for (const s of ['mustek', 'muzeum']) {
-          if (db.prepare("SELECT 1 FROM obyvatelia WHERE stanica = ? AND stav = 'zivy'").get(s)) continue;
-          for (const x of O.kartoteka()[s]) {
-            if (mena.has(x.meno)) continue;
-            const { id, meno, ...udaje } = x;
-            db.prepare('INSERT OR IGNORE INTO obyvatelia (kod, meno, stanica, domov, stav, zdroj, data, od) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run(id, meno, s, s, 'zivy', 'generator', JSON.stringify(udaje), t);
-          }
-        }
+      nasadObyvatelov(['mustek', 'muzeum'], t);
+    },
+  },
+  {
+    // 2026-12-22: nová tvorba postavy. 4 vlastnosti a 9 zručností, vzhľad celej postavy, 6 nových štartových staníc.
+    id: 'tvorba-2035',
+    urob() {
+      const t = cas.teraz();
+      for (const p of db.prepare('SELECT hrac_id, atributy, skilly, portret FROM postavy').all()) {
+        const a = JSON.parse(p.atributy), s = JSON.parse(p.skilly), por = JSON.parse(p.portret);
+        db.prepare('UPDATE postavy SET atributy = ?, skilly = ?, portret = ? WHERE hrac_id = ?').run(
+          JSON.stringify('intelekt' in a ? a : noveAtributy(a)), JSON.stringify(noveSkilly(s)), JSON.stringify(typeof por.oci === 'string' ? por : novyVzhlad(por)), p.hrac_id);
+        db.prepare('INSERT INTO dennik (hrac_id, cas, text) VALUES (?, ?, ?)').run(p.hrac_id, t, 'Svet sa zmenil: tvoje vlastnosti a zručnosti sú prepočítané na nový systém (Sila, Obratnosť, Intelekt, Charizma). Vzhľad si môžeš upraviť v záložke Postava.');
       }
+      for (const r of db.prepare('SELECT id, skilly FROM rekruti').all()) db.prepare('UPDATE rekruti SET skilly = ? WHERE id = ?').run(JSON.stringify(noveSkilly(JSON.parse(r.skilly))), r.id);
+      // Nové obývané stanice: ak ich niekto obsadil ako opustené, prichádza o ne (žijú tam ich pôvodní obyvatelia).
+      const nove = ['namesti_republiky', 'vysehrad', 'pankrac', 'smichovske_nadrazi', 'vltavska', 'jiriho_z_podebrad'];
+      for (const r of db.prepare(`SELECT * FROM stanice_obsadenie WHERE stanica IN (${nove.map(() => '?').join(',')})`).all(...nove))
+        if (r.hrac_id) db.prepare('INSERT INTO dennik (hrac_id, cas, text) VALUES (?, ?, ?)').run(r.hrac_id, t, `Na stanici ${data.stanicePodlaId[r.stanica].nazov} sa ukázali ľudia, ktorí tam žili celý čas. Tvoja osada sa s nimi spojila – vedú ju oni.`);
+      for (const s of nove) zalozSpravuZnova(s);
+      db.prepare(`UPDATE postavy SET obcan = NULL WHERE obcan IN (${nove.map(() => '?').join(',')})`).run(...nove);
+      nasadObyvatelov(nove, t);
+      // Náměstí Republiky patrí k ríši Cechu (trh medzi Můstkom a Florencom).
+      const sprava = require('./sprava');
+      sprava.aktualizuj('mustek'); sprava.aktualizuj('namesti_republiky');
+      require('./rise').pripoj('mustek', 'namesti_republiky', 'pripojenie', t);
     },
   },
 ];

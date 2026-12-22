@@ -10,6 +10,7 @@ import { zobrazPrieskum } from './obrazovky/prieskum.js';
 import { zobrazBoj } from './obrazovky/boj.js';
 import { zobrazMenu } from './obrazovky/menu.js';
 import { zobrazLudi } from './obrazovky/ludia.js';
+import { nastavVzhladData } from './vzhlad.js';
 
 const SEKCIE = [
   { id: 'stanica', nazov: 'Stanica', ikona: '🚇' },
@@ -51,7 +52,11 @@ setInterval(nacitajObrazky, 5 * 60 * 1000);
 let obrazkyNacitane = false;
 
 export async function obnov() {
-  if (!obrazkyNacitane) { obrazkyNacitane = true; await nacitajObrazky(); }
+  if (!obrazkyNacitane) {
+    obrazkyNacitane = true;
+    await nacitajObrazky();
+    try { nastavVzhladData(await api('GET', '/vzhlad')); } catch { /* bez vrstiev vzhľadu sa kreslí starý portrét */ }
+  }
   if (!token()) { stav = null; return vykresli(); }
   try { stav = await api('GET', '/stav'); }
   catch (e) { if (e.status === 401) { zmazToken(); stav = null; } else hlaska(e.message, true); }

@@ -1,68 +1,18 @@
 {
-  "_poznamka": "Skilly 0–100, rastú používaním (uspech/neuspech = prírastok). K hodu k20 sa pripočíta skill / 10 (zaokrúhlené nadol). atribut = ktorý atribút sa pri hode použije.",
+  "_poznamka": "9 zručností. Zručnosť má stupeň od 0 (na obrazovke) a body skúseností v pozadí: 1 stupeň = 'bodovNaStupen' bodov (najviac 'max' bodov). Body rastú používaním (úspech/neúspech = prírastok). K hodu k20 sa pripočíta stupeň + modifikátor vlastnosti 'atribut'. Tvorba postavy dáva stupne (+1 = +10 bodov).",
+  "bodovNaStupen": 10,
   "prirastokUspech": 2,
   "prirastokNeuspech": 1,
   "max": 100,
   "skilly": [
-    {
-      "id": "boj_zblizka",
-      "nazov": "Boj zblízka",
-      "atribut": "sila"
-    },
-    {
-      "id": "strelba",
-      "nazov": "Streľba",
-      "atribut": "obratnost"
-    },
-    {
-      "id": "opravy",
-      "nazov": "Opravy",
-      "atribut": "inteligencia"
-    },
-    {
-      "id": "vyroba",
-      "nazov": "Výroba",
-      "atribut": "inteligencia"
-    },
-    {
-      "id": "obchod",
-      "nazov": "Obchod",
-      "atribut": "charizma"
-    },
-    {
-      "id": "zber",
-      "nazov": "Zber surovín",
-      "atribut": "vnimanie"
-    },
-    {
-      "id": "medicina",
-      "nazov": "Medicína",
-      "atribut": "inteligencia"
-    },
-    {
-      "id": "prieskum",
-      "nazov": "Prieskum",
-      "atribut": "vnimanie"
-    },
-    {
-      "id": "prezitie",
-      "nazov": "Prežitie",
-      "atribut": "vydrz"
-    },
-    {
-      "id": "vyjednavanie",
-      "nazov": "Vyjednávanie",
-      "atribut": "charizma"
-    },
-    {
-      "id": "plizenie",
-      "nazov": "Plíženie",
-      "atribut": "obratnost"
-    },
-    {
-      "id": "technika",
-      "nazov": "Technika",
-      "atribut": "inteligencia"
-    }
+    { "id": "strelba", "nazov": "Streľba", "nazovEn": "Shooting", "atribut": "obratnost" },
+    { "id": "boj_zblizka", "nazov": "Boj zblízka", "nazovEn": "Melee", "atribut": "sila" },
+    { "id": "medicina", "nazov": "Medicína", "nazovEn": "Medicine", "atribut": "intelekt" },
+    { "id": "technika", "nazov": "Technika", "nazovEn": "Engineering", "atribut": "intelekt" },
+    { "id": "obchod", "nazov": "Obchod", "nazovEn": "Trade", "atribut": "charizma" },
+    { "id": "prezitie", "nazov": "Prežitie", "nazovEn": "Survival", "atribut": "sila" },
+    { "id": "zakradanie", "nazov": "Zakrádanie", "nazovEn": "Stealth", "atribut": "obratnost" },
+    { "id": "vyjednavanie", "nazov": "Vyjednávanie", "nazovEn": "Negotiation", "atribut": "charizma" },
+    { "id": "vsimavost", "nazov": "Všímavosť", "nazovEn": "Perception", "atribut": "intelekt" }
   ]
 }

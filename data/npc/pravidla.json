@@ -94,22 +94,21 @@
       "nazov": "Prieskumník",
       "efekt": {
         "kocka": {
-          "prieskum": 3
+          "vsimavost": 3
         },
         "korist": 10,
         "iniciativa": 1
       },
-      "popis": "+3 k prieskumu, vzácnejšie nálezy"
+      "popis": "+3 k všímavosti, vzácnejšie nálezy"
     },
     "technik": {
       "nazov": "Technik",
       "efekt": {
         "kocka": {
-          "technika": 3,
-          "opravy": 2
+          "technika": 3
         }
       },
-      "popis": "+3 k technike (zámky), +2 k opravám"
+      "popis": "+3 k technike (zámky a opravy)"
     },
     "nosic": {
       "nazov": "Nosič",
@@ -140,10 +139,10 @@
       "nazov": "Pestovateľ",
       "efekt": {
         "kocka": {
-          "zber": 2
+          "prezitie": 2
         }
       },
-      "popis": "+2 k zberu"
+      "popis": "+2 k prežitiu"
     }
   },
   "prace": {

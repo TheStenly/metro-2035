@@ -65,13 +65,6 @@
       "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
     },
     {
-      "id": "jiriho_z_podebrad",
-      "nazov": "Jiřího z Poděbrad",
-      "linka": "A",
-      "popis": "",
-      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
-    },
-    {
       "id": "flora",
       "nazov": "Flora",
       "linka": "A",
@@ -163,13 +156,6 @@
       "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
     },
     {
-      "id": "smichovske_nadrazi",
-      "nazov": "Smíchovské nádraží",
-      "linka": "B",
-      "popis": "",
-      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
-    },
-    {
       "id": "karlovo_namesti",
       "nazov": "Karlovo náměstí",
       "linka": "B",
@@ -179,13 +165,6 @@
     {
       "id": "narodni_trida",
       "nazov": "Národní třída",
-      "linka": "B",
-      "popis": "",
-      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
-    },
-    {
-      "id": "namesti_republiky",
-      "nazov": "Náměstí Republiky",
       "linka": "B",
       "popis": "",
       "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
@@ -296,13 +275,6 @@
       "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
     },
     {
-      "id": "vltavska",
-      "nazov": "Vltavská",
-      "linka": "C",
-      "popis": "",
-      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
-    },
-    {
       "id": "ip_pavlova",
       "nazov": "I. P. Pavlova",
       "linka": "C",
@@ -310,22 +282,8 @@
       "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
     },
     {
-      "id": "vysehrad",
-      "nazov": "Vyšehrad",
-      "linka": "C",
-      "popis": "",
-      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
-    },
-    {
       "id": "prazskeho_povstani",
       "nazov": "Pražského povstání",
-      "linka": "C",
-      "popis": "",
-      "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."
-    },
-    {
-      "id": "pankrac",
-      "nazov": "Pankrác",
       "linka": "C",
       "popis": "",
       "_doplnit": "Popis, typ, frakcia, prieskum, obchodník, lekár – doplní autor. Kým tu nie je, platí šablóna (data/stanice/sablona.json)."

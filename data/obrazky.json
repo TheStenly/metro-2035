@@ -17,7 +17,8 @@
     { "id": "frakcie", "nazov": "Znaky frakcií", "zdroj": "frakcie", "rozmer": "512×512", "pomer": "1:1", "kde": "Menu → Frakcie, reputácia, profil postavy", "prompt": "faction emblem, painted on rusty metal, symbol: {popis}" },
     { "id": "hrozby", "nazov": "Hrozby v tuneloch", "zdroj": "hrozby", "rozmer": "768×768", "pomer": "1:1", "kde": "Menu → Hrozby", "prompt": "{nazov}: {popis}" },
     { "id": "povolania", "nazov": "Povolania hráča", "zdroj": "povolania", "rozmer": "640×800", "pomer": "4:5", "kde": "tvorba postavy", "prompt": "character archetype portrait, full figure, {nazov}: {popis}" },
-    { "id": "zivoty", "nazov": "Životy pred vojnou (tvorba postavy)", "zdroj": "zivoty", "rozmer": "1024×576", "pomer": "16:9", "kde": "tvorba postavy – kým si bol pred vojnou", "prompt": "Prague in 2013 before the war, everyday life of a {nazov}: {popis}" },
+    { "id": "tvorba", "nazov": "Karty tvorby postavy (vek a voľby v krokoch)", "zdroj": "tvorba", "rozmer": "1024×576", "pomer": "16:9", "kde": "tvorba postavy – karta voľby (id = krok-moznost, napr. povod-panelak)", "prompt": "Prague life story scene, {popis}" },
+    { "id": "vzhlad", "nazov": "Vrstvy vzhľadu postavy (nepovinné – inak sa kreslí SVG)", "zdroj": "vzhlad", "rozmer": "400×600", "pomer": "2:3", "volitelne": true, "kde": "postava – jedna vrstva vzhľadu (id = vrstva-moznost), priehľadné PNG v rovnakom rámci", "prompt": "transparent PNG layer of a full-body character portrait, only the {popis}, ink and colored pencil, muted earthy tones" },
     { "id": "ikony", "nazov": "Ikony atribútov a zručností", "zdroj": "ikony", "rozmer": "128×128", "pomer": "1:1", "kde": "postava", "prompt": "simple engraved icon on dark metal: {nazov}" },
     { "id": "ui", "nazov": "Rozhranie", "zdroj": "ui", "rozmer": "podľa riadku", "pomer": "podľa riadku", "kde": "podľa riadku", "prompt": "{popis}" }
   ],

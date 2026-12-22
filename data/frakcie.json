@@ -639,6 +639,23 @@
       "vztahy": {
         "jarna_konfederacia": "obchod"
       }
+    },
+    {
+      "id": "nezavisli",
+      "nazov": "Banditi a nezávislí",
+      "typ": "mensia",
+      "kto": "Voľné partie bez vlajky: pašeráci, lupiči, tuneloví nomádi a každý, kto už nechce nikomu salutovať.",
+      "zivi": "Živia sa pašovaním, výpalným a rýchlymi obchodmi – a niekedy tým, čo zostane po karaváne.",
+      "chce": "Chcú voľné tunely, žiadne mýto a žiadnu veľkú frakciu, ktorá by im rozkazovala.",
+      "hud": {
+        "znak": "Prekrížené nože na handre",
+        "ikona": "🗡️",
+        "farba": "#9a6a4a"
+      },
+      "vztahy": {
+        "strazny_rad": "vojna",
+        "cech": "obchod"
+      }
     }
   ],
   "hrozby": [

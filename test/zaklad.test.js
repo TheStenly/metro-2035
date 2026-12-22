@@ -22,25 +22,80 @@ test('k20: päť výsledkov podľa DC', () => {
 
 test('tvorba postavy: kontrola volieb', () => {
   assert.match(postava.over(volby({ meno: 'X' })), /Meno/);
-  assert.match(postava.over(volby({ povolanie: 'kuchar' })), /povolanie/);
-  assert.match(postava.over(volby({ atributy: { sila: 20 } })), /najviac|Rozdeľ/);
-  assert.match(postava.over(volby({ atributy: { sila: 5, obratnost: 5 } })), /Rozdeľ presne/);
+  assert.match(postava.over(volby({ vek: '99' })), /vek/);
+  assert.match(postava.over(volby({ kroky: { povod: 'mars' } })), /Chýba voľba/);
+  assert.match(postava.over(volby({ vzhlad: { vlasy: 'ciro' } })), /zamknuté/, 'zamknutý vzhľad bez úspechu');
+  assert.equal(postava.over(volby({ vek: '30', kroky: { mladost: 'mars' } })), null, '30-ročný mladosť nemá – zlá voľba v nej nevadí');
   assert.equal(postava.over(volby()), null);
 });
 
-test('tvorba postavy: atribúty, štart, výbava v rukách, plné životy', () => {
+test('tvorba postavy: vlastnosti, zručnosti, povaha, povolanie, štart, balíček', () => {
   const p = novaPostava();
-  const zivot = data.tvorba.zivoty[0];
-  assert.equal(p.atributy.sila, 11 + (zivot.atribut === 'sila' ? 1 : 0));
-  assert.equal(p.stanica, 'mustek');                // prvé možnosti: Můstek 4 body (komunita z Florenca), Anděl 2
+  // 50 rokov, prvé možnosti: Charizma (pôvod), Sila (detstvo), Intelekt (mladosť), Obratnosť (povolanie), Sila ×3 (bomby, metro, vojny)
+  assert.deepEqual(p.atributy, { sila: 7, obratnost: 4, intelekt: 4, charizma: 4 });
+  assert.equal(p.skilly.technika, 20, '+2 stupne techniky = 20 bodov');
+  assert.equal(p.skilly.medicina, 20);
+  assert.equal(p.povolanie, 'technik', 'najsilnejšie zručnosti: technika a medicína (priemer 2, súčet 2), pri zhode skoršie v zozname');
+  assert.equal(p.stanica, 'andel');
+  assert.equal(p.naboje, 10, '10 armádnych nábojov');
   const v = inventar.vybava(p.hrac_id);
   assert.equal(v.chladna.definicia, 'noz');
+  assert.equal(v.batoh.definicia, 'vrece');
+  assert.equal(inventar.pocet(p.hrac_id, 'hubova_polievka'), 3, 'civil: 3 polievky');
   assert.equal(p.zivoty, postava.statistiky(p).maxZivoty);
-  assert.ok(postava.statistiky(p).bonusy.utok >= 1, 'vojak má pasívny bonus');
+  assert.equal(db.prepare("SELECT hodnota FROM reputacia WHERE hrac_id = ? AND frakcia = 'strazny_rad'").get(p.hrac_id).hodnota, 15, 'hliadka v tuneli +15');
+  assert.equal(db.prepare("SELECT hodnota FROM reputacia WHERE hrac_id = ? AND frakcia = 'zelezny_poriadok'").get(p.hrac_id).hodnota, -15, 'vojny na strane Rudej zástavy');
+  assert.equal(postava.pribehPostavy(p).povaha.id, 'sivy');
+  // Divočina: pištoľ, 18 nábojov, turistický batoh.
+  const d = novaPostava({ stanica: 'vltavska' });
+  assert.equal(inventar.vybava(d.hrac_id).hlavna.definicia, 'pistol_stara');
+  assert.equal(inventar.pocet(d.hrac_id, 'strelivo_pistol'), 18);
+  assert.equal(inventar.vybava(d.hrac_id).batoh.definicia, 'batoh_turisticky');
+});
+
+test('tvorba postavy: vek mení telo a skúsenosti, vlastnosť neklesne pod 1', () => {
+  const T = require('../public/js/spolocne/tvorba-vypocet.mjs');
+  const P = { atributy: data.atributy, skilly: data.skilly, povolania: data.povolania.povolania };
+  const k = volby().kroky;
+  const mlady = T.vypocitajPostavu(data.tvorba, P, { vek: '30', kroky: k });
+  const stary = T.vypocitajPostavu(data.tvorba, P, { vek: '62', kroky: k });
+  assert.equal(mlady.pribeh.length, 6, '30: pôvod, detstvo + 3 kroky po výbuchu + 2035');
+  assert.equal(stary.pribeh.length, 8);
+  assert.equal(mlady.atributy.obratnost, 4, '30 rokov: Obratnosť +1');
+  assert.equal(stary.zrucnosti.vsimavost, 3, '62: Všímavosť +1 (+ ranný vlak + hliadka)');
+  // Samé mínusy v sile: nikdy pod 1.
+  const T2 = JSON.parse(JSON.stringify(data.tvorba)); T2.veky.find(v => v.id === '62').atributy.sila = -20;
+  assert.equal(T.vypocitajPostavu(T2, P, { vek: '62', kroky: k }).atributy.sila, 1);
+});
+
+test('povaha: súčty osí určia typ', () => {
+  const T = require('../public/js/spolocne/tvorba-vypocet.mjs');
+  assert.equal(T.typPovahy(data.tvorba, { svedomie: 3, poriadok: 2 }).id, 'svatec');
+  assert.equal(T.typPovahy(data.tvorba, { svedomie: 2, poriadok: 0 }).id, 'dobrak_vytrznik');
+  assert.equal(T.typPovahy(data.tvorba, { svedomie: -2, poriadok: 1 }).id, 'maly_tyran');
+  assert.equal(T.typPovahy(data.tvorba, { svedomie: -3, poriadok: -1 }).id, 'mily_potkan');
+  assert.equal(T.typPovahy(data.tvorba, { svedomie: 1, poriadok: 3 }).id, 'sivy');
+});
+
+test('každá vyvážená možnosť dáva +1 vlastnosť a +2 zručnosti (pravidlo dát)', () => {
+  for (const k of data.tvorba.kroky.filter(x => x.vyvazeny)) for (const m of k.moznosti) {
+    assert.equal(Object.values(m.atributy).reduce((a, b) => a + b, 0), 1, `${k.id}/${m.id}`);
+    assert.equal(Object.values(m.zrucnosti).reduce((a, b) => a + b, 0), 2, `${k.id}/${m.id}`);
+  }
+});
+
+test('úspech odomkne zamknutý vzhľad', () => {
+  const p = novaPostava();
+  assert.match(postava.zmenVzhlad(p, { vlasy: 'ciro' }).chyba, /zamknuté/);
+  require('../server/logika/uspechy').udalost(p.hrac_id, 'boj_vyhra');
+  assert.ok(postava.zmenVzhlad(p, { vlasy: 'ciro' }).ok);
+  assert.equal(postava.nacitaj(p.hrac_id).portret.vlasy, 'ciro');
 });
 
 test('úrovne: XP, body schopností a atribútov', () => {
-  const p = novaPostava();
+  const p0 = novaPostava();
+  db.prepare("UPDATE postavy SET povolanie = 'vojak' WHERE hrac_id = ?").run(p0.hrac_id);
+  const p = postava.nacitaj(p0.hrac_id);
   assert.equal(postava.uroven(0), 1);
   assert.equal(postava.bodySchopnosti(p), 1);
   assert.ok(postava.zlepsiSchopnost(p, 'obrana').ok);
@@ -57,16 +112,18 @@ test('úrovne: XP, body schopností a atribútov', () => {
 
 test('hod na skill: server počíta bonus a skill rastie', () => {
   const p = novaPostava();
-  const pred = p.skilly.prieskum;
-  const r = sKockou(15, () => postava.hodNaSkill(p, 'prieskum', 12, 'test'));
+  const pred = p.skilly.vsimavost;
+  const r = sKockou(15, () => postava.hodNaSkill(p, 'vsimavost', 12, 'test'));
   assert.equal(r.k20, 15);
-  assert.equal(r.bonus, postava.mod(p.atributy.vnimanie) + Math.floor(pred / 10));
-  assert.ok(postava.nacitaj(p.hrac_id).skilly.prieskum > pred);
+  assert.equal(r.bonus, postava.mod(p.atributy.intelekt) + Math.floor(pred / 10) + r.rozpis.bonus, 'vlastnosť + stupeň + bonus výbavy (baterka)');
+  assert.ok(postava.nacitaj(p.hrac_id).skilly.vsimavost > pred);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM hody WHERE hrac_id = ?').get(p.hrac_id).n, 1);
 });
 
 test('obchod: nákup, predaj, peniaze sedia', () => {
-  const p = novaPostava();
+  const p0 = novaPostava();
+  db.prepare('UPDATE postavy SET naboje = 100 WHERE hrac_id = ?').run(p0.hrac_id);
+  const p = postava.nacitaj(p0.hrac_id);
   const pred = p.naboje;
   const cena = obchod.cenaNakup(p, 'obvaz');
   assert.ok(obchod.kup(p, 'obvaz', 2).ok);

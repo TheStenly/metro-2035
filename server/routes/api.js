@@ -44,11 +44,16 @@ r.post('/odhlasenie', vyzadujPrihlasenie, (req, res) => {
 });
 
 // ---------- Dáta pre tvorbu postavy ----------
-r.get('/tvorba', (req, res) => {
+// Vrstvy vzhľadu postáv (kreslí ich prehliadač – hráč, NPC aj obyvatelia).
+r.get('/vzhlad', (req, res) => res.json(data.tvorba.vzhlad));
+r.get('/tvorba', vyzadujPrihlasenie, (req, res) => {
   res.json({
-    atributy: data.atributy, skilly: data.skilly.skilly, tvorba: data.tvorba,
-    povolania: data.povolania.povolania, zaciatky: postava.zaciatky(), stanice: data.stanice.map(s => ({ id: s.id, nazov: s.nazov, popis: s.popis })),
-    predmety: Object.fromEntries(data.predmety.map(p => [p.id, { nazov: p.nazov, ikona: p.ikona }])),
+    atributy: data.atributy, skilly: data.skilly, tvorba: data.tvorba,
+    povolania: data.povolania.povolania.map(p => ({ id: p.id, nazov: p.nazov, ikona: p.ikona, popis: p.popis, zrucnosti: p.zrucnosti })),
+    stanice: Object.fromEntries(data.stanice.map(s => [s.id, { nazov: s.nazov, popis: s.popis, linka: s.linka }])),
+    predmety: Object.fromEntries(data.predmety.map(p => [p.id, { nazov: p.nazov, ikona: p.ikona, slot: p.slot, kresba: p.kresba }])),
+    frakcie: Object.fromEntries(data.frakcie.map(f => [f.id, { nazov: f.nazov, ikona: f.hud.ikona, farba: f.hud.farba }])),
+    uspechy: require('../logika/uspechy').prehlad(req.hracId),
   });
 });
 r.post('/postava', vyzadujPrihlasenie, (req, res) => {
@@ -74,7 +79,7 @@ function stav(hracId) {
     skilly: data.skilly.skilly, atributy: data.atributy.atributy,
     stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: (f => f ? (({ id, nazov, hud }) => ({ id, nazov, hud }))(f) : null)(require('../logika/frakcieRast').frakciaStanice(s.id) || (require('../logika/rise').hlavnaPre(s.id) ? null : data.frakciePodlaId[s.frakcia])), obcan: p.obcan === s.id,
       // Kto stanicu vedie (pri osídlených staniciach bez frakcie), prípadne ku ktorej ríši patrí.
-      vodca: sprava.konfig(s.id) ? sprava.menoKto(sprava.vodcaStanice(s.id)) : null, risa: (h => h && h !== s.id ? data.stanicePodlaId[h].nazov : null)(require('../logika/rise').hlavnaPre(s.id)), domov: data.stanicePodlaId[p.obcan]?.nazov || null },
+      vodca: sprava.konfig(s.id) ? (sprava.vodcaStanice(s.id) || (sprava.aktualizuj(s.id), sprava.vodcaStanice(s.id))) && sprava.menoKto(sprava.vodcaStanice(s.id)) : null, risa: (h => h && h !== s.id ? data.stanicePodlaId[h].nazov : null)(require('../logika/rise').hlavnaPre(s.id)), domov: data.stanicePodlaId[p.obcan]?.nazov || null },
     inventar: inventar.prehlad(hracId),
     obchod: obchod.prehlad(p),
     vyroba: vyroba.prehlad(p),
@@ -199,6 +204,8 @@ r.post('/osadnici/prepust', vyzadujPrihlasenie, akcia(p => require('../logika/ob
 r.post('/rise/pokladnica', vyzadujPrihlasenie, akcia((p, b) => rise.presunPokladnice(p, b.z, b.kam, b.naboje)));
 r.post('/stanica/obsadit', vyzadujPrihlasenie, akcia(naStanici(p => require('../logika/obsadenie').obsad(p))));
 r.post('/sprava/obcianstvo', vyzadujPrihlasenie, spr(naStanici(p => sprava.zmenObcianstvo(p))));
+r.get('/uspechy', vyzadujPrihlasenie, (req, res) => res.json(require('../logika/uspechy').prehlad(req.hracId)));
+r.post('/postava/vzhlad', vyzadujPrihlasenie, akcia((p, b) => postava.zmenVzhlad(p, b.vzhlad)));
 r.post('/frakcie/vstup', vyzadujPrihlasenie, akcia(naStanici(p => require('../logika/clenstvo').vstup(p))));
 r.post('/frakcie/odchod', vyzadujPrihlasenie, akcia(p => require('../logika/clenstvo').odchod(p)));
 r.post('/sprava/rada/vstup', vyzadujPrihlasenie, spr(p => sprava.vstupDoRady(p)));

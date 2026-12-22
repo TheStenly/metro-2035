@@ -3,7 +3,7 @@
 V hre je všetkých **58 staníc** liniek A, B a C v skutočnom poradí. Prestupné stanice sú Můstek (A/B), Muzeum (A/C)
 a Florenc (B/C). Cestuje sa len medzi susednými stanicami na linke.
 
-- **Hotové stanice** (6) sú v `data/stanice/stanice.json`: popis, typ, frakcia, obchodník, lekár, prieskum a NPC.
+- **Hotové stanice** (12) sú v `data/stanice/stanice.json`: popis, typ, frakcia, obchodník, lekár, prieskum a NPC.
   Ich správu nájdeš v `data/sprava/stanice.json`.
 - **Kostry** (54) sú v `data/stanice/kostry.json`: zatiaľ len názov a linka. Kým ich nedokončíš, platí pre ne šablóna
   `data/stanice/sablona.json`. Sú to opustené stanice: dá sa na ne prísť, **preskúmať** ich a po splnení podmienok
@@ -63,7 +63,7 @@ Stanica sa pripojí k jeho ríši. **Automaticky prevezme zákony a ústavu hlav
 | 9 | Můstek | `mustek` | ✅ hotová – hlavná stanica Cechu (prestup A/B) |
 | 10 | Muzeum | `muzeum` | ✅ hotová – hlavná stanica Rudej zástavy (prestup A/C) |
 | 11 | Náměstí Míru | `namesti_miru` | 🟡 kostra |
-| 12 | Jiřího z Poděbrad | `jiriho_z_podebrad` | 🟡 kostra |
+| 12 | Jiřího z Poděbrad | `jiriho_z_podebrad` | ✅ hotová – malá, skoro prázdna |
 | 13 | Flora | `flora` | 🟡 kostra |
 | 14 | Želivského | `zelivskeho` | 🟡 kostra |
 | 15 | Strašnická | `strasnicka` | 🟡 kostra |
@@ -82,12 +82,12 @@ Stanica sa pripojí k jeho ríši. **Automaticky prevezme zákony a ústavu hlav
 | 6 | Nové Butovice | `nove_butovice` | 🟡 kostra |
 | 7 | Jinonice | `jinonice` | 🟡 kostra |
 | 8 | Radlická | `radlicka` | 🟡 kostra |
-| 9 | Smíchovské nádraží | `smichovske_nadrazi` | 🟡 kostra |
+| 9 | Smíchovské nádraží | `smichovske_nadrazi` | ✅ hotová – malá, skoro prázdna |
 | 10 | Anděl | `andel` | ✅ hotová |
 | 11 | Karlovo náměstí | `karlovo_namesti` | 🟡 kostra |
 | 12 | Národní třída | `narodni_trida` | 🟡 kostra |
 | 13 | Můstek | `mustek` | ✅ hotová – hlavná stanica Cechu (prestup A/B) |
-| 14 | Náměstí Republiky | `namesti_republiky` | 🟡 kostra |
+| 14 | Náměstí Republiky | `namesti_republiky` | ✅ hotová – trh Cechu |
 | 15 | Florenc | `florenc` | ✅ hotová – hlavná stanica Železného poriadku (prestup B/C) |
 | 16 | Křižíkova | `krizikova` | 🟡 kostra |
 | 17 | Invalidovna | `invalidovna` | 🟡 kostra |
@@ -109,14 +109,14 @@ Stanica sa pripojí k jeho ríši. **Automaticky prevezme zákony a ústavu hlav
 | 4 | Ládví | `ladvi` | 🟡 kostra |
 | 5 | Kobylisy | `kobylisy` | 🟡 kostra |
 | 6 | Nádraží Holešovice | `nadrazi_holesovice` | 🟡 kostra |
-| 7 | Vltavská | `vltavska` | 🟡 kostra |
+| 7 | Vltavská | `vltavska` | ✅ hotová – malá, skoro prázdna |
 | 8 | Florenc | `florenc` | ✅ hotová – hlavná stanica Železného poriadku (prestup B/C) |
 | 9 | Hlavní nádraží | `hlavni_nadrazi` | ✅ hotová |
 | 10 | Muzeum | `muzeum` | ✅ hotová – hlavná stanica Rudej zástavy (prestup A/C) |
 | 11 | I. P. Pavlova | `ip_pavlova` | 🟡 kostra |
-| 12 | Vyšehrad | `vysehrad` | 🟡 kostra |
+| 12 | Vyšehrad | `vysehrad` | ✅ hotová – obec veriacich |
 | 13 | Pražského povstání | `prazskeho_povstani` | 🟡 kostra |
-| 14 | Pankrác | `pankrac` | 🟡 kostra |
+| 14 | Pankrác | `pankrac` | ✅ hotová – úradníci a mýto |
 | 15 | Budějovická | `budejovicka` | 🟡 kostra |
 | 16 | Kačerov | `kacerov` | ✅ hotová |
 | 17 | Roztyly | `roztyly` | 🟡 kostra |

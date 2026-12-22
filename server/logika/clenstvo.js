@@ -39,6 +39,7 @@ function zapis(p, f) {
     db.prepare('UPDATE postavy SET obcan = ?, obcan_cas = ? WHERE hrac_id = ?').run(h, cas.teraz(), p.hrac_id);
   }
   sprava.historia(h, 'rada', sprava.ktoHrac(p.hrac_id), `${p.meno} vstúpil do frakcie ${f.nazov}.`);
+  require('./uspechy').udalost(p.hrac_id, 'clen_frakcie');
 }
 
 function vstup(p) {

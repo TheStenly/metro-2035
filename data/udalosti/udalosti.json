@@ -33,7 +33,7 @@
         {
           "text": "Zobrať mu tašku, kým je slabý",
           "hod": {
-            "skill": "plizenie",
+            "skill": "zakradanie",
             "dc": 13
           },
           "uspech": {
@@ -138,7 +138,7 @@
         {
           "text": "Pozorne hľadať",
           "hod": {
-            "skill": "prieskum",
+            "skill": "vsimavost",
             "dc": 12
           },
           "uspech": {
@@ -183,7 +183,7 @@
         {
           "text": "Rýchlo sa v ňom prehrabať",
           "hod": {
-            "skill": "plizenie",
+            "skill": "zakradanie",
             "dc": 12
           },
           "uspech": {
@@ -367,7 +367,7 @@
         {
           "text": "Potichu otvoriť výklenok",
           "hod": {
-            "skill": "plizenie",
+            "skill": "zakradanie",
             "dc": 14
           },
           "uspech": {
@@ -507,7 +507,7 @@
         {
           "text": "Prehľadať batoh",
           "hod": {
-            "skill": "prieskum",
+            "skill": "vsimavost",
             "dc": 11
           },
           "uspech": {
@@ -663,7 +663,7 @@
         {
           "text": "Prelezť cez okno",
           "hod": {
-            "skill": "plizenie",
+            "skill": "zakradanie",
             "dc": 11
           },
           "uspech": {
@@ -712,7 +712,7 @@
         {
           "text": "Poskladať zbraň",
           "hod": {
-            "skill": "opravy",
+            "skill": "technika",
             "dc": 14
           },
           "uspech": {

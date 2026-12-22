@@ -84,7 +84,7 @@ function rozober(p, predmetId) {
   if (d.unikatny) return { chyba: 'Unikát nerozoberieš – je jediný svojho druhu.' };
   const st = loot.stavRiadku(r);
   return db.transakcia(() => {
-    const h = postava.hodNaSkill(p, 'vyroba', 8, 'rozobratie:' + d.id);
+    const h = postava.hodNaSkill(p, 'technika', 8, 'rozobratie:' + d.id);
     const podiel = (st ? E().recyklacia[st.id] : 1) * (kocky.aspoňCiastocne(h.vysledok) ? 1 : 0.5) * (h.vysledok === 'kritickyUspech' ? 1.25 : 1);
     inventar.odoberRiadok(r, 1);
     const ziskane = [];

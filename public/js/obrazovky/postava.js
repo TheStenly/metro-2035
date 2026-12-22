@@ -1,6 +1,12 @@
 // Postava: portrét, životy, XP, atribúty (+ body z úrovní), skilly, povolanie a strom schopností, reputácia.
-import { obsah, esc, portret, pruh, znamienko, obr } from '../ui.js';
+import { obsah, esc, pruh, znamienko, obr, hlaska } from '../ui.js';
 import { akcia } from '../main.js';
+import { api } from '../api.js';
+import { kresliPostavu, vzhladData, prevedVzhlad } from '../vzhlad.js';
+import { editorVzhladu } from './tvorba.js';
+
+// Zmena vzhľadu: návrh sa ukladá až tlačidlom Uložiť (server overí zamknuté možnosti).
+let navrh = null, uspechy = null;
 
 export function zobrazPostavu(s) {
   const p = s.postava, pov = s.povolanie;
@@ -12,9 +18,16 @@ export function zobrazPostavu(s) {
   }).join('');
   const schopnosti = (p.bonusy.schopnosti || []).map(id => s.schopnostiData.find(x => x.id === id)).filter(Boolean);
   obsah().innerHTML = `
-    <section class="karta postava-hlavicka">${portret(p.portret, 110)}
+    <section class="karta postava-hlavicka"><span class="postava-cela">${kresliPostavu(p.portret, p.vybavaKresba, { velkost: 96 })}</span>
       <div><h2>${esc(p.meno)}</h2><p>${pov.ikona} <b>${esc(pov.nazov)}</b> · úroveň ${p.uroven}</p>
-      <small class="slabe">${esc(p.zivot)} pred vojnou${p.rys ? ` · rys: ${esc(p.rys.nazov)}` : ''}</small></div></section>
+      ${p.pribeh ? `<small class="slabe">${p.pribeh.vek} rokov · ${esc(p.pribeh.povaha.nazov.sk)}</small>` : ''}${p.rys ? `<small class="slabe"> · rys: ${esc(p.rys.nazov)}</small>` : ''}
+      <p><button class="vedlajsie maly" id="vzhlad-zmen">${navrh ? 'Zavrieť úpravu vzhľadu' : '✏️ Zmeniť vzhľad'}</button></p></div></section>
+    ${navrh && uspechy ? `<section class="karta"><h3>Vzhľad</h3><p class="slabe"><small>Oblečenie, masku a prilbu kreslí výbava. Zamknuté veci odomknú úspechy.</small></p>
+      ${editorVzhladu(vzhladData(), uspechy, navrh, p.vybavaKresba)}
+      <div class="tlacidla"><button class="hlavne" id="vzhlad-uloz">Uložiť vzhľad</button></div>
+      <h4>Úspechy</h4>${uspechy.map(u => `<p class="${u.ziskany ? '' : 'slabe'}">${u.ziskany ? '🏆' : '🔒'} <b>${esc(u.nazov.sk)}</b> <small>– ${esc(u.popis.sk)}${!u.ziskany && u.pocet > 1 ? ` (${u.postup}/${u.pocet})` : ''}</small></p>`).join('')}</section>` : ''}
+    ${p.pribeh ? `<details class="karta pribeh-karta"><summary><h3>Tvoj príbeh</h3></summary>${p.pribeh.kroky.map(k => `<p><b>${esc(k.nazov.sk)}.</b> <small>${esc(k.text.sk)}</small></p>`).join('')}
+      <p class="slabe"><small>${esc(p.pribeh.povaha.popis.sk)}</small></p></details>` : ''}
     <section class="karta">
       <div class="stat-riadok"><span>Životy</span>${pruh(p.zivoty, p.maxZivoty, 'hp')}</div>
       <div class="stat-riadok"><span>Skúsenosti</span>${pruh(p.xp - p.xpOd, p.xpDo - p.xpOd, 'xp')}</div>
@@ -26,10 +39,10 @@ export function zobrazPostavu(s) {
       </div>
     </section>
     <section class="karta">
-      <h3>Atribúty ${p.bodyAtributov > 0 ? `<span class="odznak-text">+${p.bodyAtributov} na rozdanie</span>` : ''}</h3>
+      <h3>Vlastnosti ${p.bodyAtributov > 0 ? `<span class="odznak-text">+${p.bodyAtributov} na rozdanie</span>` : ''}</h3>
       <div class="atributy">${s.atributy.map(a => `<div class="atr"><span><span class="znak">${obr('ikony', `atribut-${a.id}`)}</span>${esc(a.nazov)}</span><b>${p.atributy[a.id]}</b><small>${znamienko(p.modifikatory[a.id])}</small>
         ${p.bodyAtributov > 0 ? `<button class="maly" data-atribut="${a.id}">+</button>` : ''}</div>`).join('')}</div>
-      <p class="slabe"><small>Bod atribútu dostaneš každú 2. úroveň. Modifikátor (+/−) sa pripočíta k hodom kockou.</small></p>
+      <p class="slabe"><small>Vlastnosti začínajú na 3. Bod dostaneš každú 2. úroveň. Modifikátor (+/−) sa pripočíta k hodom kockou.</small></p>
     </section>
     <section class="karta">
       <h3>${pov.ikona} ${esc(pov.nazov)} – schopnosti ${p.bodySchopnosti > 0 ? `<span class="odznak-text">+${p.bodySchopnosti} body</span>` : ''}</h3>
@@ -38,12 +51,23 @@ export function zobrazPostavu(s) {
       ${schopnosti.length ? `<h4>Aktívne schopnosti v boji</h4>${schopnosti.map(x => `<p><b>${esc(x.nazov)}</b> <small>(${x.ab} AB, každé ${x.cooldown}. kolo)</small><br><small class="slabe">${esc(x.popis)}</small></p>`).join('')}` : ''}
     </section>
     <section class="karta">
-      <h3>Skilly</h3><p class="slabe"><small>Rastú používaním (0–100). K hodu kockou sa pripočíta desatina.</small></p>
-      <div class="skilly">${s.skilly.map(k => `<div><span><span class="znak">${obr('ikony', `skill-${k.id}`)}</span>${esc(k.nazov)}</span><b>${p.skilly[k.id] || 0}</b></div>`).join('')}</div>
+      <h3>Zručnosti</h3><p class="slabe"><small>Rastú používaním. Stupeň sa pripočíta k hodu kockou; každých 10 bodov skúseností = ďalší stupeň.</small></p>
+      <div class="skilly">${s.skilly.map(k => { const b = p.skilly[k.id] || 0; return `<div><span><span class="znak">${obr('ikony', `skill-${k.id}`)}</span>${esc(k.nazov)}</span><b>${Math.floor(b / 10)}</b><small class="slabe">${b % 10}/10</small></div>`; }).join('')}</div>
     </section>
     <section class="karta">
       <h3>Reputácia</h3><p class="slabe"><small>Podrobnosti o frakciách nájdeš v Menu → Frakcie podzemia.</small></p>${s.reputacia.filter(r => r.typ === 'hlavna' || r.hodnota !== 0).map(r => `<div class="stat-riadok"><span><span class="znak">${obr('frakcie', r.id, esc(r.ikona))}</span> ${esc(r.nazov)}</span><b>${esc(r.uroven)} (${znamienko(r.hodnota)})</b></div>`).join('')}
     </section>`;
+  document.getElementById('vzhlad-zmen').onclick = async () => {
+    if (navrh) { navrh = null; return zobrazPostavu(s); }
+    try { uspechy = await api('GET', '/uspechy'); navrh = prevedVzhlad(p.portret); zobrazPostavu(s); } catch (e) { hlaska(e.message, true); }
+  };
+  obsah().querySelectorAll('[data-vrstva]').forEach(b => { b.onclick = () => {
+    const vr = vzhladData().vrstvy.find(x => x.id === b.dataset.vrstva), n = vr.moznosti.length;
+    const i = Math.max(0, vr.moznosti.findIndex(x => x.id === navrh[vr.id]));
+    navrh[vr.id] = vr.moznosti[(i + Number(b.dataset.smer) + n) % n].id; zobrazPostavu(s);
+  }; });
+  const uloz = document.getElementById('vzhlad-uloz');
+  if (uloz) uloz.onclick = async () => { const kopia = navrh; navrh = null; if (!await akcia('/postava/vzhlad', { vzhlad: kopia }, 'Vzhľad je zmenený.')) { navrh = kopia; zobrazPostavu(s); } };
   obsah().querySelectorAll('[data-atribut]').forEach(b => { b.onclick = () => akcia('/atribut', { atribut: b.dataset.atribut }, 'Atribút zlepšený.'); });
   obsah().querySelectorAll('[data-vetva]').forEach(b => { b.onclick = () => akcia('/schopnost', { vetva: b.dataset.vetva }, 'Schopnosť zlepšená.'); });
 }

@@ -16,7 +16,7 @@ const uloha = (p, id) => db.prepare('SELECT * FROM npc_ulohy WHERE hrac_id = ? A
 
 test('databáza NPC: aspoň 30 unikátnych postáv, každá stanica má viacero, rôzne povahy', () => {
   assert.ok(data.npc.length >= 30, `${data.npc.length}`);
-  for (const s of data.stanice.filter(x => !x.kostra)) assert.ok(data.npc.filter(n => n.stanica === s.id).length >= 4, s.id);
+  for (const s of data.stanice.filter(x => !x.kostra)) assert.ok(data.npc.filter(n => n.stanica === s.id).length >= (s.mala ? 2 : 4), s.id);   // malé (skoro prázdne) stanice majú aspoň 2
   assert.ok(new Set(data.npc.map(n => n.typ)).size >= 15, 'aspoň 15 rôznych typov osobnosti');
   assert.ok(data.npc.filter(n => !n.vzdialeny).every(n => n.uloha), 'každá postava na stanici má osobnú úlohu');
   assert.ok(data.npc.some(n => n.vzdialeny && /Metro 2/.test(n.domov)), 'postava z Metra 2');
@@ -42,7 +42,7 @@ test('generátor obyvateľov: stále rovnakí, jedineční v celom metre, príbe
     for (const k of ['veta', 'tajomstvo']) assert.equal(new Set(a.map(x => x[k])).size, a.length, `${s.id}: ${k} sa opakuje`);
   }
   assert.deepEqual(obyvatelia('andel'), obyvatelia('andel'));
-  assert.deepEqual(obyvatelia('smichovske_nadrazi'), [], 'opustená stanica nemá obyvateľov');
+  assert.deepEqual(obyvatelia('radlicka'), [], 'opustená stanica nemá obyvateľov');
   // Tajomstvo sa hráč dozvie z klebiet, dovtedy ho nevidí.
   const p = na(novaPostava(), 'andel');
   db.prepare('UPDATE postavy SET naboje = 100 WHERE hrac_id = ?').run(p.hrac_id);
@@ -155,9 +155,9 @@ test('verbovanie, práca a bonus spoločníka', () => {
   const iny = na(novaPostava(), 'andel');
   vztah(iny, 'radek_mraz', 90);
   assert.match(npc.naverbuj(postava.nacitaj(iny.hrac_id), 'radek_mraz').chyba, /niekoho iného|nie je na/);
-  const pred = postava.bonusHodu(postava.nacitaj(p.hrac_id), 'prieskum').spolu;
+  const pred = postava.bonusHodu(postava.nacitaj(p.hrac_id), 'vsimavost').spolu;
   assert.ok(npc.prirad(postava.nacitaj(p.hrac_id), 'radek_mraz', 'sprievod').ok);
-  assert.equal(postava.bonusHodu(postava.nacitaj(p.hrac_id), 'prieskum').spolu, pred + 3, 'prieskumník dá +3');
+  assert.equal(postava.bonusHodu(postava.nacitaj(p.hrac_id), 'vsimavost').spolu, pred + 3, 'prieskumník dá +3');
   // strach: odmietne dlhý prieskum
   npc.zmenNaladu('radek_mraz', { strach: 100 });
   assert.match(prieskum.zacni(postava.nacitaj(p.hrac_id), 'dlhy').chyba, /bojí/);

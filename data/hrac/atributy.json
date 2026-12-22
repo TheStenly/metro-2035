@@ -1,52 +1,17 @@
 {
-  "_poznamka": "7 atribútov (1–20). Modifikátor ako v D&D: (atribút − 10) / 2 zaokrúhlené nadol. Pri tvorbe postavy začínajú všetky na 'zaklad', hráč rozdelí 'bodyNaRozdanie', najviac 'maxNaStarte'. Za každú 'atributZaUroven'-tú úroveň dostane hráč 1 bod.",
-  "zaklad": 8,
-  "bodyNaRozdanie": 20,
-  "maxNaStarte": 15,
-  "max": 20,
+  "_poznamka": "4 vlastnosti. Každá začína na 'zaklad' (3), nikdy neklesne pod 'min' (1) a najviac je 'max'. Modifikátor k hodom: (vlastnosť − modZaklad) / modDelitel zaokrúhlené nadol (3 = +0, 5 = +1, 7 = +2, 1 = −1). Bonusy dáva tvorba postavy (data/hrac/tvorba.json). Za každú 'atributZaUroven'-tú úroveň dostane hráč 1 bod. Životy: zivotyZaklad + Sila × zivotyZaSilu.",
+  "zaklad": 3,
+  "min": 1,
+  "max": 10,
+  "modZaklad": 3,
+  "modDelitel": 2,
   "atributZaUroven": 2,
+  "zivotyZaklad": 35,
+  "zivotyZaSilu": 4,
   "atributy": [
-    {
-      "id": "sila",
-      "nazov": "Sila",
-      "skratka": "SIL",
-      "popis": "Nosnosť a poškodenie zblízka."
-    },
-    {
-      "id": "obratnost",
-      "nazov": "Obratnosť",
-      "skratka": "OBR",
-      "popis": "Presnosť, úhyb a iniciatíva."
-    },
-    {
-      "id": "vydrz",
-      "nazov": "Výdrž",
-      "skratka": "VYD",
-      "popis": "Životy a odolnosť."
-    },
-    {
-      "id": "inteligencia",
-      "nazov": "Inteligencia",
-      "skratka": "INT",
-      "popis": "Technika, výroba a vedomosti."
-    },
-    {
-      "id": "vnimanie",
-      "nazov": "Vnímanie",
-      "skratka": "VNI",
-      "popis": "Prieskum, pasce, streľba na diaľku."
-    },
-    {
-      "id": "charizma",
-      "nazov": "Charizma",
-      "skratka": "CHA",
-      "popis": "Obchod, verbovanie a diplomacia."
-    },
-    {
-      "id": "vola",
-      "nazov": "Vôľa",
-      "skratka": "VOL",
-      "popis": "Morálka a psychická odolnosť."
-    }
+    { "id": "sila", "nazov": "Sila", "nazovEn": "Strength", "skratka": "SIL", "popis": "Životy, nosnosť a poškodenie zblízka.", "popisEn": "Health, carrying capacity and melee damage." },
+    { "id": "obratnost", "nazov": "Obratnosť", "nazovEn": "Agility", "skratka": "OBR", "popis": "Presnosť, úhyb a iniciatíva.", "popisEn": "Accuracy, dodging and initiative." },
+    { "id": "intelekt", "nazov": "Intelekt", "nazovEn": "Intellect", "skratka": "INT", "popis": "Technika, medicína a vedomosti.", "popisEn": "Technology, medicine and knowledge." },
+    { "id": "charizma", "nazov": "Charizma", "nazovEn": "Charisma", "skratka": "CHA", "popis": "Obchod, vyjednávanie a vedenie ľudí.", "popisEn": "Trade, negotiation and leading people." }
   ]
 }

@@ -6,10 +6,10 @@ const { db, data, postava, novaPostava } = require('./pomocnik');
 const frakcie = require('../server/logika/frakcie');
 const npc = require('../server/logika/npc');
 
-test('6 veľkých a 13 menších frakcií, vzťahy veľkých sú úplné a rovnaké z oboch strán, každá má sprisahanie', () => {
+test('6 veľkých a 14 menších frakcií, vzťahy veľkých sú úplné a rovnaké z oboch strán, každá má sprisahanie', () => {
   const hlavne = data.frakcie.filter(f => f.typ === 'hlavna');
   assert.equal(hlavne.length, 6);
-  assert.equal(data.frakcie.filter(f => f.typ === 'mensia').length, 13);
+  assert.equal(data.frakcie.filter(f => f.typ === 'mensia').length, 14);
   for (const a of hlavne) for (const b of hlavne) if (a !== b) assert.equal(a.vztahy[b.id], b.vztahy[a.id], `${a.id}-${b.id}`);
   for (const a of hlavne) assert.ok(data.frakcieInfo.konflikty.some(k => k.frakcia === a.id), `${a.id} má sprisahanie`);
   assert.equal(data.frakcieInfo.mier.drzi.length, 3);

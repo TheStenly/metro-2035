@@ -77,7 +77,7 @@ function vyhodnot(p) {
     const v = { korist: {}, nalezy: [], naboje: 0, xp: d.xp, sprava: [] };
 
     // Hod na prieskum: úspech = nález navyše, kritický = skrytá priehradka. Môže odhaliť aj skryté miesto.
-    const h = postava.hodNaSkill(p, 'prieskum', 'bezna', 'prieskum');
+    const h = postava.hodNaSkill(p, 'vsimavost', 'bezna', 'prieskum');
     v.hod = h;
     v.sprava.push(`🎲 Prieskum: ${h.k20}${h.bonus >= 0 ? '+' : ''}${h.bonus}=${h.spolu} vs ${h.dc}.`);
     const ob = objavene(p.hrac_id, a.stanica);
@@ -241,6 +241,7 @@ function dokonci(hracId, a) {
       v.ziskane[k.definicia] = (v.ziskane[k.definicia] || 0) + ok;
       if (loot.zapisNalez(hracId, k, st.nazov, k.nalez?.kde)) {
         v.vzacne.push(k.definicia);
+        require('./uspechy').udalost(hracId, 'vzacny_nalez');
         postava.zapisDennik(hracId, `Vzácny nález: ${d.nazov} (${data.raritaPodlaId[d.rarita].nazov.toLowerCase()}).`);
       }
     }
@@ -264,7 +265,8 @@ function dokonci(hracId, a) {
   if (spr2) (v.sprava = v.sprava || []).push(spr2);
   const sp = require('./npc').sprievod(hracId);
   if (sp) v.spolocnik = data.npcPodlaId[sp].meno;
-  if (Object.keys(v.ziskane).length) postava.trenujSkill(hracId, 'zber', true);
+  if (Object.keys(v.ziskane).length) postava.trenujSkill(hracId, 'prezitie', true);
+  require('./uspechy').udalost(hracId, 'prieskum_hotovy');
   ulozAktivitu(a, 'hotova');
   return { ok: true, stav: 'hotova' };
 }

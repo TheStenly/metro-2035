@@ -34,6 +34,11 @@ Si game designer a programátor. Autor má len základy programovania:
 - Skutočné stanice pražského metra **používame** ako predlohu (názvy, architektúra, poloha, história). Logo pražského metra (DPP) **nepoužívame**, máme vlastné symboly.
 - Frakcie sú v `data/frakcie.json` (vlastné mená, podstata podľa autora). V textoch sa na frakciu odkazuj `{id}`, nie menom – meno sa mení na jednom mieste. Popis: `docs/FRAKCIE.md` (vytvára `npm run frakcie`). Tri frakcie majú hlavnú stanicu (Můstek – Cech, Muzeum – Rudá zástava, Florenc – Železný poriadok) a rozrastajú sa samy (`server/logika/frakcieRast.js`); územie = hlavná stanica + jej ríša. Hráč môže vstúpiť do frakcie a prepracovať sa do vedenia (`server/logika/clenstvo.js`). Zmeny obsahu, ktoré musia upraviť staré uložené hry, pridaj ako migráciu do `server/logika/migracie.js`.
 
+## Postava
+
+- Tvorba postavy (kroky, veky, možnosti, povahy, balíčky, vzhľad) je v `data/hrac/tvorba.json` v slovenčine aj angličtine. Nový príbeh/krok/vek = len úprava JSON. Výpočet: `public/js/spolocne/tvorba-vypocet.mjs` (rovnaký pre prehliadač aj server).
+- 4 vlastnosti (Sila, Obratnosť, Intelekt, Charizma) a 9 zručností. Povolanie (strom schopností) sa priradí podľa zručností – nové pridáš do `data/hrac/povolania.json`.
+
 ## Technické požiadavky
 
 - Beží v prehliadači, responzívne pre PC aj mobil (mobil je prvoradý, ovládanie palcom).

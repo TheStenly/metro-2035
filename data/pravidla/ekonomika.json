@@ -1,8 +1,47 @@
 {
   "_poznamka": "Ekonomika (looting §6). trh: nasycenieZaKus = o koľko sa zmení cena za predaný/kúpený kus (0.03 = 3 %), maxZmena = najviac ±50 %, obnovaZaMinutu = koľko nasýtenia zmizne za hernú minútu. strategicka = strategická hodnota kategórie (0–5), ktorú vidí hráč a neskôr ju použijú frakcie. vzacnost = násobok ceny podľa rarity, ak predmet nemá vlastnú cenu navyše. zberatel = zberateľ platí zberateľskú hodnotu × stav × nasobok obchodníka. recyklacia = podiel surovín, ktorý získaš pri rozobratí (podľa stavu).",
-  "trh": { "nasycenieZaKus": 0.03, "maxZmena": 0.5, "obnovaZaMinutu": 0.05 },
-  "strategicka": { "lieky": 4, "municia": 4, "ochrana": 4, "jedlo": 3, "zbrane": 3, "naradie": 3, "suroviny": 2, "brnenie": 2, "batohy": 2, "oblecenie": 1, "dokumenty": 1 },
-  "strategickaPodkategorie": { "filtre": 5, "technika": 5, "plany": 5, "nastroje_zdrav": 5, "tajne": 5 },
-  "recyklacia": { "novy": 1, "dobry": 1, "opotrebovany": 0.8, "poskodeny": 0.6, "kriticky": 0.4, "nefunkcny": 0.3 },
-  "opravaVlastna": { "skill": "opravy", "dc": 10, "naradie": ["kladivo", "klieste", "skrutkovace", "kluc_francuzsky"], "zaJednotku": 25 }
+  "trh": {
+    "nasycenieZaKus": 0.03,
+    "maxZmena": 0.5,
+    "obnovaZaMinutu": 0.05
+  },
+  "strategicka": {
+    "lieky": 4,
+    "municia": 4,
+    "ochrana": 4,
+    "jedlo": 3,
+    "zbrane": 3,
+    "naradie": 3,
+    "suroviny": 2,
+    "brnenie": 2,
+    "batohy": 2,
+    "oblecenie": 1,
+    "dokumenty": 1
+  },
+  "strategickaPodkategorie": {
+    "filtre": 5,
+    "technika": 5,
+    "plany": 5,
+    "nastroje_zdrav": 5,
+    "tajne": 5
+  },
+  "recyklacia": {
+    "novy": 1,
+    "dobry": 1,
+    "opotrebovany": 0.8,
+    "poskodeny": 0.6,
+    "kriticky": 0.4,
+    "nefunkcny": 0.3
+  },
+  "opravaVlastna": {
+    "skill": "technika",
+    "dc": 10,
+    "naradie": [
+      "kladivo",
+      "klieste",
+      "skrutkovace",
+      "kluc_francuzsky"
+    ],
+    "zaJednotku": 25
+  }
 }

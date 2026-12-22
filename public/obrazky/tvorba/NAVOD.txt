@@ -1,0 +1,4 @@
+Sem patria obrázky: Karty tvorby postavy (vek a voľby v krokoch).
+Rozmer: 1024×576 (pomer 16:9). Formát: webp, png alebo jpg.
+Názov súboru = ID z hry, napr. vek-30.webp
+Úplný zoznam s promptami: docs/OBRAZKY.md a docs/obrazky.csv (vytvorí npm run obrazky).

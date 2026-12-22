@@ -23,14 +23,14 @@ test('všetky stanice: A 17, B 24, C 20, prestupy Můstek, Muzeum, Florenc; spoj
 
 test('opustená stanica: dá sa prísť, preskúmať, nie je tu obchod ani správa', () => {
   const p = novaPostava();
-  db.prepare("UPDATE postavy SET stanica = 'smichovske_nadrazi' WHERE hrac_id = ?").run(p.hrac_id);
+  db.prepare("UPDATE postavy SET stanica = 'radlicka' WHERE hrac_id = ?").run(p.hrac_id);
   const q = postava.nacitaj(p.hrac_id);
   assert.equal(obchod.prehlad(q), null);
   assert.ok(prieskum.zacni(q, 'kratky').ok, 'prieskum podľa šablóny');
-  const v = sprava.prehlad(q, 'smichovske_nadrazi');
+  const v = sprava.prehlad(q, 'radlicka');
   assert.ok(v.divoka);
   assert.ok(v.podmienky.some(x => !x.splnene));
-  assert.equal(sprava.konfig('smichovske_nadrazi'), undefined);
+  assert.equal(sprava.konfig('radlicka'), undefined);
 });
 
 test('obsadenie: podmienky, platba z hlavnej stanice, osadníci, pripojenie k ríši', () => {
@@ -71,7 +71,7 @@ test('obsadenie: podmienky, platba z hlavnej stanice, osadníci, pripojenie k r�
 test('cesta po linke cez opustené stanice', () => {
   const p = novaPostava();
   db.prepare("UPDATE postavy SET stanica = 'andel' WHERE hrac_id = ?").run(p.hrac_id);
-  const r = cesta.zacni(postava.nacitaj(p.hrac_id), 'smichovske_nadrazi');
+  const r = cesta.zacni(postava.nacitaj(p.hrac_id), 'karlovo_namesti');
   assert.ok(r.ok, r.chyba);
 });
 

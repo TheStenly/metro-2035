@@ -98,7 +98,7 @@
       "suroviny": {
         "drevo": 3
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 8,
       "naradie": [],
       "pracovisko": 1
@@ -175,7 +175,7 @@
         "chemikalie": 1,
         "olovo": 1
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 10,
       "naradie": [
         "kladivo"
@@ -191,7 +191,7 @@
         "olovo": 1,
         "chemikalie": 1
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 9,
       "naradie": [
         "kladivo"
@@ -205,7 +205,7 @@
       "suroviny": {
         "ocel": 1
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 8,
       "naradie": [
         "pila"
@@ -219,7 +219,7 @@
       "suroviny": {
         "zelezo": 2
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 5,
       "naradie": [],
       "pracovisko": 0
@@ -232,7 +232,7 @@
         "drevo": 1,
         "spojovaci": 1
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 5,
       "naradie": [
         "kladivo"
@@ -247,7 +247,7 @@
         "zelezo": 2,
         "pruzina": 1
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 11,
       "naradie": [
         "kladivo",
@@ -264,7 +264,7 @@
         "pruzina": 1,
         "drevo": 1
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 12,
       "naradie": [
         "kladivo",
@@ -282,7 +282,7 @@
         "sucastky_zbrane": 1,
         "spojovaci": 2
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 15,
       "naradie": [
         "zvarac",
@@ -300,7 +300,7 @@
         "koza": 1,
         "spojovaci": 2
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 12,
       "naradie": [
         "kladivo"
@@ -314,7 +314,7 @@
       "suroviny": {
         "textil": 4
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 9,
       "naradie": [],
       "pracovisko": 0
@@ -328,7 +328,7 @@
         "guma": 1,
         "textil": 1
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 10,
       "naradie": [],
       "pracovisko": 0
@@ -357,7 +357,7 @@
         "ocel": 1,
         "pruzina": 1
       },
-      "skill": "vyroba",
+      "skill": "technika",
       "dc": 13,
       "naradie": [
         "pila",

@@ -2,7 +2,7 @@
 
 > Vytvára sa automaticky príkazom `npm run obrazky`. Tabuľka pre Excel s promptmi pre AI: `docs/obrazky.csv`.
 
-**Hotovo 0 z 505** povinných obrázkov (+ 58 nepovinných).
+**Hotovo 0 z 581** povinných obrázkov (+ 94 nepovinných).
 
 ## Ako nahrať obrázok
 
@@ -15,7 +15,7 @@
 
 Štýl (pridáva sa ku každému promptu): *hand-drawn illustration, ink and colored pencils, muted earthy tones (umber, rust, olive, ash grey), post-apocalyptic Prague metro 2035, gritty, atmospheric lamp light, no text, no logos*
 
-## Predmety – `public/obrazky/predmety/` (0/212)
+## Predmety – `public/obrazky/predmety/` (0/230)
 
 Rozmer **512×512** (1:1) · kde: inventár, obchod, výbava, nálezy, dielňa
 
@@ -171,6 +171,24 @@ Rozmer **512×512** (1:1) · kde: inventár, obchod, výbava, nálezy, dielňa
 | ⬜ | `osobne_evzen_dvorsky` | Kartotéčna karta s vlastným menom | 512×512 |
 | ⬜ | `osobne_vera_kolarova` | Prídelová knižka č. 1 | 512×512 |
 | ⬜ | `osobne_ivo_hron` | Skalpel z poslednej operácie | 512×512 |
+| ⬜ | `osobne_bara_kosova` | Mosadzné váhy z Havelského trhu | 512×512 |
+| ⬜ | `osobne_matej_soucek` | Služobný odznak | 512×512 |
+| ⬜ | `osobne_hana_brezinova` | Naberačka z ubytovne | 512×512 |
+| ⬜ | `osobne_jindrich_holecek` | Porcelánový hmoždiar | 512×512 |
+| ⬜ | `osobne_krystof_valenta` | Kľúč od baziliky | 512×512 |
+| ⬜ | `osobne_magdalena_vrana` | Sestričkovské hodinky | 512×512 |
+| ⬜ | `osobne_ondrej_bily` | Inventúrny zošit | 512×512 |
+| ⬜ | `osobne_petr_zeman` | Hasičská píšťalka | 512×512 |
+| ⬜ | `osobne_rudolf_mares` | Sudcovské kladivko | 512×512 |
+| ⬜ | `osobne_blanka_sindelarova` | Zásnubný prsteň na šnúrke | 512×512 |
+| ⬜ | `osobne_karel_novy` | Plniace pero | 512×512 |
+| ⬜ | `osobne_zdenka_horakova` | Kľúč od cely 14 | 512×512 |
+| ⬜ | `osobne_vlasta_kratka` | Klieštiky na lístky | 512×512 |
+| ⬜ | `osobne_jan_benes` | Píšťalka strojvodcu | 512×512 |
+| ⬜ | `osobne_tomas_kubes` | Rybárska udica | 512×512 |
+| ⬜ | `osobne_jarmila_rosova` | Vnukova fotografia v plechu | 512×512 |
+| ⬜ | `osobne_frantisek_vanura` | Kľúče od železiarstva | 512×512 |
+| ⬜ | `osobne_ludmila_dolezalova` | Triedna kniha | 512×512 |
 | ⬜ | `srot` | Kovový šrot | 512×512 |
 | ⬜ | `zelezo` | Železo | 512×512 |
 | ⬜ | `ocel` | Oceľ | 512×512 |
@@ -246,7 +264,7 @@ Rozmer **768×768** (1:1) · kde: boj, bestiár
 | ⬜ | `bandita_pistol` | Bandita s pištoľou | 768×768 |
 | ⬜ | `hrabak` | Hrabák | 768×768 |
 
-## Hlavné postavy (NPC) – `public/obrazky/postavy/` (0/45)
+## Hlavné postavy (NPC) – `public/obrazky/postavy/` (0/63)
 
 Rozmer **640×800** (4:5) · kde: profil postavy, kto je kde, rozhovor
 
@@ -297,6 +315,24 @@ Rozmer **640×800** (4:5) · kde: profil postavy, kto je kde, rozhovor
 | ⬜ | `evzen_dvorsky` | Evžen Dvorský | 640×800 |
 | ⬜ | `vera_kolarova` | Věra Kolářová | 640×800 |
 | ⬜ | `ivo_hron` | MUDr. Ivo Hron | 640×800 |
+| ⬜ | `bara_kosova` | Barbora „Bára“ Kosová | 640×800 |
+| ⬜ | `matej_soucek` | Matěj Souček | 640×800 |
+| ⬜ | `hana_brezinova` | Hana Březinová | 640×800 |
+| ⬜ | `jindrich_holecek` | PharmDr. Jindřich Holeček | 640×800 |
+| ⬜ | `krystof_valenta` | Páter Kryštof Valenta | 640×800 |
+| ⬜ | `magdalena_vrana` | Sestra Magdaléna Vránová | 640×800 |
+| ⬜ | `ondrej_bily` | Brat Ondřej Bílý | 640×800 |
+| ⬜ | `petr_zeman` | Petr Zeman | 640×800 |
+| ⬜ | `rudolf_mares` | JUDr. Rudolf Mareš | 640×800 |
+| ⬜ | `blanka_sindelarova` | MUDr. Blanka Šindelářová | 640×800 |
+| ⬜ | `karel_novy` | Karel Nový | 640×800 |
+| ⬜ | `zdenka_horakova` | Zdenka Horáková | 640×800 |
+| ⬜ | `vlasta_kratka` | Vlasta Krátka | 640×800 |
+| ⬜ | `jan_benes` | Jan „Strojvodca“ Beneš | 640×800 |
+| ⬜ | `tomas_kubes` | Tomáš Kubeš | 640×800 |
+| ⬜ | `jarmila_rosova` | Jarmila Rosová | 640×800 |
+| ⬜ | `frantisek_vanura` | František Vaňura | 640×800 |
+| ⬜ | `ludmila_dolezalova` | Ludmila Doležalová | 640×800 |
 
 ## Bežní ľudia (portréty pre obyvateľov a rekrutov) – `public/obrazky/ludia/` (0/48)
 
@@ -365,6 +401,12 @@ Rozmer **1280×720** (16:9) · kde: hlavička stanice
 | ⬜ | `kacerov` | Kačerov | 1280×720 |
 | ⬜ | `mustek` | Můstek | 1280×720 |
 | ⬜ | `muzeum` | Muzeum | 1280×720 |
+| ⬜ | `namesti_republiky` | Náměstí Republiky | 1280×720 |
+| ⬜ | `vysehrad` | Vyšehrad | 1280×720 |
+| ⬜ | `pankrac` | Pankrác | 1280×720 |
+| ⬜ | `smichovske_nadrazi` | Smíchovské nádraží | 1280×720 |
+| ⬜ | `vltavska` | Vltavská | 1280×720 |
+| ⬜ | `jiriho_z_podebrad` | Jiřího z Poděbrad | 1280×720 |
 | ⬜ | `nemocnice_motol` | Nemocnice Motol | 1280×720 |
 | ⬜ | `petriny` | Petřiny | 1280×720 |
 | ⬜ | `nadrazi_veleslavin` | Nádraží Veleslavín | 1280×720 |
@@ -374,7 +416,6 @@ Rozmer **1280×720** (16:9) · kde: hlavička stanice
 | ⬜ | `malostranska` | Malostranská | 1280×720 |
 | ⬜ | `staromestska` | Staroměstská | 1280×720 |
 | ⬜ | `namesti_miru` | Náměstí Míru | 1280×720 |
-| ⬜ | `jiriho_z_podebrad` | Jiřího z Poděbrad | 1280×720 |
 | ⬜ | `flora` | Flora | 1280×720 |
 | ⬜ | `zelivskeho` | Želivského | 1280×720 |
 | ⬜ | `strasnicka` | Strašnická | 1280×720 |
@@ -388,10 +429,8 @@ Rozmer **1280×720** (16:9) · kde: hlavička stanice
 | ⬜ | `nove_butovice` | Nové Butovice | 1280×720 |
 | ⬜ | `jinonice` | Jinonice | 1280×720 |
 | ⬜ | `radlicka` | Radlická | 1280×720 |
-| ⬜ | `smichovske_nadrazi` | Smíchovské nádraží | 1280×720 |
 | ⬜ | `karlovo_namesti` | Karlovo náměstí | 1280×720 |
 | ⬜ | `narodni_trida` | Národní třída | 1280×720 |
-| ⬜ | `namesti_republiky` | Náměstí Republiky | 1280×720 |
 | ⬜ | `krizikova` | Křižíkova | 1280×720 |
 | ⬜ | `invalidovna` | Invalidovna | 1280×720 |
 | ⬜ | `palmovka` | Palmovka | 1280×720 |
@@ -407,11 +446,8 @@ Rozmer **1280×720** (16:9) · kde: hlavička stanice
 | ⬜ | `ladvi` | Ládví | 1280×720 |
 | ⬜ | `kobylisy` | Kobylisy | 1280×720 |
 | ⬜ | `nadrazi_holesovice` | Nádraží Holešovice | 1280×720 |
-| ⬜ | `vltavska` | Vltavská | 1280×720 |
 | ⬜ | `ip_pavlova` | I. P. Pavlova | 1280×720 |
-| ⬜ | `vysehrad` | Vyšehrad | 1280×720 |
 | ⬜ | `prazskeho_povstani` | Pražského povstání | 1280×720 |
-| ⬜ | `pankrac` | Pankrác | 1280×720 |
 | ⬜ | `budejovicka` | Budějovická | 1280×720 |
 | ⬜ | `roztyly` | Roztyly | 1280×720 |
 | ⬜ | `chodov` | Chodov | 1280×720 |
@@ -582,7 +618,7 @@ Rozmer **512×512** (1:1) · kde: Správa → Investície
 | ⬜ | `tunely` | Tunely a doprava | 512×512 |
 | ⬜ | `policia` | Bezpečnosť a polícia | 512×512 |
 
-## Znaky frakcií – `public/obrazky/frakcie/` (0/19)
+## Znaky frakcií – `public/obrazky/frakcie/` (0/20)
 
 Rozmer **512×512** (1:1) · kde: Menu → Frakcie, reputácia, profil postavy
 
@@ -607,6 +643,7 @@ Rozmer **512×512** (1:1) · kde: Menu → Frakcie, reputácia, profil postavy
 | ⬜ | `hlasnici` | Hlásnici | 512×512 |
 | ⬜ | `taboriti` | Táboriti | 512×512 |
 | ⬜ | `generacia_nula` | Generácia nula | 512×512 |
+| ⬜ | `nezavisli` | Banditi a nezávislí | 512×512 |
 
 ## Hrozby v tuneloch – `public/obrazky/hrozby/` (0/5)
 
@@ -631,22 +668,110 @@ Rozmer **640×800** (4:5) · kde: tvorba postavy
 | ⬜ | `medik` | Medik | 640×800 |
 | ⬜ | `stalker` | Stalker | 640×800 |
 
-## Životy pred vojnou (tvorba postavy) – `public/obrazky/zivoty/` (0/8)
+## Karty tvorby postavy (vek a voľby v krokoch) – `public/obrazky/tvorba/` (0/53)
 
-Rozmer **1024×576** (16:9) · kde: tvorba postavy – kým si bol pred vojnou
+Rozmer **1024×576** (16:9) · kde: tvorba postavy – karta voľby (id = krok-moznost, napr. povod-panelak)
 
 | | súbor | čo | rozmer |
 |---|---|---|---|
-| ⬜ | `vojak` | Vojak | 1024×576 |
-| ⬜ | `lekar` | Lekár | 1024×576 |
-| ⬜ | `inzinier` | Inžinier | 1024×576 |
-| ⬜ | `robotnik` | Robotník | 1024×576 |
-| ⬜ | `student` | Študent | 1024×576 |
-| ⬜ | `obchodnik` | Obchodník | 1024×576 |
-| ⬜ | `policajt` | Policajt | 1024×576 |
-| ⬜ | `zlodej` | Zlodej | 1024×576 |
+| ⬜ | `vek-30` | 30 rokov | 1024×576 |
+| ⬜ | `vek-40` | 40 rokov | 1024×576 |
+| ⬜ | `vek-50` | 50 rokov | 1024×576 |
+| ⬜ | `vek-62` | 62 rokov | 1024×576 |
+| ⬜ | `povod-stara_prazska` | Stará pražská rodina | 1024×576 |
+| ⬜ | `povod-panelak` | Dieťa z paneláku | 1024×576 |
+| ⬜ | `povod-dieta_vojaka` | Dieťa vojaka | 1024×576 |
+| ⬜ | `povod-pristahovalci` | Prisťahovalci | 1024×576 |
+| ⬜ | `povod-chatari` | Chatári | 1024×576 |
+| ⬜ | `detstvo-kral_dvora` | Kráľ dvora | 1024×576 |
+| ⬜ | `detstvo-radiokruzok` | Bifľoš z rádiokrúžku | 1024×576 |
+| ⬜ | `detstvo-zus` | Prežil si ľudovú školu umenia | 1024×576 |
+| ⬜ | `detstvo-trh` | Pomocník na trhu | 1024×576 |
+| ⬜ | `detstvo-sportova_skola` | Športová škola | 1024×576 |
+| ⬜ | `detstvo-babkina_sestricka` | Babkina malá sestrička | 1024×576 |
+| ⬜ | `mladost-technika` | Technická univerzita | 1024×576 |
+| ⬜ | `mladost-lekarska` | Lekárska fakulta | 1024×576 |
+| ⬜ | `mladost-zakladna_sluzba` | Základná služba | 1024×576 |
+| ⬜ | `mladost-uciliste` | Učilište | 1024×576 |
+| ⬜ | `mladost-seda_ekonomika` | Šedá ekonomika | 1024×576 |
+| ⬜ | `mladost-punk` | Punková kapela | 1024×576 |
+| ⬜ | `povolanie-zachranar` | Záchranár | 1024×576 |
+| ⬜ | `povolanie-technik_metra` | Technik metra | 1024×576 |
+| ⬜ | `povolanie-dopravak` | Dopravný policajt | 1024×576 |
+| ⬜ | `povolanie-predavac` | Predavač elektroniky | 1024×576 |
+| ⬜ | `povolanie-ucitel` | Učiteľ dejepisu | 1024×576 |
+| ⬜ | `povolanie-kancelaria` | Kancelárska krysa | 1024×576 |
+| ⬜ | `bomby-ranny_vlak` | V rannom vlaku | 1024×576 |
+| ⬜ | `bomby-utek` | Útek po ulici | 1024×576 |
+| ⬜ | `bomby-nemocnica` | Na službe v nemocnici | 1024×576 |
+| ⬜ | `bomby-kasarne` | V kasárňach | 1024×576 |
+| ⬜ | `bomby-doma` | Doma | 1024×576 |
+| ⬜ | `bomby-supermarket` | V supermarkete | 1024×576 |
+| ⬜ | `metro-hliadka` | Hliadka v tuneli | 1024×576 |
+| ⬜ | `metro-pasera` | Pašerák | 1024×576 |
+| ⬜ | `metro-sirotinec` | Dobrovoľník v sirotinci | 1024×576 |
+| ⬜ | `metro-hubar` | Pestovateľ húb | 1024×576 |
+| ⬜ | `metro-pustovnik` | Pustovník z bočných tunelov | 1024×576 |
+| ⬜ | `vojny-ruda` | Pod vlajkou frakcie Rudá zástava | 1024×576 |
+| ⬜ | `vojny-rad` | Hliadky frakcie Strážny rád | 1024×576 |
+| ⬜ | `vojny-liga` | Karavány frakcie Cech | 1024×576 |
+| ⬜ | `vojny-risa` | Robil si pre frakciu Železný poriadok | 1024×576 |
+| ⬜ | `vojny-nezavisli` | S nezávislými | 1024×576 |
+| ⬜ | `vojny-bokom` | Držal si sa bokom | 1024×576 |
+| ⬜ | `rok2035-muzeum` | Civilista na Múzeu | 1024×576 |
+| ⬜ | `rok2035-florenc` | Civilista na Florenci | 1024×576 |
+| ⬜ | `rok2035-namesti_republiky` | Civilista na Náměstí Republiky | 1024×576 |
+| ⬜ | `rok2035-andel` | Civilista na Anděli | 1024×576 |
+| ⬜ | `rok2035-vysehrad` | Civilista na Vyšehrade | 1024×576 |
+| ⬜ | `rok2035-pankrac` | Civilista na Pankráci | 1024×576 |
+| ⬜ | `rok2035-smichovske_nadrazi` | Preživší na Smíchovskom nádraží | 1024×576 |
+| ⬜ | `rok2035-vltavska` | Preživší na Vltavskej | 1024×576 |
+| ⬜ | `rok2035-jiriho_z_podebrad` | Preživší na Jiřího z Poděbrad | 1024×576 |
 
-## Ikony atribútov a zručností – `public/obrazky/ikony/` (0/19)
+## Vrstvy vzhľadu postavy (nepovinné – inak sa kreslí SVG) – `public/obrazky/vzhlad/` (0/36)
+
+Rozmer **400×600** (2:3) · kde: postava – jedna vrstva vzhľadu (id = vrstva-moznost), priehľadné PNG v rovnakom rámci · **nepovinné**
+
+| | súbor | čo | rozmer |
+|---|---|---|---|
+| ⬜ | `pozadie-tunel` | Pozadie: Tunel | 400×600 |
+| ⬜ | `pozadie-nastupiste` | Pozadie: Nástupište | 400×600 |
+| ⬜ | `pozadie-ohen` | Pozadie: Pri ohni | 400×600 |
+| ⬜ | `pozadie-depo` | Pozadie: Depo | 400×600 |
+| ⬜ | `pozadie-zatopene` | Pozadie: Zatopený tunel | 400×600 |
+| ⬜ | `pozadie-povrch` | Pozadie: Mŕtva Praha | 400×600 |
+| ⬜ | `oci-pokojne` | Oči: Pokojné | 400×600 |
+| ⬜ | `oci-prizmurene` | Oči: Prižmúrené | 400×600 |
+| ⬜ | `oci-zamracene` | Oči: Zamračené | 400×600 |
+| ⬜ | `oci-bystre` | Oči: Bystré | 400×600 |
+| ⬜ | `oci-unavene` | Oči: Unavené | 400×600 |
+| ⬜ | `oci-jazva` | Oči: Jazva cez oko | 400×600 |
+| ⬜ | `nos-rovny` | Nos: Rovný | 400×600 |
+| ⬜ | `nos-zlomeny` | Nos: Zlomený | 400×600 |
+| ⬜ | `nos-velky` | Nos: Veľký | 400×600 |
+| ⬜ | `nos-maly` | Nos: Malý | 400×600 |
+| ⬜ | `nos-orli` | Nos: Orlí | 400×600 |
+| ⬜ | `usta-neutralne` | Ústa: Neutrálne | 400×600 |
+| ⬜ | `usta-usmev` | Ústa: Úsmev | 400×600 |
+| ⬜ | `usta-zamracene` | Ústa: Zamračené | 400×600 |
+| ⬜ | `usta-usklabok` | Ústa: Úškľabok | 400×600 |
+| ⬜ | `usta-zlaty_zub` | Ústa: Zlatý zub | 400×600 |
+| ⬜ | `brada-ziadna` | Brada: Bez brady | 400×600 |
+| ⬜ | `brada-strnisko` | Brada: Strnisko | 400×600 |
+| ⬜ | `brada-fuzy` | Brada: Fúzy | 400×600 |
+| ⬜ | `brada-briadka` | Brada: Briadka | 400×600 |
+| ⬜ | `brada-plna` | Brada: Plná | 400×600 |
+| ⬜ | `brada-divoka` | Brada: Divoká | 400×600 |
+| ⬜ | `brada-vodcovska` | Brada: Vodcovská | 400×600 |
+| ⬜ | `vlasy-hola` | Vlasy: Holá hlava | 400×600 |
+| ⬜ | `vlasy-kratke` | Vlasy: Krátke tmavé | 400×600 |
+| ⬜ | `vlasy-strapate` | Vlasy: Strapaté hnedé | 400×600 |
+| ⬜ | `vlasy-dlhe` | Vlasy: Dlhé ryšavé | 400×600 |
+| ⬜ | `vlasy-jezko` | Vlasy: Šedivý ježko | 400×600 |
+| ⬜ | `vlasy-vrkoc` | Vlasy: Plavý vrkoč | 400×600 |
+| ⬜ | `vlasy-ciro` | Vlasy: Červené číro | 400×600 |
+
+## Ikony atribútov a zručností – `public/obrazky/ikony/` (0/13)
 
 Rozmer **128×128** (1:1) · kde: postava
 
@@ -654,23 +779,17 @@ Rozmer **128×128** (1:1) · kde: postava
 |---|---|---|---|
 | ⬜ | `atribut-sila` | Sila | 128×128 |
 | ⬜ | `atribut-obratnost` | Obratnosť | 128×128 |
-| ⬜ | `atribut-vydrz` | Výdrž | 128×128 |
-| ⬜ | `atribut-inteligencia` | Inteligencia | 128×128 |
-| ⬜ | `atribut-vnimanie` | Vnímanie | 128×128 |
+| ⬜ | `atribut-intelekt` | Intelekt | 128×128 |
 | ⬜ | `atribut-charizma` | Charizma | 128×128 |
-| ⬜ | `atribut-vola` | Vôľa | 128×128 |
-| ⬜ | `skill-boj_zblizka` | Boj zblízka | 128×128 |
 | ⬜ | `skill-strelba` | Streľba | 128×128 |
-| ⬜ | `skill-opravy` | Opravy | 128×128 |
-| ⬜ | `skill-vyroba` | Výroba | 128×128 |
-| ⬜ | `skill-obchod` | Obchod | 128×128 |
-| ⬜ | `skill-zber` | Zber surovín | 128×128 |
+| ⬜ | `skill-boj_zblizka` | Boj zblízka | 128×128 |
 | ⬜ | `skill-medicina` | Medicína | 128×128 |
-| ⬜ | `skill-prieskum` | Prieskum | 128×128 |
-| ⬜ | `skill-prezitie` | Prežitie | 128×128 |
-| ⬜ | `skill-vyjednavanie` | Vyjednávanie | 128×128 |
-| ⬜ | `skill-plizenie` | Plíženie | 128×128 |
 | ⬜ | `skill-technika` | Technika | 128×128 |
+| ⬜ | `skill-obchod` | Obchod | 128×128 |
+| ⬜ | `skill-prezitie` | Prežitie | 128×128 |
+| ⬜ | `skill-zakradanie` | Zakrádanie | 128×128 |
+| ⬜ | `skill-vyjednavanie` | Vyjednávanie | 128×128 |
+| ⬜ | `skill-vsimavost` | Všímavosť | 128×128 |
 
 ## Rozhranie – `public/obrazky/ui/` (0/18)
 

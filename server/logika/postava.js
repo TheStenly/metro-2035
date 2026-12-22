@@ -8,7 +8,10 @@ const kocky = require('./kocky');
 const cas = require('./cas');
 
 const ATR = () => data.atributy.atributy.map(a => a.id);
-const mod = hodnota => Math.floor((hodnota - 10) / 2);
+// Modifikátor vlastnosti k hodom: 3 = +0, 5 = +1, 7 = +2, 1 = −1 (data/hrac/atributy.json).
+const mod = hodnota => Math.floor((hodnota - data.atributy.modZaklad) / data.atributy.modDelitel);
+// Stupeň zručnosti z bodov skúseností (10 bodov = 1 stupeň).
+const stupen = body => Math.floor((body || 0) / data.skilly.bodovNaStupen);
 
 // ---------- Načítanie ----------
 function nacitaj(hracId) {
@@ -82,11 +85,11 @@ function statistiky(p) {
   const u = uroven(p.xp);
   return {
     uroven: u,
-    maxZivoty: 20 + A.vydrz * 3 + u * 4 + (b.zivoty || 0),
+    maxZivoty: data.atributy.zivotyZaklad + A.sila * data.atributy.zivotyZaSilu + u * 4 + (b.zivoty || 0),
     obrana: data.boj.zakladObrana + mod(A.obratnost) + obranaVybavy + (b.obrana || 0),
-    nosnost: 15 + A.sila * 2 + batoh + (b.nosnost || 0),
+    nosnost: 20 + A.sila * 4 + batoh + (b.nosnost || 0),
     objem: inventar.kapacita(p.hrac_id),
-    iniciativa: mod(A.obratnost) + mod(A.vnimanie) + (b.iniciativa || 0),
+    iniciativa: mod(A.obratnost) + stupen(p.skilly.vsimavost) + (b.iniciativa || 0),
     zraneny: p.zraneny_do > cas.teraz(),
     bonusy: b,
   };
@@ -98,8 +101,8 @@ function bonusHodu(p, skill, ine = 0) {
   const st = statistiky(p);
   const casti = {
     atribut: mod(p.atributy[s.atribut]),
-    skill: Math.floor((p.skilly[skill] || 0) / 10),
-    bonus: (st.bonusy.kocka?.[skill] || 0) + (skill === 'vyroba' ? require('./sprava').bonusObcana(p, 'vyrobaBonus') : 0),
+    skill: stupen(p.skilly[skill]),
+    bonus: (st.bonusy.kocka?.[skill] || 0) + (skill === 'technika' ? require('./sprava').bonusObcana(p, 'vyrobaBonus') : 0),
     zranenie: st.zraneny ? -data.kocky.zranenyPostih : 0,
     ine,
   };
@@ -139,105 +142,71 @@ function zmenZivoty(hracId, o) {
 
 // ---------- Tvorba postavy ----------
 // volby: { meno, portret, zivot, prveRoky: { idUdalosti: idMoznosti }, povolanie, atributy: { sila: +n ... } }
-function over(v) {
-  const T = data.tvorba, A = data.atributy;
-  if (typeof v?.meno !== 'string' || v.meno.trim().length < 2 || v.meno.trim().length > 20) return 'Meno musí mať 2 až 20 znakov.';
-  if (!T.zivoty.some(z => z.id === v.zivot)) return 'Vyber si predvojnový život.';
-  for (const u of T.prveRoky) if (!u.moznosti.some(m => m.id === v.prveRoky?.[u.id])) return `Rozhodni sa: ${u.nazov}.`;
-  if (!data.povolaniaPodlaId[v.povolanie]) return 'Vyber si povolanie.';
-  if (v.zaciatok !== undefined && !zaciatky().some(z => z.id === v.zaciatok)) return 'Vyber si, kde začneš.';
-  let spolu = 0;
-  for (const a of ATR()) {
-    const n = Number(v.atributy?.[a] || 0);
-    if (!Number.isInteger(n) || n < 0) return 'Neplatné rozdelenie atribútov.';
-    if (A.zaklad + n > A.maxNaStarte) return `Atribút môže mať na štarte najviac ${A.maxNaStarte}.`;
-    spolu += n;
-  }
-  if (spolu !== A.bodyNaRozdanie) return `Rozdeľ presne ${A.bodyNaRozdanie} bodov atribútov (máš ${spolu}).`;
-  return null;
+// Výpočet tvorby je spoločný pre prehliadač (náhľad) aj server: public/js/spolocne/tvorba-vypocet.mjs.
+const TV = require('../../public/js/spolocne/tvorba-vypocet.mjs');
+const P = () => ({ atributy: data.atributy, skilly: data.skilly, povolania: data.povolania.povolania });
+
+// volby: { meno, vzhlad: { vrstva: idMoznosti }, vek: '40', kroky: { idKroku: idMoznosti } }
+function over(v, hracId = null) {
+  const T = data.tvorba;
+  if (typeof v?.meno !== 'string' || v.meno.trim().length < T.meno.min || v.meno.trim().length > T.meno.max) return `Meno musí mať ${T.meno.min} až ${T.meno.max} znakov.`;
+  const vz = TV.overVzhlad(T, v.vzhlad, hracId ? require('./uspechy').ziskane(hracId) : []);
+  if (vz.chyba) return vz.chyba;
+  const r = TV.vypocitajPostavu(T, P(), v, true);
+  return r.chyba || null;
 }
 
-// Výsledok tvorby bez zápisu (aj pre náhľad).
-// Obývané stanice pre náhodný začiatok (hotové aj osídlené, nie banditské).
-const obyvaneStanice = () => data.stanice.filter(s => !s.banditska && (!s.kostra || require('./sprava').konfig(s.id))).map(s => s.id);
-// Možnosti začiatku pre posledný krok tvorby (texty v tvorba.json → zaciatok).
-function zaciatky() {
-  const Z = data.tvorba.zaciatok;
-  return [
-    { id: 'pribeh', nazov: Z.pribeh.nazov, popis: Z.pribeh.popis },
-    ...data.frakcie.filter(f => f.hlavnaStanica).map(f => ({ id: `frakcia:${f.id}`, nazov: `${f.hud.ikona} ${f.nazov} – ${data.stanicePodlaId[f.hlavnaStanica].nazov}`, popis: `${Z.frakcia.popis} ${f.novacik || ''}`.trim(), frakcia: f.id, stanica: f.hlavnaStanica })),
-    { id: 'nahodne', nazov: Z.nahodne.nazov, popis: Z.nahodne.popis },
-    ...(data.stanice.some(s => s.banditska) ? [{ id: 'banditi', nazov: Z.banditi.nazov, popis: Z.banditi.popis }] : []),
-  ];
-}
+// Výsledok tvorby bez zápisu: vlastnosti, zručnosti (stupne), reputácia, náboje, stanica, balíček, povaha, povolanie.
 function vypocitaj(v) {
-  const T = data.tvorba;
-  const zivot = T.zivoty.find(z => z.id === v.zivot);
-  const atributy = {};
-  for (const a of ATR()) atributy[a] = data.atributy.zaklad + Number(v.atributy?.[a] || 0) + (zivot.atribut === a ? 1 : 0);
-  const skilly = Object.fromEntries(data.skilly.skilly.map(s => [s.id, 0]));
-  const pridajSkilly = o => { for (const [k, h] of Object.entries(o || {})) skilly[k] += h; };
-  pridajSkilly(zivot.skilly);
-  const stanice = {}, reputacia = {};
-  let rys = null, naboje = T.startNaboje;
-  for (const u of T.prveRoky) {
-    const m = u.moznosti.find(x => x.id === v.prveRoky[u.id]);
-    pridajSkilly(m.skilly);
-    for (const [s, n] of Object.entries(m.stanice || {})) stanice[s] = (stanice[s] || 0) + n;
-    for (const [f, n] of Object.entries(m.reputacia || {})) reputacia[f] = (reputacia[f] || 0) + n;
-    if (m.rys) rys = m.rys;
-    naboje += m.naboje || 0;
-  }
-  // Stanica s najviac bodmi (pri remíze tá, ktorá je v stanice.json skôr).
-  let stanica = data.stanice.map(s => s.id).sort((a, b) => (stanice[b] || 0) - (stanice[a] || 0))[0], frakcia = null;
-  // Voľba začiatku: podľa príbehu (vyššie), náhodne, na hlavnej stanici frakcie, medzi banditmi.
-  const Z = T.zaciatok, z = v.zaciatok || 'pribeh';
-  if (z === 'nahodne') stanica = kocky.vyber(obyvaneStanice());
-  else if (z === 'banditi') {
-    stanica = kocky.vyber(data.stanice.filter(s => s.banditska).map(s => s.id));
-    for (const f of data.frakcie.filter(x => x.hlavnaStanica)) reputacia[f.id] = (reputacia[f.id] || 0) + Z.banditi.reputacia;
-    naboje += Z.banditi.naboje || 0;
-  } else if (z.startsWith('frakcia:')) {
-    frakcia = data.frakciePodlaId[z.slice(8)];
-    stanica = frakcia.hlavnaStanica;
-    reputacia[frakcia.id] = (reputacia[frakcia.id] || 0) + Z.frakcia.reputacia;
-  }
-  return { atributy, skilly, stanica, reputacia, rys, naboje, predmet: zivot.predmet, frakcia: frakcia?.id || null };
+  return TV.vypocitajPostavu(data.tvorba, P(), v, true);
 }
 
 function vytvor(hracId, v) {
-  const chyba = over(v);
+  const chyba = over(v, hracId);
   if (chyba) return { chyba };
   if (nacitaj(hracId)) return { chyba: 'Postavu už máš.' };
-  const r = vypocitaj(v);
-  const T = data.tvorba;
+  const r = vypocitaj(v), T = data.tvorba, B = T.balicky[r.balicek];
+  const vzhlad = TV.overVzhlad(T, v.vzhlad, require('./uspechy').ziskane(hracId)).vzhlad;
+  // Zručnosti sa ukladajú ako body skúseností (1 stupeň = bodovNaStupen bodov), rastú používaním.
+  const skilly = Object.fromEntries(Object.entries(r.zrucnosti).map(([k, n]) => [k, n * data.skilly.bodovNaStupen]));
   db.transakcia(() => {
     db.prepare(`INSERT INTO postavy (hrac_id, meno, portret, volby, rys, povolanie, atributy, skilly, naboje, stanica, obcan, zivoty, zivoty_cas, vytvorene)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`)
-      .run(hracId, v.meno.trim(), JSON.stringify(cistyPortret(v.portret)), JSON.stringify({ zivot: v.zivot, prveRoky: v.prveRoky }), r.rys,
-           v.povolanie, JSON.stringify(r.atributy), JSON.stringify(r.skilly), r.naboje, r.stanica, r.stanica, cas.teraz(), cas.teraz());
-    for (const [slot, id] of Object.entries(T.startVybava)) {
+                VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, 1, ?, ?)`)
+      .run(hracId, v.meno.trim(), JSON.stringify(vzhlad), JSON.stringify({ vek: r.vekId, kroky: Object.fromEntries(r.pribeh.map(x => [x.krok, x.moznost])) }),
+           r.povolanie, JSON.stringify(r.atributy), JSON.stringify(skilly), r.naboje, r.stanica, r.stanica, cas.teraz(), cas.teraz());
+    for (const [slot, id] of Object.entries(B.vybava)) {
       inventar.pridaj(hracId, id, 1, 'vybava');
       db.prepare("UPDATE predmety SET slot = ? WHERE hrac_id = ? AND definicia = ? AND miesto = 'vybava' AND slot IS NULL").run(slot, hracId, id);
     }
-    for (const [id, n] of Object.entries(T.startInventar)) inventar.pridaj(hracId, id, n);
-    if (r.predmet) inventar.pridaj(hracId, r.predmet, 1, 'batoh', 'kvalitne');
-    for (const f of data.frakcie) db.prepare('INSERT INTO reputacia (hrac_id, frakcia, hodnota) VALUES (?, ?, ?)').run(hracId, f.id, Math.max(-100, Math.min(100, r.reputacia[f.id] || 0)));
+    for (const [id, n] of Object.entries(B.inventar)) inventar.pridaj(hracId, id, n);
+    for (const f of data.frakcie) db.prepare('INSERT INTO reputacia (hrac_id, frakcia, hodnota) VALUES (?, ?, ?)').run(hracId, f.id, r.reputacia[f.id] || 0);
     // plné životy
     const p = nacitaj(hracId);
     db.prepare('UPDATE postavy SET zivoty = ? WHERE hrac_id = ?').run(statistiky(p).maxZivoty, hracId);
-    zapisDennik(hracId, `${v.meno.trim()} začína v roku 2035 na stanici ${data.stanicePodlaId[r.stanica].nazov}.`);
-    if (r.frakcia) require('./clenstvo').zapis(nacitaj(hracId), data.frakciePodlaId[r.frakcia]);
+    const povaha = T.povahy.find(x => x.id === r.povaha);
+    zapisDennik(hracId, `${v.meno.trim()} (${r.vek} r., ${povaha.nazov.sk.toLowerCase()}) začína v roku 2035 na stanici ${data.stanicePodlaId[r.stanica].nazov}.`);
   });
   return { ok: true };
 }
 
-// Portrét: len známe vrstvy a čísla v rozsahu (kreslí ho prehliadač).
-const PORTRET = { tvar: 4, plet: 5, vlasy: 7, farbaVlasov: 6, brada: 5, oci: 4, jazva: 4, spina: 3 };
-function cistyPortret(p) {
-  const v = {};
-  for (const [k, max] of Object.entries(PORTRET)) { const n = Math.floor(Number(p?.[k]) || 0); v[k] = n >= 0 && n < max ? n : 0; }
-  return v;
+// Zmena vzhľadu neskôr (zamknuté možnosti odomknú úspechy).
+function zmenVzhlad(p, vzhlad) {
+  const r = TV.overVzhlad(data.tvorba, vzhlad, require('./uspechy').ziskane(p.hrac_id));
+  if (r.chyba) return r;
+  db.prepare('UPDATE postavy SET portret = ? WHERE hrac_id = ?').run(JSON.stringify(r.vzhlad), p.hrac_id);
+  return { ok: true, sprava: 'Vzhľad je zmenený.' };
+}
+
+// Príbeh postavy pre prehľad: vek, povaha a vybrané možnosti (len pre postavy z novej tvorby).
+function pribehPostavy(p) {
+  const T = data.tvorba, v = p.volby;
+  if (!v?.vek) return null;
+  const r = TV.vypocitajPostavu(T, P(), v, false);
+  if (r.chyba) return null;
+  return {
+    vek: r.vek, povaha: T.povahy.find(x => x.id === r.povaha), osi: r.osi,
+    kroky: r.pribeh.map(x => { const k = T.kroky.find(y => y.id === x.krok); const m = k.moznosti.find(y => y.id === x.moznost); return { faza: k.faza, nazov: m.nazov, text: m.text }; }),
+  };
 }
 
 // ---------- Body z úrovní ----------
@@ -276,7 +245,7 @@ function prehlad(p) {
   const st = statistiky(p);
   return {
     meno: p.meno, portret: p.portret, povolanie: p.povolanie, schopnosti: p.schopnosti, rys: p.rys ? data.rysyPodlaId[p.rys] : null,
-    zivot: data.tvorba.zivoty.find(z => z.id === p.volby.zivot)?.nazov,
+    pribeh: pribehPostavy(p), vybavaKresba: kresbaVybavy(p.hrac_id),
     atributy: p.atributy, modifikatory: Object.fromEntries(ATR().map(a => [a, mod(p.atributy[a])])), skilly: p.skilly,
     naboje: p.naboje, stanica: p.stanica, zivoty: p.zivoty, krvacanie: !!p.krvacanie,
     xp: p.xp, xpOd: xpNaUroven(st.uroven), xpDo: xpNaUroven(st.uroven + 1),
@@ -285,5 +254,12 @@ function prehlad(p) {
   };
 }
 
-module.exports = { zaciatky, nacitaj, bonusy, statistiky, bonusHodu, hodNaSkill, pridajXp, trenujSkill, regeneruj, zmenZivoty, vytvor, over, vypocitaj,
-  zlepsiAtribut, zlepsiSchopnost, zmenPovolanie, zapisDennik, prehlad, uroven, xpNaUroven, mod, bodySchopnosti, bodyAtributov };
+// Čo z výbavy sa kreslí na postave: { slot: { tvar, farba } } (oblečenie, brnenie, maska, prilba, batoh).
+function kresbaVybavy(hracId) {
+  const k = {};
+  for (const [slot, r] of Object.entries(inventar.vybava(hracId))) { const d = inventar.def(r.definicia); if (d?.kresba) k[slot] = d.kresba; }
+  return k;
+}
+
+module.exports = { kresbaVybavy, zmenVzhlad, pribehPostavy, nacitaj, bonusy, statistiky, bonusHodu, hodNaSkill, pridajXp, trenujSkill, regeneruj, zmenZivoty, vytvor, over, vypocitaj,
+  zlepsiAtribut, zlepsiSchopnost, zmenPovolanie, zapisDennik, prehlad, uroven, xpNaUroven, mod, stupen, bodySchopnosti, bodyAtributov };

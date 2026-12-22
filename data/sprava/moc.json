@@ -11,7 +11,7 @@
   "skandal": {
     "_poznamka": "Pátranie po škandále vodcu alebo člena rady (skill prieskum). Úspech dá kompromitujúci materiál so silou podľa výsledku. Zverejnenie zníži dôveru stanice a podporu cieľa.",
     "cena": 25,
-    "skill": "prieskum",
+    "skill": "vsimavost",
     "dc": 14,
     "sila": {
       "ciastocny": 10,

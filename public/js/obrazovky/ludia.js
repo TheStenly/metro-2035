@@ -12,7 +12,7 @@ const PODSEKCIE = [
 ];
 const PRACE = { odpocinok: 'Odpočinok', sprievod: 'Sprievod na prieskum', zber: 'Zber v okolí', dielna: 'Práca v dielni', osetrovna: 'Ošetrovňa', kuchyna: 'Kuchyňa' };
 const ZDROJ = { klebety: ' · z klebiet', predmet: ' · z osobnej veci' };
-const STAT = { sila: 'Sila', obratnost: 'Obratnosť', vydrz: 'Výdrž', inteligencia: 'Inteligencia', vnimanie: 'Vnímavosť', charizma: 'Charizma', technika: 'Technika', medicina: 'Medicína', boj: 'Boj', obchod: 'Obchod', remeslo: 'Remeslo', plizenie: 'Plíženie', prezitie: 'Prežitie', vyjednavanie: 'Vyjednávanie', vedenie: 'Vedenie ľudí' };
+const STAT = { sila: 'Sila', obratnost: 'Obratnosť', intelekt: 'Intelekt', charizma: 'Charizma', vsimavost: 'Všímavosť', technika: 'Technika', medicina: 'Medicína', boj: 'Boj', obchod: 'Obchod', remeslo: 'Remeslo', zakradanie: 'Zakrádanie', prezitie: 'Prežitie', vyjednavanie: 'Vyjednávanie', vedenie: 'Vedenie ľudí' };
 const ZIVOTOPIS = { predVojnou: 'Pred vojnou', katastrofa: 'Deň katastrofy', prveRoky: 'Prvé roky v metre', straty: 'Straty', teraz: 'Teraz', nedokoncene: 'Nedokončené záležitosti' };
 const STAV = { zivy: '', zraneny: '🩹 zranený', zmizly: '❔ nezvestný', mrtvy: '✝ mŕtvy' };
 const farbaVztahu = h => (h >= 55 ? '#7fc06a' : h >= 10 ? '#a8b88a' : h > -10 ? 'var(--slabe)' : h > -60 ? '#d07a3a' : '#c84a3a');

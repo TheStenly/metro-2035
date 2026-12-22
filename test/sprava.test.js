@@ -23,7 +23,7 @@ test('dáta: každá stanica má vodcu, radu, zákony a prehľad', () => {
     const v = sprava.prehlad(p);
     assert.ok(!v.chyba, v.chyba);
     assert.ok(v.vodca.npc, 'na začiatku vedie NPC');
-    assert.ok(v.rada.length >= 4, `${s.id}: rada ${v.rada.length}`);
+    assert.ok(v.rada.length >= (s.mala ? 2 : 4), `${s.id}: rada ${v.rada.length}`);
     assert.equal(v.zakony.length, data.sprava.zakony.length - 1);
     for (const z of v.zakony) assert.ok(z.moznosti.every(m => m.plusy.length && m.minusy.length), `${z.id}: každý zákon má plusy aj mínusy`);
   }
@@ -51,7 +51,7 @@ test('občianstvo, vplyv s denným stropom a vstup do rady', () => {
   assert.equal(v.ja.vplyv, data.sprava.pravidla.vplyv.maxZaDen, 'denný strop vplyvu');
   assert.ok(v.rozpocet >= 650);
   // Cudzinec vplyv nezíska, občianstvo sa nedá meniť hneď znova.
-  const c = novaPostava();
+  const c = novaPostava({ stanica: 'muzeum' });
   db.prepare("UPDATE postavy SET stanica = 'andel', naboje = 100 WHERE hrac_id = ?").run(c.hrac_id);
   assert.match(sprava.daruj(postava.nacitaj(c.hrac_id), 50).sprava, /len na svojej stanici/);
   assert.ok(sprava.zmenObcianstvo(postava.nacitaj(c.hrac_id)).ok);

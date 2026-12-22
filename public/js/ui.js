@@ -1,4 +1,5 @@
 // Pomocné funkcie pre obrazovky.
+import { vzhladData, kresliPostavu } from './vzhlad.js';
 export const obsah = () => document.getElementById('obsah');
 export function esc(t) { return String(t ?? '').replace(/[&<>"']/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z])); }
 
@@ -50,6 +51,8 @@ const VLASY = ['#1e1a17', '#4a3324', '#7a5530', '#b08a4f', '#8a8a8a', '#d8d2c4']
 export function portret(p = {}, velkost = 120, obrazok = null) {
   const u = obrazok ? obrUrl(obrazok[0], obrazok[1]) : null;
   if (u) return `<img class="obr obr-portret" src="${u}" alt="Portrét" width="${velkost}" height="${velkost}" loading="lazy" decoding="async">`;
+  // Vrstvy vzhľadu zo servera (ten istý systém pre hráča, NPC aj obyvateľov). Kým nie sú načítané, kreslí sa starý portrét.
+  if (vzhladData()) return kresliPostavu(p, {}, { velkost, hlava: true, trieda: 'portret' });
   const plet = PLET[p.plet || 0], vlasy = VLASY[p.farbaVlasov || 0];
   const tvar = [[34, 42], [36, 40], [32, 44], [38, 41]][p.tvar || 0];
   const vrstvaVlasov = [
@@ -86,4 +89,3 @@ export function portret(p = {}, velkost = 120, obrazok = null) {
     ${jazva}${brada}${vrstvaVlasov}
   </svg>`;
 }
-export const PORTRET_VOLBY = { tvar: ['Oválna', 'Široká', 'Úzka', 'Hranatá'], plet: ['Svetlá', 'Stredná', 'Opálená', 'Tmavšia', 'Tmavá'], vlasy: ['Holá hlava', 'Krátke', 'Strapaté', 'Dlhšie', 'Ježko', 'Dlhé', 'Číro'], farbaVlasov: ['Čierne', 'Hnedé', 'Gaštanové', 'Plavé', 'Šedivé', 'Biele'], brada: ['Bez brady', 'Plná', 'Briadka', 'Fúzy', 'Divoká'], oci: ['Pokojné', 'Prižmúrené', 'Zamračené', 'Bystré'], jazva: ['Bez jazvy', 'Cez líce', 'Na brade', 'Na čele'], spina: ['Čistá', 'Trochu', 'Poriadne'] };

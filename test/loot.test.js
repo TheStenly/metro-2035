@@ -75,6 +75,7 @@ test('unikáty: nikdy viac kusov, ako je limit vo svete', () => {
 
 test('inventár: rovnaké jedlo v inom stave je zvlášť, presun stav zachová, odber berie najhoršie', () => {
   const p = novaPostava();
+  db.prepare("DELETE FROM predmety WHERE hrac_id = ? AND definicia = 'konzerva'").run(p.hrac_id);   // bez konzervy zo štartového balíčka
   inventar.pridaj(p.hrac_id, 'konzerva', 2, 'batoh', null, { stav: 'dobry' });
   inventar.pridaj(p.hrac_id, 'konzerva', 1, 'batoh', null, { stav: 'poskodeny' });
   inventar.pridaj(p.hrac_id, 'konzerva', 1, 'batoh', null, { stav: 'dobry' });
@@ -91,7 +92,7 @@ test('inventár: rovnaké jedlo v inom stave je zvlášť, presun stav zachová,
 });
 
 test('inventár: objem batohu obmedzuje, čo uneseš', () => {
-  const p = novaPostava({ atributy: { sila: 7, obratnost: 3, vydrz: 3, inteligencia: 3, vnimanie: 2, charizma: 1, vola: 1 } });
+  const p = novaPostava();
   const st = postava.statistiky(p);
   assert.ok(st.objem > 8 && st.objem <= 30, `objem ${st.objem}`);
   // ľahké, ale objemné veci (izolácia 0,2 kg, 0,6 l): zastaví ich objem, nie váha
@@ -177,6 +178,8 @@ test('plány: recept je zamknutý, kým neprečítaš plán; plán sa minie', ()
 
 test('recyklácia a vlastná oprava', () => {
   const p = novaPostava();
+  db.prepare("DELETE FROM predmety WHERE hrac_id = ? AND definicia IN ('srot', 'latka')").run(p.hrac_id);   // bez materiálu zo štartu
+  db.prepare("UPDATE postavy SET skilly = '{}', povolanie = 'vojak' WHERE hrac_id = ?").run(p.hrac_id);   // začiatočník bez techniky (oprava ide pomaly)
   inventar.pridaj(p.hrac_id, 'sekera_hasicska', 1, 'batoh', 'bezne', { zivotnost: 120 });
   const s = riadkyDef(p.hrac_id, 'sekera_hasicska')[0];
   assert.ok(sK20(15, () => vyroba.rozober(p, s.id)).ok);
@@ -190,6 +193,9 @@ test('recyklácia a vlastná oprava', () => {
   const m = riadkyDef(p.hrac_id, 'maceta')[0];
   assert.match(vyroba.opravSam(p, m.id).chyba, /náradie/);
   inventar.pridaj(p.hrac_id, 'kladivo', 1, 'sklad');
+  // presne 2 kusy materiálu (z rozobratia mohlo zostať čokoľvek)
+  db.prepare("DELETE FROM predmety WHERE hrac_id = ? AND definicia IN (SELECT definicia FROM predmety WHERE hrac_id = ? AND definicia != 'kladivo' AND definicia != 'maceta' AND miesto != 'vybava')").run(p.hrac_id, p.hrac_id);
+  inventar.pridaj(p.hrac_id, 'srot', 2, 'sklad');
   for (let i = 0; i < 6; i++) sK20(15, () => vyroba.opravSam(postava.nacitaj(p.hrac_id), m.id));
   const po = inventar.kusDb(p.hrac_id, m.id).zivotnost;
   assert.ok(po > 10 && po <= 90 * data.stavPodlaId.kriticky.maxOprava / 100, `životnosť ${po}`);

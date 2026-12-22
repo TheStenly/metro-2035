@@ -26,7 +26,10 @@ function polozky(zdroj) {
     frakcie: () => data.frakcie.map(f => ({ id: f.id, nazov: f.nazov, popis: f.hud.znak })),
     hrozby: () => data.frakcieInfo.hrozby.map(h => ({ id: h.id, nazov: h.nazov, popis: h.popis })),
     povolania: () => data.povolania.povolania.map(p => ({ id: p.id, nazov: p.nazov, popis: p.popis || '' })),
-    zivoty: () => data.tvorba.zivoty.map(z => ({ id: z.id, nazov: z.nazov, popis: z.popis || '' })),
+    // Karty tvorby postavy: každá možnosť každého kroku (id = krok-moznost) a veky.
+    tvorba: () => [...data.tvorba.veky.map(v => ({ id: `vek-${v.id}`, nazov: v.nazov.sk, popis: v.text.en })),
+      ...data.tvorba.kroky.flatMap(k => k.moznosti.map(m => ({ id: `${k.id}-${m.id}`, nazov: m.nazov.sk, popis: m.text.en })))],
+    vzhlad: () => data.tvorba.vzhlad.vrstvy.flatMap(v => v.moznosti.map(m => ({ id: `${v.id}-${m.id}`, nazov: `${v.nazov.sk}: ${m.nazov.sk}`, popis: m.nazov.en }))),
     ikony: () => [...data.atributy.atributy.map(a => ({ id: `atribut-${a.id}`, nazov: a.nazov, popis: a.popis || '' })), ...data.skilly.skilly.map(s => ({ id: `skill-${s.id}`, nazov: s.nazov, popis: s.popis || '' }))],
     ui: () => O().ui.map(u => ({ id: u.id, nazov: u.id, popis: u.popis, rozmer: u.rozmer, kde: u.kde })),
   };

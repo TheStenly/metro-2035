@@ -85,9 +85,9 @@ function utokHraca(hracId, s, ciel, { mierena = false, zblizka = false, extra = 
   const d = zbran ? inventar.def(zbran.definicia) : null;
   const A = p.atributy;
   let utok = kvalitaBonus(zbran) + (b.utok || 0) + extra - (st.zraneny ? data.kocky.zranenyPostih : 0);
-  if (zblizka) utok += postava.mod(A.sila) + Math.floor((p.skilly.boj_zblizka || 0) / 10) + (b.utokZblizka || 0);
+  if (zblizka) utok += postava.mod(A.sila) + postava.stupen(p.skilly.boj_zblizka) + (b.utokZblizka || 0);
   else {
-    utok += postava.mod(A.obratnost) + Math.floor((p.skilly.strelba || 0) / 10) + (b.utokStrelny || 0) + B().typyZbrani[typ][n.pasmo];
+    utok += postava.mod(A.obratnost) + postava.stupen(p.skilly.strelba) + (b.utokStrelny || 0) + B().typyZbrani[typ][n.pasmo];
     if (mierena) utok += B().mieranaBonus;
     if (s.tma && n.pasmo === 2 && !z.svetlo) utok -= B().tmaPostih;
     s.zasobnik--;
@@ -308,6 +308,7 @@ function ukonci(hracId, s) {
   const p = postava.nacitaj(hracId);
   const vysledok = { koniec: s.koniec, xp: 0, korist: {}, nalezy: [], naboje: 0, log: s.log.slice(-12), stratene: {} };
   if (s.koniec === 'vyhra') {
+    require('./uspechy').udalost(hracId, 'boj_vyhra');
     const b = postava.bonusy(p);
     for (const n of s.nepriatelia) {
       const m = data.nepriateliaPodlaId[n.id];

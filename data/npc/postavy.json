@@ -68,16 +68,15 @@
       "statistiky": {
         "sila": 9,
         "obratnost": 8,
-        "vydrz": 10,
-        "inteligencia": 12,
-        "vnimanie": 13,
+        "intelekt": 12,
+        "vsimavost": 13,
         "charizma": 15,
         "technika": 6,
         "medicina": 3,
         "boj": 7,
         "obchod": 18,
         "remeslo": 6,
-        "plizenie": 7,
+        "zakradanie": 7,
         "prezitie": 9,
         "vyjednavanie": 16,
         "vedenie": 9
@@ -373,16 +372,15 @@
       "statistiky": {
         "sila": 7,
         "obratnost": 12,
-        "vydrz": 9,
-        "inteligencia": 17,
-        "vnimanie": 14,
+        "intelekt": 17,
+        "vsimavost": 14,
         "charizma": 13,
         "technika": 8,
         "medicina": 19,
         "boj": 5,
         "obchod": 6,
         "remeslo": 10,
-        "plizenie": 6,
+        "zakradanie": 6,
         "prezitie": 11,
         "vyjednavanie": 12,
         "vedenie": 13
@@ -630,16 +628,15 @@
       "statistiky": {
         "sila": 9,
         "obratnost": 7,
-        "vydrz": 10,
-        "inteligencia": 15,
-        "vnimanie": 12,
+        "intelekt": 15,
+        "vsimavost": 12,
         "charizma": 17,
         "technika": 7,
         "medicina": 4,
         "boj": 8,
         "obchod": 11,
         "remeslo": 5,
-        "plizenie": 4,
+        "zakradanie": 4,
         "prezitie": 9,
         "vyjednavanie": 15,
         "vedenie": 18
@@ -952,16 +949,15 @@
       "statistiky": {
         "sila": 5,
         "obratnost": 7,
-        "vydrz": 6,
-        "inteligencia": 10,
-        "vnimanie": 13,
+        "intelekt": 10,
+        "vsimavost": 13,
         "charizma": 12,
         "technika": 4,
         "medicina": 7,
         "boj": 2,
         "obchod": 10,
         "remeslo": 12,
-        "plizenie": 5,
+        "zakradanie": 5,
         "prezitie": 10,
         "vyjednavanie": 9,
         "vedenie": 5
@@ -1185,16 +1181,15 @@
       "statistiky": {
         "sila": 16,
         "obratnost": 12,
-        "vydrz": 16,
-        "inteligencia": 10,
-        "vnimanie": 14,
+        "intelekt": 10,
+        "vsimavost": 14,
         "charizma": 11,
         "technika": 8,
         "medicina": 8,
         "boj": 17,
         "obchod": 5,
         "remeslo": 7,
-        "plizenie": 9,
+        "zakradanie": 9,
         "prezitie": 15,
         "vyjednavanie": 8,
         "vedenie": 14
@@ -1458,16 +1453,15 @@
       "statistiky": {
         "sila": 6,
         "obratnost": 8,
-        "vydrz": 8,
-        "inteligencia": 16,
-        "vnimanie": 12,
+        "intelekt": 16,
+        "vsimavost": 12,
         "charizma": 16,
         "technika": 5,
         "medicina": 6,
         "boj": 4,
         "obchod": 7,
         "remeslo": 6,
-        "plizenie": 6,
+        "zakradanie": 6,
         "prezitie": 7,
         "vyjednavanie": 14,
         "vedenie": 15
@@ -1743,16 +1737,15 @@
       "statistiky": {
         "sila": 9,
         "obratnost": 16,
-        "vydrz": 13,
-        "inteligencia": 11,
-        "vnimanie": 18,
+        "intelekt": 11,
+        "vsimavost": 18,
         "charizma": 6,
         "technika": 7,
         "medicina": 7,
         "boj": 10,
         "obchod": 5,
         "remeslo": 8,
-        "plizenie": 17,
+        "zakradanie": 17,
         "prezitie": 17,
         "vyjednavanie": 5,
         "vedenie": 4
@@ -1989,16 +1982,15 @@
       "statistiky": {
         "sila": 15,
         "obratnost": 8,
-        "vydrz": 14,
-        "inteligencia": 11,
-        "vnimanie": 12,
+        "intelekt": 11,
+        "vsimavost": 12,
         "charizma": 12,
         "technika": 8,
         "medicina": 4,
         "boj": 11,
         "obchod": 17,
         "remeslo": 7,
-        "plizenie": 5,
+        "zakradanie": 5,
         "prezitie": 13,
         "vyjednavanie": 15,
         "vedenie": 12
@@ -2225,16 +2217,15 @@
       "statistiky": {
         "sila": 8,
         "obratnost": 13,
-        "vydrz": 9,
-        "inteligencia": 14,
-        "vnimanie": 11,
+        "intelekt": 14,
+        "vsimavost": 11,
         "charizma": 10,
         "technika": 7,
         "medicina": 15,
         "boj": 4,
         "obchod": 8,
         "remeslo": 11,
-        "plizenie": 5,
+        "zakradanie": 5,
         "prezitie": 8,
         "vyjednavanie": 8,
         "vedenie": 6
@@ -2450,16 +2441,15 @@
       "statistiky": {
         "sila": 7,
         "obratnost": 9,
-        "vydrz": 8,
-        "inteligencia": 17,
-        "vnimanie": 15,
+        "intelekt": 17,
+        "vsimavost": 15,
         "charizma": 17,
         "technika": 6,
         "medicina": 3,
         "boj": 5,
         "obchod": 17,
         "remeslo": 4,
-        "plizenie": 10,
+        "zakradanie": 10,
         "prezitie": 6,
         "vyjednavanie": 19,
         "vedenie": 14
@@ -2724,16 +2714,15 @@
       "statistiky": {
         "sila": 15,
         "obratnost": 16,
-        "vydrz": 17,
-        "inteligencia": 10,
-        "vnimanie": 13,
+        "intelekt": 10,
+        "vsimavost": 13,
         "charizma": 12,
         "technika": 6,
         "medicina": 6,
         "boj": 11,
         "obchod": 7,
         "remeslo": 6,
-        "plizenie": 10,
+        "zakradanie": 10,
         "prezitie": 14,
         "vyjednavanie": 8,
         "vedenie": 7
@@ -2962,16 +2951,15 @@
       "statistiky": {
         "sila": 8,
         "obratnost": 15,
-        "vydrz": 10,
-        "inteligencia": 13,
-        "vnimanie": 16,
+        "intelekt": 13,
+        "vsimavost": 16,
         "charizma": 15,
         "technika": 9,
         "medicina": 5,
         "boj": 9,
         "obchod": 15,
         "remeslo": 6,
-        "plizenie": 17,
+        "zakradanie": 17,
         "prezitie": 12,
         "vyjednavanie": 16,
         "vedenie": 7
@@ -3217,16 +3205,15 @@
       "statistiky": {
         "sila": 9,
         "obratnost": 8,
-        "vydrz": 12,
-        "inteligencia": 9,
-        "vnimanie": 10,
+        "intelekt": 9,
+        "vsimavost": 10,
         "charizma": 13,
         "technika": 5,
         "medicina": 6,
         "boj": 4,
         "obchod": 11,
         "remeslo": 13,
-        "plizenie": 4,
+        "zakradanie": 4,
         "prezitie": 11,
         "vyjednavanie": 10,
         "vedenie": 9
@@ -3451,16 +3438,15 @@
       "statistiky": {
         "sila": 14,
         "obratnost": 13,
-        "vydrz": 15,
-        "inteligencia": 12,
-        "vnimanie": 14,
+        "intelekt": 12,
+        "vsimavost": 14,
         "charizma": 11,
         "technika": 9,
         "medicina": 9,
         "boj": 18,
         "obchod": 6,
         "remeslo": 7,
-        "plizenie": 10,
+        "zakradanie": 10,
         "prezitie": 15,
         "vyjednavanie": 9,
         "vedenie": 16
@@ -3686,16 +3672,15 @@
       "statistiky": {
         "sila": 7,
         "obratnost": 12,
-        "vydrz": 8,
-        "inteligencia": 14,
-        "vnimanie": 15,
+        "intelekt": 14,
+        "vsimavost": 15,
         "charizma": 14,
         "technika": 8,
         "medicina": 4,
         "boj": 6,
         "obchod": 18,
         "remeslo": 5,
-        "plizenie": 14,
+        "zakradanie": 14,
         "prezitie": 10,
         "vyjednavanie": 15,
         "vedenie": 6
@@ -3931,16 +3916,15 @@
       "statistiky": {
         "sila": 5,
         "obratnost": 6,
-        "vydrz": 7,
-        "inteligencia": 15,
-        "vnimanie": 14,
+        "intelekt": 15,
+        "vsimavost": 14,
         "charizma": 13,
         "technika": 4,
         "medicina": 14,
         "boj": 2,
         "obchod": 8,
         "remeslo": 12,
-        "plizenie": 7,
+        "zakradanie": 7,
         "prezitie": 13,
         "vyjednavanie": 11,
         "vedenie": 8
@@ -4151,16 +4135,15 @@
       "statistiky": {
         "sila": 4,
         "obratnost": 6,
-        "vydrz": 5,
-        "inteligencia": 18,
-        "vnimanie": 15,
+        "intelekt": 18,
+        "vsimavost": 15,
         "charizma": 12,
         "technika": 6,
         "medicina": 5,
         "boj": 2,
         "obchod": 15,
         "remeslo": 8,
-        "plizenie": 5,
+        "zakradanie": 5,
         "prezitie": 6,
         "vyjednavanie": 13,
         "vedenie": 6
@@ -4377,16 +4360,15 @@
       "statistiky": {
         "sila": 11,
         "obratnost": 14,
-        "vydrz": 12,
-        "inteligencia": 12,
-        "vnimanie": 13,
+        "intelekt": 12,
+        "vsimavost": 13,
         "charizma": 17,
         "technika": 6,
         "medicina": 5,
         "boj": 12,
         "obchod": 5,
         "remeslo": 6,
-        "plizenie": 12,
+        "zakradanie": 12,
         "prezitie": 14,
         "vyjednavanie": 10,
         "vedenie": 17
@@ -4646,16 +4628,15 @@
       "statistiky": {
         "sila": 19,
         "obratnost": 9,
-        "vydrz": 18,
-        "inteligencia": 9,
-        "vnimanie": 10,
+        "intelekt": 9,
+        "vsimavost": 10,
         "charizma": 11,
         "technika": 10,
         "medicina": 5,
         "boj": 14,
         "obchod": 6,
         "remeslo": 15,
-        "plizenie": 6,
+        "zakradanie": 6,
         "prezitie": 15,
         "vyjednavanie": 8,
         "vedenie": 9
@@ -4867,16 +4848,15 @@
       "statistiky": {
         "sila": 5,
         "obratnost": 9,
-        "vydrz": 6,
-        "inteligencia": 12,
-        "vnimanie": 17,
+        "intelekt": 12,
+        "vsimavost": 17,
         "charizma": 8,
         "technika": 4,
         "medicina": 6,
         "boj": 3,
         "obchod": 4,
         "remeslo": 5,
-        "plizenie": 14,
+        "zakradanie": 14,
         "prezitie": 10,
         "vyjednavanie": 6,
         "vedenie": 3
@@ -5092,16 +5072,15 @@
       "statistiky": {
         "sila": 16,
         "obratnost": 12,
-        "vydrz": 14,
-        "inteligencia": 14,
-        "vnimanie": 15,
+        "intelekt": 14,
+        "vsimavost": 15,
         "charizma": 14,
         "technika": 7,
         "medicina": 5,
         "boj": 16,
         "obchod": 13,
         "remeslo": 5,
-        "plizenie": 10,
+        "zakradanie": 10,
         "prezitie": 13,
         "vyjednavanie": 14,
         "vedenie": 15
@@ -5326,16 +5305,15 @@
       "statistiky": {
         "sila": 7,
         "obratnost": 6,
-        "vydrz": 9,
-        "inteligencia": 14,
-        "vnimanie": 14,
+        "intelekt": 14,
+        "vsimavost": 14,
         "charizma": 16,
         "technika": 4,
         "medicina": 9,
         "boj": 3,
         "obchod": 6,
         "remeslo": 7,
-        "plizenie": 5,
+        "zakradanie": 5,
         "prezitie": 9,
         "vyjednavanie": 17,
         "vedenie": 12
@@ -5599,16 +5577,15 @@
       "statistiky": {
         "sila": 13,
         "obratnost": 10,
-        "vydrz": 12,
-        "inteligencia": 16,
-        "vnimanie": 13,
+        "intelekt": 16,
+        "vsimavost": 13,
         "charizma": 8,
         "technika": 19,
         "medicina": 6,
         "boj": 9,
         "obchod": 9,
         "remeslo": 19,
-        "plizenie": 4,
+        "zakradanie": 4,
         "prezitie": 11,
         "vyjednavanie": 7,
         "vedenie": 9
@@ -5851,16 +5828,15 @@
       "statistiky": {
         "sila": 11,
         "obratnost": 12,
-        "vydrz": 12,
-        "inteligencia": 11,
-        "vnimanie": 13,
+        "intelekt": 11,
+        "vsimavost": 13,
         "charizma": 12,
         "technika": 7,
         "medicina": 13,
         "boj": 7,
         "obchod": 6,
         "remeslo": 6,
-        "plizenie": 7,
+        "zakradanie": 7,
         "prezitie": 12,
         "vyjednavanie": 9,
         "vedenie": 9
@@ -6081,16 +6057,15 @@
       "statistiky": {
         "sila": 8,
         "obratnost": 9,
-        "vydrz": 10,
-        "inteligencia": 18,
-        "vnimanie": 13,
+        "intelekt": 18,
+        "vsimavost": 13,
         "charizma": 12,
         "technika": 18,
         "medicina": 5,
         "boj": 6,
         "obchod": 10,
         "remeslo": 12,
-        "plizenie": 5,
+        "zakradanie": 5,
         "prezitie": 9,
         "vyjednavanie": 12,
         "vedenie": 16
@@ -6319,16 +6294,15 @@
       "statistiky": {
         "sila": 9,
         "obratnost": 13,
-        "vydrz": 11,
-        "inteligencia": 13,
-        "vnimanie": 12,
+        "intelekt": 13,
+        "vsimavost": 12,
         "charizma": 10,
         "technika": 14,
         "medicina": 4,
         "boj": 7,
         "obchod": 6,
         "remeslo": 14,
-        "plizenie": 9,
+        "zakradanie": 9,
         "prezitie": 8,
         "vyjednavanie": 6,
         "vedenie": 4
@@ -6574,16 +6548,15 @@
       "statistiky": {
         "sila": 8,
         "obratnost": 7,
-        "vydrz": 7,
-        "inteligencia": 12,
-        "vnimanie": 14,
+        "intelekt": 12,
+        "vsimavost": 14,
         "charizma": 11,
         "technika": 13,
         "medicina": 5,
         "boj": 4,
         "obchod": 6,
         "remeslo": 11,
-        "plizenie": 5,
+        "zakradanie": 5,
         "prezitie": 12,
         "vyjednavanie": 8,
         "vedenie": 9
@@ -6781,16 +6754,15 @@
       "statistiky": {
         "sila": 7,
         "obratnost": 13,
-        "vydrz": 11,
-        "inteligencia": 16,
-        "vnimanie": 17,
+        "intelekt": 16,
+        "vsimavost": 17,
         "charizma": 10,
         "technika": 11,
         "medicina": 5,
         "boj": 6,
         "obchod": 12,
         "remeslo": 10,
-        "plizenie": 13,
+        "zakradanie": 13,
         "prezitie": 14,
         "vyjednavanie": 11,
         "vedenie": 6
@@ -7042,16 +7014,15 @@
       "statistiky": {
         "sila": 10,
         "obratnost": 8,
-        "vydrz": 11,
-        "inteligencia": 15,
-        "vnimanie": 14,
+        "intelekt": 15,
+        "vsimavost": 14,
         "charizma": 13,
         "technika": 12,
         "medicina": 9,
         "boj": 14,
         "obchod": 7,
         "remeslo": 8,
-        "plizenie": 6,
+        "zakradanie": 6,
         "prezitie": 14,
         "vyjednavanie": 11,
         "vedenie": 17
@@ -7254,16 +7225,15 @@
       "statistiky": {
         "sila": 12,
         "obratnost": 16,
-        "vydrz": 15,
-        "inteligencia": 16,
-        "vnimanie": 18,
+        "intelekt": 16,
+        "vsimavost": 18,
         "charizma": 8,
         "technika": 16,
         "medicina": 10,
         "boj": 14,
         "obchod": 5,
         "remeslo": 10,
-        "plizenie": 19,
+        "zakradanie": 19,
         "prezitie": 18,
         "vyjednavanie": 6,
         "vedenie": 8
@@ -7396,16 +7366,15 @@
       "statistiky": {
         "sila": 5,
         "obratnost": 8,
-        "vydrz": 8,
-        "inteligencia": 17,
-        "vnimanie": 15,
+        "intelekt": 17,
+        "vsimavost": 15,
         "charizma": 18,
         "technika": 5,
         "medicina": 5,
         "boj": 3,
         "obchod": 12,
         "remeslo": 5,
-        "plizenie": 8,
+        "zakradanie": 8,
         "prezitie": 8,
         "vyjednavanie": 20,
         "vedenie": 14
@@ -7635,16 +7604,15 @@
       "statistiky": {
         "sila": 5,
         "obratnost": 7,
-        "vydrz": 6,
-        "inteligencia": 19,
-        "vnimanie": 14,
+        "intelekt": 19,
+        "vsimavost": 14,
         "charizma": 10,
         "technika": 15,
         "medicina": 14,
         "boj": 2,
         "obchod": 6,
         "remeslo": 13,
-        "plizenie": 4,
+        "zakradanie": 4,
         "prezitie": 6,
         "vyjednavanie": 8,
         "vedenie": 9
@@ -7843,16 +7811,15 @@
       "statistiky": {
         "sila": 8,
         "obratnost": 9,
-        "vydrz": 9,
-        "inteligencia": 15,
-        "vnimanie": 13,
+        "intelekt": 15,
+        "vsimavost": 13,
         "charizma": 14,
         "technika": 6,
         "medicina": 4,
         "boj": 6,
         "obchod": 19,
         "remeslo": 6,
-        "plizenie": 6,
+        "zakradanie": 6,
         "prezitie": 8,
         "vyjednavanie": 15,
         "vedenie": 13
@@ -8139,16 +8106,15 @@
       "statistiky": {
         "sila": 15,
         "obratnost": 13,
-        "vydrz": 16,
-        "inteligencia": 9,
-        "vnimanie": 17,
+        "intelekt": 9,
+        "vsimavost": 17,
         "charizma": 6,
         "technika": 7,
         "medicina": 8,
         "boj": 15,
         "obchod": 8,
         "remeslo": 12,
-        "plizenie": 15,
+        "zakradanie": 15,
         "prezitie": 19,
         "vyjednavanie": 5,
         "vedenie": 5
@@ -8326,16 +8292,15 @@
       "statistiky": {
         "sila": 7,
         "obratnost": 16,
-        "vydrz": 11,
-        "inteligencia": 13,
-        "vnimanie": 15,
+        "intelekt": 13,
+        "vsimavost": 15,
         "charizma": 13,
         "technika": 6,
         "medicina": 10,
         "boj": 8,
         "obchod": 12,
         "remeslo": 8,
-        "plizenie": 17,
+        "zakradanie": 17,
         "prezitie": 13,
         "vyjednavanie": 12,
         "vedenie": 6
@@ -8563,16 +8528,15 @@
       "statistiky": {
         "sila": 10,
         "obratnost": 8,
-        "vydrz": 12,
-        "inteligencia": 15,
-        "vnimanie": 16,
+        "intelekt": 15,
+        "vsimavost": 16,
         "charizma": 17,
         "technika": 6,
         "medicina": 4,
         "boj": 12,
         "obchod": 9,
         "remeslo": 5,
-        "plizenie": 9,
+        "zakradanie": 9,
         "prezitie": 10,
         "vyjednavanie": 15,
         "vedenie": 18
@@ -8838,16 +8802,15 @@
       "statistiky": {
         "sila": 16,
         "obratnost": 12,
-        "vydrz": 15,
-        "inteligencia": 9,
-        "vnimanie": 12,
+        "intelekt": 9,
+        "vsimavost": 12,
         "charizma": 13,
         "technika": 5,
         "medicina": 4,
         "boj": 17,
         "obchod": 5,
         "remeslo": 6,
-        "plizenie": 8,
+        "zakradanie": 8,
         "prezitie": 11,
         "vyjednavanie": 8,
         "vedenie": 14
@@ -9094,16 +9057,15 @@
       "statistiky": {
         "sila": 7,
         "obratnost": 9,
-        "vydrz": 8,
-        "inteligencia": 18,
-        "vnimanie": 16,
+        "intelekt": 18,
+        "vsimavost": 16,
         "charizma": 10,
         "technika": 12,
         "medicina": 18,
         "boj": 4,
         "obchod": 6,
         "remeslo": 8,
-        "plizenie": 10,
+        "zakradanie": 10,
         "prezitie": 8,
         "vyjednavanie": 9,
         "vedenie": 7
@@ -9358,16 +9320,15 @@
       "statistiky": {
         "sila": 9,
         "obratnost": 10,
-        "vydrz": 10,
-        "inteligencia": 12,
-        "vnimanie": 13,
+        "intelekt": 12,
+        "vsimavost": 13,
         "charizma": 12,
         "technika": 11,
         "medicina": 3,
         "boj": 7,
         "obchod": 16,
         "remeslo": 10,
-        "plizenie": 9,
+        "zakradanie": 9,
         "prezitie": 8,
         "vyjednavanie": 13,
         "vedenie": 6
@@ -9605,16 +9566,15 @@
       "statistiky": {
         "sila": 6,
         "obratnost": 7,
-        "vydrz": 8,
-        "inteligencia": 17,
-        "vnimanie": 14,
+        "intelekt": 17,
+        "vsimavost": 14,
         "charizma": 14,
         "technika": 5,
         "medicina": 4,
         "boj": 3,
         "obchod": 16,
         "remeslo": 4,
-        "plizenie": 6,
+        "zakradanie": 6,
         "prezitie": 5,
         "vyjednavanie": 17,
         "vedenie": 13
@@ -9864,16 +9824,15 @@
       "statistiky": {
         "sila": 13,
         "obratnost": 12,
-        "vydrz": 15,
-        "inteligencia": 12,
-        "vnimanie": 13,
+        "intelekt": 12,
+        "vsimavost": 13,
         "charizma": 15,
         "technika": 8,
         "medicina": 5,
         "boj": 10,
         "obchod": 11,
         "remeslo": 8,
-        "plizenie": 9,
+        "zakradanie": 9,
         "prezitie": 14,
         "vyjednavanie": 11,
         "vedenie": 15
@@ -10125,16 +10084,15 @@
       "statistiky": {
         "sila": 5,
         "obratnost": 4,
-        "vydrz": 6,
-        "inteligencia": 16,
-        "vnimanie": 14,
+        "intelekt": 16,
+        "vsimavost": 14,
         "charizma": 16,
         "technika": 4,
         "medicina": 3,
         "boj": 4,
         "obchod": 8,
         "remeslo": 3,
-        "plizenie": 5,
+        "zakradanie": 5,
         "prezitie": 5,
         "vyjednavanie": 15,
         "vedenie": 17
@@ -10383,16 +10341,15 @@
       "statistiky": {
         "sila": 7,
         "obratnost": 9,
-        "vydrz": 9,
-        "inteligencia": 17,
-        "vnimanie": 17,
+        "intelekt": 17,
+        "vsimavost": 17,
         "charizma": 11,
         "technika": 8,
         "medicina": 4,
         "boj": 6,
         "obchod": 7,
         "remeslo": 5,
-        "plizenie": 15,
+        "zakradanie": 15,
         "prezitie": 7,
         "vyjednavanie": 14,
         "vedenie": 14
@@ -10632,16 +10589,15 @@
       "statistiky": {
         "sila": 8,
         "obratnost": 10,
-        "vydrz": 10,
-        "inteligencia": 13,
-        "vnimanie": 13,
+        "intelekt": 13,
+        "vsimavost": 13,
         "charizma": 12,
         "technika": 7,
         "medicina": 6,
         "boj": 4,
         "obchod": 14,
         "remeslo": 9,
-        "plizenie": 6,
+        "zakradanie": 6,
         "prezitie": 9,
         "vyjednavanie": 10,
         "vedenie": 11
@@ -10890,16 +10846,15 @@
       "statistiky": {
         "sila": 8,
         "obratnost": 13,
-        "vydrz": 10,
-        "inteligencia": 17,
-        "vnimanie": 15,
+        "intelekt": 17,
+        "vsimavost": 15,
         "charizma": 9,
         "technika": 9,
         "medicina": 19,
         "boj": 4,
         "obchod": 6,
         "remeslo": 10,
-        "plizenie": 7,
+        "zakradanie": 7,
         "prezitie": 9,
         "vyjednavanie": 8,
         "vedenie": 6
@@ -11039,6 +10994,4058 @@
       ],
       "osobnyPredmet": "osobne_ivo_hron",
       "chronotyp": "sova",
+      "sluzba": "lekar"
+    },
+    {
+      "id": "bara_kosova",
+      "meno": "Barbora „Bára“ Kosová",
+      "vek": 39,
+      "pohlavie": "žena",
+      "stanica": "namesti_republiky",
+      "frakcia": "cech",
+      "dolezitost": "vyznamna",
+      "typ": "Obchodník",
+      "povolanieKedysi": "predavačka na Havelskom trhu",
+      "povolanie": "správkyňa trhu a obchodníčka",
+      "narodenie": "Praha-Žižkov",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 3,
+        "plet": 1,
+        "vlasy": 1,
+        "farbaVlasov": 5,
+        "brada": 0,
+        "oci": 2,
+        "jazva": 0
+      },
+      "vzhlad": "Drobná, rýchla, s krikľavou šatkou a zástěrou plnou vreciek. Na krku nosí malé mosadzné váhy.",
+      "znaky": [
+        "mosadzné váhy",
+        "krikľavá šatka"
+      ],
+      "hlas": "Hlasná, smeje sa skôr, ako dopovieš vtip.",
+      "osobnost": [
+        "veselá",
+        "vypočítavá",
+        "štedrá k deťom"
+      ],
+      "silne": [
+        "vie odhadnúť cenu čohokoľvek",
+        "ľudia jej veria"
+      ],
+      "slabe": [
+        "nevie odmietnuť dobrý obchod",
+        "klebetí"
+      ],
+      "strachy": [
+        "prázdny trh",
+        "Florenc za chrbtom"
+      ],
+      "tuzby": [
+        "trh, kam príde celé metro"
+      ],
+      "moralka": "Poctivá váha je polovica obchodu. Druhá polovica je úsmev.",
+      "politika": {
+        "smer": "obchodná republika",
+        "vedenie": 1,
+        "popis": "Šafránek je opatrný, ale obchod drží pri živote všetkých."
+      },
+      "viera": "verí na šťastie",
+      "zivotopis": {
+        "predVojnou": "Predávala na Havelskom trhu drevené hračky turistom a jahody Pražanom.",
+        "katastrofa": "Bola pri stánku, keď zavýli sirény. Zbalila kasu a utekala do metra – s jahodami.",
+        "prveRoky": "Z prvých výmen na nástupišti spravila trh. Prvé váhy si požičala z lekárne.",
+        "straty": "Brat zostal hore, aby zatvoril stánok.",
+        "teraz": "Vedie trh a za Cech rozdeľuje miesta pre stánky.",
+        "nedokoncene": "Chce otvoriť cestu karavánam cez Florenc bez výpalného."
+      },
+      "statistiky": {
+        "sila": 7,
+        "obratnost": 12,
+        "intelekt": 11,
+        "vsimavost": 14,
+        "charizma": 16,
+        "technika": 6,
+        "medicina": 4,
+        "boj": 6,
+        "obchod": 17,
+        "remeslo": 7,
+        "zakradanie": 9,
+        "prezitie": 10,
+        "vyjednavanie": 15,
+        "vedenie": 13
+      },
+      "specializacia": "vyjednavac",
+      "tajomstva": [
+        {
+          "id": "vahy",
+          "text": "Jej mosadzné váhy sú o dva gramy ľahšie. Vie o tom. Používa ich len na bohatých.",
+          "dovera": 50
+        },
+        {
+          "id": "brat",
+          "text": "Verí, že brat žije v Metre 2. Platí pašerákom za správy.",
+          "dovera": 65
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "matej_soucek",
+          "typ": "spolupráca",
+          "popis": "Matěj stráži trh, ona platí stráž."
+        },
+        {
+          "npc": "hana_brezinova",
+          "typ": "rešpekt",
+          "popis": "Hana jej vyčíta, že trh je pre bohatých. Má pravdu."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 6.5,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "otvára stánky a vyberá poplatky"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "chodí medzi stánkami a zjednáva"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "počíta tržbu a klebetí"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Na tebe nezarobím ani na tebe nestratím. Choď.",
+          "neutral": "Kupuješ, predáváš, alebo len zíváš? Všechno se dá zařídit!",
+          "priatel": "Pro tebe? Speciální cena. Tentokrát doopravdy."
+        },
+        "temy": [
+          {
+            "id": "trh",
+            "otazka": "Ako funguje trh?",
+            "odpoved": "Platíš místo, platíš stráž, platíš mně. A pak vyděláš. Někdy.",
+            "dovera": 0
+          },
+          {
+            "id": "florenc",
+            "otazka": "Prečo sa bojíte Florenca?",
+            "odpoved": "Protože je hned vedle. A protože tam vážej lidi, ne zboží.",
+            "dovera": 25
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "jedlo",
+          "suroviny"
+        ],
+        "predmety": [
+          "cokolada",
+          "caj_cierny"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "falosne_vahy",
+        "nazov": "Falošné váhy",
+        "popis": "Na trhu niekto predáva so sfalšovanými váhami a Bára chce vedieť kto, skôr než sa trh rozpadne na hádky.",
+        "dovera": 15,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "namesti_republiky",
+            "miesto": "Sklady trhu",
+            "text": "Prehľadaj sklady trhu – podvodník tam schováva závažia."
+          },
+          {
+            "typ": "volba",
+            "text": "V sklade nájdeš vydlabané závažia a zoznam mien. Jedno z nich je Bárino.",
+            "moznosti": [
+              {
+                "text": "Priniesť dôkazy Báre a nič sa nepýtať.",
+                "efekty": {
+                  "dovera": {
+                    "bara_kosova": 30
+                  },
+                  "naboje": 50,
+                  "xp": 40,
+                  "vplyv": {
+                    "namesti_republiky": 10
+                  },
+                  "historia": "Na trhu na Náměstí Republiky zhabali falošné závažia."
+                },
+                "koniec": "dobry"
+              },
+              {
+                "text": "Ukázať zoznam celému trhu – aj s jej menom.",
+                "efekty": {
+                  "dovera": {
+                    "bara_kosova": -30,
+                    "hana_brezinova": 30
+                  },
+                  "naboje": 20,
+                  "xp": 40,
+                  "reputacia": {
+                    "cech": -5
+                  },
+                  "historia": "Trh na Náměstí Republiky sa dozvedel, že vážila aj správkyňa."
+                },
+                "koniec": "zly"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "mikina",
+        "batoh": "batoh_skolsky",
+        "chladna": "noz"
+      },
+      "veci": [
+        [
+          "konzerva",
+          2
+        ]
+      ],
+      "osobnyPredmet": "osobne_bara_kosova",
+      "chronotyp": "skovranok",
+      "sluzba": "obchod"
+    },
+    {
+      "id": "matej_soucek",
+      "meno": "Matěj Souček",
+      "vek": 46,
+      "pohlavie": "muž",
+      "stanica": "namesti_republiky",
+      "frakcia": "cech",
+      "dolezitost": "vyznamna",
+      "typ": "Vojak",
+      "povolanieKedysi": "príslušník mestskej polície",
+      "povolanie": "veliteľ trhovej stráže",
+      "narodenie": "Praha-Libeň",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 1,
+        "plet": 3,
+        "vlasy": 5,
+        "farbaVlasov": 0,
+        "brada": 4,
+        "oci": 3,
+        "jazva": 1
+      },
+      "vzhlad": "Široký chlap v policajnej bunde bez nášiviek. Obušok nosí za opaskom aj na obed.",
+      "znaky": [
+        "policajná bunda",
+        "obušok"
+      ],
+      "hlas": "Krátke vety, žiadne zbytočné slová.",
+      "osobnost": [
+        "disciplinovaný",
+        "podozrievavý",
+        "verný"
+      ],
+      "silne": [
+        "drží poriadok bez krviprelievania",
+        "pamätá si tváre"
+      ],
+      "slabe": [
+        "neverí nikomu z Florenca",
+        "nevie odpúšťať"
+      ],
+      "strachy": [
+        "útok Čiernej stráže",
+        "že bude zase len sledovať"
+      ],
+      "tuzby": [
+        "pokoj na trhu"
+      ],
+      "moralka": "Poriadok je, keď sa obchodník nemusí báť.",
+      "politika": {
+        "smer": "Cech",
+        "vedenie": 1,
+        "popis": "Kým Cech platí stráž, Cech má moju lojalitu."
+      },
+      "viera": "neveriaci",
+      "zivotopis": {
+        "predVojnou": "Mestský policajt, ktorý pokutoval stánkarov na Námestí Republiky.",
+        "katastrofa": "Riadil dopravu, keď zavýli sirény. Posledné auto, ktoré zastavil, vyviezlo deti z centra.",
+        "prveRoky": "Zo stánkarov, ktorých kedysi pokutoval, spravil prvú trhovú stráž.",
+        "straty": "Partner zo služby zahynul pri prvom útoku na trh.",
+        "teraz": "Veliteľ stráže trhu – dvanásť ľudí, tri pušky.",
+        "nedokoncene": "Chce stráž, ktorá ubráni trh aj pred Florencom."
+      },
+      "statistiky": {
+        "sila": 15,
+        "obratnost": 11,
+        "intelekt": 9,
+        "vsimavost": 14,
+        "charizma": 10,
+        "technika": 7,
+        "medicina": 6,
+        "boj": 14,
+        "obchod": 7,
+        "remeslo": 6,
+        "zakradanie": 7,
+        "prezitie": 12,
+        "vyjednavanie": 9,
+        "vedenie": 13
+      },
+      "specializacia": "bojovnik",
+      "tajomstva": [
+        {
+          "id": "zbrane",
+          "text": "Polovica pušiek stráže nemá náboje. Vie o tom len on.",
+          "dovera": 45
+        },
+        {
+          "id": "florenc",
+          "text": "Raz pustil na trh agenta Čiernej stráže za úplatok. Nikto to nevie.",
+          "dovera": 70
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "bara_kosova",
+          "typ": "spolupráca",
+          "popis": "Bára platí, on stráži."
+        },
+        {
+          "npc": "radim_kroupa",
+          "typ": "nenávisť",
+          "popis": "Kroupov človek zabil jeho partnera."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje so strážou"
+        },
+        {
+          "od": 6,
+          "typ": "hliadka",
+          "miesto": "hliadka",
+          "text": "obchádza trh"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "hliadka",
+          "miesto": "nastupiste",
+          "text": "stráži vstup od Florenca"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "hrá karty so strážou"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Ruce tak, abych je viděl.",
+          "neutral": "Na trhu se nekrade. Nikdy.",
+          "priatel": "Jsi v pořádku. Trh je díky tobě klidnější."
+        },
+        "temy": [
+          {
+            "id": "straz",
+            "otazka": "Koľko vás je?",
+            "odpoved": "Dost. Ať si to Florenc myslí.",
+            "dovera": 0
+          },
+          {
+            "id": "naboje",
+            "otazka": "Máte dosť nábojov?",
+            "odpoved": "...Ne. A neříkej to nahlas.",
+            "dovera": 40
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "municia",
+          "zbrane"
+        ],
+        "predmety": [
+          "strelivo_pistol",
+          "suchare_armadne"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "naboje_pre_straz",
+        "nazov": "Náboje pre stráž",
+        "popis": "Souček potrebuje náboje do pištolí stráže, aby trh prestal byť ľahkou korisťou.",
+        "dovera": 20,
+        "kroky": [
+          {
+            "typ": "doniest",
+            "predmet": "strelivo_pistol",
+            "pocet": 10,
+            "text": "Prines 10 nábojov do pištole."
+          }
+        ],
+        "odmena": {
+          "dovera": {
+            "matej_soucek": 30
+          },
+          "naboje": 40,
+          "xp": 50,
+          "vplyv": {
+            "namesti_republiky": 15
+          },
+          "reputacia": {
+            "cech": 5
+          },
+          "historia": "Trhová stráž na Náměstí Republiky má zase náboje."
+        }
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "vesta_policajna",
+        "hlavna": "pistol_stara",
+        "chladna": "trubka"
+      },
+      "veci": [
+        [
+          "strelivo_pistol",
+          4
+        ]
+      ],
+      "osobnyPredmet": "osobne_matej_soucek",
+      "chronotyp": "skovranok"
+    },
+    {
+      "id": "hana_brezinova",
+      "meno": "Hana Březinová",
+      "vek": 33,
+      "pohlavie": "žena",
+      "stanica": "namesti_republiky",
+      "frakcia": "cech",
+      "dolezitost": "vyznamna",
+      "typ": "Idealista",
+      "povolanieKedysi": "sociálna pracovníčka",
+      "povolanie": "vedie vývarovňu pre chudobných",
+      "narodenie": "Kladno",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 3,
+        "plet": 2,
+        "vlasy": 3,
+        "farbaVlasov": 1,
+        "brada": 0,
+        "oci": 2,
+        "jazva": 0
+      },
+      "vzhlad": "Vysoká, krátke tmavé vlasy, rukávy vždy vyhrnuté. Na ruke má popálenú jazvu od kotla.",
+      "znaky": [
+        "vyhrnuté rukávy",
+        "jazva od kotla"
+      ],
+      "hlas": "Pokojná, ale nikdy neustúpi.",
+      "osobnost": [
+        "súcitná",
+        "tvrdohlavá",
+        "nebojácna"
+      ],
+      "silne": [
+        "zoženie jedlo z ničoho",
+        "deti ju zbožňujú"
+      ],
+      "slabe": [
+        "hádka s každým, kto má viac",
+        "nevie odpočívať"
+      ],
+      "strachy": [
+        "hladná zima",
+        "že trh zabudne na chudobných"
+      ],
+      "tuzby": [
+        "nikto na stanici nebude hladný"
+      ],
+      "moralka": "Kým niekto vedľa teba hladuje, nemáš právo byť sýty.",
+      "politika": {
+        "smer": "rovnosť",
+        "vedenie": -1,
+        "popis": "Cech je dobrý pre tých, čo majú čo predať."
+      },
+      "viera": "kresťanka",
+      "zivotopis": {
+        "predVojnou": "Pracovala s bezdomovcami pri Masarykovom nádraží.",
+        "katastrofa": "S klientmi z ubytovne utiekla do metra. Poznali najkratšie cesty pod zem.",
+        "prveRoky": "Varila polievku zo všetkého, čo jej ľudia priniesli.",
+        "straty": "Polovica jej klientov neprežila prvú zimu.",
+        "teraz": "Vedie vývarovňu pre tých, ktorí na trhu nemajú čím platiť.",
+        "nedokoncene": "Chce, aby Cech platil z poplatkov aj na chudobných."
+      },
+      "statistiky": {
+        "sila": 10,
+        "obratnost": 10,
+        "intelekt": 12,
+        "vsimavost": 12,
+        "charizma": 14,
+        "technika": 5,
+        "medicina": 9,
+        "boj": 6,
+        "obchod": 7,
+        "remeslo": 9,
+        "zakradanie": 6,
+        "prezitie": 13,
+        "vyjednavanie": 13,
+        "vedenie": 12
+      },
+      "specializacia": "kuchar",
+      "tajomstva": [
+        {
+          "id": "sklad",
+          "text": "Z trhového skladu občas \"požičia\" konzervy. Bez opýtania.",
+          "dovera": 40
+        },
+        {
+          "id": "kladno",
+          "text": "Má dcéru na Kladne. Nevie, či žije.",
+          "dovera": 60
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "bara_kosova",
+          "typ": "rešpekt",
+          "popis": "Bára má srdce, len ho skrýva za kasou."
+        },
+        {
+          "npc": "jindrich_holecek",
+          "typ": "priateľstvo",
+          "popis": "Lekárnik jej dáva lieky pre chudobných zadarmo."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 6.5,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "varí vo vývarovni"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "rozdáva polievku"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "zháňa suroviny na zajtra"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Polévku dostaneš. Úsměv ne.",
+          "neutral": "Hlad? Sedni si. Platit nemusíš.",
+          "priatel": "Ty jsi jeden z těch dobrých. Pomoz mi s kotlem."
+        },
+        "temy": [
+          {
+            "id": "chudobni",
+            "otazka": "Kto sem chodí?",
+            "odpoved": "Ti, co nemají co prodat. Na trhu jich je víc, než si myslíš.",
+            "dovera": 0
+          },
+          {
+            "id": "cech",
+            "otazka": "Čo si myslíš o Cechu?",
+            "odpoved": "Cech je dobrý pro ty, co mají co prodat.",
+            "dovera": 30
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "jedlo",
+          "lieky"
+        ],
+        "predmety": [
+          "hubova_polievka",
+          "chlieb_hubovy"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "polievka_pre_vsetkych",
+        "nazov": "Polievka pre všetkých",
+        "popis": "Hane došli zásoby. Prines jej niečo do kotla, kým nepríde zima.",
+        "dovera": 10,
+        "kroky": [
+          {
+            "typ": "doniest",
+            "predmet": "hubova_polievka",
+            "pocet": 3,
+            "text": "Prines 3 hubové polievky (alebo ich uvar)."
+          }
+        ],
+        "odmena": {
+          "dovera": {
+            "hana_brezinova": 30
+          },
+          "naboje": 25,
+          "xp": 40,
+          "vplyv": {
+            "namesti_republiky": 10
+          },
+          "historia": "Vývarovňa na Náměstí Republiky mala celý týždeň čo dávať."
+        }
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "chladna": "noz"
+      },
+      "veci": [
+        [
+          "huby_susene",
+          2
+        ]
+      ],
+      "osobnyPredmet": "osobne_hana_brezinova",
+      "chronotyp": "skovranok"
+    },
+    {
+      "id": "jindrich_holecek",
+      "meno": "PharmDr. Jindřich Holeček",
+      "vek": 58,
+      "pohlavie": "muž",
+      "stanica": "namesti_republiky",
+      "frakcia": "cech",
+      "dolezitost": "vyznamna",
+      "typ": "Lekár",
+      "povolanieKedysi": "lekárnik v lekárni U Zlatého jednorožca",
+      "povolanie": "lekárnik stanice",
+      "narodenie": "Praha-Staré Město",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 1,
+        "plet": 0,
+        "vlasy": 4,
+        "farbaVlasov": 3,
+        "brada": 2,
+        "oci": 3,
+        "jazva": 2
+      },
+      "vzhlad": "Chudý pán v rozdrapenom bielom plášti, okuliare zlepené drôtom. Voňia dezinfekciou.",
+      "znaky": [
+        "zlepené okuliare",
+        "biely plášť"
+      ],
+      "hlas": "Tichý, vyberá slová ako dávky.",
+      "osobnost": [
+        "pedantný",
+        "dobrosrdečný",
+        "ustráchaný"
+      ],
+      "silne": [
+        "pozná každý liek",
+        "vie, čo sa dá nahradiť"
+      ],
+      "slabe": [
+        "bojí sa ozbrojených ľudí",
+        "neznáša neporiadok"
+      ],
+      "strachy": [
+        "pokazené lieky",
+        "výsluch na Florenci"
+      ],
+      "tuzby": [
+        "lekáreň, ktorá má všetko"
+      ],
+      "moralka": "Liek nepatrí tomu, kto zaplatí najviac, ale tomu, kto ho potrebuje.",
+      "politika": {
+        "smer": "nezáleží",
+        "vedenie": 0,
+        "popis": "Vládu nech riešia iní. Ja riešim dávkovanie."
+      },
+      "viera": "katolík",
+      "zivotopis": {
+        "predVojnou": "Tridsať rokov viedol lekáreň v Starom Meste.",
+        "katastrofa": "Keď udrelo, zobral z lekárne všetko, čo uniesol, a otvoril ošetrovňu na nástupišti.",
+        "prveRoky": "Vychoval troch lekárnikov pre iné stanice.",
+        "straty": "Manželka zomrela na zápal pľúc – nemal antibiotiká.",
+        "teraz": "Lekárnik trhu, lieči za polovičné ceny.",
+        "nedokoncene": "Chce zistiť, čo je v uzavretej nemocnici Na Františku."
+      },
+      "statistiky": {
+        "sila": 6,
+        "obratnost": 8,
+        "intelekt": 16,
+        "vsimavost": 14,
+        "charizma": 11,
+        "technika": 9,
+        "medicina": 16,
+        "boj": 4,
+        "obchod": 10,
+        "remeslo": 9,
+        "zakradanie": 5,
+        "prezitie": 8,
+        "vyjednavanie": 10,
+        "vedenie": 7
+      },
+      "specializacia": "medik",
+      "tajomstva": [
+        {
+          "id": "zasoba",
+          "text": "V trezore má schovanú poslednú zásobu antibiotík. Pre prípad epidémie.",
+          "dovera": 50
+        },
+        {
+          "id": "florenc",
+          "text": "Florenc ho chce za lekára. Ponúkli mu dvojnásobok.",
+          "dovera": 65
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "hana_brezinova",
+          "typ": "priateľstvo",
+          "popis": "Hana je jediná, kto mu povie pravdu do očí."
+        },
+        {
+          "npc": "erich_malina",
+          "typ": "strach",
+          "popis": "Malina ho chce na Florenci. Holeček vie prečo."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 6,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 7,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "ošetruje pacientov"
+        },
+        {
+          "od": 12.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13.5,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "mieša masti a lieči"
+        },
+        {
+          "od": 20,
+          "typ": "oddych",
+          "miesto": "kancelaria",
+          "text": "číta staré príručky"
+        },
+        {
+          "od": 22.5,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Nemám pro vás nic.",
+          "neutral": "Kde to bolí? Ukažte.",
+          "priatel": "Pro vás mám vždycky něco schovaného."
+        },
+        "temy": [
+          {
+            "id": "lieky",
+            "otazka": "Máte lieky?",
+            "odpoved": "Málo. Penicilin zlatem nevyvážíš.",
+            "dovera": 0
+          },
+          {
+            "id": "malina",
+            "otazka": "Poznáte doktora Malinu?",
+            "odpoved": "Byl to můj student. Lituji toho.",
+            "dovera": 45
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "lieky",
+          "dokumenty"
+        ],
+        "predmety": [
+          "analgetika",
+          "dezinfekcia"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "liek_na_bolest",
+        "nazov": "Liek na bolesť",
+        "popis": "Holečkovi došli lieky proti bolesti a na trhu leží traja zranení nosiči.",
+        "dovera": 15,
+        "kroky": [
+          {
+            "typ": "doniest",
+            "predmet": "analgetika",
+            "pocet": 2,
+            "text": "Prines 2 balenia liekov proti bolesti."
+          }
+        ],
+        "odmena": {
+          "dovera": {
+            "jindrich_holecek": 30
+          },
+          "naboje": 40,
+          "xp": 50,
+          "vplyv": {
+            "namesti_republiky": 10
+          },
+          "historia": "Zranení nosiči na Náměstí Republiky dostali lieky."
+        }
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "nastroj": "baterka"
+      },
+      "veci": [
+        [
+          "obvaz",
+          3
+        ]
+      ],
+      "osobnyPredmet": "osobne_jindrich_holecek",
+      "chronotyp": "skovranok",
+      "sluzba": "lekar"
+    },
+    {
+      "id": "krystof_valenta",
+      "meno": "Páter Kryštof Valenta",
+      "vek": 61,
+      "pohlavie": "muž",
+      "stanica": "vysehrad",
+      "frakcia": null,
+      "dolezitost": "klucova",
+      "typ": "Náboženský vodca",
+      "povolanieKedysi": "farár v Bazilike sv. Petra a Pavla",
+      "povolanie": "kňaz a predstavený obce",
+      "narodenie": "Olomouc",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 0,
+        "plet": 0,
+        "vlasy": 2,
+        "farbaVlasov": 1,
+        "brada": 0,
+        "oci": 2,
+        "jazva": 2
+      },
+      "vzhlad": "Vysoký starec s bielou bradou a ošúchanou sutanou, ruženec namiesto opasku. Chodí bosý.",
+      "znaky": [
+        "ruženec",
+        "bosé nohy"
+      ],
+      "hlas": "Hlboký hlas, hovorí pomaly a nikdy nekričí.",
+      "osobnost": [
+        "milosrdný",
+        "trpezlivý",
+        "tajnostkársky"
+      ],
+      "silne": [
+        "upokojí aj dav",
+        "odpustí takmer všetko"
+      ],
+      "slabe": [
+        "nevie povedať nie",
+        "skrýva vlastné hriechy"
+      ],
+      "strachy": [
+        "že ľudia stratia nádej",
+        "vlastná minulosť"
+      ],
+      "tuzby": [
+        "obec, kde sa nikto nebojí"
+      ],
+      "moralka": "Odpustiť neznamená zabudnúť. Znamená to nechať človeka žiť ďalej.",
+      "politika": {
+        "smer": "obec rovných",
+        "vedenie": 1,
+        "popis": "Rada starších rozhoduje spolu. Ja len počúvam."
+      },
+      "viera": "katolík",
+      "zivotopis": {
+        "predVojnou": "Farár na Vyšehrade, slúžil omše pre turistov aj pre babky.",
+        "katastrofa": "Bol na cintoríne pri hrobe, keď zavýli sirény. Odviedol do metra pohrebný sprievod.",
+        "prveRoky": "Z ľudí, ktorí sa báli všetkého, postavil obec, ktorá sa nebojí nikoho.",
+        "straty": "Jeho brat bol vojak. Zomrel v bojoch staníc na Florenci.",
+        "teraz": "Vedie obec a spovedá každého, kto príde.",
+        "nedokoncene": "Chce, aby Vyšehrad prijal aj utečencov z Pankráca."
+      },
+      "statistiky": {
+        "sila": 9,
+        "obratnost": 7,
+        "intelekt": 14,
+        "vsimavost": 13,
+        "charizma": 17,
+        "technika": 5,
+        "medicina": 9,
+        "boj": 5,
+        "obchod": 6,
+        "remeslo": 6,
+        "zakradanie": 6,
+        "prezitie": 11,
+        "vyjednavanie": 16,
+        "vedenie": 16
+      },
+      "specializacia": "vyjednavac",
+      "tajomstva": [
+        {
+          "id": "vojna",
+          "text": "Počas vojen staníc pomáhal pašovať zbrane na Anděl. Za to sa spovedá každý deň.",
+          "dovera": 60
+        },
+        {
+          "id": "utecenci",
+          "text": "V kazematoch ukrýva ľudí, ktorí utiekli z Pankráca bez papierov.",
+          "dovera": 45
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "magdalena_vrana",
+          "typ": "dôvera",
+          "popis": "Magdaléna je jeho pravá ruka."
+        },
+        {
+          "npc": "rudolf_mares",
+          "typ": "nedôvera",
+          "popis": "Mareš chce utečencov späť – s pečiatkou."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5,
+          "typ": "praca",
+          "miesto": "kaplnka",
+          "text": "ranná modlitba"
+        },
+        {
+          "od": 6.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje s chudobnými"
+        },
+        {
+          "od": 7.5,
+          "typ": "praca",
+          "miesto": "kaplnka",
+          "text": "spovedá v kaplnke"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "nastupiste",
+          "text": "počúva ľudí na nástupišti"
+        },
+        {
+          "od": 19,
+          "typ": "praca",
+          "miesto": "kaplnka",
+          "text": "večerná omša"
+        },
+        {
+          "od": 21.5,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Bůh tě miluje. Já zatím ne.",
+          "neutral": "Pokoj s tebou, poutníku. Polévku dostaneš.",
+          "priatel": "Synu, jsi tu vždycky vítán."
+        },
+        "temy": [
+          {
+            "id": "obec",
+            "otazka": "Čo je to za obec?",
+            "odpoved": "Lidé, kteří se rozhodli, že se nebudou bát. Každý den znovu.",
+            "dovera": 0
+          },
+          {
+            "id": "pankrac",
+            "otazka": "Prečo k vám utekajú ľudia z Pankráca?",
+            "odpoved": "Protože u nás nepotřebují razítko, aby byli lidmi.",
+            "dovera": 35
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "dokumenty",
+          "jedlo"
+        ],
+        "predmety": [
+          "caj_cierny",
+          "chlieb_hubovy"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "ukryti_v_kazematoch",
+        "nazov": "Ukrytí v kazematoch",
+        "popis": "Páter Kryštof ťa prosí, aby si skontroloval kazematy. Niekto tam vraj sliedi.",
+        "dovera": 30,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "vysehrad",
+            "miesto": "Kazematy",
+            "text": "Prehľadaj kazematy pod pevnosťou."
+          },
+          {
+            "typ": "volba",
+            "text": "V kazematoch nájdeš rodinu utečencov z Pankráca a v kúte hlásnika so zápisníkom plným mien.",
+            "moznosti": [
+              {
+                "text": "Vyhnať hlásnika a mlčať.",
+                "efekty": {
+                  "dovera": {
+                    "krystof_valenta": 35
+                  },
+                  "naboje": 30,
+                  "xp": 50,
+                  "vplyv": {
+                    "vysehrad": 15
+                  },
+                  "historia": "Utečenci z Pankráca zostali na Vyšehrade v bezpečí."
+                },
+                "koniec": "dobry"
+              },
+              {
+                "text": "Predať zápisník Marešovi na Pankráci.",
+                "efekty": {
+                  "dovera": {
+                    "krystof_valenta": -40,
+                    "rudolf_mares": 30
+                  },
+                  "naboje": 90,
+                  "xp": 30,
+                  "historia": "Pankrác dostal mená utečencov ukrytých na Vyšehrade."
+                },
+                "koniec": "zly"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany"
+      },
+      "veci": [
+        [
+          "chlieb_hubovy",
+          2
+        ]
+      ],
+      "osobnyPredmet": "osobne_krystof_valenta",
+      "chronotyp": "skovranok"
+    },
+    {
+      "id": "magdalena_vrana",
+      "meno": "Sestra Magdaléna Vránová",
+      "vek": 49,
+      "pohlavie": "žena",
+      "stanica": "vysehrad",
+      "frakcia": null,
+      "dolezitost": "vyznamna",
+      "typ": "Zdravotník",
+      "povolanieKedysi": "zdravotná sestra v nemocnici Na Františku",
+      "povolanie": "ošetrovateľka obce",
+      "narodenie": "Brno",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 0,
+        "plet": 1,
+        "vlasy": 6,
+        "farbaVlasov": 4,
+        "brada": 0,
+        "oci": 3,
+        "jazva": 3
+      },
+      "vzhlad": "Malá, šedivé vlasy pod bielym čepcom, ruky vždy čisté. Na krku má sestričkovské hodinky.",
+      "znaky": [
+        "sestričkovské hodinky",
+        "biely čepiec"
+      ],
+      "hlas": "Rýchla, vecná, bez súcitných rečí.",
+      "osobnost": [
+        "pokojná",
+        "prísna",
+        "obetavá"
+      ],
+      "silne": [
+        "nezľakne sa žiadnej rany",
+        "pamätá si každého pacienta"
+      ],
+      "slabe": [
+        "netrpí hlúposť",
+        "nespí"
+      ],
+      "strachy": [
+        "epidémia",
+        "že nebude dosť obväzov"
+      ],
+      "tuzby": [
+        "čistá ošetrovňa"
+      ],
+      "moralka": "Najprv ošetri, potom súď.",
+      "politika": {
+        "smer": "obec rovných",
+        "vedenie": 1,
+        "popis": "Páter vedie dušu, ja telo."
+      },
+      "viera": "katolíčka",
+      "zivotopis": {
+        "predVojnou": "Sestra na chirurgii, tridsať rokov nočných služieb.",
+        "katastrofa": "Bola v práci, keď udrelo. Pacientov odviedla do krytu, sama prišla posledná.",
+        "prveRoky": "Naučila tucet ľudí šiť rany a čistiť obväzy.",
+        "straty": "Jej syn bol na výlete v Brne. Viac ho nevidela.",
+        "teraz": "Ošetrovateľka obce, lieči skoro zadarmo.",
+        "nedokoncene": "Chce vybudovať na Vyšehrade skutočnú nemocnicu."
+      },
+      "statistiky": {
+        "sila": 8,
+        "obratnost": 11,
+        "intelekt": 14,
+        "vsimavost": 15,
+        "charizma": 10,
+        "technika": 6,
+        "medicina": 17,
+        "boj": 5,
+        "obchod": 5,
+        "remeslo": 9,
+        "zakradanie": 6,
+        "prezitie": 12,
+        "vyjednavanie": 9,
+        "vedenie": 11
+      },
+      "specializacia": "medik",
+      "tajomstva": [
+        {
+          "id": "syn",
+          "text": "Pozná pašeráka, ktorý tvrdí, že jej syn žije v Brne. Platí mu.",
+          "dovera": 55
+        },
+        {
+          "id": "lieky",
+          "text": "Raz dala poslednú dávku cudzincovi namiesto dieťaťa z obce. Dieťa zomrelo.",
+          "dovera": 70
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "krystof_valenta",
+          "typ": "oddanosť",
+          "popis": "Páter jej dal zmysel."
+        },
+        {
+          "npc": "petr_zeman",
+          "typ": "starostlivosť",
+          "popis": "Petrove popáleniny jej nedajú spať."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 6,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 7,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "ošetruje"
+        },
+        {
+          "od": 12.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13.5,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "obväzuje a šije"
+        },
+        {
+          "od": 20,
+          "typ": "oddych",
+          "miesto": "kaplnka",
+          "text": "modlí sa"
+        },
+        {
+          "od": 22.5,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Krvácíš? Ne? Tak mě nezdržuj.",
+          "neutral": "Sedni. Ukaž. Neboj se.",
+          "priatel": "Ty mi vždycky přineseš, co potřebuju. Díky."
+        },
+        "temy": [
+          {
+            "id": "nemocnica",
+            "otazka": "Čo potrebujete?",
+            "odpoved": "Obvazy. Sterilní. Vždycky obvazy.",
+            "dovera": 0
+          },
+          {
+            "id": "syn",
+            "otazka": "Máte rodinu?",
+            "odpoved": "Syna. V Brně. Možná.",
+            "dovera": 40
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "lieky"
+        ],
+        "predmety": [
+          "obvaz_sterilny",
+          "dezinfekcia"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "sterilne_obvazy",
+        "nazov": "Sterilné obväzy",
+        "popis": "Na ošetrovni došli sterilné obväzy a Magdaléna už varí staré.",
+        "dovera": 10,
+        "kroky": [
+          {
+            "typ": "doniest",
+            "predmet": "obvaz_sterilny",
+            "pocet": 3,
+            "text": "Prines 3 sterilné obväzy."
+          }
+        ],
+        "odmena": {
+          "dovera": {
+            "magdalena_vrana": 30
+          },
+          "naboje": 30,
+          "xp": 40,
+          "vplyv": {
+            "vysehrad": 10
+          },
+          "historia": "Ošetrovňa na Vyšehrade dostala sterilné obväzy."
+        }
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "nastroj": "baterka"
+      },
+      "veci": [
+        [
+          "obvaz",
+          2
+        ]
+      ],
+      "osobnyPredmet": "osobne_magdalena_vrana",
+      "chronotyp": "skovranok",
+      "sluzba": "lekar"
+    },
+    {
+      "id": "ondrej_bily",
+      "meno": "Brat Ondřej Bílý",
+      "vek": 37,
+      "pohlavie": "muž",
+      "stanica": "vysehrad",
+      "frakcia": null,
+      "dolezitost": "vyznamna",
+      "typ": "Obchodník",
+      "povolanieKedysi": "skladník v supermarkete",
+      "povolanie": "mních a správca skladu obce",
+      "narodenie": "Praha-Nusle",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 2,
+        "plet": 3,
+        "vlasy": 4,
+        "farbaVlasov": 4,
+        "brada": 3,
+        "oci": 2,
+        "jazva": 0
+      },
+      "vzhlad": "Holohlavý, v hnedej kutni s vreckami, ktoré si sám našil. Prsty zafarbené od húb.",
+      "znaky": [
+        "kutňa s vreckami",
+        "zafarbené prsty"
+      ],
+      "hlas": "Pokorný tón, tvrdé čísla.",
+      "osobnost": [
+        "skromný",
+        "šikovný",
+        "tvrdý pri zjednávaní"
+      ],
+      "silne": [
+        "vie, čoho má obec koľko",
+        "zjedná najlepšiu cenu v okolí"
+      ],
+      "slabe": [
+        "má rád peniaze viac, ako by mal",
+        "závidí Cechu"
+      ],
+      "strachy": [
+        "hlad v obci",
+        "že ho odhalia"
+      ],
+      "tuzby": [
+        "sklad, ktorý vydrží dve zimy"
+      ],
+      "moralka": "Pán dáva. Ja len počítam, aby to vystačilo.",
+      "politika": {
+        "smer": "obec rovných",
+        "vedenie": 0,
+        "popis": "Páter je svätý. Niekto ale musí vedieť počítať."
+      },
+      "viera": "katolík",
+      "zivotopis": {
+        "predVojnou": "Skladník v supermarkete v Nusliach. Poznal každú paletu.",
+        "katastrofa": "Bol v sklade, keď zavýli sirény. Zatvoril dvere a tri dni počítal konzervy.",
+        "prveRoky": "Prišiel na Vyšehrad s vozíkom konzerv a zostal. Páter ho zasvätil za mnícha.",
+        "straty": "Jeho skladníci sa poháňali o konzervy. Jeden ho bodol.",
+        "teraz": "Vedie sklad obce a obchoduje s okolím.",
+        "nedokoncene": "Chce sa dozvedieť, kto mu z mníšskej pokladnice kradne."
+      },
+      "statistiky": {
+        "sila": 11,
+        "obratnost": 10,
+        "intelekt": 13,
+        "vsimavost": 13,
+        "charizma": 12,
+        "technika": 8,
+        "medicina": 5,
+        "boj": 7,
+        "obchod": 15,
+        "remeslo": 10,
+        "zakradanie": 8,
+        "prezitie": 11,
+        "vyjednavanie": 13,
+        "vedenie": 8
+      },
+      "specializacia": "nosic",
+      "tajomstva": [
+        {
+          "id": "pokladnica",
+          "text": "Kradne z pokladnice obce on sám. Málo, ale pravidelne.",
+          "dovera": 60
+        },
+        {
+          "id": "jazva",
+          "text": "Skladníka, ktorý ho bodol, nechal zomrieť v sklade.",
+          "dovera": 75
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "krystof_valenta",
+          "typ": "vernosť",
+          "popis": "Páter mu dal druhú šancu."
+        },
+        {
+          "npc": "bara_kosova",
+          "typ": "obchodný partner",
+          "popis": "Bára je jeho najlepšia zákazníčka – a súperka."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 6.5,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "vydáva zo skladu"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "zjednáva s karavánou"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "počíta zásoby pri lampe"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Nic na prodej. Pro tebe ne.",
+          "neutral": "Pokoj s tebou. Co potřebuješ? Za kolik?",
+          "priatel": "Pro přítele obce zvláštní cena. Opravdu zvláštní."
+        },
+        "temy": [
+          {
+            "id": "sklad",
+            "otazka": "Čo máte na predaj?",
+            "odpoved": "Houby, vodu, modlitby. Modlitby zdarma.",
+            "dovera": 0
+          },
+          {
+            "id": "pokladnica",
+            "otazka": "Chýbajú vám peniaze?",
+            "odpoved": "...Kdo ti to řekl?",
+            "dovera": 50
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "jedlo",
+          "naradie"
+        ],
+        "predmety": [
+          "konzerva",
+          "lampa_karbidka"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "dar_na_strechu",
+        "nazov": "Dar na strechu kaplnky",
+        "popis": "Do kaplnky zateká. Ondřej zbiera náboje na plech a smolu.",
+        "dovera": 15,
+        "kroky": [
+          {
+            "typ": "naboje",
+            "pocet": 40,
+            "text": "Daruj 40 nábojov na opravu strechy."
+          }
+        ],
+        "odmena": {
+          "dovera": {
+            "ondrej_bily": 25,
+            "krystof_valenta": 10
+          },
+          "xp": 40,
+          "vplyv": {
+            "vysehrad": 20
+          },
+          "predmety": {
+            "bylinna_mast": 1
+          },
+          "historia": "Kaplnka na Vyšehrade dostala novú strechu z plechu."
+        }
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "batoh": "vrece",
+        "chladna": "noz"
+      },
+      "veci": [
+        [
+          "huby_susene",
+          3
+        ]
+      ],
+      "osobnyPredmet": "osobne_ondrej_bily",
+      "chronotyp": "skovranok",
+      "sluzba": "obchod"
+    },
+    {
+      "id": "petr_zeman",
+      "meno": "Petr Zeman",
+      "vek": 52,
+      "pohlavie": "muž",
+      "stanica": "vysehrad",
+      "frakcia": null,
+      "dolezitost": "vyznamna",
+      "typ": "Skúsený veterán",
+      "povolanieKedysi": "hasič",
+      "povolanie": "veliteľ stráže obce",
+      "narodenie": "Praha-Vršovice",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 1,
+        "plet": 1,
+        "vlasy": 6,
+        "farbaVlasov": 4,
+        "brada": 0,
+        "oci": 0,
+        "jazva": 3
+      },
+      "vzhlad": "Mohutný, polovica tváre zjazvená popáleninou. Nosí starú hasičskú prilbu.",
+      "znaky": [
+        "popálená tvár",
+        "hasičská prilba"
+      ],
+      "hlas": "Drsný, ale nikdy nie zlý.",
+      "osobnost": [
+        "odvážny",
+        "zachmúrený",
+        "spoľahlivý"
+      ],
+      "silne": [
+        "nebojí sa ohňa ani tmy",
+        "vie vyniesť človeka z čohokoľvek"
+      ],
+      "slabe": [
+        "pije, keď sa nikto nepozerá",
+        "neverí kňazom"
+      ],
+      "strachy": [
+        "oheň v tuneli",
+        "že príde neskoro"
+      ],
+      "tuzby": [
+        "aby nikto nezhorel tak ako on"
+      ],
+      "moralka": "Kto ide prvý dnu, ide posledný von.",
+      "politika": {
+        "smer": "pragmatik",
+        "vedenie": 0,
+        "popis": "Modlitby nech sú pátra. Stráž je moja."
+      },
+      "viera": "neveriaci",
+      "zivotopis": {
+        "predVojnou": "Hasič vo Vršoviciach, dvadsať rokov zásahov.",
+        "katastrofa": "Hasil požiar na Nuselskom moste, keď padli bomby. Vliezol do mosta a vytiahol dvanásť ľudí.",
+        "prveRoky": "Viedol prieskumy na povrch, kým to šlo.",
+        "straty": "Jeho celá jednotka zostala na moste.",
+        "teraz": "Veliteľ dobrovoľnej stráže obce.",
+        "nedokoncene": "Chce zistiť, čo sa skrýva v dutine mosta – niečo sa tam hýbe."
+      },
+      "statistiky": {
+        "sila": 16,
+        "obratnost": 10,
+        "intelekt": 9,
+        "vsimavost": 14,
+        "charizma": 9,
+        "technika": 10,
+        "medicina": 8,
+        "boj": 13,
+        "obchod": 5,
+        "remeslo": 11,
+        "zakradanie": 6,
+        "prezitie": 15,
+        "vyjednavanie": 7,
+        "vedenie": 12
+      },
+      "specializacia": "bojovnik",
+      "tajomstva": [
+        {
+          "id": "most",
+          "text": "V dutine mosta niečo žije. Nepovedal to nikomu, aby nepanikárili.",
+          "dovera": 45
+        },
+        {
+          "id": "palenka",
+          "text": "Pije hubovú pálenku. Veľa.",
+          "dovera": 30
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "magdalena_vrana",
+          "typ": "vďačnosť",
+          "popis": "Vytiahla ho z horúčky po popáleninách."
+        },
+        {
+          "npc": "krystof_valenta",
+          "typ": "tolerancia",
+          "popis": "Kňazom neverí. Tomuto áno, trochu."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje so strážou"
+        },
+        {
+          "od": 6,
+          "typ": "hliadka",
+          "miesto": "hliadka",
+          "text": "hliadkuje pri vstupe od Pražského povstání"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "hliadka",
+          "miesto": "nastupiste",
+          "text": "kontroluje dutinu mosta"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "pije sám"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Zmiz, než tě vyhodím.",
+          "neutral": "Klid. U nás se nestřílí. Pokud nezačneš.",
+          "priatel": "Ty jsi chlap na místě. Půjdeš se mnou na most?"
+        },
+        "temy": [
+          {
+            "id": "most",
+            "otazka": "Čo je v moste?",
+            "odpoved": "Tma, vítr a něco, co škrábe.",
+            "dovera": 25
+          },
+          {
+            "id": "hasic",
+            "otazka": "Ako ste prišli o tvár?",
+            "odpoved": "Na mostě. Za dvanáct lidí. Stálo to za to.",
+            "dovera": 40
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "naradie",
+          "zbrane"
+        ],
+        "predmety": [
+          "palenka_hubova",
+          "sekera_hasicska"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "co_skrabe_v_moste",
+        "nazov": "Čo škrabe v moste",
+        "popis": "Zeman chce vedieť, čo žije v dutine Nuselského mosta, skôr ako to príde dolu.",
+        "dovera": 20,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "vysehrad",
+            "miesto": "Dutina Nuselského mosta",
+            "text": "Preskúmaj dutinu Nuselského mosta."
+          }
+        ],
+        "odmena": {
+          "dovera": {
+            "petr_zeman": 35
+          },
+          "naboje": 50,
+          "xp": 60,
+          "vplyv": {
+            "vysehrad": 10
+          },
+          "historia": "Dutina Nuselského mosta je prečistená."
+        }
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "hlava": "helma_hasicska",
+        "chladna": "sekera_hasicska"
+      },
+      "veci": [
+        [
+          "palenka_hubova",
+          1
+        ]
+      ],
+      "osobnyPredmet": "osobne_petr_zeman",
+      "chronotyp": "sova"
+    },
+    {
+      "id": "rudolf_mares",
+      "meno": "JUDr. Rudolf Mareš",
+      "vek": 64,
+      "pohlavie": "muž",
+      "stanica": "pankrac",
+      "frakcia": null,
+      "dolezitost": "klucova",
+      "typ": "Technokrat",
+      "povolanieKedysi": "sudca okresného súdu",
+      "povolanie": "prednosta stanice",
+      "narodenie": "Praha-Pankrác",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 1,
+        "plet": 0,
+        "vlasy": 5,
+        "farbaVlasov": 5,
+        "brada": 4,
+        "oci": 3,
+        "jazva": 3
+      },
+      "vzhlad": "Vychudnutý starec v obleku, ktorý si každý deň žehlí kameňom. Okuliare na retiazke.",
+      "znaky": [
+        "žehlený oblek",
+        "okuliare na retiazke"
+      ],
+      "hlas": "Hovorí v paragrafoch, nikdy nezvýši hlas.",
+      "osobnost": [
+        "precízny",
+        "chladný",
+        "nepodplatiteľný"
+      ],
+      "silne": [
+        "pozná pravidlo na všetko",
+        "nikdy nič nezabudne"
+      ],
+      "slabe": [
+        "nevie urobiť výnimku",
+        "nechápe ľudí"
+      ],
+      "strachy": [
+        "chaos",
+        "že sa poriadok rozpadne"
+      ],
+      "tuzby": [
+        "stanica, kde platí zákon"
+      ],
+      "moralka": "Zákon nie je spravodlivý. Zákon je predvídateľný. To je viac.",
+      "politika": {
+        "smer": "vláda úradníkov",
+        "vedenie": 2,
+        "popis": "Kto nemá papiere, nemá práva. Smutné, ale jasné."
+      },
+      "viera": "neveriaci",
+      "zivotopis": {
+        "predVojnou": "Sudca na Pankráci, súdil krádeže a podvody.",
+        "katastrofa": "Bol na pojednávaní, keď zavýli sirény. Prerušil ho a nariadil evakuáciu podľa predpisu.",
+        "prveRoky": "Napísal ústavu stanice a zaviedol povolenky.",
+        "straty": "Manželka ho opustila v prvej zime – odišla na Vyšehrad.",
+        "teraz": "Prednosta stanice a najvyšší sudca.",
+        "nedokoncene": "Chce, aby Vyšehrad vydal utečencov bez povolení."
+      },
+      "statistiky": {
+        "sila": 6,
+        "obratnost": 6,
+        "intelekt": 17,
+        "vsimavost": 15,
+        "charizma": 9,
+        "technika": 8,
+        "medicina": 5,
+        "boj": 4,
+        "obchod": 12,
+        "remeslo": 5,
+        "zakradanie": 5,
+        "prezitie": 8,
+        "vyjednavanie": 11,
+        "vedenie": 16
+      },
+      "specializacia": "vyjednavac",
+      "tajomstva": [
+        {
+          "id": "manzelka",
+          "text": "Jeho manželka žije na Vyšehrade s Páterom. Neodpustil to ani jednému.",
+          "dovera": 55
+        },
+        {
+          "id": "archiv",
+          "text": "V archíve pod súdom sú spisy, ktoré by ho poslali do väzenia – z čias pred vojnou.",
+          "dovera": 70
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "karel_novy",
+          "typ": "pohŕdanie",
+          "popis": "Pisár, ktorý si myslí, že vie lepšie."
+        },
+        {
+          "npc": "krystof_valenta",
+          "typ": "nedôvera",
+          "popis": "Kňaz, ktorý skrýva zločincov."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 6,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 7,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "úraduje a podpisuje"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "súdi spory"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "kancelaria",
+          "text": "číta zákony"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Váš spis je uzavřen.",
+          "neutral": "Máte povolení? Ne? Tak si ho vyřiďte.",
+          "priatel": "Vaše papíry jsou v pořádku. To se cení."
+        },
+        "temy": [
+          {
+            "id": "zakony",
+            "otazka": "Prečo toľko pečiatok?",
+            "odpoved": "Aby se dalo prokázat, kdo co udělal. Pečeť je paměť.",
+            "dovera": 0
+          },
+          {
+            "id": "vysehrad",
+            "otazka": "Čo máte s Vyšehradom?",
+            "odpoved": "Skrývají lidi bez papírů. To je zločin.",
+            "dovera": 35
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "dokumenty"
+        ],
+        "predmety": [
+          "kava_zrnkova",
+          "radio_vreckove"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "pisar_odporu",
+        "nazov": "Pisár odporu",
+        "popis": "Mareš tuší, že niekto z úradu falšuje povolenky. Chce meno.",
+        "dovera": 25,
+        "kroky": [
+          {
+            "typ": "rozhovor",
+            "npc": "karel_novy",
+            "text": "Porozprávaj sa s pisárom Novým."
+          },
+          {
+            "typ": "volba",
+            "text": "Nový sa ti prizná: falšuje povolenky pre ľudí, ktorí by inak umreli za bránou.",
+            "moznosti": [
+              {
+                "text": "Udať ho Marešovi.",
+                "efekty": {
+                  "dovera": {
+                    "rudolf_mares": 35,
+                    "karel_novy": -50
+                  },
+                  "naboje": 70,
+                  "xp": 40,
+                  "vplyv": {
+                    "pankrac": 15
+                  },
+                  "historia": "Pisár Karel Nový skončil vo väzení na Pankráci."
+                },
+                "koniec": "zly"
+              },
+              {
+                "text": "Kryť ho a Marešovi povedať, že nič nenašiel.",
+                "efekty": {
+                  "dovera": {
+                    "karel_novy": 40,
+                    "rudolf_mares": -10
+                  },
+                  "naboje": 20,
+                  "xp": 50,
+                  "historia": "Na Pankráci sa ďalej potichu falšujú povolenky."
+                },
+                "koniec": "dobry"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany"
+      },
+      "veci": [
+        [
+          "kava_zrnkova",
+          1
+        ]
+      ],
+      "osobnyPredmet": "osobne_rudolf_mares",
+      "chronotyp": "skovranok"
+    },
+    {
+      "id": "blanka_sindelarova",
+      "meno": "MUDr. Blanka Šindelářová",
+      "vek": 42,
+      "pohlavie": "žena",
+      "stanica": "pankrac",
+      "frakcia": null,
+      "dolezitost": "vyznamna",
+      "typ": "Lekár",
+      "povolanieKedysi": "lekárka na pohotovosti",
+      "povolanie": "lekárka stanice",
+      "narodenie": "Hradec Králové",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 2,
+        "plet": 3,
+        "vlasy": 4,
+        "farbaVlasov": 1,
+        "brada": 0,
+        "oci": 2,
+        "jazva": 2
+      },
+      "vzhlad": "Štíhla, vlasy v neporiadnom drdole, pod očami kruhy. Fonendoskop má omotaný izolepou.",
+      "znaky": [
+        "fonendoskop s izolepou",
+        "kruhy pod očami"
+      ],
+      "hlas": "Suchý humor, rýchle diagnózy.",
+      "osobnost": [
+        "sarkastická",
+        "schopná",
+        "unavená"
+      ],
+      "silne": [
+        "diagnóza na prvý pohľad",
+        "nevzdá sa pacienta"
+      ],
+      "slabe": [
+        "cynická",
+        "neznáša papiere"
+      ],
+      "strachy": [
+        "že sa z nej stane Mareš",
+        "infekcia bez antibiotík"
+      ],
+      "tuzby": [
+        "deň, keď nikto nezomrie"
+      ],
+      "moralka": "Pečiatka nikoho nevyliečila.",
+      "politika": {
+        "smer": "nezáleží",
+        "vedenie": -1,
+        "popis": "Mareš by aj sepsu riešil formulárom."
+      },
+      "viera": "neveriaca",
+      "zivotopis": {
+        "predVojnou": "Lekárka na pohotovosti v Thomayerovej nemocnici.",
+        "katastrofa": "Mala službu, keď udrelo. Operovala na chodbe pri baterkách.",
+        "prveRoky": "Lieči na Pankráci, lebo tu platia aspoň niečím.",
+        "straty": "Snúbenec bol chirurg. Zostal v nemocnici pri pacientoch.",
+        "teraz": "Lekárka stanice, ošetruje aj tých bez povolenia – potajomky.",
+        "nedokoncene": "Chce zistiť, čo je v sklade väzenskej stráže – vraj lieky."
+      },
+      "statistiky": {
+        "sila": 8,
+        "obratnost": 10,
+        "intelekt": 16,
+        "vsimavost": 14,
+        "charizma": 10,
+        "technika": 7,
+        "medicina": 17,
+        "boj": 5,
+        "obchod": 6,
+        "remeslo": 7,
+        "zakradanie": 7,
+        "prezitie": 10,
+        "vyjednavanie": 8,
+        "vedenie": 9
+      },
+      "specializacia": "medik",
+      "tajomstva": [
+        {
+          "id": "bez_povolenia",
+          "text": "Ošetruje ľudí bez povolenia v noci v garážach.",
+          "dovera": 40
+        },
+        {
+          "id": "morfium",
+          "text": "Berie morfium, keď nemôže spať.",
+          "dovera": 70
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "karel_novy",
+          "typ": "spolupráca",
+          "popis": "Karel jej falšuje papiere pre pacientov."
+        },
+        {
+          "npc": "rudolf_mares",
+          "typ": "pohŕdanie",
+          "popis": "Mareš počíta mŕtvych ako štatistiku."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 6,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 7,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "ošetruje"
+        },
+        {
+          "od": 12.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13.5,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "operuje, čo sa dá"
+        },
+        {
+          "od": 20,
+          "typ": "oddych",
+          "miesto": "sklad",
+          "text": "tajne lieči v garážach"
+        },
+        {
+          "od": 22.5,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Umřete stejně, jen později.",
+          "neutral": "Co vás bolí? Kromě byrokracie.",
+          "priatel": "Vy jste jeden z mála lidí, které ráda vidím."
+        },
+        "temy": [
+          {
+            "id": "lieky",
+            "otazka": "Čo potrebujete?",
+            "odpoved": "Antibiotika. Penicilin. Zázrak.",
+            "dovera": 0
+          },
+          {
+            "id": "garaze",
+            "otazka": "Čo robíte v noci?",
+            "odpoved": "Spím. Oficiálně.",
+            "dovera": 40
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "lieky",
+          "dokumenty"
+        ],
+        "predmety": [
+          "antibiotika",
+          "kava_zrnkova"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "antibiotika_pre_garaze",
+        "nazov": "Antibiotiká pre garáže",
+        "popis": "V garážach leží chlapec s infekciou. Oficiálne neexistuje. Blanka potrebuje antibiotiká.",
+        "dovera": 20,
+        "kroky": [
+          {
+            "typ": "doniest",
+            "predmet": "antibiotika",
+            "pocet": 1,
+            "text": "Prines 1 balenie antibiotík."
+          }
+        ],
+        "odmena": {
+          "dovera": {
+            "blanka_sindelarova": 35,
+            "karel_novy": 10
+          },
+          "naboje": 40,
+          "xp": 60,
+          "historia": "Chlapec bez papierov na Pankráci prežil infekciu."
+        }
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "nastroj": "baterka"
+      },
+      "veci": [
+        [
+          "obvaz",
+          2
+        ]
+      ],
+      "osobnyPredmet": "osobne_blanka_sindelarova",
+      "chronotyp": "sova",
+      "sluzba": "lekar"
+    },
+    {
+      "id": "karel_novy",
+      "meno": "Karel Nový",
+      "vek": 28,
+      "pohlavie": "muž",
+      "stanica": "pankrac",
+      "frakcia": null,
+      "dolezitost": "vyznamna",
+      "typ": "Vzbúrenec",
+      "povolanieKedysi": "študent práva",
+      "povolanie": "pisár úradu",
+      "narodenie": "Praha-Krč",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 2,
+        "plet": 2,
+        "vlasy": 5,
+        "farbaVlasov": 3,
+        "brada": 3,
+        "oci": 0,
+        "jazva": 2
+      },
+      "vzhlad": "Mladý, chudý, prsty od atramentu. Nosí sako o dve čísla väčšie – zdedené.",
+      "znaky": [
+        "sako o dve čísla väčšie",
+        "atrament na prstoch"
+      ],
+      "hlas": "Rýchlo rozpráva, ešte rýchlejšie myslí.",
+      "osobnost": [
+        "ironický",
+        "odvážny",
+        "nervózny"
+      ],
+      "silne": [
+        "napodobní každý podpis",
+        "vie, kde sú ktoré papiere"
+      ],
+      "slabe": [
+        "nevie mlčať",
+        "trasú sa mu ruky"
+      ],
+      "strachy": [
+        "väzenie",
+        "že ho prezradia"
+      ],
+      "tuzby": [
+        "stanica bez povoleniek"
+      ],
+      "moralka": "Zákon, ktorý zabíja, nie je zákon. Je to formulár.",
+      "politika": {
+        "smer": "sloboda",
+        "vedenie": -2,
+        "popis": "Mareš je poctivý tyran. To je najhorší druh."
+      },
+      "viera": "neveriaci",
+      "zivotopis": {
+        "predVojnou": "Študoval práva, aby mohol obhajovať chudobných.",
+        "katastrofa": "Bol na prednáške na Pankráci. Celá posluchárňa utiekla do metra.",
+        "prveRoky": "Mareš ho vzal za pisára, lebo mal pekné písmo.",
+        "straty": "Najlepší kamarát zomrel za bránou – nemal povolenie.",
+        "teraz": "Pisár úradu. V noci falšuje povolenky.",
+        "nedokoncene": "Chce dostať Marešove spisy z archívu pod súdom."
+      },
+      "statistiky": {
+        "sila": 7,
+        "obratnost": 12,
+        "intelekt": 15,
+        "vsimavost": 13,
+        "charizma": 13,
+        "technika": 8,
+        "medicina": 5,
+        "boj": 5,
+        "obchod": 8,
+        "remeslo": 9,
+        "zakradanie": 14,
+        "prezitie": 9,
+        "vyjednavanie": 12,
+        "vedenie": 8
+      },
+      "specializacia": "prieskumnik",
+      "tajomstva": [
+        {
+          "id": "povolenky",
+          "text": "Za dva roky sfalšoval vyše sto povoleniek.",
+          "dovera": 40
+        },
+        {
+          "id": "archiv",
+          "text": "Vie, ako sa dostať do archívu pod súdom.",
+          "dovera": 60
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "rudolf_mares",
+          "typ": "strach",
+          "popis": "Mareš ho raz chytí. Vie to."
+        },
+        {
+          "npc": "blanka_sindelarova",
+          "typ": "spolupráca",
+          "popis": "Blanke falšuje papiere pre pacientov."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 6,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 7,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "prepisuje spisy"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "kancelaria",
+          "text": "píše povolenky"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "ubytovna",
+          "text": "falšuje pri sviečke"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Nic jsem neviděl, nic nevím.",
+          "neutral": "Potřebujete papír? Mám jich spoustu. Všechny pravé. Skoro.",
+          "priatel": "Pro tebe udělám povolenku i do nebe."
+        },
+        "temy": [
+          {
+            "id": "povolenky",
+            "otazka": "Ako sa dostanem cez bránu?",
+            "odpoved": "S povolenkou. Nebo se mnou.",
+            "dovera": 20
+          },
+          {
+            "id": "mares",
+            "otazka": "Čo si myslíš o Marešovi?",
+            "odpoved": "Je poctivý. Bohužel.",
+            "dovera": 30
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "dokumenty"
+        ],
+        "predmety": [
+          "caj_cierny",
+          "cokolada"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "marešove_spisy",
+        "nazov": "Marešove spisy",
+        "popis": "Karel je presvedčený, že v úradoch výškovej budovy sú staré spisy, ktoré ukážu, kým bol Mareš pred vojnou.",
+        "dovera": 30,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "pankrac",
+            "miesto": "Úrady vo výškovej budove",
+            "text": "Prehľadaj úrady vo výškovej budove."
+          },
+          {
+            "typ": "volba",
+            "text": "Nájdeš spis: sudca Mareš kedysi zahladil prípad mocného priateľa.",
+            "moznosti": [
+              {
+                "text": "Dať spis Karlovi.",
+                "efekty": {
+                  "dovera": {
+                    "karel_novy": 35,
+                    "rudolf_mares": -20
+                  },
+                  "naboje": 40,
+                  "xp": 60,
+                  "historia": "Na Pankráci kolujú odpisy spisu o sudcovi Marešovi."
+                },
+                "koniec": "dobry"
+              },
+              {
+                "text": "Vrátiť spis Marešovi.",
+                "efekty": {
+                  "dovera": {
+                    "rudolf_mares": 30,
+                    "karel_novy": -30
+                  },
+                  "naboje": 60,
+                  "xp": 40,
+                  "vplyv": {
+                    "pankrac": 10
+                  },
+                  "historia": "Starý spis sudcu Mareša zhorel v kachliach."
+                },
+                "koniec": "zly"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "chladna": "noz"
+      },
+      "veci": [
+        [
+          "caj_cierny",
+          1
+        ]
+      ],
+      "osobnyPredmet": "osobne_karel_novy",
+      "chronotyp": "sova"
+    },
+    {
+      "id": "zdenka_horakova",
+      "meno": "Zdenka Horáková",
+      "vek": 45,
+      "pohlavie": "žena",
+      "stanica": "pankrac",
+      "frakcia": null,
+      "dolezitost": "vyznamna",
+      "typ": "Vojenský veliteľ",
+      "povolanieKedysi": "dozorkyňa vo väznici Pankrác",
+      "povolanie": "veliteľka brány a mýta",
+      "narodenie": "Praha-Michle",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 3,
+        "plet": 1,
+        "vlasy": 2,
+        "farbaVlasov": 0,
+        "brada": 0,
+        "oci": 1,
+        "jazva": 0
+      },
+      "vzhlad": "Svalnatá, ostrihaná nakrátko, na opasku zväzok kľúčov. Jazva cez pery.",
+      "znaky": [
+        "zväzok kľúčov",
+        "jazva cez pery"
+      ],
+      "hlas": "Strohá, ironická, rozkazovačná.",
+      "osobnost": [
+        "neoblomná",
+        "férová",
+        "drsná"
+      ],
+      "silne": [
+        "nikto jej neprekĺzne bránou",
+        "vie zvládnuť dav"
+      ],
+      "slabe": [
+        "nevie sa smiať",
+        "trestá tvrdo"
+      ],
+      "strachy": [
+        "vzbura",
+        "väznica nad stanicou"
+      ],
+      "tuzby": [
+        "brána, ktorú nikto nedobyje"
+      ],
+      "moralka": "Brána je otvorená pre každého, kto zaplatí. A zatvorená pre každého, kto klame.",
+      "politika": {
+        "smer": "vláda úradníkov",
+        "vedenie": 1,
+        "popis": "Mareš píše, ja vykonávam."
+      },
+      "viera": "neveriaca",
+      "zivotopis": {
+        "predVojnou": "Dozorkyňa vo väznici Pankrác, dvadsať rokov.",
+        "katastrofa": "Keď padli bomby, otvorila cely a viedla väzňov do metra. Väčšina ju poslúchla.",
+        "prveRoky": "Z bývalých väzňov a dozorcov postavila stráž brány.",
+        "straty": "Dvaja väzni ju v tuneli napadli. Prežila len ona.",
+        "teraz": "Veliteľka brány, vyberá mýto.",
+        "nedokoncene": "Chce prečesať garáže, kde sa schovávajú pašeráci."
+      },
+      "statistiky": {
+        "sila": 15,
+        "obratnost": 12,
+        "intelekt": 10,
+        "vsimavost": 15,
+        "charizma": 8,
+        "technika": 7,
+        "medicina": 6,
+        "boj": 15,
+        "obchod": 7,
+        "remeslo": 6,
+        "zakradanie": 8,
+        "prezitie": 11,
+        "vyjednavanie": 7,
+        "vedenie": 14
+      },
+      "specializacia": "bojovnik",
+      "tajomstva": [
+        {
+          "id": "vazni",
+          "text": "Niektorí z jej strážcov sú bývalí vrahovia. Vie, ktorí.",
+          "dovera": 50
+        },
+        {
+          "id": "myto",
+          "text": "Desatinu mýta si necháva pre rodiny padlých strážcov.",
+          "dovera": 45
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "rudolf_mares",
+          "typ": "vernosť",
+          "popis": "Mareš je zákon."
+        },
+        {
+          "npc": "karel_novy",
+          "typ": "sleduje",
+          "popis": "Ten pisár má priveľa papierov."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje so strážou"
+        },
+        {
+          "od": 6,
+          "typ": "hliadka",
+          "miesto": "hliadka",
+          "text": "vyberá mýto pri bráne"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "hliadka",
+          "miesto": "nastupiste",
+          "text": "kontroluje povolenky"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "drilí strážcov"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Mýto. Hned.",
+          "neutral": "Papíry, mýto, a pak můžeš dál.",
+          "priatel": "Ty projdeš. Bez mýta. Jen ty."
+        },
+        "temy": [
+          {
+            "id": "myto",
+            "otazka": "Koľko stojí brána?",
+            "odpoved": "Víc, než chceš. Míň, než stojí smrt venku.",
+            "dovera": 0
+          },
+          {
+            "id": "vaznica",
+            "otazka": "Prečo ste otvorili cely?",
+            "odpoved": "Protože zamknutý člověk taky hoří.",
+            "dovera": 40
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "zbrane",
+          "municia"
+        ],
+        "predmety": [
+          "strelivo_pistol",
+          "rukavice_takticke"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "pasaci_v_garazach",
+        "nazov": "Pašeráci v garážach",
+        "popis": "Horáková chce vyčistiť podzemné garáže od pašerákov, ktorí obchádzajú mýto.",
+        "dovera": 20,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "pankrac",
+            "miesto": "Podzemné garáže pod pláňou",
+            "text": "Prečesaj podzemné garáže pod pláňou."
+          }
+        ],
+        "odmena": {
+          "dovera": {
+            "zdenka_horakova": 30
+          },
+          "naboje": 60,
+          "xp": 60,
+          "vplyv": {
+            "pankrac": 15
+          },
+          "historia": "Garáže pod Pankráckou pláňou sú vyčistené od pašerákov."
+        }
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "vesta_policajna",
+        "hlavna": "revolver",
+        "chladna": "trubka"
+      },
+      "veci": [
+        [
+          "strelivo_pistol",
+          4
+        ]
+      ],
+      "osobnyPredmet": "osobne_zdenka_horakova",
+      "chronotyp": "skovranok"
+    },
+    {
+      "id": "vlasta_kratka",
+      "meno": "Vlasta Krátka",
+      "vek": 54,
+      "pohlavie": "žena",
+      "stanica": "smichovske_nadrazi",
+      "frakcia": null,
+      "dolezitost": "klucova",
+      "typ": "Pašerák",
+      "povolanieKedysi": "sprievodkyňa v rýchliku",
+      "povolanie": "obchodníčka z vozňa a vodkyňa stanice",
+      "narodenie": "Plzeň",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 1,
+        "plet": 3,
+        "vlasy": 1,
+        "farbaVlasov": 3,
+        "brada": 0,
+        "oci": 3,
+        "jazva": 3
+      },
+      "vzhlad": "Zavalitá, v uniforme sprievodkyne s vyblednutými ČD, na hlave čiapka, v ruke klieštiky na lístky.",
+      "znaky": [
+        "uniforma sprievodkyne",
+        "klieštiky na lístky"
+      ],
+      "hlas": "Hrubá, vtipná, nadáva po plzensky.",
+      "osobnost": [
+        "drzá",
+        "nezávislá",
+        "prefíkaná"
+      ],
+      "silne": [
+        "pozná každý tunel na západ",
+        "vie, kto čo pašuje"
+      ],
+      "slabe": [
+        "nikomu nič nedá zadarmo",
+        "nedá sa jej rozkazovať"
+      ],
+      "strachy": [
+        "veľké frakcie",
+        "že zostane sama"
+      ],
+      "tuzby": [
+        "Smíchov, kde nikto nikomu neveli"
+      ],
+      "moralka": "Kto chce, nech príde. Kto chce veliť, nech ide inam.",
+      "politika": {
+        "smer": "nikto nad nami",
+        "vedenie": 2,
+        "popis": "Tu vládnem ja, lebo to nikto iný nechce."
+      },
+      "viera": "neveriaca",
+      "zivotopis": {
+        "predVojnou": "Sprievodkyňa na rýchliku Praha – Plzeň.",
+        "katastrofa": "Rýchlik zastavil na Smíchove, keď padli bomby. Vlasta zostala vo vozni a nikdy z neho neodišla.",
+        "prveRoky": "Z vozňa spravila obchod a z nádražia stanicu.",
+        "straty": "Muž a dcéra boli v Plzni. Plzeň sa neozvala.",
+        "teraz": "Predáva z vozňa a vedie tú hŕstku ľudí, čo tu zostala.",
+        "nedokoncene": "Chce dostať správu do Plzne – aspoň jednu."
+      },
+      "statistiky": {
+        "sila": 12,
+        "obratnost": 11,
+        "intelekt": 11,
+        "vsimavost": 14,
+        "charizma": 13,
+        "technika": 8,
+        "medicina": 5,
+        "boj": 10,
+        "obchod": 15,
+        "remeslo": 8,
+        "zakradanie": 12,
+        "prezitie": 14,
+        "vyjednavanie": 12,
+        "vedenie": 11
+      },
+      "specializacia": "nosic",
+      "tajomstva": [
+        {
+          "id": "pasovanie",
+          "text": "Pašuje zbrane pre nezávislých. Veľké frakcie by ju za to obesili.",
+          "dovera": 45
+        },
+        {
+          "id": "plzen",
+          "text": "Má mapu cesty do Plzne. Nikto ju nesmie vidieť.",
+          "dovera": 65
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "jan_benes",
+          "typ": "spojenectvo",
+          "popis": "Strojvodca jej drží vozne pokope."
+        },
+        {
+          "npc": "bara_kosova",
+          "typ": "rivalita",
+          "popis": "Bára by chcela aj Smíchov pod Cechom."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 6.5,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "predáva z vozňa"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "zjednáva s pašerákmi"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "pije pivo z húb"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Jízdenku! Nemáš? Tak vypadni.",
+          "neutral": "Nastupovat! Co bude? Mám všechno.",
+          "priatel": "Pro tebe jízdenka zdarma. Celoživotní."
+        },
+        "temy": [
+          {
+            "id": "vozen",
+            "otazka": "Prečo bývaš vo vozni?",
+            "odpoved": "Protože vlak ještě dojede. Jednou.",
+            "dovera": 0
+          },
+          {
+            "id": "plzen",
+            "otazka": "Čo je s Plzňou?",
+            "odpoved": "Nevím. A to je nejhorší.",
+            "dovera": 45
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "zbrane",
+          "municia"
+        ],
+        "predmety": [
+          "palenka_hubova",
+          "strelivo_broky"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "nakladne_vozne",
+        "nazov": "Náklad v rýchliku",
+        "popis": "V odstavenom rýchliku na koľajisku vraj zostal nákladný vozeň s poštou. Vlasta ho chce skôr ako ostatní.",
+        "dovera": 15,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "smichovske_nadrazi",
+            "miesto": "Odstavené rýchliky",
+            "text": "Prehľadaj odstavené rýchliky."
+          }
+        ],
+        "odmena": {
+          "dovera": {
+            "vlasta_kratka": 30
+          },
+          "naboje": 50,
+          "xp": 50,
+          "vplyv": {
+            "smichovske_nadrazi": 15
+          },
+          "historia": "Na Smíchovskom nádraží otvorili zapečatený poštový vozeň."
+        }
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "hlavna": "pistol_rurkova",
+        "chladna": "maceta"
+      },
+      "veci": [
+        [
+          "strelivo_pistol",
+          4
+        ]
+      ],
+      "osobnyPredmet": "osobne_vlasta_kratka",
+      "chronotyp": "sova",
+      "sluzba": "obchod"
+    },
+    {
+      "id": "jan_benes",
+      "meno": "Jan „Strojvodca“ Beneš",
+      "vek": 60,
+      "pohlavie": "muž",
+      "stanica": "smichovske_nadrazi",
+      "frakcia": null,
+      "dolezitost": "vyznamna",
+      "typ": "Samotár",
+      "povolanieKedysi": "rušňovodič",
+      "povolanie": "mechanik a strážca depa",
+      "narodenie": "Beroun",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 0,
+        "plet": 0,
+        "vlasy": 5,
+        "farbaVlasov": 4,
+        "brada": 4,
+        "oci": 2,
+        "jazva": 2
+      },
+      "vzhlad": "Šedivý, s fúzmi, v montérkach zašpinených od oleja. Na krku píšťalka strojvodcu.",
+      "znaky": [
+        "píšťalka strojvodcu",
+        "olejové montérky"
+      ],
+      "hlas": "Hovorí málo a pomaly, akoby počítal pražce.",
+      "osobnost": [
+        "zamĺkly",
+        "zručný",
+        "melancholický"
+      ],
+      "silne": [
+        "opraví každý stroj",
+        "pozná tunely k depu"
+      ],
+      "slabe": [
+        "nevie hovoriť s ľuďmi",
+        "žije v minulosti"
+      ],
+      "strachy": [
+        "že rušeň zhrdzavie",
+        "ticho"
+      ],
+      "tuzby": [
+        "ešte raz rozbehnúť vlak"
+      ],
+      "moralka": "Stroj ťa nezradí, ak sa oň staráš.",
+      "politika": {
+        "smer": "nezáleží",
+        "vedenie": 1,
+        "popis": "Vlasta vedie. Ja opravujem."
+      },
+      "viera": "verí na stroje",
+      "zivotopis": {
+        "predVojnou": "Strojvodca nákladných vlakov na trati Beroun – Praha.",
+        "katastrofa": "Viedol nákladný vlak, keď to udrelo. Zabrzdil na Smíchove a vlak ostal stáť navždy.",
+        "prveRoky": "Opravil v depe drezinu a jazdil po koľajach, kým sa dalo.",
+        "straty": "Jeho pomocník zahynul pri pokuse ísť drezinou do Berouna.",
+        "teraz": "Mechanik a strážca depa.",
+        "nedokoncene": "Chce v depe dať do chodu dieselový rušeň."
+      },
+      "statistiky": {
+        "sila": 13,
+        "obratnost": 9,
+        "intelekt": 13,
+        "vsimavost": 14,
+        "charizma": 6,
+        "technika": 17,
+        "medicina": 6,
+        "boj": 9,
+        "obchod": 5,
+        "remeslo": 15,
+        "zakradanie": 7,
+        "prezitie": 13,
+        "vyjednavanie": 5,
+        "vedenie": 7
+      },
+      "specializacia": "technik",
+      "tajomstva": [
+        {
+          "id": "rusen",
+          "text": "Rušeň v depe už skoro ide. Chýba mu len batéria.",
+          "dovera": 40
+        },
+        {
+          "id": "pomocnik",
+          "text": "Pomocníka poslal na drezine on. Vie, že nemal.",
+          "dovera": 60
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "vlasta_kratka",
+          "typ": "vernosť",
+          "popis": "Vlasta ho nechala žiť v depe."
+        },
+        {
+          "npc": "viktor_simek",
+          "typ": "rešpekt",
+          "popis": "Šimek je jediný inžinier, ktorému verí."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 6,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        },
+        {
+          "od": 11,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "je"
+        },
+        {
+          "od": 12,
+          "typ": "praca",
+          "miesto": "dielna",
+          "text": "opravuje v depe"
+        },
+        {
+          "od": 18,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "sedí pri rušni"
+        },
+        {
+          "od": 20,
+          "typ": "hliadka",
+          "miesto": "tunel",
+          "text": "hliadkuje v tuneli k depu"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "...",
+          "neutral": "Potřebuješ něco spravit? Ukaž.",
+          "priatel": "Pojď, ukážu ti lokomotivu. Ještě pojede."
+        },
+        "temy": [
+          {
+            "id": "depo",
+            "otazka": "Čo je v depe?",
+            "odpoved": "Mašina. Spí.",
+            "dovera": 0
+          },
+          {
+            "id": "rusen",
+            "otazka": "Pôjde ešte vlak?",
+            "odpoved": "Pojede. Až mi doneseš baterku. Velkou.",
+            "dovera": 35
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "naradie",
+          "suroviny"
+        ],
+        "predmety": [
+          "kluc_francuzsky",
+          "mazivo"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "srdce_rusna",
+        "nazov": "Srdce rušňa",
+        "popis": "Beneš potrebuje z rušňového depa súčiastky, aby rušeň konečne naštartoval.",
+        "dovera": 25,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "smichovske_nadrazi",
+            "miesto": "Rušňové depo",
+            "text": "Prehľadaj rušňové depo."
+          },
+          {
+            "typ": "volba",
+            "text": "V depe nájdeš batériu – a pár metrov ďalej hniezdo bledákov, ktoré zobudí hluk motora.",
+            "moznosti": [
+              {
+                "text": "Priniesť batériu a riskovať hluk.",
+                "efekty": {
+                  "dovera": {
+                    "jan_benes": 40
+                  },
+                  "naboje": 30,
+                  "xp": 70,
+                  "vplyv": {
+                    "smichovske_nadrazi": 10
+                  },
+                  "historia": "V depe na Smíchove po rokoch zavrčal motor rušňa."
+                },
+                "koniec": "dobry"
+              },
+              {
+                "text": "Povedať mu, že batéria je zničená.",
+                "efekty": {
+                  "dovera": {
+                    "jan_benes": -10
+                  },
+                  "naboje": 60,
+                  "xp": 30,
+                  "historia": "Rušeň na Smíchove ďalej spí."
+                },
+                "koniec": "zly"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "monterky",
+        "chladna": "kluc_francuzsky",
+        "nastroj": "lampa_karbidka"
+      },
+      "veci": [
+        [
+          "mazivo",
+          1
+        ]
+      ],
+      "osobnyPredmet": "osobne_jan_benes",
+      "chronotyp": "sova"
+    },
+    {
+      "id": "tomas_kubes",
+      "meno": "Tomáš Kubeš",
+      "vek": 47,
+      "pohlavie": "muž",
+      "stanica": "vltavska",
+      "frakcia": null,
+      "dolezitost": "vyznamna",
+      "typ": "Zberateľ",
+      "povolanieKedysi": "rybár a správca vodárne",
+      "povolanie": "rybár, obchodník a hlava stanice",
+      "narodenie": "Praha-Holešovice",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 0,
+        "plet": 0,
+        "vlasy": 4,
+        "farbaVlasov": 3,
+        "brada": 3,
+        "oci": 2,
+        "jazva": 1
+      },
+      "vzhlad": "Vysoký, mokré gumáky až po pás, na klobúku háčiky. Voňia riekou.",
+      "znaky": [
+        "gumáky po pás",
+        "háčiky na klobúku"
+      ],
+      "hlas": "Hovorí v rybárskych múdrostiach.",
+      "osobnost": [
+        "tichý",
+        "praktický",
+        "povrchne veselý"
+      ],
+      "silne": [
+        "vie, kde voda stúpa",
+        "nájde v bahne čokoľvek"
+      ],
+      "slabe": [
+        "nevie odísť",
+        "pije vodu z rieky"
+      ],
+      "strachy": [
+        "záplava",
+        "čo pláva v hlbinách"
+      ],
+      "tuzby": [
+        "suchá stanica"
+      ],
+      "moralka": "Rieka dá aj vezme. Treba vedieť, kedy čakať.",
+      "politika": {
+        "smer": "spolu",
+        "vedenie": 1,
+        "popis": "Nás je málo. Vládneme všetci, keď sa nikto nehádže."
+      },
+      "viera": "neveriaci",
+      "zivotopis": {
+        "predVojnou": "Pracoval vo vodárni pri Vltave a víkendy rybárčil.",
+        "katastrofa": "Bol pri rieke s udicou, keď to udrelo. Zbehol do metra, udicu si nechal.",
+        "prveRoky": "Opravil čerpadlá a vďaka nemu Vltavská ešte nie je pod vodou.",
+        "straty": "Celá ulica pri rieke sa utopila pri prvej jarnej povodni.",
+        "teraz": "Rybár, obchodník a hlava stanice.",
+        "nedokoncene": "Chce opraviť veľké čerpadlo, inak stanicu zaplaví."
+      },
+      "statistiky": {
+        "sila": 13,
+        "obratnost": 10,
+        "intelekt": 12,
+        "vsimavost": 14,
+        "charizma": 9,
+        "technika": 13,
+        "medicina": 6,
+        "boj": 8,
+        "obchod": 11,
+        "remeslo": 12,
+        "zakradanie": 8,
+        "prezitie": 15,
+        "vyjednavanie": 8,
+        "vedenie": 10
+      },
+      "specializacia": "pestovatel",
+      "tajomstva": [
+        {
+          "id": "ryby",
+          "text": "Ryby z rieky žiaria v tme. Predáva ich aj tak.",
+          "dovera": 40
+        },
+        {
+          "id": "cerpadlo",
+          "text": "Čerpadlo nevydrží ďalšiu jar. Nikomu to nepovedal.",
+          "dovera": 55
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "jarmila_rosova",
+          "typ": "starostlivosť",
+          "popis": "Babka Rosová ho vychovala po smrti matky."
+        },
+        {
+          "npc": "hedvika_mala",
+          "typ": "kontakt",
+          "popis": "Hedvika z Vyšehradu mu posiela ľudí."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 6.5,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "chytá ryby pri zatopenej chodbe"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "predáva úlovok"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "opravuje siete"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Řeka tě nechce. Já taky ne.",
+          "neutral": "Rybu? Čerstvou? Svítí jen trochu.",
+          "priatel": "Pro tebe tu nejlepší. Nesvítí vůbec."
+        },
+        "temy": [
+          {
+            "id": "voda",
+            "otazka": "Prečo tu nie je sucho?",
+            "odpoved": "Protože řeka chce zpátky, co jí patří.",
+            "dovera": 0
+          },
+          {
+            "id": "cerpadlo",
+            "otazka": "Vydrží čerpadlo?",
+            "odpoved": "Do jara. Možná.",
+            "dovera": 35
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "naradie",
+          "suroviny"
+        ],
+        "predmety": [
+          "cerpadlo_diely",
+          "tesnenia"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "velke_cerpadlo",
+        "nazov": "Veľké čerpadlo",
+        "popis": "Kubeš potrebuje, aby niekto preskúmal čerpaciu stanicu a zistil, čo čerpadlu chýba.",
+        "dovera": 20,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "vltavska",
+            "miesto": "Čerpacia stanica",
+            "text": "Preskúmaj čerpaciu stanicu."
+          }
+        ],
+        "odmena": {
+          "dovera": {
+            "tomas_kubes": 35
+          },
+          "naboje": 40,
+          "xp": 60,
+          "vplyv": {
+            "vltavska": 20
+          },
+          "historia": "Čerpadlo na Vltavskej vydržalo ďalšiu jar."
+        }
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "nohy": "gumaky",
+        "chladna": "noz"
+      },
+      "veci": [
+        [
+          "huby_cerstve",
+          2
+        ]
+      ],
+      "osobnyPredmet": "osobne_tomas_kubes",
+      "chronotyp": "skovranok",
+      "sluzba": "obchod"
+    },
+    {
+      "id": "jarmila_rosova",
+      "meno": "Jarmila Rosová",
+      "vek": 74,
+      "pohlavie": "žena",
+      "stanica": "vltavska",
+      "frakcia": null,
+      "dolezitost": "bezna",
+      "typ": "Zlomená preživšia",
+      "povolanieKedysi": "bylinkárka a babka na trhu",
+      "povolanie": "liečiteľka stanice",
+      "narodenie": "Praha-Holešovice",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 0,
+        "plet": 3,
+        "vlasy": 6,
+        "farbaVlasov": 2,
+        "brada": 0,
+        "oci": 3,
+        "jazva": 1
+      },
+      "vzhlad": "Drobná starenka s bielym copom, v troch svetroch naraz. Vrecká plné sušených byliniek.",
+      "znaky": [
+        "biely cop",
+        "vrecká s bylinkami"
+      ],
+      "hlas": "Šepká, akoby vravela tajomstvá.",
+      "osobnost": [
+        "láskavá",
+        "zábudlivá",
+        "prorocká"
+      ],
+      "silne": [
+        "pozná byliny a plesne",
+        "upokojí umierajúceho"
+      ],
+      "slabe": [
+        "zabúda mená",
+        "hovorí s mŕtvymi"
+      ],
+      "strachy": [
+        "že zabudne vnuka",
+        "voda"
+      ],
+      "tuzby": [
+        "ešte raz vidieť slnko"
+      ],
+      "moralka": "Každý si zaslúži, aby ho niekto držal za ruku.",
+      "politika": {
+        "smer": "nezáleží",
+        "vedenie": 0,
+        "popis": "Tomáš je dobrý chlapec. Nech vládne."
+      },
+      "viera": "verí v ducha rieky",
+      "zivotopis": {
+        "predVojnou": "Predávala bylinky na Holešovickej tržnici štyridsať rokov.",
+        "katastrofa": "Vnuk ju doniesol do metra na chrbte. Sám sa vrátil po psa.",
+        "prveRoky": "Vymyslela masti z plesní a byliniek, ktoré lieči celé okolie.",
+        "straty": "Vnuk sa nevrátil. Ani pes.",
+        "teraz": "Liečiteľka stanice, berie, čo kto má.",
+        "nedokoncene": "Chce nájsť vnukovu fotografiu – zostala v jej stánku na tržnici."
+      },
+      "statistiky": {
+        "sila": 5,
+        "obratnost": 6,
+        "intelekt": 13,
+        "vsimavost": 16,
+        "charizma": 12,
+        "technika": 4,
+        "medicina": 14,
+        "boj": 3,
+        "obchod": 7,
+        "remeslo": 10,
+        "zakradanie": 7,
+        "prezitie": 12,
+        "vyjednavanie": 10,
+        "vedenie": 6
+      },
+      "specializacia": "medik",
+      "tajomstva": [
+        {
+          "id": "vnuk",
+          "text": "Vnuk sa nevrátil po psa. Vrátil sa po ňu – a ona už bola dole. Nikdy mu to nepovedala.",
+          "dovera": 65
+        },
+        {
+          "id": "plesen",
+          "text": "Jej masť je z plesne, ktorá rastie len na mŕtvych.",
+          "dovera": 50
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "tomas_kubes",
+          "typ": "starostlivosť",
+          "popis": "Tomáš je ako jej druhý vnuk."
+        },
+        {
+          "npc": "ferdinand_vojtisek",
+          "typ": "rivalita",
+          "popis": "Mastičkár z Hlavného nádražia jej kradne recepty."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 6,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 7,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "lieči"
+        },
+        {
+          "od": 12.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13.5,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "varí masti"
+        },
+        {
+          "od": 20,
+          "typ": "oddych",
+          "miesto": "nastupiste",
+          "text": "rozpráva rieke"
+        },
+        {
+          "od": 22.5,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Ty máš černou duši, chlapče.",
+          "neutral": "Pojď, dušinko. Co tě trápí?",
+          "priatel": "Ty jsi jako můj vnuk. Pojď, dám ti mast."
+        },
+        "temy": [
+          {
+            "id": "byliny",
+            "otazka": "Čím liečite?",
+            "odpoved": "Bylinkami, plísní a láskou. Nejvíc plísní.",
+            "dovera": 0
+          },
+          {
+            "id": "vnuk",
+            "otazka": "Kde je váš vnuk?",
+            "odpoved": "Šel pro psa. Hned se vrátí.",
+            "dovera": 40
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "lieky",
+          "jedlo"
+        ],
+        "predmety": [
+          "bylinna_mast",
+          "caj_cierny"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "fotka_z_trznice",
+        "nazov": "Fotka z tržnice",
+        "popis": "Babka Rosová chce späť fotografiu vnuka, ktorá zostala v jej stánku na Holešovickej tržnici.",
+        "dovera": 15,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "vltavska",
+            "miesto": "Holešovická tržnica",
+            "text": "Prehľadaj Holešovickú tržnicu."
+          },
+          {
+            "typ": "volba",
+            "text": "V stánku nájdeš fotografiu – a pod ňou list od vnuka: vrátil sa po ňu, ale už tu nebola.",
+            "moznosti": [
+              {
+                "text": "Dať jej fotografiu aj list.",
+                "efekty": {
+                  "dovera": {
+                    "jarmila_rosova": 40
+                  },
+                  "xp": 50,
+                  "predmety": {
+                    "bylinna_mast": 2
+                  },
+                  "historia": "Babka Rosová na Vltavskej plakala celú noc. Ráno sa usmievala."
+                },
+                "koniec": "dobry"
+              },
+              {
+                "text": "Dať jej len fotografiu.",
+                "efekty": {
+                  "dovera": {
+                    "jarmila_rosova": 25
+                  },
+                  "xp": 40,
+                  "predmety": {
+                    "bylinna_mast": 1
+                  },
+                  "historia": "Babka Rosová na Vltavskej má zase fotografiu vnuka."
+                },
+                "koniec": "dobry"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany"
+      },
+      "veci": [
+        [
+          "bylinna_mast",
+          1
+        ]
+      ],
+      "osobnyPredmet": "osobne_jarmila_rosova",
+      "chronotyp": "skovranok",
+      "sluzba": "lekar"
+    },
+    {
+      "id": "frantisek_vanura",
+      "meno": "František Vaňura",
+      "vek": 71,
+      "pohlavie": "muž",
+      "stanica": "jiriho_z_podebrad",
+      "frakcia": null,
+      "dolezitost": "klucova",
+      "typ": "Obchodník",
+      "povolanieKedysi": "majiteľ železiarstva na Vinohradoch",
+      "povolanie": "obchodník a hlava stanice",
+      "narodenie": "Praha-Vinohrady",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 3,
+        "plet": 2,
+        "vlasy": 5,
+        "farbaVlasov": 3,
+        "brada": 2,
+        "oci": 2,
+        "jazva": 3
+      },
+      "vzhlad": "Malý starec s bielymi fúzmi, v čiernom kabáte a s klobúkom, akoby šiel do kostola. Opiera sa o dáždnik.",
+      "znaky": [
+        "dáždnik",
+        "klobúk"
+      ],
+      "hlas": "Spisovná čeština, nikdy nenadáva.",
+      "osobnost": [
+        "tvrdohlavý",
+        "hrdý",
+        "čestný"
+      ],
+      "silne": [
+        "nikdy nezmení cenu",
+        "jeho slovo platí"
+      ],
+      "slabe": [
+        "neprispôsobí sa",
+        "pohŕda novými ľuďmi"
+      ],
+      "strachy": [
+        "že stanica zanikne",
+        "smrť bez dôstojnosti"
+      ],
+      "tuzby": [
+        "stanica, ktorá vydrží"
+      ],
+      "moralka": "Cena je cena. Kto zjednáva, uráža tovar.",
+      "politika": {
+        "smer": "poriadok",
+        "vedenie": 1,
+        "popis": "Niekto tu musí zostať, keď všetci utekajú."
+      },
+      "viera": "katolík",
+      "zivotopis": {
+        "predVojnou": "Päťdesiat rokov viedol železiarstvo na námestí Jiřího z Poděbrad.",
+        "katastrofa": "Zamkol obchod, zobral kľúče a pokladňu a zišiel dolu. Obchod otvoril na nástupišti.",
+        "prveRoky": "Všetci odišli na väčšie stanice. On nie.",
+        "straty": "Manželka zomrela v druhej zime. Pochoval ju v krypte kostola.",
+        "teraz": "Obchodník a hlava stanice – lebo nik iný nezostal.",
+        "nedokoncene": "Chce, aby sa na stanicu vrátili ľudia."
+      },
+      "statistiky": {
+        "sila": 7,
+        "obratnost": 6,
+        "intelekt": 13,
+        "vsimavost": 13,
+        "charizma": 11,
+        "technika": 12,
+        "medicina": 5,
+        "boj": 5,
+        "obchod": 15,
+        "remeslo": 13,
+        "zakradanie": 5,
+        "prezitie": 10,
+        "vyjednavanie": 9,
+        "vedenie": 13
+      },
+      "specializacia": "vyjednavac",
+      "tajomstva": [
+        {
+          "id": "krypta",
+          "text": "V krypte pod kostolom má schované zásoby na päť rokov.",
+          "dovera": 55
+        },
+        {
+          "id": "cena",
+          "text": "Ceny nemení, lebo nevie počítať bez kalkulačky. Hanbí sa za to.",
+          "dovera": 40
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "ludmila_dolezalova",
+          "typ": "rešpekt",
+          "popis": "Pani učiteľka je jediná, kto mu odporuje."
+        },
+        {
+          "npc": "ondrej_bily",
+          "typ": "obchodný partner",
+          "popis": "Brat Ondřej zjednáva. Vaňura nie. Aj tak obchodujú."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 5.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 6.5,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "predáva v železiarstve na nástupišti"
+        },
+        {
+          "od": 12,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13,
+          "typ": "praca",
+          "miesto": "trh",
+          "text": "opravuje náradie"
+        },
+        {
+          "od": 19,
+          "typ": "oddych",
+          "miesto": "krcma",
+          "text": "číta noviny z roku 2013"
+        },
+        {
+          "od": 22,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Pro vás je zavřeno.",
+          "neutral": "Dobrý den. Ceny jsou na cedulce. Nesmlouvám.",
+          "priatel": "Pro vás… pořád stejná cena. Ale přidám hřebíky."
+        },
+        "temy": [
+          {
+            "id": "stanica",
+            "otazka": "Prečo ste neodišli?",
+            "odpoved": "Protože odejít je snadné. Vydržet ne.",
+            "dovera": 0
+          },
+          {
+            "id": "manzelka",
+            "otazka": "Máte rodinu?",
+            "odpoved": "Mám manželku. V kryptě. Navštěvuji ji v neděli.",
+            "dovera": 40
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "naradie"
+        ],
+        "predmety": [
+          "skrutkovace",
+          "kladivo"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "pecat_obchodu",
+        "nazov": "Pečať obchodu",
+        "popis": "Vaňura chce späť pečiatku svojho železiarstva – zostala v Lekárni U Anjela, kam ju požičal susedovi.",
+        "dovera": 20,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "jiriho_z_podebrad",
+            "miesto": "Lekáreň U Anjela",
+            "text": "Prehľadaj Lekáreň U Anjela."
+          },
+          {
+            "typ": "volba",
+            "text": "Nájdeš pečiatku – a v trezore lekárne aj lieky, ktoré by stanici pomohli.",
+            "moznosti": [
+              {
+                "text": "Priniesť pečiatku aj lieky Vaňurovi.",
+                "efekty": {
+                  "dovera": {
+                    "frantisek_vanura": 35,
+                    "ludmila_dolezalova": 15
+                  },
+                  "naboje": 30,
+                  "xp": 60,
+                  "vplyv": {
+                    "jiriho_z_podebrad": 20
+                  },
+                  "historia": "Lekáreň U Anjela vydala poslednú zásobu liekov stanici Jiřího z Poděbrad."
+                },
+                "koniec": "dobry"
+              },
+              {
+                "text": "Lieky si nechať a priniesť len pečiatku.",
+                "efekty": {
+                  "dovera": {
+                    "frantisek_vanura": 20
+                  },
+                  "naboje": 20,
+                  "xp": 40,
+                  "predmety": {
+                    "antibiotika": 1
+                  },
+                  "historia": "Vaňura má zase pečiatku. Na stanici o liekoch nikto nevie."
+                },
+                "koniec": "zly"
+              }
+            ]
+          }
+        ]
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "chladna": "kladivo",
+        "nastroj": "lampa_karbidka"
+      },
+      "veci": [
+        [
+          "skrutkovace",
+          1
+        ]
+      ],
+      "osobnyPredmet": "osobne_frantisek_vanura",
+      "chronotyp": "skovranok",
+      "sluzba": "obchod"
+    },
+    {
+      "id": "ludmila_dolezalova",
+      "meno": "Ludmila Doležalová",
+      "vek": 63,
+      "pohlavie": "žena",
+      "stanica": "jiriho_z_podebrad",
+      "frakcia": null,
+      "dolezitost": "vyznamna",
+      "typ": "Obyčajná preživšia",
+      "povolanieKedysi": "učiteľka biológie na gymnáziu",
+      "povolanie": "učiteľka a ošetrovateľka stanice",
+      "narodenie": "Praha-Vinohrady",
+      "jazyk": "cs",
+      "portret": {
+        "tvar": 3,
+        "plet": 3,
+        "vlasy": 3,
+        "farbaVlasov": 5,
+        "brada": 0,
+        "oci": 0,
+        "jazva": 1
+      },
+      "vzhlad": "Štíhla dáma s okuliarmi na čele a s červeným perom za uchom. Vždy upravená.",
+      "znaky": [
+        "okuliare na čele",
+        "červené pero"
+      ],
+      "hlas": "Učiteľský tón, nikto ju neprerušuje.",
+      "osobnost": [
+        "prísna",
+        "spravodlivá",
+        "zvedavá"
+      ],
+      "silne": [
+        "vie, ako veci fungujú",
+        "naučí čokoľvek"
+      ],
+      "slabe": [
+        "neodpustí lenivosť",
+        "opravuje gramatiku"
+      ],
+      "strachy": [
+        "že deti zabudnú čítať",
+        "hlúposť"
+      ],
+      "tuzby": [
+        "škola na každej stanici"
+      ],
+      "moralka": "Vzdelanie je jediné, čo ti nikto nevezme. Ani bomba.",
+      "politika": {
+        "smer": "vzdelanie",
+        "vedenie": 0,
+        "popis": "Pán Vaňura je tvrdohlavý. Ale má pravdu."
+      },
+      "viera": "neveriaca",
+      "zivotopis": {
+        "predVojnou": "Tridsať rokov učila biológiu na gymnáziu na námestí.",
+        "katastrofa": "Bola v škole, keď zavýli sirény. Odviedla do metra celú triedu – po rebríku z okna.",
+        "prveRoky": "Učila deti v tuneli čítať pri sviečke a ošetrovala, čo vedela z biológie.",
+        "straty": "Triedu, ktorú zachránila, odviedli rodičia na väčšie stanice.",
+        "teraz": "Učí tri deti a ošetruje celú stanicu.",
+        "nedokoncene": "Chce zachrániť knihy z gymnázia, kým ich nezožerie pleseň."
+      },
+      "statistiky": {
+        "sila": 6,
+        "obratnost": 8,
+        "intelekt": 16,
+        "vsimavost": 14,
+        "charizma": 12,
+        "technika": 7,
+        "medicina": 13,
+        "boj": 4,
+        "obchod": 6,
+        "remeslo": 8,
+        "zakradanie": 6,
+        "prezitie": 10,
+        "vyjednavanie": 11,
+        "vedenie": 10
+      },
+      "specializacia": "medik",
+      "tajomstva": [
+        {
+          "id": "kniznica",
+          "text": "V gymnáziu zostala celá knižnica. Ona vie, kde je kľúč.",
+          "dovera": 40
+        },
+        {
+          "id": "trieda",
+          "text": "Jedno dieťa z jej triedy nedošlo. Spadlo z rebríka.",
+          "dovera": 65
+        }
+      ],
+      "vztahy": [
+        {
+          "npc": "frantisek_vanura",
+          "typ": "rešpekt",
+          "popis": "Starý tvrdohlavec, ale čestný."
+        },
+        {
+          "npc": "bohumil_kaspar",
+          "typ": "obdiv",
+          "popis": "Docent Kašpar bol jej spolužiak."
+        }
+      ],
+      "rezim": [
+        {
+          "od": 6,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "raňajkuje"
+        },
+        {
+          "od": 7,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "učí deti"
+        },
+        {
+          "od": 12.5,
+          "typ": "jedlo",
+          "miesto": "vyvarovna",
+          "text": "obeduje"
+        },
+        {
+          "od": 13.5,
+          "typ": "praca",
+          "miesto": "osetrovna",
+          "text": "ošetruje a radí"
+        },
+        {
+          "od": 20,
+          "typ": "oddych",
+          "miesto": "skola",
+          "text": "číta pri sviečke"
+        },
+        {
+          "od": 22.5,
+          "typ": "spanok",
+          "miesto": "ubytovna",
+          "text": "spí"
+        }
+      ],
+      "dialog": {
+        "pozdrav": {
+          "nepriatel": "Nepiš na mě, jsi zlobidlo.",
+          "neutral": "Dobrý den. Posaďte se. Co vás bolí?",
+          "priatel": "Vy jste můj nejlepší žák. Za ty roky."
+        },
+        "temy": [
+          {
+            "id": "skola",
+            "otazka": "Čo učíte?",
+            "odpoved": "Číst, psát, počítat. A nebát se.",
+            "dovera": 0
+          },
+          {
+            "id": "trieda",
+            "otazka": "Čo sa stalo s vašou triedou?",
+            "odpoved": "Odešli. Všichni. Až na jednoho.",
+            "dovera": 45
+          }
+        ]
+      },
+      "obluba": {
+        "kategorie": [
+          "dokumenty",
+          "lieky"
+        ],
+        "predmety": [
+          "caj_cierny",
+          "obvaz"
+        ]
+      },
+      "verbovanie": null,
+      "uloha": {
+        "id": "knihy_z_gymnazia",
+        "nazov": "Knihy z gymnázia",
+        "popis": "Doležalová chce zachrániť knihy zo školskej knižnice, kým ich nezničí pleseň.",
+        "dovera": 15,
+        "kroky": [
+          {
+            "typ": "preskumaj",
+            "stanica": "jiriho_z_podebrad",
+            "miesto": "Gymnázium na námestí",
+            "text": "Prehľadaj gymnázium na námestí."
+          }
+        ],
+        "odmena": {
+          "dovera": {
+            "ludmila_dolezalova": 35
+          },
+          "naboje": 30,
+          "xp": 70,
+          "odmenaSkill": {
+            "medicina": 2
+          },
+          "historia": "Na stanici Jiřího z Poděbrad vznikla knižnica s dvesto knihami."
+        }
+      },
+      "vzdialeny": false,
+      "nepriatel": false,
+      "domov": null,
+      "vybava": {
+        "telo": "kabat_presivany",
+        "nastroj": "baterka"
+      },
+      "veci": [
+        [
+          "obvaz",
+          2
+        ]
+      ],
+      "osobnyPredmet": "osobne_ludmila_dolezalova",
+      "chronotyp": "skovranok",
       "sluzba": "lekar"
     }
   ]

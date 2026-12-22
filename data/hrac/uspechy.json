@@ -1,0 +1,10 @@
+{
+  "_poznamka": "Úspechy hráča (server/logika/uspechy.js). Úspech sa získa, keď sa udalosť 'udalost' stane aspoň 'pocet'-krát (predvolene 1). Udalosti, ktoré hra hlási: boj_vyhra, prieskum_hotovy, vzacny_nalez, clen_frakcie, vodca. Úspechy odomykajú zamknuté možnosti vzhľadu (data/hrac/tvorba.json → vzhlad, pole 'uspech').",
+  "uspechy": [
+    { "id": "prvy_boj", "udalost": "boj_vyhra", "nazov": { "sk": "Prvá krv", "en": "First blood" }, "popis": { "sk": "Vyhraj prvý boj.", "en": "Win your first fight." } },
+    { "id": "objavitel", "udalost": "prieskum_hotovy", "pocet": 5, "nazov": { "sk": "Objaviteľ", "en": "Explorer" }, "popis": { "sk": "Dokonči 5 prieskumov.", "en": "Finish 5 explorations." } },
+    { "id": "vzacny_nalez", "udalost": "vzacny_nalez", "nazov": { "sk": "Šťastný nálezca", "en": "Lucky finder" }, "popis": { "sk": "Nájdi vzácny predmet.", "en": "Find a rare item." } },
+    { "id": "clen_frakcie", "udalost": "clen_frakcie", "nazov": { "sk": "Pod vlajkou", "en": "Under a banner" }, "popis": { "sk": "Vstúp do frakcie.", "en": "Join a faction." } },
+    { "id": "vodca", "udalost": "vodca", "nazov": { "sk": "Vodca", "en": "Leader" }, "popis": { "sk": "Staň sa vodcom stanice.", "en": "Become the leader of a station." } }
+  ]
+}

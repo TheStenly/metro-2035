@@ -185,6 +185,7 @@ Frakcie **zatiaľ nemajú stanice ani územie** – to doplní autor. Mená vodc
 - **🔔 Hlásnici** – Kazatelia, ktorí veria, že koniec sveta ešte len príde, a chodia od stanice k stanici varovať. Živia sa almužnou a lacnou prácou, ktorú berú za pokánie. Chcú obrátiť každého – a vedieť, kedy presne príde Posledný deň.
 - **⚔️ Táboriti** – Anarchistická komúna, ktorá prevzala meno po husitoch: žiadni páni, žiadne dane, spoločný kotol. Živí sa spoločnou prácou a tým, čo vezme bohatým karavánam. Chcú, aby ich nechali žiť bez vládcov – a radi pomôžu každému, kto chce svojho pána zhodiť.
 - **✊ Generácia nula** – Mladí, ktorí sa narodili po vojne a nechcú, aby im vládli „starí“, čo svet zničili. Živia sa prácou, ktorú starší nechcú, a rýchlymi nohami ako poslovia. Chcú hlas v radách všetkých frakcií – a niektorí z nich chcú, aby starí odišli úplne.
+- **🗡️ Banditi a nezávislí** – Voľné partie bez vlajky: pašeráci, lupiči, tuneloví nomádi a každý, kto už nechce nikomu salutovať. Živia sa pašovaním, výpalným a rýchlymi obchodmi – a niekedy tým, čo zostane po karaváne. Chcú voľné tunely, žiadne mýto a žiadnu veľkú frakciu, ktorá by im rozkazovala.
 
 ## Skupiny bez štátu (hrozby a zdroje)
 

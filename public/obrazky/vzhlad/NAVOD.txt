@@ -1,0 +1,4 @@
+Sem patria obrázky: Vrstvy vzhľadu postavy (nepovinné – inak sa kreslí SVG).
+Rozmer: 400×600 (pomer 2:3). Formát: webp, png alebo jpg.
+Názov súboru = ID z hry, napr. pozadie-tunel.webp
+Úplný zoznam s promptami: docs/OBRAZKY.md a docs/obrazky.csv (vytvorí npm run obrazky).
