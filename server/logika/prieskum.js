@@ -59,9 +59,16 @@ function zacni(p, dlzkaId, miesto = null) {
   const st = postava.statistiky(p);
   if (p.zivoty < st.maxZivoty * 0.25) return { chyba: 'Si príliš zranený. Odpočiň si alebo choď na ošetrovňu.' };
   if (inventar.nesena(p.hrac_id) > st.nosnost) return { chyba: 'Nesieš priveľa. Daj niečo do skladu.' };
+  // Anomálna zóna: na povrch sa počas radiačnej búrky nedá; povrchová výprava trvá dlhšie.
+  const m = miesto === null || miesto === undefined || miesto === '' ? null : zona(p).miesta[Number(miesto)];
+  const z = m?.anomalia ? data.zonyPodlaId[m.anomalia] : null;
+  if (z?.povrch && require('./artefakty').burkaPrebieha()) return { chyba: 'Na povrchu zúri radiačná búrka. Počkaj, kým prejde.' };
+  // Rýchlosť pohybu (artefakty) skracuje alebo predlžuje prieskum.
+  const rychlost = Math.max(-50, Math.min(50, st.bonusy.rychlost || 0));
+  const minuty = d.minuty * (z?.povrch ? 1.5 : 1) * (1 - rychlost / 100);
   const t = cas.teraz();
   db.prepare("INSERT INTO aktivity (hrac_id, typ, stanica, data, zaciatok, koniec, stav) VALUES (?, 'prieskum', ?, ?, ?, ?, 'prebieha')")
-    .run(p.hrac_id, p.stanica, JSON.stringify({ dlzka: d.id, miesto: miesto === null || miesto === undefined || miesto === '' ? null : Number(miesto) }), t, t + cas.minut(d.minuty));
+    .run(p.hrac_id, p.stanica, JSON.stringify({ dlzka: d.id, miesto: m ? Number(miesto) : null }), t, t + cas.minut(minuty));
   return { ok: true };
 }
 
@@ -82,7 +89,8 @@ function vyhodnot(p) {
     v.sprava.push(`🎲 Prieskum: ${h.k20}${h.bonus >= 0 ? '+' : ''}${h.bonus}=${h.spolu} vs ${h.dc}.`);
     const ob = objavene(p.hrac_id, a.stanica);
     let miesto = null;
-    const skryte = z.miesta.map((m, i) => ({ ...m, i })).filter(m => m.skryte && !ob.has(m.i));
+    const doAnomalie = a.data.miesto !== null && a.data.miesto !== undefined && !!z.miesta[a.data.miesto]?.anomalia;
+    const skryte = doAnomalie ? [] : z.miesta.map((m, i) => ({ ...m, i })).filter(m => m.skryte && !ob.has(m.i));
     for (const m of skryte) {
       if (h.k20 === 20 || h.spolu >= m.pristup.dc) {
         db.prepare('INSERT OR IGNORE INTO objavy (hrac_id, stanica, miesto) VALUES (?, ?, ?)').run(p.hrac_id, a.stanica, m.i);
@@ -134,12 +142,19 @@ function vyhodnot(p) {
       r.polozky.forEach(k => v.nalezy.push({ ...k, nalez: { ...nalez, skryte: true } }));
       if (r.polozky.length) v.sprava.push('🍀 Kritický úspech: našiel si skrytú priehradku!');
     }
+    // Anomálna zóna: prechody anomáliami, radiácia a artefakty; stretnúť sa dá jej strážcov.
+    let strazcovia = z.stretnutia, sancaStretnutia = d.stretnutie + extraStretnutie;
+    if (miesto.anomalia) {
+      const r = require('./artefakty').vyprava(p, miesto.anomalia, d.id, v);
+      strazcovia = r.strazcovia; sancaStretnutia = r.stretnutie + extraStretnutie;
+    }
+    sancaStretnutia *= Math.max(0, 1 + (b.hluk || 0) / 100);   // hluk (artefakty) priťahuje nepriateľov, ticho ich odpudzuje
     a.vysledok = v;
     // Udalosť a stretnutie sa rozhodnú hneď (aby sa nedalo "prehadzovať").
     const kandidati = data.udalosti.filter(u => u.prostredie.includes(z.prostredie) || u.prostredie.includes('vsade'));
     if (kandidati.length && kocky.sanca(d.udalost)) a.data.udalost = vyberVahou(kandidati, u => u.vaha || 1).id;
-    if (kocky.sanca(d.stretnutie + extraStretnutie)) {
-      const st = vyberVahou(z.stretnutia, s => s.vaha);
+    if (kocky.sanca(sancaStretnutia)) {
+      const st = vyberVahou(strazcovia, s => s.vaha);
       a.data.stretnutie = { nepriatel: st.nepriatel, pocet: kocky.medzi(st.pocet) };
     }
     return pokracuj(p, a);
@@ -292,6 +307,7 @@ function prehlad(p) {
     zona: { nazov: z.nazov, popis: z.popis, vynos: Math.round(100 - vycerpanie(p.hrac_id, p.stanica)),
       nepriatelia: [...new Set(z.stretnutia.map(s => data.nepriateliaPodlaId[s.nepriatel].nazov))],
       miesta: dostupneMiesta(p.hrac_id, p.stanica).map(m => ({ i: m.i, nazov: m.nazov, typId: m.typ, typ: data.lokalityPodlaId[m.typ].nazov,
+        anomalia: m.anomalia ? require('./artefakty').prehladZony(p.hrac_id, m.anomalia) : null,
         popisTypu: data.lokalityPodlaId[m.typ].popis, vynos: Math.round(100 - vycerpanieMiesta(p.stanica, m.i)),
         zamok: m.pristup ? { popis: m.pristup.popis, skill: data.skillyPodlaId[m.pristup.skill].nazov, dc: m.pristup.dc,
           sance: kocky.sance(postava.bonusHodu(p, m.pristup.skill).spolu, m.pristup.dc) } : null, skryte: !!m.skryte })),

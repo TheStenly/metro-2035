@@ -115,6 +115,111 @@
       "xp": 40,
       "korist": "korist_mutant_velky",
       "popis": "Prerazí zo zeme priamo pred tebou. Pancier na chrbte, mäkké brucho."
+    },
+    {
+      "id": "iskrivec",
+      "nazov": "Iskrivec",
+      "ikona": "⚡",
+      "uroven": 3,
+      "zivoty": 22,
+      "obrana": 13,
+      "utok": 5,
+      "poskodenie": [
+        4,
+        9
+      ],
+      "iniciativa": 5,
+      "typ": "zblizka",
+      "rychlost": 2,
+      "start": 2,
+      "xp": 22,
+      "korist": "korist_anomalia",
+      "poskodenieTyp": "elektrina",
+      "popis": "Potkan, ktorý prežil Iskrisko. Svieti, praská a skáče rýchlejšie, než ho stihneš zamieriť."
+    },
+    {
+      "id": "spalenec",
+      "nazov": "Spálenec",
+      "ikona": "🧟",
+      "uroven": 4,
+      "zivoty": 36,
+      "obrana": 12,
+      "utok": 6,
+      "poskodenie": [
+        6,
+        12
+      ],
+      "iniciativa": 2,
+      "typ": "zblizka",
+      "rychlost": 1,
+      "start": 1,
+      "xp": 34,
+      "korist": "korist_anomalia",
+      "poskodenieTyp": "ohen",
+      "popis": "Kedysi človek. Teraz uhlík, ktorý chodí a horí."
+    },
+    {
+      "id": "slizovka",
+      "nazov": "Žravá slizovka",
+      "ikona": "🟢",
+      "uroven": 3,
+      "zivoty": 30,
+      "obrana": 10,
+      "utok": 5,
+      "poskodenie": [
+        5,
+        10
+      ],
+      "iniciativa": 1,
+      "typ": "zblizka",
+      "rychlost": 1,
+      "start": 1,
+      "xp": 26,
+      "korist": "korist_anomalia",
+      "poskodenieTyp": "chemia",
+      "popis": "Kus zelenej hmly, ktorý stuhol a dostal hlad."
+    },
+    {
+      "id": "sepkar",
+      "nazov": "Šepkár",
+      "ikona": "👤",
+      "uroven": 5,
+      "zivoty": 34,
+      "obrana": 14,
+      "utok": 7,
+      "poskodenie": [
+        6,
+        11
+      ],
+      "iniciativa": 6,
+      "typ": "strelec",
+      "rychlost": 0,
+      "start": 2,
+      "xp": 48,
+      "korist": "korist_anomalia_velka",
+      "poskodenieTyp": "psi",
+      "popis": "Postava na hranici videnia. Neútočí rukami – hlasmi, ktoré ti trhajú myseľ."
+    },
+    {
+      "id": "strazca_jadra",
+      "nazov": "Strážca jadra",
+      "ikona": "🗿",
+      "uroven": 7,
+      "zivoty": 80,
+      "obrana": 15,
+      "utok": 8,
+      "poskodenie": [
+        9,
+        18
+      ],
+      "iniciativa": 3,
+      "typ": "zblizka",
+      "rychlost": 1,
+      "start": 2,
+      "xp": 110,
+      "korist": "korist_anomalia_velka",
+      "poskodenieTyp": "vybuch",
+      "popis": "Obrovská postava z kameňa a kryštálov. Chráni to, čo svieti vo veži."
     }
   ]
 }

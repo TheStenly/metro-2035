@@ -1,5 +1,5 @@
 {
-  "_poznamka": "Ťahový boj (GAME_DESIGN §5). Pásma vzdialenosti: 0 = blízko, 1 = stredne, 2 = ďaleko. Každý má akcneBody za ťah. Útok: k20 + útok vs obrana (AC) cieľa. Krytie pridá k AC. typyZbrani: modifikátor útoku podľa pásma [blízko, stredne, ďaleko]; null = v tom pásme sa nedá. Tma: postih pre strelcov na ďaleko bez baterky. utek = DC úteku (Prežitie). strataKoristiPriPorazke = koľko % stohovateľných vecí z batohu prepadne. schopnosti = aktívne schopnosti povolaní. opotrebovanieZbrane / opotrebovanieBrnenia = šanca, že zbraň pri použití (brnenie pri zásahu) stratí 1 bod životnosti.",
+  "_poznamka": "Ťahový boj (GAME_DESIGN §5). Pásma vzdialenosti: 0 = blízko, 1 = stredne, 2 = ďaleko. Každý má akcneBody za ťah. Útok: k20 + útok vs obrana (AC) cieľa. Krytie pridá k AC. typyZbrani: modifikátor útoku podľa pásma [blízko, stredne, ďaleko]; null = v tom pásme sa nedá. Tma: postih pre strelcov na ďaleko bez baterky. utek = DC úteku (Prežitie). strataKoristiPriPorazke = koľko % stohovateľných vecí z batohu prepadne. schopnosti = aktívne schopnosti povolaní. opotrebovanieZbrane / opotrebovanieBrnenia = šanca, že zbraň pri použití (brnenie pri zásahu) stratí 1 bod životnosti. Schopnosti s 'pasivna': true sú pasívne (artefakty) – nezobrazujú sa ako tlačidlo, pôsobia samy.",
   "akcneBody": 2,
   "maxKolo": 30,
   "zakladObrana": 10,
@@ -85,6 +85,141 @@
       "cooldown": 3,
       "popis": "Výstrel s +4, kritický zásah už od 17.",
       "typ": "presna"
+    },
+    {
+      "id": "krvava_regeneracia",
+      "nazov": "Krvavá regenerácia",
+      "pasivna": true,
+      "popis": "Keď zabiješ nepriateľa, obnovíš 10 % max. životov.",
+      "typ": "pri_zabiti",
+      "liecenieProc": 10
+    },
+    {
+      "id": "elektrostaticky_vyboj",
+      "nazov": "Elektrostatický výboj",
+      "pasivna": true,
+      "popis": "Keď ťa niekto zasiahne zblízka, s 50 % šancou dostane výboj 1k6+2.",
+      "typ": "odveta",
+      "sanca": 0.5,
+      "poskodenie": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": "gravitacna_vlna",
+      "nazov": "Gravitačná vlna",
+      "ab": 1,
+      "cooldown": 5,
+      "popis": "Odhodí všetkých nepriateľov zblízka ďaleko a zraní ich za 1k6.",
+      "typ": "odhod"
+    },
+    {
+      "id": "tienovy_zavoj",
+      "nazov": "Tieňový závoj",
+      "ab": 1,
+      "cooldown": 6,
+      "popis": "Na jedno kolo zmizneš – nepriatelia ťa nezasiahnu a nepribližujú sa.",
+      "typ": "neviditelnost"
+    },
+    {
+      "id": "znovuzrodenie",
+      "nazov": "Znovuzrodenie",
+      "pasivna": true,
+      "popis": "Raz za boj ťa pri smrteľnom zásahu vráti s 25 % životov a popáli nepriateľov zblízka.",
+      "typ": "znovuzrodenie"
+    },
+    {
+      "id": "lovec",
+      "nazov": "Lovec",
+      "pasivna": true,
+      "popis": "Prvé dve kolá boja vidíš každý pohyb: +3 k útoku.",
+      "typ": "lovec"
+    },
+    {
+      "id": "energeticky_stit",
+      "nazov": "Energetický štít",
+      "ab": 1,
+      "cooldown": 4,
+      "popis": "Štít pohltí ďalších 15 poškodenia (do konca ďalšieho ťahu nepriateľov).",
+      "typ": "stit",
+      "stit": 15
+    },
+    {
+      "id": "casova_deformacia",
+      "nazov": "Časová deformácia",
+      "ab": 1,
+      "cooldown": 6,
+      "popis": "Čas okolo teba spomalí: získaš 3 akčné body navyše. Stojí 2 ☢.",
+      "typ": "cas",
+      "radiacia": 2
+    },
+    {
+      "id": "anomalna_gravitacia",
+      "nazov": "Anomálna gravitácia",
+      "ab": 1,
+      "cooldown": 5,
+      "popis": "Pritiahne všetkých nepriateľov k tebe; jedno kolo neútočia.",
+      "typ": "pritiahni"
+    },
+    {
+      "id": "fazovy_posun",
+      "nazov": "Fázový posun",
+      "ab": 1,
+      "cooldown": 4,
+      "popis": "Na jeden ťah nepriateľov prechádzaš hmotou: ich útoky majú −10.",
+      "typ": "faza"
+    },
+    {
+      "id": "zieravy_dotyk",
+      "nazov": "Žieravý dotyk",
+      "pasivna": true,
+      "popis": "Tvoje údery zblízka pália kyselinou: +1k4 poškodenia.",
+      "typ": "zieravy",
+      "poskodenie": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "posledna_sanca",
+      "nazov": "Posledná šanca",
+      "pasivna": true,
+      "popis": "Pri smrteľnom zásahu prežiješ s polovicou životov. Potom sviečka horí znova až po 2 herných dňoch.",
+      "typ": "posledna_sanca",
+      "cooldownHodin": 48
+    },
+    {
+      "id": "ziarenie",
+      "nazov": "Žiarenie",
+      "pasivna": true,
+      "popis": "Nepriatelia zblízka dostanú každé kolo 1k4 žiarenia. Ty +1 ☢ za kolo.",
+      "typ": "aura",
+      "poskodenie": [
+        1,
+        4
+      ],
+      "radiacia": 1
+    },
+    {
+      "id": "burlivy_vyboj",
+      "nazov": "Búrlivý výboj",
+      "ab": 2,
+      "cooldown": 5,
+      "popis": "Blesk zasiahne všetkých nepriateľov za 2k6.",
+      "typ": "vyboj",
+      "poskodenie": [
+        2,
+        12
+      ]
+    },
+    {
+      "id": "kamenna_hora",
+      "nazov": "Kamenná hora",
+      "ab": 1,
+      "cooldown": 5,
+      "popis": "Do konca ťahu nepriateľov dostaneš polovičné poškodenie a žiadne kritické zásahy.",
+      "typ": "hora"
     }
   ],
   "opotrebovanieZbrane": 0.25,

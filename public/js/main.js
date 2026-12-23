@@ -92,6 +92,8 @@ function hud() {
   if (!stav?.postava) { el.innerHTML = ''; return; }
   const p = stav.postava;
   el.innerHTML = `<span id="hud-cas" class="hud-cas" title="Herný čas (deň v hre trvá 4 hodiny)"></span><span title="Úroveň">⭐ ${p.uroven}</span><span title="Armádne náboje">💰 ${p.naboje}</span>
+    ${p.radiacia?.hladina ? `<span class="hud-rad ${p.radiacia.uroven ? 'zle' : ''}" title="Ožiarenie${p.radiacia.uroven ? `: ${p.radiacia.uroven}` : ''}">☢ ${p.radiacia.hladina}</span>` : ''}
+    ${stav.burka ? `<span class="hud-burka" title="${stav.burka.stav === 'prebieha' ? 'Na povrchu zúri radiačná búrka' : 'Blíži sa radiačná búrka'}">🌩 ${stav.burka.stav === 'prebieha' ? 'búrka' : `o ${Math.max(1, Math.round((stav.burka.zaciatok - stav.cas) / 60000))} min`}</span>` : ''}
     <span class="hud-hp" title="Životy">${pruh(p.zivoty, p.maxZivoty, 'hp')}</span>`;
   tikHodin();
 }

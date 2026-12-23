@@ -711,7 +711,7 @@
       "vaha": 0.5,
       "objem": 0.55,
       "ikona": "🍶",
-      "popis": "Dezinfekcia aj útecha.",
+      "popis": "Dezinfekcia aj útecha. Zníži ožiarenie o 10.",
       "pribeh": "Pálená v kotle za depom. Robí sa z nej aj liek, aj problém.",
       "lokality": [
         "stanica",
@@ -724,7 +724,8 @@
         "otrava": 6
       },
       "pouzitie": {
-        "zivoty": 2
+        "zivoty": 2,
+        "radiacia": -10
       },
       "recyklacia": {
         "alkohol": 1,

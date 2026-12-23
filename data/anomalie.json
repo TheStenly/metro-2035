@@ -1,0 +1,773 @@
+{
+  "_poznamka": "Anomálie a artefakty (server/logika/artefakty.js, radiacia.js, burka.js). Anomálne zóny sú miesta v prieskume vybraných staníc (typ 'anomalia'). Podzemné zóny sa dopĺňajú samy časom (obnovaHodin = herné hodiny na jeden artefakt), povrchové len po radiačnej búrke (poBurke kusov). Artefakt nájdeš len s detektorom aspoň jeho triedy ('detektor' pri artefakte: 0 bežné, 1 neobvyklé, 2 vzácne a epické, 3 legendárne). Podmienky artefaktu: noc = vznikne len v noci, burka = len hneď po búrke. Prechod anomáliou: hod Všímavosť (+ detektor) vs DC anomálie (+nebezpečnosť); neúspech = poškodenie podľa typu (znižuje ho odolnosť) a radiácia.",
+  "anomalie": [
+    {
+      "id": "elektricka",
+      "nazov": "Iskrisko",
+      "ikona": "⚡",
+      "poskodenie": [
+        6,
+        14
+      ],
+      "typ": "elektrina",
+      "radiacia": 2,
+      "dc": 13,
+      "popis": "Vzduch praská, kovy svietia modro a podlaha bije prúdom. Hádzaj skrutky – kam dopadne iskra, tam nechoď."
+    },
+    {
+      "id": "ohniva",
+      "nazov": "Výheň",
+      "ikona": "🔥",
+      "poskodenie": [
+        7,
+        15
+      ],
+      "typ": "ohen",
+      "radiacia": 2,
+      "dc": 13,
+      "popis": "Neviditeľné ohnisko, ktoré na okamih vzplanie a všetko v ňom spečie na škvarok."
+    },
+    {
+      "id": "gravitacna",
+      "nazov": "Ťažisko",
+      "ikona": "🌀",
+      "poskodenie": [
+        8,
+        16
+      ],
+      "typ": "vybuch",
+      "radiacia": 1,
+      "dc": 14,
+      "popis": "Prach krúži v kruhu a kamene ležia neprirodzene ploché. Čo vojde dnu, Ťažisko stlačí a odhodí."
+    },
+    {
+      "id": "chemicka",
+      "nazov": "Kyselinová hmla",
+      "ikona": "🧪",
+      "poskodenie": [
+        5,
+        12
+      ],
+      "typ": "chemia",
+      "radiacia": 3,
+      "dc": 12,
+      "popis": "Zelenkavý opar, ktorý žerie látku, kožu a nakoniec aj kosti."
+    },
+    {
+      "id": "radiacna",
+      "nazov": "Žiarič",
+      "ikona": "☢️",
+      "poskodenie": [
+        3,
+        8
+      ],
+      "typ": "radiacia",
+      "radiacia": 12,
+      "dc": 12,
+      "popis": "Nič nevidíš, nič nepočuješ. Len dozimeter šalie a v ústach cítiš kov."
+    },
+    {
+      "id": "psychicka",
+      "nazov": "Šepot",
+      "ikona": "👁️",
+      "poskodenie": [
+        4,
+        10
+      ],
+      "typ": "psi",
+      "radiacia": 1,
+      "dc": 14,
+      "popis": "Hlasy mŕtvych, ktoré ťa volajú dnu. Kto ich poslúchne, ten sa nevráti sám sebou."
+    }
+  ],
+  "zony": [
+    {
+      "id": "iskriace_kolektory",
+      "stanica": "vltavska",
+      "nazov": "Iskriace kolektory",
+      "povrch": false,
+      "nebezpecnost": 2,
+      "anomalie": [
+        "elektricka"
+      ],
+      "radiacia": 3,
+      "artefakty": [
+        {
+          "id": "iskrivy_kamien",
+          "vaha": 6
+        },
+        {
+          "id": "bludicka",
+          "vaha": 3
+        },
+        {
+          "id": "medena_pavucina",
+          "vaha": 2
+        },
+        {
+          "id": "elektricke_jadro",
+          "vaha": 0.6
+        },
+        {
+          "id": "lovcova_zrenicka",
+          "vaha": 0.5,
+          "podmienka": {
+            "noc": true
+          }
+        }
+      ],
+      "max": 3,
+      "popis": "Káblové kolektory pod Holešovicami. Staré vedenia stále pod prúdom – a niečo ich nabíja zvnútra.",
+      "strazcovia": [
+        {
+          "nepriatel": "iskrivec",
+          "pocet": [
+            1,
+            3
+          ],
+          "vaha": 5
+        },
+        {
+          "nepriatel": "potkan",
+          "pocet": [
+            2,
+            3
+          ],
+          "vaha": 2
+        }
+      ],
+      "stretnutie": 0.35,
+      "obnovaHodin": 20
+    },
+    {
+      "id": "horiaci_plynovod",
+      "stanica": "pankrac",
+      "nazov": "Horiaci plynovod",
+      "povrch": false,
+      "nebezpecnost": 2,
+      "anomalie": [
+        "ohniva"
+      ],
+      "radiacia": 3,
+      "artefakty": [
+        {
+          "id": "skvarok",
+          "vaha": 6
+        },
+        {
+          "id": "teply_uhlik",
+          "vaha": 4
+        },
+        {
+          "id": "sopecne_sklo",
+          "vaha": 2
+        },
+        {
+          "id": "fenixovo_oko",
+          "vaha": 0.5
+        }
+      ],
+      "max": 3,
+      "popis": "Plynovod pod Pankráckou pláňou horí desať rokov. Plameň nie je vidieť, len cítiť.",
+      "strazcovia": [
+        {
+          "nepriatel": "spalenec",
+          "pocet": [
+            1,
+            2
+          ],
+          "vaha": 5
+        },
+        {
+          "nepriatel": "bandita_noz",
+          "pocet": [
+            1,
+            2
+          ],
+          "vaha": 2
+        }
+      ],
+      "stretnutie": 0.35,
+      "obnovaHodin": 22
+    },
+    {
+      "id": "tazka_stolna",
+      "stanica": "vysehrad",
+      "nazov": "Ťažká štôlňa pod skalou",
+      "povrch": false,
+      "nebezpecnost": 3,
+      "anomalie": [
+        "gravitacna"
+      ],
+      "radiacia": 2,
+      "artefakty": [
+        {
+          "id": "tazky_kamienok",
+          "vaha": 6
+        },
+        {
+          "id": "kostene_vlakna",
+          "vaha": 4
+        },
+        {
+          "id": "kamenna_koza",
+          "vaha": 2
+        },
+        {
+          "id": "gravitacne_srdce",
+          "vaha": 0.7
+        },
+        {
+          "id": "pancierova_skrupina",
+          "vaha": 0.25
+        }
+      ],
+      "max": 3,
+      "popis": "Zabudnutá štôlňa vo vyšehradskej skale. Kvapky tu padajú nahor a lampy svietia doľava.",
+      "strazcovia": [
+        {
+          "nepriatel": "hrabak",
+          "pocet": [
+            1,
+            1
+          ],
+          "vaha": 2
+        },
+        {
+          "nepriatel": "bledak",
+          "pocet": [
+            1,
+            2
+          ],
+          "vaha": 4
+        }
+      ],
+      "stretnutie": 0.4,
+      "obnovaHodin": 26
+    },
+    {
+      "id": "kysla_krypta",
+      "stanica": "jiriho_z_podebrad",
+      "nazov": "Kyslá krypta",
+      "povrch": false,
+      "nebezpecnost": 3,
+      "anomalie": [
+        "chemicka",
+        "psychicka"
+      ],
+      "radiacia": 4,
+      "artefakty": [
+        {
+          "id": "kysla_perla",
+          "vaha": 6
+        },
+        {
+          "id": "mliecne_sklo",
+          "vaha": 4
+        },
+        {
+          "id": "zelena_hniloba",
+          "vaha": 2.5
+        },
+        {
+          "id": "krvavy_kristal",
+          "vaha": 0.6
+        },
+        {
+          "id": "kvapka_ticha",
+          "vaha": 0.6
+        },
+        {
+          "id": "zrkadlovy_strep",
+          "vaha": 1.5
+        }
+      ],
+      "max": 3,
+      "popis": "Krypta pod kostolom na Jiřího z Poděbrad. Z hrobov stúpa zelená hmla a niekto v nej šepká mená.",
+      "strazcovia": [
+        {
+          "nepriatel": "slizovka",
+          "pocet": [
+            1,
+            3
+          ],
+          "vaha": 5
+        },
+        {
+          "nepriatel": "sepkar",
+          "pocet": [
+            1,
+            1
+          ],
+          "vaha": 1
+        }
+      ],
+      "stretnutie": 0.4,
+      "obnovaHodin": 24
+    },
+    {
+      "id": "petrinske_zrkadla",
+      "stanica": "smichovske_nadrazi",
+      "nazov": "Petřín – Krivé zrkadlá",
+      "povrch": true,
+      "nebezpecnost": 4,
+      "anomalie": [
+        "gravitacna",
+        "psychicka"
+      ],
+      "radiacia": 10,
+      "artefakty": [
+        {
+          "id": "zrkadlovy_strep",
+          "vaha": 4
+        },
+        {
+          "id": "spevavy_kristal",
+          "vaha": 3
+        },
+        {
+          "id": "tienova_esencia",
+          "vaha": 1
+        },
+        {
+          "id": "presypacie_hodiny",
+          "vaha": 0.5
+        },
+        {
+          "id": "cierna_bublina",
+          "vaha": 0.5
+        },
+        {
+          "id": "kamen_mlcania",
+          "vaha": 0.12,
+          "podmienka": {
+            "burka": true
+          }
+        }
+      ],
+      "max": 3,
+      "popis": "Kopec nad mestom. Bludisko zrkadiel sa rozrástlo cez celý park a v každom zrkadle stojí niekto iný.",
+      "strazcovia": [
+        {
+          "nepriatel": "sepkar",
+          "pocet": [
+            1,
+            2
+          ],
+          "vaha": 3
+        },
+        {
+          "nepriatel": "bledak",
+          "pocet": [
+            2,
+            3
+          ],
+          "vaha": 3
+        }
+      ],
+      "stretnutie": 0.5,
+      "poBurke": 2
+    },
+    {
+      "id": "letenska_plan",
+      "stanica": "vltavska",
+      "nazov": "Letenská pláň",
+      "povrch": true,
+      "nebezpecnost": 4,
+      "anomalie": [
+        "elektricka",
+        "radiacna"
+      ],
+      "radiacia": 14,
+      "artefakty": [
+        {
+          "id": "hrdzava_slza",
+          "vaha": 4
+        },
+        {
+          "id": "olovena_hruda",
+          "vaha": 2.5
+        },
+        {
+          "id": "elektricke_jadro",
+          "vaha": 1
+        },
+        {
+          "id": "fazove_klbko",
+          "vaha": 0.5
+        },
+        {
+          "id": "srdce_burky",
+          "vaha": 0.12,
+          "podmienka": {
+            "burka": true,
+            "noc": true
+          }
+        }
+      ],
+      "max": 3,
+      "popis": "Planina nad Vltavou. Kyvadlo metronómu sa stále hýbe a nad ním sa krúti búrkový mrak, ktorý nikdy neodíde.",
+      "strazcovia": [
+        {
+          "nepriatel": "iskrivec",
+          "pocet": [
+            2,
+            3
+          ],
+          "vaha": 4
+        },
+        {
+          "nepriatel": "bandita_pistol",
+          "pocet": [
+            1,
+            2
+          ],
+          "vaha": 2
+        }
+      ],
+      "stretnutie": 0.5,
+      "poBurke": 2
+    },
+    {
+      "id": "spalene_stare_mesto",
+      "stanica": "namesti_republiky",
+      "nazov": "Spálené Staré Mesto",
+      "povrch": true,
+      "nebezpecnost": 3,
+      "anomalie": [
+        "ohniva",
+        "chemicka"
+      ],
+      "radiacia": 10,
+      "artefakty": [
+        {
+          "id": "skvarok",
+          "vaha": 4
+        },
+        {
+          "id": "sopecne_sklo",
+          "vaha": 3
+        },
+        {
+          "id": "kysla_perla",
+          "vaha": 3
+        },
+        {
+          "id": "kyselinove_srdce",
+          "vaha": 0.5
+        },
+        {
+          "id": "fenixovo_oko",
+          "vaha": 0.6
+        }
+      ],
+      "max": 3,
+      "popis": "Uličky okolo Prašnej brány. Domy stoja, ale vnútri je len popol a zelená hmla.",
+      "strazcovia": [
+        {
+          "nepriatel": "spalenec",
+          "pocet": [
+            1,
+            2
+          ],
+          "vaha": 3
+        },
+        {
+          "nepriatel": "slizovka",
+          "pocet": [
+            1,
+            2
+          ],
+          "vaha": 3
+        }
+      ],
+      "stretnutie": 0.45,
+      "poBurke": 2
+    },
+    {
+      "id": "zizkovsky_ziaric",
+      "stanica": "hlavni_nadrazi",
+      "nazov": "Žižkovská veža – Žiarič",
+      "povrch": true,
+      "nebezpecnost": 5,
+      "anomalie": [
+        "radiacna",
+        "psychicka"
+      ],
+      "radiacia": 25,
+      "artefakty": [
+        {
+          "id": "hrdzava_slza",
+          "vaha": 3
+        },
+        {
+          "id": "olovena_hruda",
+          "vaha": 3
+        },
+        {
+          "id": "krvavy_kristal",
+          "vaha": 1
+        },
+        {
+          "id": "posledny_dych",
+          "vaha": 0.15,
+          "podmienka": {
+            "burka": true
+          }
+        },
+        {
+          "id": "slnko_podzemia",
+          "vaha": 0.12,
+          "podmienka": {
+            "burka": true
+          }
+        }
+      ],
+      "max": 2,
+      "popis": "Veža nad Žižkovom. Jej päty sú obrastené kryštálmi a vo vrchole niečo svieti. Kto tam vystúpi, svieti potom tiež.",
+      "strazcovia": [
+        {
+          "nepriatel": "strazca_jadra",
+          "pocet": [
+            1,
+            1
+          ],
+          "vaha": 2
+        },
+        {
+          "nepriatel": "sepkar",
+          "pocet": [
+            1,
+            2
+          ],
+          "vaha": 3
+        },
+        {
+          "nepriatel": "hrabak",
+          "pocet": [
+            1,
+            1
+          ],
+          "vaha": 2
+        }
+      ],
+      "stretnutie": 0.6,
+      "poBurke": 1
+    }
+  ],
+  "triedy": {
+    "bezny": "Bežný",
+    "neobvykly": "Neobvyklý",
+    "vzacny": "Vzácny",
+    "velmi_vzacny": "Epický",
+    "legendarny": "Legendárny"
+  },
+  "maxSlotov": 5,
+  "prechodov": {
+    "kratky": 1,
+    "stredny": 2,
+    "dlhy": 3
+  },
+  "sancaNajst": {
+    "zaklad": 0.35,
+    "zaUspech": 0.25,
+    "zaKriticky": 0.5,
+    "zaDetektor": 0.1
+  },
+  "vBatohuZiari": 0.5,
+  "odolnosti": {
+    "strelne": "strelné zbrane",
+    "zblizka": "údery zblízka",
+    "vybuch": "výbuchy a tlak",
+    "ohen": "oheň",
+    "elektrina": "elektrina",
+    "chemia": "kyseliny",
+    "radiacia": "radiácia",
+    "psi": "psychické vlny"
+  },
+  "maxOdolnost": 80,
+  "efekty": {
+    "zivoty": "{n} max. životov",
+    "zivotyProc": "{n} % max. životov",
+    "regeneracia": "{n} % rýchlosť hojenia",
+    "regenKolo": "{n} život v boji každé kolo",
+    "zivotyZaHodinu": "{n} život za hernú hodinu",
+    "obrana": "{n} obrana",
+    "utok": "{n} k útoku",
+    "utokStrelny": "{n} presnosť streľby",
+    "utokZblizka": "{n} k útoku zblízka",
+    "poskodenie": "{n} % poškodenie",
+    "krit": "{n} rozsah kritického zásahu",
+    "iniciativa": "{n} iniciatíva",
+    "nosnost": "{n} kg nosnosť",
+    "rychlost": "{n} % rýchlosť pohybu",
+    "hluk": "{n} % hluk (viac stretnutí)",
+    "rychlePrebitie": "rýchle prebitie (zadarmo raz za ťah)",
+    "halucinacie": "{n} % halucinácie v boji",
+    "opotrebovanie": "{n} % opotrebovanie výbavy",
+    "radiacia": "{n} ☢ radiácia za hodinu",
+    "odolnost": "{n} % odolnosť: {typ}",
+    "kocka": "{n} {skill}"
+  },
+  "zaporne": [
+    "halucinacie",
+    "opotrebovanie",
+    "hluk",
+    "zivotyZaHodinu<0",
+    "radiacia"
+  ],
+  "synergie": [
+    {
+      "id": "krvavy_ohen",
+      "artefakty": [
+        "krvavy_kristal",
+        "fenixovo_oko"
+      ],
+      "nazov": "Krvavý oheň",
+      "efekt": {
+        "regenKolo": 2
+      },
+      "popis": "Krv a oheň sa navzájom živia: +2 životy v boji každé kolo."
+    },
+    {
+      "id": "uzemnenie",
+      "artefakty": [
+        "iskrivy_kamien",
+        "elektricke_jadro"
+      ],
+      "nazov": "Uzemnenie",
+      "efekt": {
+        "odolnost": {
+          "elektrina": 20
+        }
+      },
+      "popis": "Kameň odvádza prúd jadra: +20 % odolnosť proti elektrine."
+    },
+    {
+      "id": "tichy_lovec",
+      "artefakty": [
+        "tienova_esencia",
+        "lovcova_zrenicka"
+      ],
+      "nazov": "Tichý lovec",
+      "efekt": {
+        "krit": 1,
+        "hluk": -10
+      },
+      "popis": "Nevidia ťa, ty vidíš ich: +1 kritický zásah, ešte tichší pohyb."
+    },
+    {
+      "id": "olovena_kostra",
+      "artefakty": [
+        "olovena_hruda",
+        "hrdzava_slza"
+      ],
+      "nazov": "Olovená kostra",
+      "efekt": {
+        "radiacia": -2
+      },
+      "popis": "Spolu pohltia ďalšie žiarenie."
+    }
+  ],
+  "konflikty": [
+    {
+      "id": "plamen_a_kyselina",
+      "artefakty": [
+        "fenixovo_oko",
+        "kyselinove_srdce"
+      ],
+      "nazov": "Vriaca krv",
+      "efekt": {
+        "zivotyZaHodinu": -3,
+        "halucinacie": 5
+      },
+      "popis": "Oheň a kyselina sa v tebe bijú: −3 životy za hodinu, halucinácie."
+    },
+    {
+      "id": "cas_a_ticho",
+      "artefakty": [
+        "presypacie_hodiny",
+        "kvapka_ticha"
+      ],
+      "nazov": "Zastavený zvuk",
+      "efekt": {
+        "iniciativa": -4
+      },
+      "popis": "Čas a ticho sa navzájom rušia: −4 iniciatíva."
+    },
+    {
+      "id": "dve_gravitacie",
+      "artefakty": [
+        "gravitacne_srdce",
+        "cierna_bublina"
+      ],
+      "nazov": "Dve ťažiská",
+      "efekt": {
+        "rychlost": -20,
+        "obrana": -2
+      },
+      "popis": "Dve ťažiská ťa trhajú na kusy: −20 % rýchlosť, −2 obrana."
+    }
+  ],
+  "rezonancia": {
+    "pocet": 3,
+    "efekt": {
+      "radiacia": 2
+    },
+    "odolnostBonus": 15,
+    "popis": "3 a viac artefaktov z rovnakej anomálie rezonuje: +15 % odolnosť proti jej typu, ale +2 ☢ za hodinu."
+  },
+  "radiacia": {
+    "_poznamka": "Hladina ožiarenia 0–max. Za hernú hodinu klesá o 'pokles', artefakty ju zvyšujú (alebo odčerpávajú). Úrovne pridávajú postihy (efekt ako pri výbave; 'hody' = ku všetkým hodom).",
+    "max": 120,
+    "pokles": 1.5,
+    "urovne": [
+      {
+        "od": 20,
+        "nazov": "Ľahké ožiarenie",
+        "efekt": {
+          "hody": -1
+        }
+      },
+      {
+        "od": 45,
+        "nazov": "Choroba z ožiarenia",
+        "efekt": {
+          "hody": -2,
+          "zivotyProc": -10,
+          "regeneracia": -50
+        }
+      },
+      {
+        "od": 70,
+        "nazov": "Ťažká choroba z ožiarenia",
+        "efekt": {
+          "hody": -3,
+          "zivotyProc": -20,
+          "zivotyZaHodinu": -3,
+          "utok": -1
+        }
+      },
+      {
+        "od": 95,
+        "nazov": "Smrteľná dávka",
+        "efekt": {
+          "hody": -4,
+          "zivotyProc": -30,
+          "zivotyZaHodinu": -8,
+          "utok": -2
+        }
+      }
+    ]
+  },
+  "burka": {
+    "_poznamka": "Radiačná búrka na povrchu. Plánuje sa sama raz za 'intervalHodin' herných hodín, ohlási sa 'ohlasenieHodin' vopred a trvá 'trvanieHodin'. Počas búrky sa na povrch nedá ísť; kto tam ostal, dostane 'radiacia'. Po búrke vzniknú na povrchu nové artefakty (poBurke pri zóne).",
+    "intervalHodin": [
+      60,
+      120
+    ],
+    "ohlasenieHodin": 6,
+    "trvanieHodin": 4,
+    "radiacia": 45
+  }
+}

@@ -2,7 +2,7 @@
 
 > Vytvára sa automaticky príkazom `npm run obrazky`. Tabuľka pre Excel s promptmi pre AI: `docs/obrazky.csv`.
 
-**Hotovo 0 z 581** povinných obrázkov (+ 94 nepovinných).
+**Hotovo 0 z 626** povinných obrázkov (+ 94 nepovinných).
 
 ## Ako nahrať obrázok
 
@@ -15,12 +15,51 @@
 
 Štýl (pridáva sa ku každému promptu): *hand-drawn illustration, ink and colored pencils, muted earthy tones (umber, rust, olive, ash grey), post-apocalyptic Prague metro 2035, gritty, atmospheric lamp light, no text, no logos*
 
-## Predmety – `public/obrazky/predmety/` (0/230)
+## Predmety – `public/obrazky/predmety/` (0/269)
 
 Rozmer **512×512** (1:1) · kde: inventár, obchod, výbava, nálezy, dielňa
 
 | | súbor | čo | rozmer |
 |---|---|---|---|
+| ⬜ | `iskrivy_kamien` | Iskrivý kameň | 512×512 |
+| ⬜ | `skvarok` | Škvarok | 512×512 |
+| ⬜ | `kysla_perla` | Kyslá perla | 512×512 |
+| ⬜ | `tazky_kamienok` | Ťažký kamienok | 512×512 |
+| ⬜ | `mliecne_sklo` | Mliečne sklo | 512×512 |
+| ⬜ | `hrdzava_slza` | Hrdzavá slza | 512×512 |
+| ⬜ | `kostene_vlakna` | Kostené vlákna | 512×512 |
+| ⬜ | `teply_uhlik` | Teplý uhlík | 512×512 |
+| ⬜ | `bludicka` | Bludička | 512×512 |
+| ⬜ | `kamenna_koza` | Kamenná koža | 512×512 |
+| ⬜ | `spevavy_kristal` | Spevavý kryštál | 512×512 |
+| ⬜ | `medena_pavucina` | Medená pavučina | 512×512 |
+| ⬜ | `zelena_hniloba` | Zelená hniloba | 512×512 |
+| ⬜ | `sopecne_sklo` | Sopečné sklo | 512×512 |
+| ⬜ | `zrkadlovy_strep` | Zrkadlový črep | 512×512 |
+| ⬜ | `olovena_hruda` | Olovená hruda | 512×512 |
+| ⬜ | `krvavy_kristal` | Krvavý kryštál | 512×512 |
+| ⬜ | `elektricke_jadro` | Elektrické jadro | 512×512 |
+| ⬜ | `gravitacne_srdce` | Gravitačné srdce | 512×512 |
+| ⬜ | `tienova_esencia` | Tieňová esencia | 512×512 |
+| ⬜ | `fenixovo_oko` | Fénixovo oko | 512×512 |
+| ⬜ | `lovcova_zrenicka` | Lovcova zrenička | 512×512 |
+| ⬜ | `kvapka_ticha` | Kvapka ticha | 512×512 |
+| ⬜ | `pancierova_skrupina` | Pancierová škrupina | 512×512 |
+| ⬜ | `presypacie_hodiny` | Presýpacie hodiny | 512×512 |
+| ⬜ | `cierna_bublina` | Čierna bublina | 512×512 |
+| ⬜ | `fazove_klbko` | Fázové klbko | 512×512 |
+| ⬜ | `kyselinove_srdce` | Kyselinové srdce | 512×512 |
+| ⬜ | `posledny_dych` | Posledný dych | 512×512 |
+| ⬜ | `slnko_podzemia` | Slnko podzemia | 512×512 |
+| ⬜ | `srdce_burky` | Srdce búrky | 512×512 |
+| ⬜ | `kamen_mlcania` | Kameň mlčania | 512×512 |
+| ⬜ | `detektor_tikac` | Tikač | 512×512 |
+| ⬜ | `detektor_ozvena` | Ozvena | 512×512 |
+| ⬜ | `detektor_svetluska` | Svetluška | 512×512 |
+| ⬜ | `opasok_remen` | Remeň so sumkou | 512×512 |
+| ⬜ | `opasok_hladacsky` | Hľadačský opasok | 512×512 |
+| ⬜ | `opasok_oloveny` | Olovom vystlaný opasok | 512×512 |
+| ⬜ | `olovene_puzdro` | Olovené puzdro | 512×512 |
 | ⬜ | `kniha` | Predvojnová kniha | 512×512 |
 | ⬜ | `ucebnica` | Učebnica chémie | 512×512 |
 | ⬜ | `noviny` | Noviny z 12. mája 2013 | 512×512 |
@@ -252,7 +291,7 @@ Rozmer **512×512** (1:1) · kde: inventár, obchod, výbava, nálezy, dielňa
 | ⬜ | `pistol_velitela` | Pištoľ veliteľa stanice | 512×512 |
 | ⬜ | `brokovnica_majstra` | Brokovnica majstra Hynka | 512×512 |
 
-## Nepriatelia – `public/obrazky/nepriatelia/` (0/5)
+## Nepriatelia – `public/obrazky/nepriatelia/` (0/10)
 
 Rozmer **768×768** (1:1) · kde: boj, bestiár
 
@@ -263,6 +302,11 @@ Rozmer **768×768** (1:1) · kde: boj, bestiár
 | ⬜ | `bandita_noz` | Bandita s nožom | 768×768 |
 | ⬜ | `bandita_pistol` | Bandita s pištoľou | 768×768 |
 | ⬜ | `hrabak` | Hrabák | 768×768 |
+| ⬜ | `iskrivec` | Iskrivec | 768×768 |
+| ⬜ | `spalenec` | Spálenec | 768×768 |
+| ⬜ | `slizovka` | Žravá slizovka | 768×768 |
+| ⬜ | `sepkar` | Šepkár | 768×768 |
+| ⬜ | `strazca_jadra` | Strážca jadra | 768×768 |
 
 ## Hlavné postavy (NPC) – `public/obrazky/postavy/` (0/63)
 
@@ -454,7 +498,7 @@ Rozmer **1280×720** (16:9) · kde: hlavička stanice
 | ⬜ | `opatov` | Opatov | 1280×720 |
 | ⬜ | `haje` | Háje | 1280×720 |
 
-## Miesta prieskumu – `public/obrazky/miesta/` (0/20)
+## Miesta prieskumu – `public/obrazky/miesta/` (0/21)
 
 Rozmer **1280×720** (16:9) · kde: výber miesta na prieskum, výsledok prieskumu
 
@@ -480,6 +524,7 @@ Rozmer **1280×720** (16:9) · kde: výber miesta na prieskum, výsledok priesku
 | ⬜ | `vojensky_sklad` | Vojenský sklad | 1280×720 |
 | ⬜ | `laboratorium` | Laboratórium | 1280×720 |
 | ⬜ | `metro2` | Metro 2 | 1280×720 |
+| ⬜ | `anomalia` | Anomálna zóna | 1280×720 |
 
 ## Tunely (všeobecné pre každú linku) – `public/obrazky/tunely/` (0/3)
 

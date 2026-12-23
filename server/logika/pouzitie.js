@@ -30,6 +30,7 @@ function pouzi(p, r) {
     if (kolko > 0) { postava.zmenZivoty(p.hrac_id, kolko); casti.push(`+${kolko} životov`); }
     else if (d.pouzitie.zivoty) casti.push('nepomohlo to – je to skazené');
     if (ucinnost > 0 && d.pouzitie.krvacanie) { db.prepare('UPDATE postavy SET krvacanie = 0 WHERE hrac_id = ?').run(p.hrac_id); casti.push('krvácanie zastavené'); }
+    if (d.pouzitie.radiacia) { require('./artefakty').znizRadiaciu(p.hrac_id, -d.pouzitie.radiacia); casti.push(`ožiarenie ${d.pouzitie.radiacia}`); }
     if (ucinnost > 0 && d.zrusiZranenie) { db.prepare('UPDATE postavy SET zraneny_do = 0 WHERE hrac_id = ?').run(p.hrac_id); casti.push('ťažké zranenie ošetrené'); }
     const riziko = rizikoOtravy(d, stav);
     if (riziko && kocky.sanca(riziko / 100)) {

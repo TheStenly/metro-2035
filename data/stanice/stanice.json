@@ -266,7 +266,10 @@
      "batoh_skolsky",
      "lampa_karbidka",
      "obvaz_sterilny",
-     "klieste"
+     "klieste",
+     "detektor_ozvena",
+     "opasok_hladacsky",
+     "olovene_puzdro"
     ],
     "vykupuje": [
      "suroviny",
@@ -279,7 +282,8 @@
      "naradie",
      "municia",
      "lieky",
-     "dokumenty"
+     "dokumenty",
+     "artefakty"
     ],
     "prirazka": 1.0,
     "vykupnaCena": 0.4
@@ -348,6 +352,12 @@
       "typ": "skola",
       "nazov": "Učilište pri nádraží",
       "vaha": 0.8
+     },
+     {
+      "typ": "anomalia",
+      "nazov": "Žižkovská veža – Žiarič",
+      "vaha": 0,
+      "anomalia": "zizkovsky_ziaric"
      }
     ]
    },
@@ -543,7 +553,8 @@
      "naradie",
      "municia",
      "lieky",
-     "dokumenty"
+     "dokumenty",
+     "artefakty"
     ],
     "prirazka": 1.3,
     "vykupnaCena": 0.4
@@ -767,7 +778,10 @@
      "rukavice_pracovne",
      "kladivo",
      "klieste",
-     "caj_cierny"
+     "caj_cierny",
+     "opasok_remen",
+     "olovene_puzdro",
+     "detektor_tikac"
     ],
     "vykupuje": [
      "suroviny",
@@ -778,7 +792,8 @@
      "batohy",
      "naradie",
      "municia",
-     "lieky"
+     "lieky",
+     "artefakty"
     ],
     "prirazka": 1.1,
     "vykupnaCena": 0.45
@@ -853,6 +868,12 @@
        "popis": "Zamurovaný vstup v pivnici"
       },
       "skryte": true
+     },
+     {
+      "typ": "anomalia",
+      "nazov": "Spálené Staré Mesto",
+      "vaha": 0,
+      "anomalia": "spalene_stare_mesto"
      }
     ]
    },
@@ -964,6 +985,12 @@
        "dc": 14,
        "popis": "Zhrdzavená mreža"
       }
+     },
+     {
+      "typ": "anomalia",
+      "nazov": "Ťažká štôlňa pod skalou",
+      "vaha": 0,
+      "anomalia": "tazka_stolna"
      }
     ]
    },
@@ -1000,7 +1027,9 @@
      "voda_filtrovana",
      "filter_tovarensky",
      "kladivo",
-     "skrutkovace"
+     "skrutkovace",
+     "detektor_ozvena",
+     "opasok_oloveny"
     ],
     "vykupuje": [
      "suroviny",
@@ -1011,7 +1040,8 @@
      "batohy",
      "naradie",
      "municia",
-     "lieky"
+     "lieky",
+     "artefakty"
     ],
     "prirazka": 1.3,
     "vykupnaCena": 0.45
@@ -1094,6 +1124,12 @@
        "popis": "Dvere bez kľučky"
       },
       "skryte": true
+     },
+     {
+      "typ": "anomalia",
+      "nazov": "Horiaci plynovod",
+      "vaha": 0,
+      "anomalia": "horiaci_plynovod"
      }
     ]
    },
@@ -1131,7 +1167,10 @@
      "maska_stara",
      "filter_domaci",
      "potkan_pecony",
-     "palenka_hubova"
+     "palenka_hubova",
+     "opasok_remen",
+     "opasok_hladacsky",
+     "detektor_tikac"
     ],
     "vykupuje": [
      "suroviny",
@@ -1142,7 +1181,8 @@
      "batohy",
      "naradie",
      "municia",
-     "lieky"
+     "lieky",
+     "artefakty"
     ],
     "prirazka": 1.25,
     "vykupnaCena": 0.5
@@ -1214,6 +1254,12 @@
        "dc": 13,
        "popis": "Zamknutá výpravňa"
       }
+     },
+     {
+      "typ": "anomalia",
+      "nazov": "Petřín – Krivé zrkadlá",
+      "vaha": 0,
+      "anomalia": "petrinske_zrkadla"
      }
     ]
    },
@@ -1248,14 +1294,17 @@
      "baterka",
      "voda_filtrovana",
      "filter_domaci",
-     "huby_cerstve"
+     "huby_cerstve",
+     "olovene_puzdro",
+     "opasok_remen"
     ],
     "vykupuje": [
      "suroviny",
      "jedlo",
      "naradie",
      "municia",
-     "lieky"
+     "lieky",
+     "artefakty"
     ],
     "prirazka": 1.3,
     "vykupnaCena": 0.5
@@ -1319,6 +1368,18 @@
       "typ": "sklad",
       "nazov": "Mrazírne tržnice",
       "vaha": 2
+     },
+     {
+      "typ": "anomalia",
+      "nazov": "Iskriace kolektory",
+      "vaha": 0,
+      "anomalia": "iskriace_kolektory"
+     },
+     {
+      "typ": "anomalia",
+      "nazov": "Letenská pláň",
+      "vaha": 0,
+      "anomalia": "letenska_plan"
      }
     ]
    },
@@ -1436,6 +1497,12 @@
        "popis": "Kameň, ktorý sa dá posunúť"
       },
       "skryte": true
+     },
+     {
+      "typ": "anomalia",
+      "nazov": "Kyslá krypta",
+      "vaha": 0,
+      "anomalia": "kysla_krypta"
      }
     ]
    },

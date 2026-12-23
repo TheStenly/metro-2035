@@ -3,8 +3,12 @@
 import { obsah, esc, pruh, ikonaPredmetu, obr, obrUrl, obrUrlZ, banner } from '../ui.js';
 import { akcia } from '../main.js';
 
-const SLOTY = { hlavna: 'Strelná zbraň', chladna: 'Chladná zbraň', hlava: 'Hlava', maska: 'Maska', telo: 'Telo', brnenie: 'Brnenie', ruky: 'Ruky', nohy: 'Nohy', batoh: 'Batoh', nastroj: 'Nástroj' };
-const KATEGORIE = { zbrane: 'Zbrane', municia: 'Munícia', brnenie: 'Brnenie', oblecenie: 'Oblečenie', ochrana: 'Ochrana', batohy: 'Batohy', naradie: 'Náradie', jedlo: 'Jedlo', lieky: 'Lieky', suroviny: 'Suroviny', dokumenty: 'Dokumenty' };
+const SLOTY = { hlavna: 'Strelná zbraň', chladna: 'Chladná zbraň', hlava: 'Hlava', maska: 'Maska', telo: 'Telo', brnenie: 'Brnenie', ruky: 'Ruky', nohy: 'Nohy', batoh: 'Batoh', nastroj: 'Nástroj', opasok: 'Opasok', detektor: 'Detektor' };
+const KATEGORIE = { zbrane: 'Zbrane', municia: 'Munícia', brnenie: 'Brnenie', oblecenie: 'Oblečenie', ochrana: 'Ochrana', batohy: 'Batohy', naradie: 'Náradie', jedlo: 'Jedlo', lieky: 'Lieky', suroviny: 'Suroviny', dokumenty: 'Dokumenty', artefakty: 'Artefakty' };
+const ODOLNOSTI = { strelne: '🔫 strely', zblizka: '🗡️ zblízka', vybuch: '💥 tlak', ohen: '🔥 oheň', elektrina: '⚡ elektrina', chemia: '🧪 kyselina', radiacia: '☢ radiácia', psi: '👁️ psi' };
+const MAX_SLOTOV = 5;
+// Farebné štítky efektov artefaktu (zelené plusy, červené mínusy, zlatá schopnosť).
+const efekty = x => (x.artefakt ? `<div class="efekty-artefaktu">${x.artefakt.efekty.map(e => `<span class="efekt ${e.schopnost ? 'schopnost' : e.dobre ? 'dobre' : 'zle'}">${esc(e.text)}</span>`).join('')}</div>` : '');
 const POVOD = { predvojnovy: 'Predvojnové', povojnovy: 'Povojnové' };
 let vybrany = null;
 const filter = { kategoria: '', povod: '', rarita: '', stav: '' };
@@ -32,13 +36,17 @@ function karta(x) {
     x.jedlo && `Energia ${x.jedlo.energia} · výživa ${x.jedlo.vyziva}/10 · trvanlivosť: ${esc(x.jedlo.trvanlivost)}${x.jedlo.otrava ? ` · riziko otravy ${x.jedlo.otrava} %` : ''}`,
     x.liek && `Účinnosť: ${esc(x.liek.ucinnost)}${x.liek.exspiracia && x.liek.exspiracia !== '—' ? ` · exspirácia ${esc(x.liek.exspiracia)}` : ''}`,
     x.plan && `📐 Naučí výrobu: ${esc(x.plan)}`,
+    x.artefakt && `${esc(x.artefakt.trieda)} artefakt z anomálie ${esc(x.artefakt.anomalia)}`,
+    x.slotyArtefaktov && `🔗 Sloty na artefakty: ${x.slotyArtefaktov}${x.tienenie ? ` · tienenie ${x.tienenie} %` : ''}`,
+    x.detektor !== null && x.detektor !== undefined && `📡 Detektor triedy ${x.detektor}: odhalí ${['bežné', 'bežné a neobvyklé', 'aj vzácne a epické', 'všetky – aj legendárne'][x.detektor]} artefakty`,
+    x.puzdro && `🥫 Zatieni ${x.puzdro} artefakt v batohu`,
     `${x.vaha} kg · ${x.objem} l`,
   ].filter(Boolean);
   const nalez = x.nalez ? `Nájdené: ${esc(x.nalez.kde || '')}${x.nalez.stanica ? ` (${esc(x.nalez.stanica)})` : ''}${x.nalez.skryte ? ' – skrytá priehradka' : ''}` : '';
   const tl = [];
   if (x.slot && x.miesto !== 'vybava') tl.push(`<button class="maly" data-nasad="${x.id}">Nasadiť</button>`);
   if (x.miesto === 'vybava') tl.push(`<button class="maly vedlajsie" data-zloz="${x.vybavaSlot}">Zložiť</button>`);
-  if (x.pouzitie && x.miesto !== 'vybava' && (x.pouzitie.zivoty || x.pouzitie.krvacanie)) tl.push(`<button class="maly" data-pouzi="${x.id}">Použiť${x.pouzitie.zivoty ? ` (+${x.pouzitie.zivoty} ❤)` : ''}</button>`);
+  if (x.pouzitie && x.miesto !== 'vybava' && (x.pouzitie.zivoty || x.pouzitie.krvacanie || x.pouzitie.radiacia)) tl.push(`<button class="maly" data-pouzi="${x.id}">Použiť${x.pouzitie.zivoty ? ` (+${x.pouzitie.zivoty} ❤)` : ''}</button>`);
   if (x.plan && x.miesto !== 'vybava') tl.push(`<button class="maly" data-plan="${x.id}">📐 Naštudovať</button>`);
   if (x.miesto === 'batoh') tl.push(`<button class="maly vedlajsie" data-presun="${x.id}" data-kam="sklad">Do skladu</button>`);
   if (x.miesto === 'sklad') tl.push(`<button class="maly vedlajsie" data-presun="${x.id}" data-kam="batoh">Do batohu</button>`);
@@ -49,6 +57,7 @@ function karta(x) {
       <span class="stitok">${esc(POVOD[x.povod])}</span><span class="stitok">${esc(KATEGORIE[x.kategoria] || x.kategoria)}</span>
       ${x.stav ? `<span class="stitok" style="color:${farbaStavu(x.stav.id)}">${esc(x.stav.nazov)}</span>` : ''}</div>
     <p class="pribeh">${esc(x.pribeh || x.popis)}</p>
+    ${efekty(x)}
     ${x.pribeh && x.popis !== x.pribeh ? `<small>${esc(x.popis)}</small>` : ''}
     ${x.vyrobca ? `<small>Výrobca: ${esc(x.vyrobca)}</small>` : ''}
     ${nalez ? `<small>${nalez}</small>` : ''}
@@ -87,6 +96,25 @@ function filtre(inv) {
   </div>`;
 }
 
+// Opasok s artefaktmi, ožiarenie a odolnosti.
+function opasok(inv, p) {
+  const n = p.slotyArtefaktov || 0, r = p.radiacia || {};
+  const nosene = Array.from({ length: MAX_SLOTOV }, (_, i) => inv.vybava[`artefakt${i + 1}`]);
+  const odol = Object.entries(p.odolnost || {}).filter(([, v]) => v);
+  return `<section class="karta">
+    <h3>Opasok – artefakty <small class="slabe">${nosene.filter(Boolean).length}/${n}</small></h3>
+    ${n ? '' : '<p class="slabe"><small>Nemáš kam zavesiť artefakty. Sloty dáva opasok (slot Opasok) a niektoré brnenia.</small></p>'}
+    <div class="opasok-sloty">${nosene.map((x, i) => x
+      ? `<div class="opasok-slot plny" data-vyber="${x.id}" title="${esc(x.nazov)}"><span class="ikona">${esc(x.ikona)}</span>${esc(x.nazov)}</div>`
+      : `<div class="opasok-slot ${i < n ? '' : 'zamknuty'}">${i < n ? 'voľné' : '🔒'}</div>`).join('')}</div>
+    ${nosene.filter(Boolean).map(riadok).join('')}
+    ${(p.synergie || []).map(x => `<p><small class="${x.synergia ? 'zlato' : 'varovanie'}">${x.synergia ? '✦' : '⚠'} <b>${esc(x.nazov)}</b> – ${esc(x.popis)}</small></p>`).join('')}
+    <div class="stat-riadok"><span title="Ožiarenie">☢ Ožiarenie</span>${pruh(r.hladina || 0, r.max || 120, r.uroven ? 'pretazeny' : 'vaha')}</div>
+    <p class="slabe"><small>${r.uroven ? `<b class="varovanie">${esc(r.uroven)}</b> · ` : ''}${r.zaHodinu > 0 ? `+${r.zaHodinu} ☢ za hernú hodinu (artefakty)` : r.zaHodinu < 0 ? `${r.zaHodinu} ☢ za hodinu (artefakty odčerpávajú)` : 'Telo sa pomaly čistí.'} Protiradiačné tabletky a pálenka ožiarenie znížia. Artefakty v batohu žiaria z polovice – olovené puzdro ich zatieni.</small></p>
+    ${odol.length ? `<p><small>Odolnosť: ${odol.map(([t, v]) => `<span class="efekt ${v > 0 ? 'dobre' : 'zle'}">${ODOLNOSTI[t]} ${v > 0 ? '+' : ''}${v} %</span>`).join(' ')}</small></p>` : ''}
+  </section>`;
+}
+
 export function zobrazInventar(s) {
   const inv = s.inventar, p = s.postava;
   const aktivny = Object.values(filter).some(Boolean);
@@ -103,6 +131,7 @@ export function zobrazInventar(s) {
         return x ? riadok(x).replace('class="riadok-predmetu', `data-slot-nazov="${n}" class="riadok-predmetu slot`) : `<div class="riadok-predmetu slot prazdny"><span class="ikona">·</span><div><small>${n}</small><small class="slabe">prázdne</small></div></div>`;
       }).join('')}</div>
     </section>
+    ${opasok(inv, p)}
     <section class="karta">
       <h3>Batoh</h3>
       <div class="stat-riadok"><span>Váha</span>${pruh(inv.nesene, p.nosnost, inv.nesene > p.nosnost ? 'pretazeny' : 'vaha')}</div>

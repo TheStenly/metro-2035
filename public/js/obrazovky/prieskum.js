@@ -7,6 +7,14 @@ let zvoleneMiesto = '';   // '' = kamkoľvek (náhodne podľa váh)
 const VYSLEDOK = { kritickyUspech: 'Kritický úspech!', uspech: 'Úspech', ciastocny: 'Čiastočný úspech', neuspech: 'Neúspech', kritickyNeuspech: 'Kritický neúspech!' };
 const hodText = h => `k20: ${h.k20} ${h.bonus >= 0 ? '+' : '−'} ${Math.abs(h.bonus)} = ${h.spolu} vs ${h.dc} → ${VYSLEDOK[h.vysledok]}`;
 
+// Popis anomálnej zóny na karte miesta.
+function anomaliaInfo(a) {
+  return `<small class="anomalia-info">${a.povrch ? '🏚️ Povrch' : '🕳️ Podzemie'} · nebezpečnosť <span class="nebezpecnost">${'☠'.repeat(a.nebezpecnost)}</span> · ☢ ${a.radiacia}
+    <br>${a.anomalie.map(x => `${x.ikona} ${esc(x.nazov)}`).join(', ')}
+    <br>${a.zatvorena ? '<b class="varovanie">🌩 Zúri radiačná búrka – na povrch sa teraz nedá.</b>' : a.detektor ? `📡 ${esc(a.detektor)}: ${a.signaly ? `${a.signaly} signál(y) artefaktov` : 'žiadny signál'}` : 'Bez detektora nájdeš len bežné artefakty.'}
+    <br>${esc(a.popis)}</small>`;
+}
+
 export function zobrazPrieskum(s) {
   clearInterval(odpocet);
   const pr = s.prieskum, a = pr.aktivna, rozdiel = s.cas - Date.now();   // posun hodín prehliadača voči serveru
@@ -28,7 +36,7 @@ export function zobrazPrieskum(s) {
       <button class="miesto ${zvoleneMiesto === '' ? 'aktivne' : ''}" data-miesto=""><b>🎲 Kamkoľvek</b><span></span><small>Pôjdeš, kam ťa nohy zanesú.</small></button>
       ${z.miesta.map(m => `<button class="miesto ${zvoleneMiesto === String(m.i) ? 'aktivne' : ''}" data-miesto="${m.i}">
         ${obrUrl('miesta', m.typId) ? `<img class="miesto-obr" src="${obrUrl('miesta', m.typId)}" alt="" loading="lazy">` : ''}<b>${m.skryte ? '🔍 ' : ''}${m.zamok ? '🔐 ' : ''}${esc(m.nazov)}</b><span class="slabe">${m.vynos} %</span>
-        <small>${esc(m.typ)} – ${esc(m.popisTypu)}${m.zamok ? ` · ${esc(m.zamok.popis)}: ${esc(m.zamok.skill)} DC ${m.zamok.dc}, šanca ${m.zamok.sance.ciastocny} %` : ''}</small></button>`).join('')}
+        ${m.anomalia ? anomaliaInfo(m.anomalia) : `<small>${esc(m.typ)} – ${esc(m.popisTypu)}${m.zamok ? ` · ${esc(m.zamok.popis)}: ${esc(m.zamok.skill)} DC ${m.zamok.dc}, šanca ${m.zamok.sance.ciastocny} %` : ''}</small>`}</button>`).join('')}
     </div>
     ${z.skrytych ? `<p class="slabe"><small>🔍 Okolie skrýva ešte ${z.skrytych === 1 ? 'jedno miesto' : z.skrytych + ' miesta'}. Dobrý hod na prieskum ho môže odhaliť.</small></p>` : ''}`;
     hlavna = `<section class="karta"><h3>🔦 ${esc(pr.zona.nazov)}</h3><p>${esc(pr.zona.popis)}</p>
@@ -45,6 +53,8 @@ export function zobrazPrieskum(s) {
       ...(v.boj?.koniec === 'prehra' ? [['ui', 'porazka']] : []), ...(v.novaUroven ? [['ui', 'nova-uroven']] : []),
       ...((v.vzacne || []).length ? [['ui', 'vzacny-nalez']] : []), ...(v.miesto ? [['miesta', v.miesto.typId]] : [])]))}<h3>Výsledok prieskumu</h3>
     ${v.miesto ? `<p><b>📍 ${esc(v.miesto.nazov)}</b> <small class="slabe">${esc(v.miesto.typ)}</small></p>` : ''}
+    ${v.anomalia ? `<div class="anomalia-info"><b>☢ ${esc(v.anomalia.zona)}</b>${v.anomalia.prechody.map(x => `<p class="prechod"><small>🎲 ${esc(x.hod)} · ${esc(x.text)}</small></p>`).join('')}
+      <p><small>Ožiarenie +${Math.round(v.anomalia.radiacia)}${v.anomalia.detektor ? ` · detektor: ${esc(v.anomalia.detektor)}` : ''}${v.anomalia.signaly ? ` · detektor cíti ešte ${v.anomalia.signaly} signál(y)` : ''}${v.anomalia.skryte ? ` · niečo vzácnejšie tvoj detektor nevidí` : ''}</small></p></div>` : ''}
     ${(v.sprava || []).map(t => `<p><small>${esc(t)}</small></p>`).join('')}
     ${(v.vzacne || []).map(x => `<p class="vzacny-nalez" style="--q:${x.rarita.farba}">✨ <b>Vzácny nález:</b> ${x.ikona} ${esc(x.nazov)} <small style="color:${x.rarita.farba}">${esc(x.rarita.nazov)}</small></p>`).join('')}
     ${v.udalost ? `<div class="udalost-vysledok ${v.udalost.uspech ? 'ok' : 'zle'}"><b>${esc(v.udalost.nazov)}: ${esc(v.udalost.volba)}</b>

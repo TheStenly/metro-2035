@@ -106,7 +106,7 @@
       "cena": 110,
       "zivotnost": 100,
       "ikona": "🧥",
-      "popis": "Odolá nožu aj pazúrom.",
+      "popis": "Odolá nožu aj pazúrom. Sloty na artefakty: 1.",
       "pribeh": "Motorkárska bunda. Niekto si na chrbát dopísal „Ešte žijem“.",
       "lokality": [
         "byt",
@@ -118,7 +118,8 @@
       "kresba": {
         "tvar": "bunda",
         "farba": "#4a3020"
-      }
+      },
+      "slotyArtefaktov": 1
     },
     {
       "id": "vesta_plechova",
@@ -134,7 +135,7 @@
       "cena": 220,
       "zivotnost": 120,
       "ikona": "🦺",
-      "popis": "Pláty zo starých dopravných značiek. −1 iniciatíva (ťažká).",
+      "popis": "Pláty zo starých dopravných značiek. −1 iniciatíva (ťažká). Sloty na artefakty: 1.",
       "efekt": {
         "iniciativa": -1
       },
@@ -149,7 +150,8 @@
       "kresba": {
         "tvar": "vesta",
         "farba": "#7a7a78"
-      }
+      },
+      "slotyArtefaktov": 1
     },
     {
       "id": "vesta_policajna",
@@ -165,7 +167,7 @@
       "cena": 520,
       "zivotnost": 150,
       "ikona": "🦺",
-      "popis": "Kevlarové pláty, predvojnové.",
+      "popis": "Kevlarové pláty, predvojnové. Sloty na artefakty: 1.",
       "pribeh": "Z vozidla zásahovej jednotky, ktoré dodnes stojí pri vstupe do Muzea.",
       "lokality": [
         "kancelaria",
@@ -179,7 +181,8 @@
       "kresba": {
         "tvar": "vesta",
         "farba": "#2e3a4a"
-      }
+      },
+      "slotyArtefaktov": 1
     },
     {
       "id": "oblek_ochranny",
@@ -195,7 +198,7 @@
       "cena": 480,
       "zivotnost": 80,
       "ikona": "🥼",
-      "popis": "Gumovaný oblek proti chemikáliám a prachu.",
+      "popis": "Gumovaný oblek proti chemikáliám a prachu. Sloty na artefakty: 2.",
       "pribeh": "Balený vo vákuu v sklade CO. Keď ho otvoríš, ešte cítiť gumu z roku 1985.",
       "lokality": [
         "bunker",
@@ -209,7 +212,8 @@
       "kresba": {
         "tvar": "kombinezon",
         "farba": "#8a8a3a"
-      }
+      },
+      "slotyArtefaktov": 2
     },
     {
       "id": "oblek_improvizovany",

@@ -385,3 +385,22 @@ img.obr-lista { width: 26px; height: 26px; object-fit: contain; margin: 0 auto; 
 .pribeh-karta summary { cursor: pointer; list-style: none; }
 .pribeh-karta summary h3 { display: inline; }
 .skilly div small { margin-left: 0.3rem; }
+
+/* ---------- Anomálie, artefakty a radiácia ---------- */
+.hud-rad { color: #c9d36a; font-weight: 600; }
+.hud-rad.zle { color: #ff8a5c; animation: blikaj 1.6s infinite; }
+.hud-burka { color: #9fc7ff; font-weight: 600; }
+@keyframes blikaj { 50% { opacity: 0.55; } }
+.efekty-artefaktu { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.3rem 0; }
+.efekt { font-size: 0.72rem; padding: 0.08rem 0.45rem; border-radius: 10px; border: 1px solid; line-height: 1.5; }
+.efekt.dobre { color: #9fd68a; border-color: rgba(159,214,138,0.45); background: rgba(159,214,138,0.08); }
+.efekt.zle { color: #ef9a85; border-color: rgba(239,154,133,0.45); background: rgba(239,154,133,0.08); }
+.efekt.schopnost { color: #e6c66d; border-color: rgba(230,198,109,0.5); background: rgba(230,198,109,0.1); flex-basis: 100%; border-radius: 6px; }
+.opasok-sloty { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; margin: 0.4rem 0; }
+.opasok-slot { min-height: 64px; border: 1px dashed var(--okraj); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.7rem; text-align: center; padding: 0.2rem; background: rgba(0,0,0,0.2); }
+.opasok-slot.plny { border-style: solid; border-color: #6f8f5a; background: rgba(111,143,90,0.12); }
+.opasok-slot.zamknuty { opacity: 0.35; }
+.opasok-slot .ikona { font-size: 1.4rem; }
+.anomalia-info { border-left: 3px solid #8f6ad6; padding-left: 0.5rem; margin: 0.3rem 0; }
+.nebezpecnost { color: #ef9a85; letter-spacing: 1px; }
+.prechod { margin: 0.15rem 0; }

@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 13;
+const VERZIA = 14;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -549,6 +549,37 @@ db.exec(`
     hrac_id INTEGER PRIMARY KEY REFERENCES hraci(id) ON DELETE CASCADE,
     frakcia TEXT NOT NULL,
     od      INTEGER NOT NULL
+  );
+`);
+// Radiácia a anomálie (verzia 14): ožiarenie postavy, artefakty ležiace v zónach, radiačné búrky, cooldowny artefaktov.
+if (!stlpce('postavy').includes('radiacia')) {
+  db.exec('ALTER TABLE postavy ADD COLUMN radiacia REAL NOT NULL DEFAULT 0');
+  db.exec('ALTER TABLE postavy ADD COLUMN radiacia_cas INTEGER NOT NULL DEFAULT 0');
+}
+db.exec(`
+  CREATE TABLE IF NOT EXISTS zony_artefakty (
+    id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    zona     TEXT NOT NULL,
+    artefakt TEXT NOT NULL,
+    vznik    INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS zony_artefakty_zona ON zony_artefakty (zona);
+  CREATE TABLE IF NOT EXISTS zony_obnova (
+    zona TEXT PRIMARY KEY,
+    cas  INTEGER NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS burky (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    ohlasena  INTEGER NOT NULL,
+    zaciatok  INTEGER NOT NULL,
+    koniec    INTEGER NOT NULL,
+    spracovana INTEGER NOT NULL DEFAULT 0
+  );
+  CREATE TABLE IF NOT EXISTS artefakty_cd (
+    hrac_id    INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    schopnost  TEXT NOT NULL,
+    do_casu    INTEGER NOT NULL,
+    PRIMARY KEY (hrac_id, schopnost)
   );
 `);
 db.exec(`PRAGMA user_version = ${VERZIA}`);

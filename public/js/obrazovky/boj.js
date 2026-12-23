@@ -39,10 +39,12 @@ export function zobrazBoj(s) {
         ${tl('ustupit', '⬇ Ustúpiť', zivi.some(n => n.pasmo < 2), 1)}
         ${tl('kryt', '🛡 Do krytu', b.kryt < 2, 1)}
         ${tl('obrana', '✋ Obrana (+3)', !b.obrana, 1)}
-        ${b.schopnosti.map(x => tl('schopnost', `✦ ${esc(x.nazov)}${x.cooldown ? ` (${x.cooldown})` : ''}`, !x.cooldown && (['pasca', 'liecenie'].includes(x.typ) || (x.typ === 'potlacenie' || x.typ === 'presna') && strelba && b.strelna.zasobnik > 0), x.ab, `data-schopnost="${x.id}"`)).join('')}
+        ${b.schopnosti.map(x => tl('schopnost', `✦ ${esc(x.nazov)}${x.cooldown ? ` (${x.cooldown})` : ''}`, !x.cooldown && (['pasca', 'liecenie', 'stit', 'odhod', 'neviditelnost', 'cas', 'pritiahni', 'faza', 'hora', 'vyboj'].includes(x.typ) || (x.typ === 'potlacenie' || x.typ === 'presna') && strelba && b.strelna.zasobnik > 0), x.ab, `data-schopnost="${x.id}"`)).join('')}
         ${b.lieky.map(l => tl('liek', `${esc(l.ikona)} ${esc(l.nazov)} ×${l.mnozstvo}`, true, 1, `data-predmet="${l.id}"`)).join('')}
         ${tl('utek', '🏃 Útek', true, 2)}
       </div>
+      ${b.stit || b.neviditelny ? `<p class="slabe"><small>${b.stit ? `🛡️ Štít: ${b.stit}` : ''}${b.neviditelny ? ' 🌫️ Si neviditeľný' : ''}</small></p>` : ''}
+      ${(b.pasivne || []).length ? `<p class="slabe"><small>Artefakty: ${b.pasivne.map(x => `<span title="${esc(x.popis)}">✦ ${esc(x.nazov)}</span>`).join(' · ')}</small></p>` : ''}
       <div class="akcie-dole"><button class="vedlajsie" data-akcia="koniec">⏭ Ukončiť ťah</button><button class="vedlajsie" data-akcia="auto">⚙ Automatický boj</button></div>
       <div class="log">${b.log.slice().reverse().map(t => `<p>${esc(t)}</p>`).join('')}</div>
     </section>`;

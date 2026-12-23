@@ -71,6 +71,7 @@ function stav(hracId) {
   const s = data.stanicePodlaId[p.stanica];
   return {
     cas: cas.teraz(),
+    burka: require('../logika/artefakty').stavBurky(),   // radiačná búrka na povrchu (ohlásená / zúri)
     // Herné hodiny: klient ich ďalej počíta sám (pomer = koľko herných sekúnd ubehne za skutočnú).
     hodiny: (({ o, ...h }) => ({ ...h, pomer: cas.pomer() * cas.rychlost() }))(cas.hodiny()),
     postava: postava.prehlad(p),

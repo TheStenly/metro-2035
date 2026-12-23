@@ -295,7 +295,7 @@
       "vaha": 0.02,
       "objem": 0.05,
       "ikona": "💊",
-      "popis": "Lieči 4 životy. Neskôr proti radiácii.",
+      "popis": "Lieči 4 životy a zníži ožiarenie o 35.",
       "pribeh": "Jodid draselný zo zásob CO. Rozdávali sa v roku 2013. Mnohí ich nestihli.",
       "lokality": [
         "bunker",
@@ -308,7 +308,8 @@
       },
       "pouzitie": {
         "zivoty": 4,
-        "krvacanie": false
+        "krvacanie": false,
+        "radiacia": -35
       },
       "recyklacia": {}
     },

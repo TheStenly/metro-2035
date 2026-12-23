@@ -38,7 +38,13 @@ function bonusy(p) {
     for (const v of pov.vetvy) for (let i = 0; i < Math.min(p.schopnosti[v.id] || 0, v.stupne.length); i++) pripocitaj(s, v.stupne[i].efekt);
   }
   if (p.rys) pripocitaj(s, data.rysyPodlaId[p.rys]?.efekt);
-  for (const r of Object.values(inventar.vybava(p.hrac_id))) if (r.zivotnost === null || r.zivotnost > 0) pripocitaj(s, inventar.def(r.definicia).efekt);
+  const vybava = inventar.vybava(p.hrac_id);
+  for (const r of Object.values(vybava)) if (r.zivotnost === null || r.zivotnost > 0) pripocitaj(s, inventar.def(r.definicia).efekt);
+  // Artefakty: synergie, konflikty, rezonancia a tienenie opaska; postihy z ožiarenia (artefakty.js).
+  const A = require('./artefakty');
+  for (const e of A.extraEfekty(p.hrac_id, vybava).efekty) pripocitaj(s, e);
+  const u = A.urovenRadiacie(p.radiacia || 0);
+  if (u) pripocitaj(s, u.efekt);
   // Spoločník na prieskume pridáva bonus svojej špecializácie (npc.js).
   pripocitaj(s, require('./npc').bonusSpolocnika(p.hrac_id));
   return s;
@@ -85,12 +91,16 @@ function statistiky(p) {
   const u = uroven(p.xp);
   return {
     uroven: u,
-    maxZivoty: data.atributy.zivotyZaklad + A.sila * data.atributy.zivotyZaSilu + u * 4 + (b.zivoty || 0),
+    maxZivoty: Math.max(5, Math.round((data.atributy.zivotyZaklad + A.sila * data.atributy.zivotyZaSilu + u * 4 + (b.zivoty || 0)) * (1 + (b.zivotyProc || 0) / 100))),
     obrana: data.boj.zakladObrana + mod(A.obratnost) + obranaVybavy + (b.obrana || 0),
     nosnost: 20 + A.sila * 4 + batoh + (b.nosnost || 0),
     objem: inventar.kapacita(p.hrac_id),
     iniciativa: mod(A.obratnost) + stupen(p.skilly.vsimavost) + (b.iniciativa || 0),
     zraneny: p.zraneny_do > cas.teraz(),
+    radiacia: { hladina: Math.round(p.radiacia || 0), uroven: require('./artefakty').urovenRadiacie(p.radiacia || 0)?.nazov || null, max: data.anomalie.radiacia.max, zaHodinu: Math.round(((b.radiacia || 0) + require('./artefakty').ziarenieBatohu(p.hrac_id)) * 10) / 10 },
+    odolnost: Object.fromEntries(Object.keys(data.anomalie.odolnosti).map(t => [t, require('./artefakty').odolnost(b, t)])),
+    slotyArtefaktov: require('./artefakty').slotyArtefaktov(p.hrac_id),
+    synergie: require('./artefakty').extraEfekty(p.hrac_id).aktivne,
     bonusy: b,
   };
 }
@@ -102,7 +112,7 @@ function bonusHodu(p, skill, ine = 0) {
   const casti = {
     atribut: mod(p.atributy[s.atribut]),
     skill: stupen(p.skilly[skill]),
-    bonus: (st.bonusy.kocka?.[skill] || 0) + (skill === 'technika' ? require('./sprava').bonusObcana(p, 'vyrobaBonus') : 0),
+    bonus: (st.bonusy.kocka?.[skill] || 0) + (st.bonusy.hody || 0) + (skill === 'technika' ? require('./sprava').bonusObcana(p, 'vyrobaBonus') : 0),
     zranenie: st.zraneny ? -data.kocky.zranenyPostih : 0,
     ine,
   };
@@ -120,14 +130,16 @@ function hodNaSkill(p, skill, obtiaznost, co, ine = 0) {
 // ---------- Životy a regenerácia na stanici ----------
 // Na stanici sa životy dopĺňajú v čase (počíta sa pri každom načítaní, aj keď hráč nebol prihlásený).
 function regeneruj(hracId) {
+  if (!nacitaj(hracId)) return;
+  require('./artefakty').aktualizuj(hracId);   // radiácia a pomalé účinky artefaktov
   const p = nacitaj(hracId);
-  if (!p) return;
   const vBoji = db.prepare('SELECT 1 FROM boje WHERE hrac_id = ?').get(hracId);
   const vPrieskume = db.prepare("SELECT 1 FROM aktivity WHERE hrac_id = ? AND stav != 'hotova'").get(hracId);
   const t = cas.teraz();
   if (vBoji || vPrieskume) { db.prepare('UPDATE postavy SET zivoty_cas = ? WHERE hrac_id = ?').run(t, hracId); return; }
   const max = statistiky(p).maxZivoty;
-  const pribudne = Math.floor(cas.uplynuloMinut(t - p.zivoty_cas) * data.cas.regeneraciaZaMinutu / 100 * max);
+  const rychlost = Math.max(0, 1 + (bonusy(p).regeneracia || 0) / 100);   // artefakty a ožiarenie menia rýchlosť hojenia
+  const pribudne = Math.floor(cas.uplynuloMinut(t - p.zivoty_cas) * data.cas.regeneraciaZaMinutu / 100 * max * rychlost);
   if (pribudne > 0 || p.zivoty > max) {
     db.prepare('UPDATE postavy SET zivoty = ?, zivoty_cas = ?, krvacanie = 0 WHERE hrac_id = ?').run(Math.min(max, p.zivoty + Math.max(0, pribudne)), t, hracId);
   }

@@ -39,6 +39,11 @@ Si game designer a programátor. Autor má len základy programovania:
 - Tvorba postavy (kroky, veky, možnosti, povahy, balíčky, vzhľad) je v `data/hrac/tvorba.json` v slovenčine aj angličtine. Nový príbeh/krok/vek = len úprava JSON. Výpočet: `public/js/spolocne/tvorba-vypocet.mjs` (rovnaký pre prehliadač aj server).
 - 4 vlastnosti (Sila, Obratnosť, Intelekt, Charizma) a 9 zručností. Povolanie (strom schopností) sa priradí podľa zručností – nové pridáš do `data/hrac/povolania.json`.
 
+## Anomálie a artefakty
+
+- Anomálie, zóny, radiácia, búrka, synergie a texty efektov: `data/anomalie.json`. Artefakty, detektory, opasky a puzdrá: `data/predmety/artefakty.json`. Schopnosti artefaktov sú v `data/pravidla/boj.json` (pasívne majú `pasivna: true`). Logika: `server/logika/artefakty.js`.
+- Každý artefakt musí mať aspoň 1 plus a 1 mínus (server to kontroluje). Mená sú vlastné – nepoužívaj názvy zo hry S.T.A.L.K.E.R.
+
 ## Technické požiadavky
 
 - Beží v prehliadači, responzívne pre PC aj mobil (mobil je prvoradý, ovládanie palcom).

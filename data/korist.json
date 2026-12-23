@@ -336,6 +336,72 @@
           ]
         }
       ]
+    },
+    {
+      "id": "korist_anomalia",
+      "naboje": [
+        0,
+        4
+      ],
+      "polozky": [
+        {
+          "predmet": "sucastky",
+          "sanca": 0.4,
+          "mnozstvo": [
+            1,
+            2
+          ]
+        },
+        {
+          "predmet": "drot",
+          "sanca": 0.4,
+          "mnozstvo": [
+            1,
+            2
+          ]
+        },
+        {
+          "predmet": "protiradiacne",
+          "sanca": 0.08,
+          "mnozstvo": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "korist_anomalia_velka",
+      "naboje": [
+        5,
+        20
+      ],
+      "polozky": [
+        {
+          "predmet": "sucastky",
+          "sanca": 0.6,
+          "mnozstvo": [
+            1,
+            3
+          ]
+        },
+        {
+          "predmet": "protiradiacne",
+          "sanca": 0.25,
+          "mnozstvo": [
+            1,
+            2
+          ]
+        },
+        {
+          "predmet": "olovene_puzdro",
+          "sanca": 0.12,
+          "mnozstvo": [
+            1,
+            1
+          ]
+        }
+      ]
     }
   ]
 }

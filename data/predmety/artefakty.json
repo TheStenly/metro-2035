@@ -1,0 +1,1268 @@
+{
+  "_poznamka": "Artefakty, detektory, opasky a puzdrá. Artefakt: slot 'artefakt' (opasok), efekt (kladné aj záporné), radiacia (+ žiari / − odčerpáva), schopnost (data/pravidla/boj.json). Pravidlá a zóny: data/anomalie.json.",
+  "predmety": [
+    {
+      "id": "iskrivy_kamien",
+      "nazov": "Iskrivý kameň",
+      "kategoria": "artefakty",
+      "podkategoria": "elektricka",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "artefakt",
+      "anomalia": "elektricka",
+      "detektor": 0,
+      "vaha": 0.4,
+      "objem": 0.3,
+      "cena": 90,
+      "ikona": "🔹",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "odolnost": {
+          "elektrina": 15,
+          "ohen": -5
+        },
+        "iniciativa": 1,
+        "radiacia": 1
+      },
+      "plus": [
+        "odolnost",
+        "iniciativa"
+      ],
+      "popis": "Sivý kameň, po ktorom občas prebehne modrá iskra. Štípe do prstov.",
+      "pribeh": "Hľadači ho nosia do prvej výpravy. Kto ho nemá, ten sa ešte nenaučil báť.",
+      "zivotnost": 100
+    },
+    {
+      "id": "skvarok",
+      "nazov": "Škvarok",
+      "kategoria": "artefakty",
+      "podkategoria": "ohniva",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "artefakt",
+      "anomalia": "ohniva",
+      "detektor": 0,
+      "vaha": 0.6,
+      "objem": 0.3,
+      "cena": 80,
+      "ikona": "🪨",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "odolnost": {
+          "ohen": 20
+        },
+        "nosnost": -2,
+        "radiacia": 1
+      },
+      "plus": [
+        "odolnost"
+      ],
+      "popis": "Čierna hrčka podobná spečenej troske. Je stále teplá.",
+      "pribeh": "Vraj vzniká z toho, čo Výheň nedokázala spáliť.",
+      "zivotnost": 100
+    },
+    {
+      "id": "kysla_perla",
+      "nazov": "Kyslá perla",
+      "kategoria": "artefakty",
+      "podkategoria": "chemicka",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "artefakt",
+      "anomalia": "chemicka",
+      "detektor": 0,
+      "vaha": 0.2,
+      "objem": 0.3,
+      "cena": 85,
+      "ikona": "🫧",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "odolnost": {
+          "chemia": 20
+        },
+        "zivoty": -3,
+        "radiacia": 1
+      },
+      "plus": [
+        "odolnost"
+      ],
+      "popis": "Zelenkavá guľôčka, ktorá voňia ako batéria.",
+      "pribeh": "Pašeráci ju vkladajú do úst, keď prechádzajú hmlou. Nehovorí sa o tom, koľko z nich má zuby.",
+      "zivotnost": 100
+    },
+    {
+      "id": "tazky_kamienok",
+      "nazov": "Ťažký kamienok",
+      "kategoria": "artefakty",
+      "podkategoria": "gravitacna",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "artefakt",
+      "anomalia": "gravitacna",
+      "detektor": 0,
+      "vaha": 1.5,
+      "objem": 0.3,
+      "cena": 80,
+      "ikona": "⚫",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "nosnost": 5,
+        "rychlost": -5,
+        "radiacia": 1
+      },
+      "plus": [
+        "nosnost"
+      ],
+      "popis": "Malý ako orech, ťažký ako tehla. Ale to, čo nesieš, zrazu váži menej.",
+      "pribeh": "Nosiči z Cechu ich majú v každom vrecku. Chodia pomaly, ale donesú všetko.",
+      "zivotnost": 100
+    },
+    {
+      "id": "mliecne_sklo",
+      "nazov": "Mliečne sklo",
+      "kategoria": "artefakty",
+      "podkategoria": "psychicka",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "artefakt",
+      "anomalia": "psychicka",
+      "detektor": 0,
+      "vaha": 0.2,
+      "objem": 0.3,
+      "cena": 95,
+      "ikona": "🥛",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "odolnost": {
+          "psi": 15
+        },
+        "kocka": {
+          "vsimavost": 1
+        },
+        "halucinacie": 5,
+        "radiacia": 1
+      },
+      "plus": [
+        "odolnost",
+        "kocka"
+      ],
+      "popis": "Kúsok matného skla. Keď sa doň pozrieš dlho, niekto sa pozrie späť.",
+      "pribeh": "Babky na staniciach ho zavesujú nad postieľky. Proti zlým snom. Alebo pre ne.",
+      "zivotnost": 100
+    },
+    {
+      "id": "hrdzava_slza",
+      "nazov": "Hrdzavá slza",
+      "kategoria": "artefakty",
+      "podkategoria": "radiacna",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "artefakt",
+      "anomalia": "radiacna",
+      "detektor": 0,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "cena": 110,
+      "ikona": "🟤",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "odolnost": {
+          "radiacia": 15
+        },
+        "zivoty": -4,
+        "radiacia": -1
+      },
+      "plus": [
+        "odolnost"
+      ],
+      "popis": "Kvapka hrdze stuhnutá do tvaru slzy. Ťahá do seba žiarenie – a trochu aj z teba.",
+      "pribeh": "Lacnejšia ako tabletky. Kým ti nezačnú krvácať ďasná.",
+      "zivotnost": 100
+    },
+    {
+      "id": "kostene_vlakna",
+      "nazov": "Kostené vlákna",
+      "kategoria": "artefakty",
+      "podkategoria": "gravitacna",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "artefakt",
+      "anomalia": "gravitacna",
+      "detektor": 0,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "cena": 85,
+      "ikona": "🦴",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "odolnost": {
+          "zblizka": 10
+        },
+        "iniciativa": -1,
+        "radiacia": 1
+      },
+      "plus": [
+        "odolnost"
+      ],
+      "popis": "Zväzok bielych vlákien tvrdších než oceľ. Pod kožou ťa svrbí.",
+      "pribeh": "Našli ich prvýkrát v kostiach potkana, ktorý prežil Ťažisko.",
+      "zivotnost": 100
+    },
+    {
+      "id": "teply_uhlik",
+      "nazov": "Teplý uhlík",
+      "kategoria": "artefakty",
+      "podkategoria": "ohniva",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "artefakt",
+      "anomalia": "ohniva",
+      "detektor": 0,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "cena": 95,
+      "ikona": "🔸",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "regeneracia": 20,
+        "odolnost": {
+          "chemia": -10
+        },
+        "radiacia": 1
+      },
+      "plus": [
+        "regeneracia"
+      ],
+      "popis": "Žeravý uhlík, ktorý nikdy nevyhasne. Hreje ako dlaň mamy.",
+      "pribeh": "V zime ho kladú chorým na hruď. Niektorí sa z horúčky prebudia.",
+      "zivotnost": 100
+    },
+    {
+      "id": "bludicka",
+      "nazov": "Bludička",
+      "kategoria": "artefakty",
+      "podkategoria": "elektricka",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "slot": "artefakt",
+      "anomalia": "elektricka",
+      "detektor": 1,
+      "vaha": 0.2,
+      "objem": 0.3,
+      "cena": 220,
+      "ikona": "💡",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "kocka": {
+          "vsimavost": 2
+        },
+        "utokStrelny": 1,
+        "hluk": 15,
+        "radiacia": 2
+      },
+      "plus": [
+        "kocka",
+        "utokStrelny"
+      ],
+      "popis": "Svetielko uväznené v sklenenej škrupine. Bzučí – a priťahuje pozornosť.",
+      "pribeh": "Kto ho nosí, vidí v tme lepšie. Kto ho nenosí, vidí v tme jeho.",
+      "zivotnost": 100
+    },
+    {
+      "id": "kamenna_koza",
+      "nazov": "Kamenná koža",
+      "kategoria": "artefakty",
+      "podkategoria": "gravitacna",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "slot": "artefakt",
+      "anomalia": "gravitacna",
+      "detektor": 1,
+      "vaha": 1.2,
+      "objem": 0.3,
+      "cena": 260,
+      "ikona": "🪖",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "obrana": 1,
+        "odolnost": {
+          "strelne": 10
+        },
+        "rychlost": -10,
+        "radiacia": 2
+      },
+      "plus": [
+        "obrana",
+        "odolnost"
+      ],
+      "popis": "Plát šedej hmoty, ktorý stvrdne pri každom údere.",
+      "pribeh": "Vojaci z Florenca ho všívajú pod uniformu. Údajne. Oficiálne nič také neexistuje.",
+      "zivotnost": 100
+    },
+    {
+      "id": "spevavy_kristal",
+      "nazov": "Spevavý kryštál",
+      "kategoria": "artefakty",
+      "podkategoria": "psychicka",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "slot": "artefakt",
+      "anomalia": "psychicka",
+      "detektor": 1,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "cena": 240,
+      "ikona": "🎵",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "kocka": {
+          "vyjednavanie": 2,
+          "obchod": 1
+        },
+        "halucinacie": 8,
+        "odolnost": {
+          "psi": -10
+        },
+        "radiacia": 1
+      },
+      "plus": [
+        "kocka"
+      ],
+      "popis": "Kryštál, ktorý potichu spieva. Ľudia ťa zrazu radi počúvajú.",
+      "pribeh": "Obchodníci z Cechu ho zakazujú na trhu. Potom si ho kúpia pre seba.",
+      "zivotnost": 100
+    },
+    {
+      "id": "medena_pavucina",
+      "nazov": "Medená pavučina",
+      "kategoria": "artefakty",
+      "podkategoria": "elektricka",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "slot": "artefakt",
+      "anomalia": "elektricka",
+      "detektor": 1,
+      "vaha": 0.2,
+      "objem": 0.3,
+      "cena": 250,
+      "ikona": "🕸️",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "rychlePrebitie": 1,
+        "utokStrelny": 1,
+        "odolnost": {
+          "elektrina": -15
+        },
+        "radiacia": 2
+      },
+      "plus": [
+        "rychlePrebitie",
+        "utokStrelny"
+      ],
+      "popis": "Sieť jemných medených nití, ktorá sa ti omotá okolo zápästia. Prsty sú zrazu rýchlejšie.",
+      "pribeh": "Strelci ju milujú. Elektrikári sa jej boja.",
+      "zivotnost": 100
+    },
+    {
+      "id": "zelena_hniloba",
+      "nazov": "Zelená hniloba",
+      "kategoria": "artefakty",
+      "podkategoria": "chemicka",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "slot": "artefakt",
+      "anomalia": "chemicka",
+      "detektor": 1,
+      "vaha": 0.4,
+      "objem": 0.3,
+      "cena": 230,
+      "ikona": "🟢",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "regenKolo": 1,
+        "regeneracia": 30,
+        "odolnost": {
+          "chemia": -15
+        },
+        "radiacia": 2
+      },
+      "plus": [
+        "regenKolo",
+        "regeneracia"
+      ],
+      "popis": "Slizká zelená hmota v uzavretom pohári. Rany pod ňou zarastajú. Rýchlo. Príliš rýchlo.",
+      "pribeh": "Doktorka z Pankráca ju odmieta použiť. Ostatní ju nemajú.",
+      "zivotnost": 100
+    },
+    {
+      "id": "sopecne_sklo",
+      "nazov": "Sopečné sklo",
+      "kategoria": "artefakty",
+      "podkategoria": "ohniva",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "slot": "artefakt",
+      "anomalia": "ohniva",
+      "detektor": 1,
+      "vaha": 0.5,
+      "objem": 0.3,
+      "cena": 260,
+      "ikona": "🔺",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "poskodenie": 8,
+        "odolnost": {
+          "ohen": -15
+        },
+        "radiacia": 2
+      },
+      "plus": [
+        "poskodenie"
+      ],
+      "popis": "Čierny ostrý úlomok. Každý tvoj úder bolí viac – aj teba.",
+      "pribeh": "V Spálenom meste vraj ležia celé polia. Nikto ich nezbiera dvakrát.",
+      "zivotnost": 100
+    },
+    {
+      "id": "zrkadlovy_strep",
+      "nazov": "Zrkadlový črep",
+      "kategoria": "artefakty",
+      "podkategoria": "psychicka",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "slot": "artefakt",
+      "anomalia": "psychicka",
+      "detektor": 1,
+      "vaha": 0.2,
+      "objem": 0.3,
+      "cena": 230,
+      "ikona": "🪞",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "odolnost": {
+          "psi": 25
+        },
+        "iniciativa": 1,
+        "kocka": {
+          "vyjednavanie": -1
+        },
+        "radiacia": 1
+      },
+      "plus": [
+        "odolnost",
+        "iniciativa"
+      ],
+      "popis": "Črep zrkadla, ktorý neodráža tvoju tvár. Hlasy v hlave stíchnu.",
+      "pribeh": "Ľudia, ktorí ho nosia dlho, prestávajú odpovedať na otázky.",
+      "zivotnost": 100
+    },
+    {
+      "id": "olovena_hruda",
+      "nazov": "Olovená hruda",
+      "kategoria": "artefakty",
+      "podkategoria": "radiacna",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "slot": "artefakt",
+      "anomalia": "radiacna",
+      "detektor": 1,
+      "vaha": 2.0,
+      "objem": 0.3,
+      "cena": 280,
+      "ikona": "🩶",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "odolnost": {
+          "radiacia": 30
+        },
+        "nosnost": -6,
+        "rychlost": -5,
+        "radiacia": -2
+      },
+      "plus": [
+        "odolnost"
+      ],
+      "popis": "Hrboľatá hruda ťažkého kovu. Žiarenie sa jej vyhýba – alebo ho požiera.",
+      "pribeh": "Hľadači zo Žižkova ju nosia v dvoch. Jednu na opasku, druhú v modlitbách.",
+      "zivotnost": 100
+    },
+    {
+      "id": "krvavy_kristal",
+      "nazov": "Krvavý kryštál",
+      "kategoria": "artefakty",
+      "podkategoria": "chemicka",
+      "povod": "povojnovy",
+      "rarita": "vzacny",
+      "slot": "artefakt",
+      "anomalia": "chemicka",
+      "detektor": 2,
+      "vaha": 0.4,
+      "objem": 0.3,
+      "cena": 600,
+      "ikona": "🩸",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "regeneracia": 15,
+        "zivotyProc": 10,
+        "zivotyZaHodinu": -2,
+        "radiacia": 2,
+        "schopnost": "krvava_regeneracia"
+      },
+      "plus": [
+        "regeneracia",
+        "zivotyProc"
+      ],
+      "popis": "Tmavočervený kryštál, ktorý pulzuje v rytme tvojho srdca. Živí sa tebou – a vracia ti to.",
+      "pribeh": "Hovorí sa, že rastie len tam, kde niekto vykrvácal.",
+      "zivotnost": 100
+    },
+    {
+      "id": "elektricke_jadro",
+      "nazov": "Elektrické jadro",
+      "kategoria": "artefakty",
+      "podkategoria": "elektricka",
+      "povod": "povojnovy",
+      "rarita": "vzacny",
+      "slot": "artefakt",
+      "anomalia": "elektricka",
+      "detektor": 2,
+      "vaha": 0.6,
+      "objem": 0.3,
+      "cena": 650,
+      "ikona": "🔋",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "rychlost": 25,
+        "rychlePrebitie": 1,
+        "iniciativa": 2,
+        "odolnost": {
+          "elektrina": -15
+        },
+        "radiacia": 3,
+        "schopnost": "elektrostaticky_vyboj"
+      },
+      "plus": [
+        "rychlost",
+        "rychlePrebitie",
+        "iniciativa"
+      ],
+      "popis": "Guľa, v ktorej sa krúti malý blesk. Všetko okolo teba sa zrazu hýbe pomalšie.",
+      "pribeh": "Keď ťa zasiahne prúd, jadro odpovie.",
+      "zivotnost": 100
+    },
+    {
+      "id": "gravitacne_srdce",
+      "nazov": "Gravitačné srdce",
+      "kategoria": "artefakty",
+      "podkategoria": "gravitacna",
+      "povod": "povojnovy",
+      "rarita": "vzacny",
+      "slot": "artefakt",
+      "anomalia": "gravitacna",
+      "detektor": 2,
+      "vaha": 2.5,
+      "objem": 0.3,
+      "cena": 700,
+      "ikona": "🌑",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "nosnost": 15,
+        "odolnost": {
+          "vybuch": 20
+        },
+        "rychlost": -15,
+        "radiacia": 3,
+        "schopnost": "gravitacna_vlna"
+      },
+      "plus": [
+        "nosnost",
+        "odolnost"
+      ],
+      "popis": "Čierna guľa, okolo ktorej sa ohýba svetlo. Ťahá veci k sebe – a od teba.",
+      "pribeh": "Jeden pašerák s ním vraj odniesol celý vagón. Druhý skončil prilepený na strope.",
+      "zivotnost": 100
+    },
+    {
+      "id": "tienova_esencia",
+      "nazov": "Tieňová esencia",
+      "kategoria": "artefakty",
+      "podkategoria": "psychicka",
+      "povod": "povojnovy",
+      "rarita": "vzacny",
+      "slot": "artefakt",
+      "anomalia": "psychicka",
+      "detektor": 2,
+      "vaha": 0.1,
+      "objem": 0.3,
+      "cena": 680,
+      "ikona": "🌫️",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "hluk": -30,
+        "rychlost": 15,
+        "kocka": {
+          "zakradanie": 2
+        },
+        "zivotyProc": -20,
+        "radiacia": 2,
+        "schopnost": "tienovy_zavoj"
+      },
+      "plus": [
+        "hluk",
+        "rychlost",
+        "kocka"
+      ],
+      "popis": "Fľaštička tmy, ktorá sa hýbe sama. Si tichší. Si slabší. Si takmer nikto.",
+      "pribeh": "Kto ju nosí príliš dlho, prestane ho vidieť aj jeho vlastný tieň.",
+      "zivotnost": 100
+    },
+    {
+      "id": "fenixovo_oko",
+      "nazov": "Fénixovo oko",
+      "kategoria": "artefakty",
+      "podkategoria": "ohniva",
+      "povod": "povojnovy",
+      "rarita": "vzacny",
+      "slot": "artefakt",
+      "anomalia": "ohniva",
+      "detektor": 2,
+      "vaha": 0.4,
+      "objem": 0.3,
+      "cena": 720,
+      "ikona": "🔥",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "odolnost": {
+          "ohen": 25,
+          "radiacia": -10
+        },
+        "regeneracia": 20,
+        "radiacia": 3,
+        "schopnost": "znovuzrodenie"
+      },
+      "plus": [
+        "odolnost",
+        "regeneracia"
+      ],
+      "popis": "Oranžový kameň s čiernou zrenicou. Keď padáš, otvorí sa.",
+      "pribeh": "Starí hľadači ho nazývajú druhým životom. Tretí ti už nedá.",
+      "zivotnost": 100
+    },
+    {
+      "id": "lovcova_zrenicka",
+      "nazov": "Lovcova zrenička",
+      "kategoria": "artefakty",
+      "podkategoria": "elektricka",
+      "povod": "povojnovy",
+      "rarita": "vzacny",
+      "slot": "artefakt",
+      "anomalia": "elektricka",
+      "detektor": 2,
+      "vaha": 0.2,
+      "objem": 0.3,
+      "cena": 620,
+      "ikona": "👁️",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "utokStrelny": 2,
+        "krit": 1,
+        "halucinacie": 10,
+        "radiacia": 2,
+        "schopnost": "lovec"
+      },
+      "plus": [
+        "utokStrelny",
+        "krit"
+      ],
+      "popis": "Žltý kameň s vertikálnou zrenicou. Ukazuje ti, kde je korisť. Niekedy aj tam, kde nie je.",
+      "pribeh": "Lovci z Vltavskej prisahajú, že ich zrenička nikdy neoklamala. Väčšinou.",
+      "zivotnost": 100
+    },
+    {
+      "id": "kvapka_ticha",
+      "nazov": "Kvapka ticha",
+      "kategoria": "artefakty",
+      "podkategoria": "chemicka",
+      "povod": "povojnovy",
+      "rarita": "vzacny",
+      "slot": "artefakt",
+      "anomalia": "chemicka",
+      "detektor": 2,
+      "vaha": 0.1,
+      "objem": 0.3,
+      "cena": 580,
+      "ikona": "💧",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "hluk": -25,
+        "kocka": {
+          "zakradanie": 1
+        },
+        "odolnost": {
+          "psi": 10
+        },
+        "utok": -1,
+        "radiacia": 2
+      },
+      "plus": [
+        "hluk",
+        "kocka",
+        "odolnost"
+      ],
+      "popis": "Priehľadná kvapka, ktorá pohltí každý zvuk v tvojej blízkosti. Aj tvoj krik.",
+      "pribeh": "Mnísi z Vyšehradu by za ňu dali sklad. Ondřej vraj ponúkol polovicu.",
+      "zivotnost": 100
+    },
+    {
+      "id": "pancierova_skrupina",
+      "nazov": "Pancierová škrupina",
+      "kategoria": "artefakty",
+      "podkategoria": "gravitacna",
+      "povod": "povojnovy",
+      "rarita": "velmi_vzacny",
+      "slot": "artefakt",
+      "anomalia": "gravitacna",
+      "detektor": 2,
+      "vaha": 3.0,
+      "objem": 0.3,
+      "cena": 1400,
+      "ikona": "🛡️",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "obrana": 2,
+        "odolnost": {
+          "strelne": 20,
+          "vybuch": 15
+        },
+        "rychlost": -20,
+        "iniciativa": -2,
+        "radiacia": 4,
+        "schopnost": "energeticky_stit"
+      },
+      "plus": [
+        "obrana",
+        "odolnost"
+      ],
+      "popis": "Zakrivená doska, ktorá okolo teba vytvorí pole. Guľky v ňom spomalia a padnú.",
+      "pribeh": "Rudá zástava by za ňu dala celú stanicu. Preto o nej nikto nehovorí nahlas.",
+      "zivotnost": 100
+    },
+    {
+      "id": "presypacie_hodiny",
+      "nazov": "Presýpacie hodiny",
+      "kategoria": "artefakty",
+      "podkategoria": "psychicka",
+      "povod": "povojnovy",
+      "rarita": "velmi_vzacny",
+      "slot": "artefakt",
+      "anomalia": "psychicka",
+      "detektor": 2,
+      "vaha": 0.5,
+      "objem": 0.3,
+      "cena": 1500,
+      "ikona": "⏳",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "iniciativa": 3,
+        "rychlost": 10,
+        "zivotyProc": -15,
+        "halucinacie": 10,
+        "radiacia": 4,
+        "schopnost": "casova_deformacia"
+      },
+      "plus": [
+        "iniciativa",
+        "rychlost"
+      ],
+      "popis": "Malé sklenené hodiny, v ktorých piesok tečie nahor. Čas okolo teba zaškrípe.",
+      "pribeh": "Kto ich otočí trikrát, už sa vraj nikdy nevráti z tej istej sekundy.",
+      "zivotnost": 100
+    },
+    {
+      "id": "cierna_bublina",
+      "nazov": "Čierna bublina",
+      "kategoria": "artefakty",
+      "podkategoria": "gravitacna",
+      "povod": "povojnovy",
+      "rarita": "velmi_vzacny",
+      "slot": "artefakt",
+      "anomalia": "gravitacna",
+      "detektor": 2,
+      "vaha": 1.0,
+      "objem": 0.3,
+      "cena": 1350,
+      "ikona": "🫥",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "odolnost": {
+          "zblizka": 20,
+          "psi": -20
+        },
+        "obrana": 1,
+        "radiacia": 4,
+        "schopnost": "anomalna_gravitacia"
+      },
+      "plus": [
+        "odolnost",
+        "obrana"
+      ],
+      "popis": "Bublina čierneho ničoho. Keď ju stlačíš, všetko okolo sa k tebe zrúti.",
+      "pribeh": "Z Petřínskych zrkadiel ju vyniesol jediný človek. Zrkadlá si ho potom našli.",
+      "zivotnost": 100
+    },
+    {
+      "id": "fazove_klbko",
+      "nazov": "Fázové klbko",
+      "kategoria": "artefakty",
+      "podkategoria": "elektricka",
+      "povod": "povojnovy",
+      "rarita": "velmi_vzacny",
+      "slot": "artefakt",
+      "anomalia": "elektricka",
+      "detektor": 2,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "cena": 1300,
+      "ikona": "🧶",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "obrana": 2,
+        "kocka": {
+          "zakradanie": 2
+        },
+        "zivotyZaHodinu": -2,
+        "opotrebovanie": 30,
+        "radiacia": 3,
+        "schopnost": "fazovy_posun"
+      },
+      "plus": [
+        "obrana",
+        "kocka"
+      ],
+      "popis": "Klbko svetla, ktoré ti prechádza cez prsty. Niekedy prejdeš ty – cez steny, cez ľudí.",
+      "pribeh": "Výbava sa pri ňom rozpadá, akoby ju niekto vymenil za staršiu.",
+      "zivotnost": 100
+    },
+    {
+      "id": "kyselinove_srdce",
+      "nazov": "Kyselinové srdce",
+      "kategoria": "artefakty",
+      "podkategoria": "chemicka",
+      "povod": "povojnovy",
+      "rarita": "velmi_vzacny",
+      "slot": "artefakt",
+      "anomalia": "chemicka",
+      "detektor": 2,
+      "vaha": 0.8,
+      "objem": 0.3,
+      "cena": 1250,
+      "ikona": "💚",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "poskodenie": 12,
+        "utokZblizka": 2,
+        "odolnost": {
+          "chemia": -25
+        },
+        "zivotyProc": -10,
+        "radiacia": 4,
+        "schopnost": "zieravy_dotyk"
+      },
+      "plus": [
+        "poskodenie",
+        "utokZblizka"
+      ],
+      "popis": "Zelené srdce, ktoré bije. Tvoje údery pália. Tvoja koža tiež.",
+      "pribeh": "Žravé slizovky sa vraj rodia z jeho kvapiek. Nevieš, či je to pravda. Nechceš to vedieť.",
+      "zivotnost": 100
+    },
+    {
+      "id": "posledny_dych",
+      "nazov": "Posledný dych",
+      "kategoria": "artefakty",
+      "podkategoria": "psychicka",
+      "povod": "povojnovy",
+      "rarita": "legendarny",
+      "slot": "artefakt",
+      "anomalia": "psychicka",
+      "detektor": 3,
+      "vaha": 0.2,
+      "objem": 0.3,
+      "cena": 3200,
+      "ikona": "🕯️",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "zivotyProc": 15,
+        "odolnost": {
+          "psi": 30
+        },
+        "zivotyZaHodinu": -3,
+        "radiacia": 6,
+        "schopnost": "posledna_sanca"
+      },
+      "plus": [
+        "zivotyProc",
+        "odolnost"
+      ],
+      "popis": "Sviečka, ktorá horí bez knôtu. Keď máš zomrieť, zhasne namiesto teba.",
+      "pribeh": "Na Žižkovskej veži ju vraj držal v ruke mŕtvy muž. Usmieval sa.",
+      "zivotnost": 100
+    },
+    {
+      "id": "slnko_podzemia",
+      "nazov": "Slnko podzemia",
+      "kategoria": "artefakty",
+      "podkategoria": "radiacna",
+      "povod": "povojnovy",
+      "rarita": "legendarny",
+      "slot": "artefakt",
+      "anomalia": "radiacna",
+      "detektor": 3,
+      "vaha": 0.7,
+      "objem": 0.3,
+      "cena": 3500,
+      "ikona": "☀️",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "regenKolo": 3,
+        "regeneracia": 60,
+        "odolnost": {
+          "radiacia": 40
+        },
+        "halucinacie": 10,
+        "radiacia": 8,
+        "schopnost": "ziarenie"
+      },
+      "plus": [
+        "regenKolo",
+        "regeneracia",
+        "odolnost"
+      ],
+      "popis": "Žlté svetlo veľké ako päsť. Hreje, lieči – a pomaly ťa spaľuje zvnútra.",
+      "pribeh": "Kto ho raz videl, už nikdy nechce späť do tmy. Ani keď by mal.",
+      "zivotnost": 100
+    },
+    {
+      "id": "srdce_burky",
+      "nazov": "Srdce búrky",
+      "kategoria": "artefakty",
+      "podkategoria": "elektricka",
+      "povod": "povojnovy",
+      "rarita": "legendarny",
+      "slot": "artefakt",
+      "anomalia": "elektricka",
+      "detektor": 3,
+      "vaha": 1.0,
+      "objem": 0.3,
+      "cena": 3400,
+      "ikona": "🌩️",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "utok": 2,
+        "poskodenie": 15,
+        "iniciativa": 3,
+        "odolnost": {
+          "elektrina": -30
+        },
+        "opotrebovanie": 50,
+        "radiacia": 5,
+        "schopnost": "burlivy_vyboj"
+      },
+      "plus": [
+        "utok",
+        "poskodenie",
+        "iniciativa"
+      ],
+      "popis": "Kus búrkového mraku uväznený v kameni. Hrmí v ňom.",
+      "pribeh": "Vzniká len na povrchu, v noci po radiačnej búrke. Kto ho chce, musí ísť von, keď všetci utekajú dnu.",
+      "zivotnost": 100
+    },
+    {
+      "id": "kamen_mlcania",
+      "nazov": "Kameň mlčania",
+      "kategoria": "artefakty",
+      "podkategoria": "gravitacna",
+      "povod": "povojnovy",
+      "rarita": "legendarny",
+      "slot": "artefakt",
+      "anomalia": "gravitacna",
+      "detektor": 3,
+      "vaha": 4.0,
+      "objem": 0.3,
+      "cena": 3000,
+      "ikona": "🗿",
+      "lokality": [],
+      "lenLokality": true,
+      "recyklacia": {},
+      "efekt": {
+        "obrana": 3,
+        "odolnost": {
+          "strelne": 15,
+          "zblizka": 15,
+          "vybuch": 15,
+          "ohen": 15,
+          "elektrina": 15,
+          "chemia": 15
+        },
+        "rychlost": -25,
+        "nosnost": -10,
+        "radiacia": 5,
+        "schopnost": "kamenna_hora"
+      },
+      "plus": [
+        "obrana",
+        "odolnost"
+      ],
+      "popis": "Hladký kameň, ktorý nič nepustí – ani guľku, ani oheň, ani teba ďalej.",
+      "pribeh": "Hovorí sa, že pod Vyšehradom je ich celá stena. A že tá stena drží niečo dnu.",
+      "zivotnost": 100
+    },
+    {
+      "id": "detektor_tikac",
+      "nazov": "Tikač",
+      "kategoria": "naradie",
+      "podkategoria": "detektory",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "slot": "detektor",
+      "detektor": 1,
+      "vaha": 0.4,
+      "objem": 0.3,
+      "cena": 180,
+      "zivotnost": 100,
+      "ikona": "📟",
+      "efekt": {
+        "kocka": {
+          "vsimavost": 1
+        }
+      },
+      "popis": "Detektor anomálií. Tiká pri iskrách a hmle. Odhalí bežné a neobvyklé artefakty.",
+      "pribeh": "Zostavený z dozimetra a starého walkmanu. Tiká aj v spánku.",
+      "lokality": [
+        "laboratorium",
+        "vojensky_sklad"
+      ],
+      "recyklacia": {
+        "sucastky": 2,
+        "drot": 1
+      }
+    },
+    {
+      "id": "detektor_ozvena",
+      "nazov": "Ozvena",
+      "kategoria": "naradie",
+      "podkategoria": "detektory",
+      "povod": "povojnovy",
+      "rarita": "vzacny",
+      "slot": "detektor",
+      "detektor": 2,
+      "vaha": 0.6,
+      "objem": 0.4,
+      "cena": 520,
+      "zivotnost": 100,
+      "ikona": "📡",
+      "efekt": {
+        "kocka": {
+          "vsimavost": 2
+        }
+      },
+      "popis": "Detektor s anténou. Odhalí aj vzácne a veľmi vzácne artefakty.",
+      "pribeh": "Technici z Pankráca ich robia na objednávku. Na pečiatku.",
+      "lokality": [
+        "laboratorium"
+      ],
+      "recyklacia": {
+        "sucastky": 3,
+        "drot": 2
+      }
+    },
+    {
+      "id": "detektor_svetluska",
+      "nazov": "Svetluška",
+      "kategoria": "naradie",
+      "podkategoria": "detektory",
+      "povod": "predvojnovy",
+      "rarita": "legendarny",
+      "slot": "detektor",
+      "detektor": 3,
+      "vaha": 0.5,
+      "objem": 0.3,
+      "cena": 1500,
+      "zivotnost": 100,
+      "ikona": "🔦",
+      "efekt": {
+        "kocka": {
+          "vsimavost": 3
+        }
+      },
+      "popis": "Prístroj z vojenského výskumu. Svieti pri artefaktoch, ktoré iné detektory nevidia – aj legendárnych.",
+      "pribeh": "Na kryte je vyrytý dátum: 6. 7. 2013. Deň pred bombami.",
+      "lokality": [
+        "laboratorium",
+        "metro2"
+      ],
+      "recyklacia": {
+        "sucastky": 4
+      }
+    },
+    {
+      "id": "opasok_remen",
+      "nazov": "Remeň so sumkou",
+      "kategoria": "oblecenie",
+      "podkategoria": "opasky",
+      "povod": "povojnovy",
+      "rarita": "bezny",
+      "slot": "opasok",
+      "slotyArtefaktov": 1,
+      "vaha": 0.3,
+      "objem": 0.3,
+      "cena": 50,
+      "zivotnost": 100,
+      "ikona": "🪢",
+      "popis": "Kožený remeň s jednou sumkou na artefakt (1 slot).",
+      "pribeh": "Prvý opasok každého hľadača. Väčšinou aj posledný.",
+      "lokality": [
+        "sklad",
+        "stanica"
+      ],
+      "recyklacia": {
+        "koza": 1
+      }
+    },
+    {
+      "id": "opasok_hladacsky",
+      "nazov": "Hľadačský opasok",
+      "kategoria": "oblecenie",
+      "podkategoria": "opasky",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "slot": "opasok",
+      "slotyArtefaktov": 3,
+      "vaha": 0.6,
+      "objem": 0.4,
+      "cena": 240,
+      "zivotnost": 100,
+      "ikona": "🎒",
+      "popis": "Opasok s tromi vystlanými puzdrami na artefakty (3 sloty).",
+      "pribeh": "Šijú ich na Smíchovskom nádraží z remeňov rýchlikových sedadiel.",
+      "lokality": [
+        "vojensky_sklad"
+      ],
+      "recyklacia": {
+        "koza": 2,
+        "textil": 1
+      }
+    },
+    {
+      "id": "opasok_oloveny",
+      "nazov": "Olovom vystlaný opasok",
+      "kategoria": "oblecenie",
+      "podkategoria": "opasky",
+      "povod": "povojnovy",
+      "rarita": "vzacny",
+      "slot": "opasok",
+      "slotyArtefaktov": 2,
+      "tienenie": 40,
+      "vaha": 2.0,
+      "objem": 0.5,
+      "cena": 480,
+      "zivotnost": 100,
+      "ikona": "🔩",
+      "popis": "Ťažký opasok s olovenými puzdrami (2 sloty). Artefakty na ňom žiaria o 40 % menej.",
+      "pribeh": "Olovo z akumulátorov, koža z bundy, trpezlivosť z Vyšehradu.",
+      "lokality": [
+        "vojensky_sklad",
+        "bunker"
+      ],
+      "recyklacia": {
+        "koza": 1,
+        "olovo": 2
+      }
+    },
+    {
+      "id": "olovene_puzdro",
+      "nazov": "Olovené puzdro",
+      "kategoria": "naradie",
+      "podkategoria": "puzdra",
+      "povod": "povojnovy",
+      "rarita": "neobvykly",
+      "puzdro": 1,
+      "stack": true,
+      "vaha": 0.8,
+      "objem": 0.4,
+      "cena": 90,
+      "ikona": "🥫",
+      "popis": "Puzdro na jeden artefakt. Artefakt v batohu cezeň nežiari.",
+      "pribeh": "Plechovka od konzervy obložená olovom z batérií. Funguje. Väčšinou.",
+      "lokality": [
+        "dielna",
+        "sklad"
+      ],
+      "recyklacia": {
+        "olovo": 1
+      }
+    }
+  ]
+}

@@ -100,13 +100,22 @@ function nasad(hracId, predmetId) {
   const d = def(r.definicia);
   if (!d.slot) return { chyba: 'Tento predmet sa nedá nasadiť.' };
   if (r.zivotnost !== null && r.zivotnost <= 0) return { chyba: 'Predmet je nefunkčný. Daj ho opraviť.' };
+  // Artefakt ide do prvého voľného slotu na opasku (počet slotov dáva opasok a brnenie).
+  let slot = d.slot;
+  if (slot === 'artefakt') {
+    const A = require('./artefakty'), v = vybava(hracId), n = A.slotyArtefaktov(hracId, v);
+    if (!n) return { chyba: 'Nemáš kam artefakt zavesiť. Sloty na artefakty dáva opasok (a niektoré brnenia).' };
+    slot = data.SLOTY_ARTEFAKTOV.slice(0, n).find(s => !v[s]);
+    if (!slot) return { chyba: `Všetky sloty na opasku sú plné (${n}). Najprv nejaký artefakt zlož.` };
+  }
   return db.transakcia(() => {
-    const stary = vybava(hracId)[d.slot];
+    const stary = vybava(hracId)[slot];
     if (stary) db.prepare("UPDATE predmety SET miesto = 'batoh', slot = NULL WHERE id = ?").run(stary.id);
     if (d.stack && r.mnozstvo > 1) {
       db.prepare('UPDATE predmety SET mnozstvo = mnozstvo - 1 WHERE id = ?').run(r.id);
-      db.prepare("INSERT INTO predmety (hrac_id, definicia, miesto, slot, mnozstvo, stav) VALUES (?, ?, 'vybava', ?, 1, ?)").run(hracId, r.definicia, d.slot, r.stav);
-    } else db.prepare("UPDATE predmety SET miesto = 'vybava', slot = ? WHERE id = ?").run(d.slot, r.id);
+      db.prepare("INSERT INTO predmety (hrac_id, definicia, miesto, slot, mnozstvo, stav) VALUES (?, ?, 'vybava', ?, 1, ?)").run(hracId, r.definicia, slot, r.stav);
+    } else db.prepare("UPDATE predmety SET miesto = 'vybava', slot = ? WHERE id = ?").run(slot, r.id);
+    require('./artefakty').upratOpasok(hracId);   // menší opasok → artefakty navyše do batohu
     return { ok: true };
   });
 }
@@ -115,6 +124,7 @@ function zloz(hracId, slot) {
   const r = vybava(hracId)[slot];
   if (!r) return { chyba: 'V tomto slote nič nemáš.' };
   db.prepare("UPDATE predmety SET miesto = 'batoh', slot = NULL WHERE id = ?").run(r.id);
+  require('./artefakty').upratOpasok(hracId);
   return { ok: true };
 }
 
@@ -156,6 +166,8 @@ function opis(r) {
     zivotnost: r.zivotnost, maxZivotnost: d.zivotnost || null,
     zbran: d.typ ? { typ: d.typ, poskodenie: d.poskodenie, zasobnik: d.zasobnik || null, strelivo: d.strelivo ? def(d.strelivo).nazov : null, spolahlivost: d.spolahlivost ?? 100 } : null,
     obrana: d.obrana || 0, nosnost: d.nosnost || 0, kapacita: d.kapacita || 0, pouzitie: d.pouzitie || null,
+    artefakt: d.kategoria === 'artefakty' ? { anomalia: data.anomaliePodlaId[d.anomalia].nazov, trieda: data.anomalie.triedy[d.rarita], efekty: require('./artefakty').popisEfektu(d.efekt) } : null,
+    slotyArtefaktov: d.slotyArtefaktov || 0, detektor: d.slot === 'detektor' ? d.detektor : null, puzdro: d.puzdro || 0, tienenie: d.tienenie || 0,
     jedlo: d.jedlo || null, liek: d.liek || null, plan: d.plan ? def(d.plan)?.nazov : null,
     recyklacia: Object.keys(d.recyklacia || {}).length ? Object.entries(d.recyklacia).map(([id, n]) => ({ nazov: def(id).nazov, n })) : null,
     hodnoty: hodnoty(d, st) };

@@ -80,6 +80,12 @@
 - 2026-12-22 – **6 nových obývaných staníc**: Náměstí Republiky (trh, súčasť ríše Cechu), Vyšehrad (veriaci), Pankrác (úradníci a mýto), a malé skoro prázdne Smíchovské nádraží, Vltavská, Jiřího z Poděbrad (`"mala": true` – stačia 2 postavy a 2 radcovia). 18 nových postáv.
 - 2026-12-22 – **Vzhľad celej postavy a úspechy**: vrstvy a ich SVG kresba sú v `tvorba.json → vzhlad` (dá sa nahradiť obrázkami `obrazky/vzhlad/`), oblečenie, maska, prilba a batoh sa kreslia z výbavy (`kresba` pri predmete). Zamknuté možnosti odomykajú úspechy (`data/hrac/uspechy.json`). Vzhľad sa dá zmeniť v záložke Postava. NPC a obyvatelia používajú to isté kreslenie.
 
+- 2026-12-23 – **Anomálie a artefakty (podľa zadania autora, vlastné mená)**: 32 artefaktov v 5 triedach (bežné, neobvyklé, vzácne, epické = `velmi_vzacny`, legendárne), každý má plus aj mínus, 15 má schopnosť (aktívnu s cooldownom alebo pasívnu). Synergie, konflikty a rezonancia (3+ z rovnakej anomálie). Dáta: `data/anomalie.json`, `data/predmety/artefakty.json`, logika `server/logika/artefakty.js`.
+- 2026-12-23 – **Efekty zo Stalkera preložené na ťahovú hru**: rýchlosť pohybu = kratší prieskum, rýchle prebitie = prebitie raz za ťah zadarmo, tichý/hlučný pohyb = menej/viac stretnutí, halucinácie = šanca stratiť akčný bod, sekundy = kolá boja, „energia“ = rýchlejšie opotrebovanie výbavy.
+- 2026-12-23 – **Opasok**: sloty na artefakty dáva opasok (nový slot Opasok, 1–3) a niektoré brnenia (+1/+2), najviac 5. Detektor je nový slot; trieda detektora určuje, aké artefakty vidíš (bez detektora len bežné).
+- 2026-12-23 – **Radiácia**: ožiarenie 0–120, artefakty žiaria (na opasku naplno, v batohu z polovice; olovené puzdro a olovený opasok tienia), anomálie ožarujú, za hodinu klesá o 1,5. Úrovne (20/45/70/95) dávajú postihy. Z ožiarenia sa neumiera (životy neklesnú pod 1). Protiradiačné tabletky −35, pálenka −10.
+- 2026-12-23 – **Anomálne zóny len vo vybraných miestach**: 4 podzemné (Vltavská, Pankrác, Vyšehrad, Jiřího z Poděbrad) sa dopĺňajú samy časom, 4 povrchové (Petřín, Letná, Staré Mesto, Žižkovská veža) len po radiačnej búrke. Búrka sa plánuje sama (každých 60–120 herných hodín, ohlásená 6 h vopred, trvá 4 h); počas nej sa na povrch nedá. Niektoré artefakty vznikajú len v noci alebo len po búrke.
+
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).
 - Menšie frakcie a ich stanice (veľké tri majú hlavné stanice od 2026-12-22).

@@ -675,6 +675,38 @@
         20,
         60
       ]
+    },
+    {
+      "id": "anomalia",
+      "nazov": "Anomálna zóna",
+      "popis": "Miesto, kde sa zákony fyziky zbláznili. Okrem artefaktov tu leží len to, čo po sebe nechali tí, čo neprešli.",
+      "kategorie": {
+        "suroviny": 4,
+        "municia": 1,
+        "lieky": 1,
+        "naradie": 0.6,
+        "dokumenty": 0.4
+      },
+      "rarita": {
+        "bezny": 1,
+        "menej_bezny": 1,
+        "neobvykly": 0.9,
+        "vzacny": 0.5,
+        "velmi_vzacny": 0.15,
+        "legendarny": 0.02
+      },
+      "povod": {
+        "predvojnovy": 1,
+        "povojnovy": 1
+      },
+      "pocet": [
+        0,
+        2
+      ],
+      "naboje": [
+        0,
+        6
+      ]
     }
   ]
 }

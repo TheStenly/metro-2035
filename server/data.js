@@ -50,6 +50,7 @@ const data = {
   urovne: nacitaj('pravidla/urovne.json'),
   cas: nacitaj('pravidla/cas.json'),
   boj: nacitaj('pravidla/boj.json'),
+  anomalie: nacitaj('anomalie.json'),
   prieskum: nacitaj('pravidla/prieskum.json'),
   nepriatelia: nacitaj('nepriatelia.json').nepriatelia,
   korist: nacitaj('korist.json').tabulky,
@@ -75,7 +76,7 @@ data.stavPodlaId = podlaId(data.stavy.stavy);
 data.lokalityPodlaId = podlaId(data.lokality);
 data.receptyPodlaId = podlaId(data.recepty);
 data.npcPodlaId = podlaId(data.npc);
-data.KATEGORIE = ['zbrane', 'municia', 'brnenie', 'oblecenie', 'ochrana', 'batohy', 'naradie', 'jedlo', 'lieky', 'suroviny', 'dokumenty'];
+data.KATEGORIE = ['zbrane', 'municia', 'brnenie', 'oblecenie', 'ochrana', 'batohy', 'naradie', 'jedlo', 'lieky', 'suroviny', 'dokumenty', 'artefakty'];
 data.kvalityPodlaId = podlaId(data.kvality);
 data.nepriateliaPodlaId = podlaId(data.nepriatelia);
 data.koristPodlaId = podlaId(data.korist);
@@ -110,17 +111,24 @@ data.rysyPodlaId = podlaId(data.tvorba.rysy);
 data.uspechyPodlaId = podlaId(data.uspechy.uspechy);
 data.frakciePodlaId = podlaId(data.frakcie);
 data.schopnostiPodlaId = podlaId(data.boj.schopnosti);
-data.SLOTY = ['hlava', 'maska', 'telo', 'brnenie', 'ruky', 'nohy', 'batoh', 'hlavna', 'chladna', 'nastroj'];
+data.SLOTY = ['hlava', 'maska', 'telo', 'brnenie', 'ruky', 'nohy', 'batoh', 'hlavna', 'chladna', 'nastroj', 'opasok', 'detektor', 'artefakt'];
+// Artefakty sa nosia na opasku v slotoch artefakt1 … artefaktN (počet dáva opasok a brnenie).
+data.SLOTY_ARTEFAKTOV = Array.from({ length: data.anomalie.maxSlotov }, (_, i) => `artefakt${i + 1}`);
+data.anomaliePodlaId = podlaId(data.anomalie.anomalie);
+data.zonyPodlaId = podlaId(data.anomalie.zony);
 
 // ---------- Kontrola ----------
 const chyby = [];
 const EFEKTY = ['utok', 'utokZblizka', 'utokStrelny', 'poskodenie', 'krit', 'zivoty', 'obrana', 'iniciativa', 'liecenie',
-  'kocka', 'korist', 'nosnost', 'cenaNakup', 'cenaPredaj', 'oprava', 'schopnost', 'svetlo'];
+  'kocka', 'korist', 'nosnost', 'cenaNakup', 'cenaPredaj', 'oprava', 'schopnost', 'svetlo',
+  // anomálie a artefakty (data/anomalie.json → efekty)
+  'zivotyProc', 'regeneracia', 'regenKolo', 'zivotyZaHodinu', 'odolnost', 'rychlost', 'hluk', 'rychlePrebitie', 'halucinacie', 'opotrebovanie', 'radiacia', 'hody'];
 function overEfekt(kde, efekt) {
   for (const [k, h] of Object.entries(efekt || {})) {
     if (!EFEKTY.includes(k)) chyby.push(`${kde}: neznámy efekt "${k}"`);
     if (k === 'kocka') for (const s of Object.keys(h)) if (!data.skillyPodlaId[s]) chyby.push(`${kde}: neznámy skill "${s}"`);
     if (k === 'schopnost' && !data.schopnostiPodlaId[h]) chyby.push(`${kde}: neznáma schopnosť "${h}"`);
+    if (k === 'odolnost') for (const t of Object.keys(h)) if (!data.anomalie.odolnosti[t]) chyby.push(`${kde}: neznámy typ odolnosti "${t}"`);
   }
 }
 const overPredmet = (kde, id) => { if (!data.predmetyPodlaId[id]) chyby.push(`${kde}: neznámy predmet "${id}"`); };
@@ -140,6 +148,35 @@ for (const p of data.povolania.povolania) {
   for (const v of p.vetvy) v.stupne.forEach((st, i) => overEfekt(`hrac/povolania.json ${p.id}/${v.id}/${i + 1}`, st.efekt));
 }
 for (const r of data.tvorba.rysy) overEfekt(`hrac/tvorba.json rys ${r.id}`, r.efekt);
+// Anomálie, zóny a artefakty (anomalie.json, predmety/artefakty.json).
+{
+  const AN = data.anomalie, kde0 = 'anomalie.json';
+  for (const a of data.predmety.filter(p => p.kategoria === 'artefakty')) {
+    overEfekt(`artefakt ${a.id}`, a.efekt);
+    if (!data.anomaliePodlaId[a.anomalia]) chyby.push(`artefakt ${a.id}: neznáma anomália "${a.anomalia}"`);
+    // Každý artefakt má aspoň jeden plus a aspoň jeden mínus (balans).
+    const plus = new Set(a.plus || []), minus = Object.keys(a.efekt).filter(k => !plus.has(k) && k !== 'schopnost');
+    if (!plus.size || !minus.length) chyby.push(`artefakt ${a.id}: potrebuje aspoň 1 kladný a 1 záporný efekt`);
+    if (a.slot !== 'artefakt') chyby.push(`artefakt ${a.id}: slot musí byť "artefakt"`);
+  }
+  for (const z of AN.zony) {
+    const st = data.stanicePodlaId[z.stanica];
+    if (!st) { chyby.push(`${kde0} zóna ${z.id}: neznáma stanica "${z.stanica}"`); continue; }
+    if (!st.prieskum?.miesta?.some(m => m.anomalia === z.id)) chyby.push(`${kde0} zóna ${z.id}: chýba miesto v prieskume stanice ${z.stanica}`);
+    z.anomalie.forEach(a => { if (!data.anomaliePodlaId[a]) chyby.push(`${kde0} zóna ${z.id}: neznáma anomália "${a}"`); });
+    z.artefakty.forEach(a => { if (data.predmetyPodlaId[a.id]?.kategoria !== 'artefakty') chyby.push(`${kde0} zóna ${z.id}: "${a.id}" nie je artefakt`); });
+    z.strazcovia.forEach(s => { if (!data.nepriateliaPodlaId[s.nepriatel]) chyby.push(`${kde0} zóna ${z.id}: neznámy nepriateľ "${s.nepriatel}"`); });
+    if (!z.povrch && !z.obnovaHodin) chyby.push(`${kde0} zóna ${z.id}: podzemná zóna potrebuje "obnovaHodin"`);
+    if (z.povrch && !z.poBurke) chyby.push(`${kde0} zóna ${z.id}: povrchová zóna potrebuje "poBurke"`);
+  }
+  for (const s of data.stanice) for (const m of s.prieskum?.miesta || []) if (m.anomalia && !data.zonyPodlaId[m.anomalia]) chyby.push(`stanice ${s.id}: neznáma anomálna zóna "${m.anomalia}"`);
+  for (const x of [...AN.synergie, ...AN.konflikty]) {
+    x.artefakty.forEach(a => { if (data.predmetyPodlaId[a]?.kategoria !== 'artefakty') chyby.push(`${kde0} ${x.id}: "${a}" nie je artefakt`); });
+    overEfekt(`${kde0} ${x.id}`, x.efekt);
+  }
+  for (const n of data.nepriatelia) if (n.poskodenieTyp && !AN.odolnosti[n.poskodenieTyp]) chyby.push(`nepriatelia ${n.id}: neznámy typ poškodenia "${n.poskodenieTyp}"`);
+  for (const u of AN.radiacia.urovne) overEfekt(`${kde0} radiácia ${u.nazov}`, u.efekt);
+}
 // Tvorba postavy: kroky, veky, možnosti, balíčky, povahy a vzhľad (hrac/tvorba.json).
 {
   const T = data.tvorba, kde0 = 'hrac/tvorba.json';

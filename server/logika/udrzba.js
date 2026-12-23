@@ -21,6 +21,7 @@ function spusti() {
     vysledok.stanice++;
   }
   require('./moc').spracujTresty();
+  require('./artefakty').udrzbaBurky();   // radiačná búrka: plán, a po nej nové artefakty na povrchu
   require('./frakcieRast').spusti();   // frakcie sa rozrastajú (osídlenie, diplomacia, nátlak, útok)
   require('./rise').spracujUtoky();   // ohlásené útoky po lehote   // tresty po lehote, prepustenie z väzenia
   const hraci = db.prepare("SELECT DISTINCT hrac_id FROM rekruti WHERE stav = 'najaty' UNION SELECT DISTINCT hrac_id FROM npc_spolocnici").all();
