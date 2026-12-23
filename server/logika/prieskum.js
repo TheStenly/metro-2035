@@ -186,7 +186,20 @@ function udalost(p, volba) {
   return db.transakcia(() => {
     const a = rozbal(aktivna(p.hrac_id));
     if (!a || a.stav !== 'udalost') return { chyba: 'Žiadna udalosť nečaká.' };
-    const u = data.udalostiPodlaId[a.data.udalost];
+    const r = vyhodnotVolbu(p, a.data.udalost, volba, a.vysledok);
+    if (r.chyba) return r;
+    a.vysledok.udalost = r.zaznam;
+    if (r.boj) a.data.stretnutie = r.boj;
+    delete a.data.udalost;
+    return pokracuj(p, a);
+  });
+}
+
+// Vyhodnotí voľbu v udalosti (hod k20, odmena do v.korist/naboje/xp, zranenie). Spoločné pre prieskum aj cestu tunelom.
+// Vráti { zaznam, boj } – boj = skupina nepriateľov, ak z udalosti vznikne boj.
+function vyhodnotVolbu(p, udalostId, volba, v) {
+  {
+    const u = data.udalostiPodlaId[udalostId];
     const vol = u.volby[Number(volba)];
     if (!vol) return { chyba: 'Neznáma voľba.' };
     let h = null, uspech = true;
@@ -195,7 +208,7 @@ function udalost(p, volba) {
       uspech = kocky.aspoňCiastocne(h.vysledok);
     }
     const vetva = uspech ? vol.uspech : vol.neuspech;
-    const v = a.vysledok, o = vetva.odmena || {}, n = vetva.nasledky || {};
+    const o = vetva.odmena || {}, n = vetva.nasledky || {};
     for (const [id, k] of Object.entries(o.predmety || {})) v.korist[id] = (v.korist[id] || 0) + k;
     v.naboje += o.naboje || 0;
     let xp = o.xp || 0;
@@ -208,10 +221,16 @@ function udalost(p, volba) {
       const z = postava.zmenZivoty(p.hrac_id, -zranenie);
       if (z <= 0) db.prepare('UPDATE postavy SET zivoty = 1, zraneny_do = ? WHERE hrac_id = ?').run(cas.teraz() + cas.minut(data.cas.zranenieMinut), p.hrac_id);
     }
-    v.udalost = { nazov: u.nazov, volba: vol.text, text: vetva.text, hod: h, uspech, zranenie, xp, ciastocny: h?.vysledok === 'ciastocny' };
-    if (n.boj) a.data.stretnutie = { ...n.boj };
-    delete a.data.udalost;
-    return pokracuj(p, a);
+    return { zaznam: { nazov: u.nazov, volba: vol.text, text: vetva.text, hod: h, uspech, zranenie, xp, ciastocny: h?.vysledok === 'ciastocny' }, boj: n.boj ? { ...n.boj } : null };
+  }
+}
+
+// Možnosti udalosti pre prehliadač (so šancou na úspech pri hode).
+function volbyUdalosti(p, u) {
+  return u.volby.map((v, i) => {
+    if (!v.hod) return { index: i, text: v.text };
+    const b = postava.bonusHodu(p, v.hod.skill);
+    return { index: i, text: v.text, skill: data.skillyPodlaId[v.hod.skill].nazov, dc: v.hod.dc, bonus: b.spolu, sance: kocky.sance(b.spolu, v.hod.dc) };
   });
 }
 
@@ -239,16 +258,13 @@ function poBoji(hracId, aktivitaId, b) {
   dokonci(hracId, a);
 }
 
-// Korisť do batohu (koľko sa zmestí), náboje, XP. Aktivita je hotová.
-function dokonci(hracId, a) {
-  const p = postava.nacitaj(hracId), v = a.vysledok;
-  const sts = postava.statistiky(p), limity = { nosnost: sts.nosnost, objem: sts.objem };
-  v.ziskane = {}; v.nezmestilo = {}; v.vzacne = []; v.nalezy = v.nalezy || []; v.korist = v.korist || {};
-  // Pevné odmeny (udalosti, korisť z nepriateľov) dostanú stav podľa pôvodu, ako všetko ostatné.
-  for (const [id, n] of Object.entries(v.korist)) if (n > 0) v.nalezy.push(loot.kusZDefinicie(id, n, inventar.nahodnaKvalita));
-  v.korist = {};
-  const st = data.stanicePodlaId[a.stanica];
-  for (const k of v.nalezy) {
+// Nálezy do batohu (koľko sa zmestí, zvyšok ostane ležať). Zapíše do v.ziskane / v.nezmestilo / v.vzacne.
+// Spoločné pre prieskum aj cestu tunelom.
+function ulozNalezy(hracId, nalezy, stanicaNazov, v) {
+  const p = postava.nacitaj(hracId), sts = postava.statistiky(p), limity = { nosnost: sts.nosnost, objem: sts.objem };
+  v.ziskane ||= {}; v.nezmestilo ||= {}; v.vzacne ||= [];
+  const st = { nazov: stanicaNazov };
+  for (const k of nalezy) {
     const d = inventar.def(k.definicia);
     const ok = inventar.kolkoSaZmesti(hracId, limity, k.definicia, k.n);
     if (ok > 0) {
@@ -265,6 +281,17 @@ function dokonci(hracId, a) {
       if (d.unikatny) loot.uvolniUnikat(k.definicia, k.n - ok);
     }
   }
+}
+
+// Korisť do batohu (koľko sa zmestí), náboje, XP. Aktivita je hotová.
+function dokonci(hracId, a) {
+  const v = a.vysledok;
+  v.ziskane = {}; v.nezmestilo = {}; v.vzacne = []; v.nalezy = v.nalezy || []; v.korist = v.korist || {};
+  // Pevné odmeny (udalosti, korisť z nepriateľov) dostanú stav podľa pôvodu, ako všetko ostatné.
+  for (const [id, n] of Object.entries(v.korist)) if (n > 0) v.nalezy.push(loot.kusZDefinicie(id, n, inventar.nahodnaKvalita));
+  v.korist = {};
+  const st = data.stanicePodlaId[a.stanica];
+  ulozNalezy(hracId, v.nalezy, st.nazov, v);
   v.nalezy = [];
   // Daň z koristi podľa zákonov domovskej stanice (platia len jej občania).
   const dan = require('./sprava').danZKoristi(hracId, a.stanica, v.naboje);
@@ -293,11 +320,7 @@ function prehlad(p) {
   let udalost = null;
   if (a?.stav === 'udalost') {
     const u = data.udalostiPodlaId[a.data.udalost];
-    udalost = { id: u.id, nazov: u.nazov, text: u.text, volby: u.volby.map((v, i) => {
-      if (!v.hod) return { index: i, text: v.text };
-      const b = postava.bonusHodu(p, v.hod.skill);
-      return { index: i, text: v.text, skill: data.skillyPodlaId[v.hod.skill].nazov, dc: v.hod.dc, bonus: b.spolu, sance: kocky.sance(b.spolu, v.hod.dc) };
-    }) };
+    udalost = { id: u.id, nazov: u.nazov, text: u.text, volby: volbyUdalosti(p, u) };
   }
   const vysl = h && h.zaciatok > cas.teraz() - 24 * 3600 * 1000 ? {
     ...h.vysledok, ziskane: nazvy(h.vysledok.ziskane), vzacne: (h.vysledok.vzacne || []).map(id => ({ nazov: inventar.def(id).nazov, ikona: inventar.def(id).ikona, rarita: data.raritaPodlaId[inventar.def(id).rarita] })), nezmestilo: nazvy(h.vysledok.nezmestilo),
@@ -319,4 +342,4 @@ function prehlad(p) {
   };
 }
 
-module.exports = { zacni, vyhodnot, udalost, poBoji, prehlad, aktivna, vycerpanie, vycerpanieMiesta, dostupneMiesta };
+module.exports = { zacni, vyhodnot, udalost, poBoji, prehlad, aktivna, vycerpanie, vycerpanieMiesta, dostupneMiesta, vyhodnotVolbu, volbyUdalosti, ulozNalezy, vyberVahou };

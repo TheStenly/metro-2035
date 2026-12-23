@@ -111,3 +111,12 @@
 - Autor dodal 12 obrázkov (1344×756). Uložené ako WebP 1280×720 (kvalita 82): stanice mustek, muzeum, florenc, vltavska, kacerov, depo_hostivar, namesti_republiky, smichovske_nadrazi; miesta/depo; ui/stanica-vseobecna (stanice bez vlastného obrázka), ui/opustena-stanica, ui/prieskum-bezi. Jeden obrázok bol dvakrát.
 - Obrázok stanice je filmový pás s názvom stanice cez spodný okraj (na PC výška 260–380 px).
 - Štýl dodaných obrázkov je maľovaný/realistický, nie tuš a farbičky – ďalšie obrázky treba robiť v tomto štýle, aby ladili.
+
+## 2026-12-23 – Cestovanie po bodoch, mapa metra a HUD cesty
+- Úsek tunela sa delí na 2–4 zastávky (podľa dĺžky, `data/pravidla/cesta.json`). Typy: tichý úsek, nález (Všímavosť → korisť z generátora), odbočka (vlak, servisná chodba, technická miestnosť, sklad, hermetické dvere: viac koristi, čas navyše, riziko stretnutia), udalosť (existujúce udalosti tunelov), stretnutie (bojovať alebo prekradnúť sa – Zakrádanie, postih podľa nebezpečnosti tunela).
+- Zastávky sa určia pri odchode (čakaním sa nedajú „prehodiť“). Korisť ide hneď do batohu. Udalosti a ukladanie nálezov zdieľa cesta s prieskumom (`prieskum.vyhodnotVolbu`, `prieskum.ulozNalezy`) – žiadna duplicitná logika.
+- Pôvodný hod na prežitie pri príchode nahradili zastávky. Cesty rozbehnuté pred zmenou sa dokončia pôvodne (bez migrácie dát).
+- Prehra v boji na ceste = cesta končí, hráč ostáva na východzej stanici (boj ho už dovliekol späť). Útek = pokračuje ďalej.
+- Mapa metra: schéma v `data/stanice/mapa.json` (súradnice + smer popisu), kreslí sa ako SVG. Trasa cez viac staníc sa plánuje v prehliadači (najkratšia podľa minút) a pamätá v localStorage – cestuje sa stále po jednom úseku, každý úsek overuje server.
+- Počas cesty má HUD vlastnú podobu: trasa, úsek, nebezpečenstvo tunela, náboje, strelivo, lieky, zdravie, ožiarenie.
+- Oprava testu „svet stanice beží v hernom čase“: závisel od reálneho času spustenia, teraz nastaví východzí čas presne.

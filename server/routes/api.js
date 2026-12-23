@@ -153,7 +153,9 @@ r.post('/vyroba/rozober', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.r
 r.post('/vyroba/oprav', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.opravSam(p, b.predmet))));
 r.post('/vyroba/plan', vyzadujPrihlasenie, akcia(naStanici((p, b) => vyroba.naucPlan(p, b.predmet))));
 r.post('/cesta/zacni', vyzadujPrihlasenie, akcia((p, b) => cesta.zacni(p, b.ciel)));
-r.post('/cesta/dorazit', vyzadujPrihlasenie, akcia(p => cesta.dorazit(p)));
+r.post('/cesta/dorazit', vyzadujPrihlasenie, akcia(p => cesta.dalej(p)));   // staré meno (starší klient)
+r.post('/cesta/dalej', vyzadujPrihlasenie, akcia(p => cesta.dalej(p)));
+r.post('/cesta/volba', vyzadujPrihlasenie, akcia((p, b) => cesta.volba(p, b.volba)));
 // NPC: profil sa načíta zvlášť (je veľký), akcie vracajú celý stav ako ostatné.
 r.get('/npc/:id', vyzadujPrihlasenie, (req, res) => {
   const p = postava.nacitaj(req.hracId);

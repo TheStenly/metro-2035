@@ -52,6 +52,8 @@ const data = {
   boj: nacitaj('pravidla/boj.json'),
   anomalie: nacitaj('anomalie.json'),
   prieskum: nacitaj('pravidla/prieskum.json'),
+  cesta: nacitaj('pravidla/cesta.json'),
+  mapa: nacitaj('stanice/mapa.json'),
   nepriatelia: nacitaj('nepriatelia.json').nepriatelia,
   korist: nacitaj('korist.json').tabulky,
   stanice: nacitaj('stanice/stanice.json').stanice,
@@ -261,6 +263,16 @@ for (const n of data.nepriatelia) {
   if (!data.koristPodlaId[n.korist]) chyby.push(`nepriatelia ${n.id}: neznáma tabuľka koristi "${n.korist}"`);
   if (n.vybava && !data.lokalityPodlaId[n.vybava.lokalita]) chyby.push(`nepriatelia ${n.id}: neznáma lokalita výbavy "${n.vybava.lokalita}"`);
 }
+// Cestovanie po bodoch a mapa metra.
+for (const t of data.cesta.typy) {
+  if (!['ticho', 'nalez', 'odbocka', 'udalost', 'stretnutie'].includes(t.id)) chyby.push(`pravidla/cesta.json: neznámy typ bodu "${t.id}"`);
+  for (const l of t.lokality || []) if (!data.lokalityPodlaId[l]) chyby.push(`pravidla/cesta.json ${t.id}: neznáma lokalita "${l}"`);
+  for (const m of t.miesta || []) if (!data.lokalityPodlaId[m.typ]) chyby.push(`pravidla/cesta.json ${t.id}: neznáma lokalita "${m.typ}"`);
+  if (t.skill && !data.skillyPodlaId[t.skill]) chyby.push(`pravidla/cesta.json ${t.id}: neznámy skill "${t.skill}"`);
+  if (t.obtiaznost && data.kocky.obtiaznosti[t.obtiaznost] === undefined) chyby.push(`pravidla/cesta.json ${t.id}: neznáma obtiažnosť "${t.obtiaznost}"`);
+}
+for (const l of data.linky) for (const s of l.stanice) if (!data.mapa.stanice[s]) chyby.push(`stanice/mapa.json: chýbajú súradnice stanice "${s}"`);
+for (const s of Object.keys(data.mapa.stanice)) if (!data.stanicePodlaId[s]) chyby.push(`stanice/mapa.json: neznáma stanica "${s}"`);
 for (const u of data._zleUpravy) chyby.push(`stanice/spojenia.json: úsek ${u.z} – ${u.do} nie sú susedné stanice na linke`);
 for (const l of data.linky) for (const id of l.stanice) if (!data.stanicePodlaId[id]) chyby.push(`stanice/linky.json ${l.id}: neznáma stanica "${id}"`);
 for (const s of data.stanice) if (!data.linky.some(l => l.stanice.includes(s.id))) chyby.push(`stanice ${s.id}: nie je na žiadnej linke (stanice/linky.json)`);

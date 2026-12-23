@@ -53,7 +53,7 @@ export function zobrazBoj(s) {
     el.onclick = async () => {
       obsah().querySelectorAll('button').forEach(x => { x.disabled = true; });
       const r = await akcia('/boj', { typ: el.dataset.akcia, ciel, schopnost: el.dataset.schopnost, predmet: el.dataset.predmet });
-      if (r?.koniec) prepni('prieskum');
+      if (r?.koniec) prepni(r.koniec.zdroj === 'cesta' ? 'stanica' : 'prieskum');
     };
   });
 }

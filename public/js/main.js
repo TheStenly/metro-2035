@@ -28,7 +28,8 @@ export async function akcia(cesta, telo = {}, sprava) {
   try {
     const r = await api('POST', cesta, telo);
     if (r.stav) stav = r.stav;
-    if (sprava) hlaska(typeof sprava === 'function' ? sprava(r) : sprava);
+    const text = sprava && (typeof sprava === 'function' ? sprava(r) : sprava);
+    if (text) hlaska(text);
     vykresli();
     return r;
   } catch (e) { hlaska(e.message, true); return null; }
@@ -118,17 +119,26 @@ function hud() {
     inv && inv.nesene > p.nosnost && ['pozor', '⚖', 'Si preťažený.'],
     (p.bodySchopnosti > 0 || p.bodyAtributov > 0) && ['info', '✦', 'Máš body na rozdanie.'],
   ].filter(Boolean);
-  el.innerHTML = `
+  const c = stav.cesta?.aktivna;
+  document.body.classList.toggle('cestuje', !!c);
+  // Počas cesty tunelom má HUD vlastnú podobu: trasa, zastávka, nebezpečenstvo tunela, výzbroj a telo.
+  const vTuneli = c ? `
+    <div class="hud-skupina hud-cesta" title="Cesta tunelom: ${esc(c.znazov)} → ${esc(c.nazov)}">
+      <span class="hud-polozka"><small>Tunel · linka ${esc(c.linka || '?')}</small><b>${esc(c.znazov)} → ${esc(c.nazov)}</b></span>
+      <span class="hud-polozka" title="Časť cesty (zastávky + posledný kus k stanici)"><small>${c.stary ? 'Cesta' : 'Úsek'}</small><b>${c.stary ? '…' : c.stav === 'prebieha' ? `${Math.min(c.bod + 1, c.pocet + 1)}/${c.pocet + 1}` : `${c.bod + 1}/${c.pocet + 1} ❗`}</b></span>
+      <span class="hud-polozka ${c.nebezpecenstvo >= 4 ? 'zle' : c.nebezpecenstvo >= 3 ? 'pozor' : ''}" title="Nebezpečenstvo tunela ${c.nebezpecenstvo} z 5"><small>Tma</small><b>${'☠'.repeat(c.nebezpecenstvo)}</b></span>
+    </div>` : '';
+  el.innerHTML = `${vTuneli}
     <div class="hud-skupina hud-svet">
       <span class="hud-polozka" title="Herný čas (deň v hre trvá 4 hodiny)"><small>Čas</small><b id="hud-cas" class="hud-cas"></b></span>
-      <span class="hud-polozka ${vonku[0]}" title="${vonku[3]}"><small>Vonku</small><b>${vonku[1]} ${vonku[2]}</b></span>
+      ${c ? '' : `<span class="hud-polozka ${vonku[0]}" title="${vonku[3]}"><small>Vonku</small><b>${vonku[1]} ${vonku[2]}</b></span>`}
     </div>
     <div class="hud-skupina hud-zasoby">
       <span class="hud-polozka" title="Armádne náboje – peniaze metra"><small>Náboje</small><b>💰 ${p.naboje}</b></span>
       ${naboje !== null ? `<span class="hud-polozka ${naboje === 0 ? 'zle' : ''}" title="Strelivo do ${esc(zbran.nazov)}"><small>Strelivo</small><b>🔸 ${naboje}</b></span>` : ''}
       <span class="hud-polozka hud-mensie" title="Lieky a obväzy v batohu"><small>Lieky</small><b>✚ ${pocet(x => x.kategoria === 'lieky')}</b></span>
-      <span class="hud-polozka hud-mensie" title="Jedlo v batohu"><small>Jedlo</small><b>🍲 ${pocet(x => x.kategoria === 'jedlo')}</b></span>
-      <span class="hud-polozka hud-mensie" title="Úroveň"><small>Úroveň</small><b>⭐ ${p.uroven}</b></span>
+      ${c ? '' : `<span class="hud-polozka hud-mensie" title="Jedlo v batohu"><small>Jedlo</small><b>🍲 ${pocet(x => x.kategoria === 'jedlo')}</b></span>
+      <span class="hud-polozka hud-mensie" title="Úroveň"><small>Úroveň</small><b>⭐ ${p.uroven}</b></span>`}
     </div>
     <div class="hud-skupina hud-telo">
       <span class="hud-merac ${hp <= 0.3 ? 'krit' : hp <= 0.6 ? 'pozor' : ''}" title="Životy ${p.zivoty} / ${p.maxZivoty}"><small>❤ Zdravie</small>${pruh(p.zivoty, p.maxZivoty, 'hp')}</span>
@@ -143,6 +153,8 @@ function lista() {
   if (!stav?.postava) { el.hidden = true; return; }
   const odznak = id => {
     if (id === 'prieskum' && (stav.prieskum?.udalost || (stav.prieskum?.aktivna && stav.prieskum.aktivna.koniec <= Date.now() + (stav.cas - Date.now()) && stav.prieskum.aktivna.stav === 'prebieha'))) return '<i class="odznak">!</i>';
+    const c = stav.cesta?.aktivna;
+    if (id === 'stanica' && c && (c.stav === 'bod' || c.koniec <= Date.now() + (stav.cas - Date.now()))) return '<i class="odznak">!</i>';
     if (id === 'ludia' && stav.ludia?.postavy.some(n => n.tu && n.pozna !== 'stretnuta' && n.stav === 'zivy')) return '<i class="odznak">?</i>';
     if (id === 'postava' && (stav.postava.bodySchopnosti > 0 || stav.postava.bodyAtributov > 0)) return '<i class="odznak">+</i>';
     return '';

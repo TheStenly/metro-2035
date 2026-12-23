@@ -179,8 +179,19 @@ test('cestovanie: len po spojeniach, čas, príchod raz', () => {
   const p = na(novaPostava(), 'andel');
   assert.ok(cesta.zacni(p, 'florenc').chyba, 'z Anděla na Florenc nie priamo – cez stanice linky B');
   assert.ok(cesta.zacni(p, 'karlovo_namesti').ok);
-  assert.match(cesta.dorazit(p).chyba, /nedorazil/);
+  assert.match(cesta.dorazit(p).chyba, /nedošiel/);
   assert.ok(prieskum.zacni(p, 'kratky').chyba, 'počas cesty nie prieskum');
+  // Tichá cesta: všetky body „tichý úsek“ – každý bod sa odhalí, potvrdí a ide sa ďalej.
+  const a = db.prepare("SELECT * FROM aktivity WHERE hrac_id = ? AND typ = 'cesta' AND stav != 'hotova'").get(p.hrac_id), d = JSON.parse(a.data);
+  d.body = d.body.map(() => ({ typ: 'ticho', text: 'ticho' }));
+  db.prepare('UPDATE aktivity SET data = ? WHERE id = ?').run(JSON.stringify(d), a.id);
+  for (let i = 0; i < d.body.length; i++) {
+    db.prepare("UPDATE aktivity SET koniec = 0 WHERE hrac_id = ? AND typ = 'cesta'").run(p.hrac_id);
+    assert.ok(cesta.dalej(p).ok);
+    assert.ok(cesta.dalej(p).chyba, 'v bode sa najprv rozhoduje');
+    assert.ok(cesta.volba(p, 'dalej').ok);
+    assert.ok(cesta.volba(p, 'dalej').chyba, 'bod sa nedá vyriešiť dvakrát');
+  }
   db.prepare("UPDATE aktivity SET koniec = 0 WHERE hrac_id = ? AND typ = 'cesta'").run(p.hrac_id);
   assert.ok(cesta.dorazit(p).ok);
   assert.equal(postava.nacitaj(p.hrac_id).stanica, 'karlovo_namesti');

@@ -37,7 +37,7 @@ const sch = id => data.schopnostiPodlaId[id];
 // Opotrebovanie (artefakty ho zvyšujú).
 const sancaOpotrebovania = (zaklad, b) => zaklad * Math.max(0, 1 + (b.opotrebovanie || 0) / 100);
 
-// Začne boj. skupiny = [{ nepriatel, pocet }], zdroj = { typ: 'prieskum', aktivita }.
+// Začne boj. skupiny = [{ nepriatel, pocet }], zdroj = { typ: 'prieskum' | 'cesta', aktivita }.
 function zacni(hracId, skupiny, zdroj, prostredie = {}) {
   if (nacitaj(hracId)) return { chyba: 'Už bojuješ.' };
   const p = postava.nacitaj(hracId);
@@ -428,7 +428,9 @@ function ukonci(hracId, s) {
   const z = zbrane(hracId).strelna || inventar.vybava(hracId).hlavna;
   if (z && s.zasobnik > 0) inventar.pridaj(hracId, inventar.def(z.definicia).strelivo, s.zasobnik);
   db.prepare('DELETE FROM boje WHERE hrac_id = ?').run(hracId);
+  vysledok.zdroj = s.zdroj?.typ || null;   // klient podľa toho vie, kam sa po boji vrátiť
   if (s.zdroj?.typ === 'prieskum') require('./prieskum').poBoji(hracId, s.zdroj.aktivita, vysledok);
+  else if (s.zdroj?.typ === 'cesta') require('./cesta').poBoji(hracId, s.zdroj.aktivita, vysledok);
   else if (vysledok.xp) postava.pridajXp(hracId, vysledok.xp);
   return { ok: true, koniec: vysledok };
 }

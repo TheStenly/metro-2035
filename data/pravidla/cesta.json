@@ -1,0 +1,76 @@
+{
+  "_poznamka": "Cestovanie tunelom po bodoch (body = zastávky na ceste). Počet bodov = minúty úseku × bodyZaMinutu, zaokrúhlené a obmedzené na [bodyMin, bodyMax]. Čas úseku sa rozdelí rovnako medzi časti cesty (body + cesta do cieľovej stanice). Každý bod má typ s váhou; váha stretnutia rastie s nebezpečnosťou tunela (dc úseku nad 'dcZaklad'). Hody: skill + obtiažnosť z pravidla/kocky.json. Korisť: generátor loot.js podľa typu lokality.",
+  "bodyZaMinutu": 0.7,
+  "bodyMin": 2,
+  "bodyMax": 4,
+  "dcZaklad": 10,
+  "xpZaPrichod": 5,
+  "typy": [
+    {
+      "id": "ticho",
+      "nazov": "Tichý úsek",
+      "ikona": "🕯",
+      "vaha": 3,
+      "texty": [
+        "Tunel je tu suchý a tichý. Počuješ len vlastné kroky a kvapky zo stropu.",
+        "Na stene niekto nakreslil šípku a pod ňu kriedou: „Ešte kúsok.“",
+        "Prechádzaš okolo starej núdzovej búdky. Telefón v nej je dávno mŕtvy.",
+        "Z vetracej šachty fúka studený vzduch. Na chvíľu cítiš vôňu dažďa z povrchu.",
+        "Koľajnice tu niekto rozobral na šrot. Kráčaš po holých podvaloch."
+      ]
+    },
+    {
+      "id": "nalez",
+      "nazov": "Niečo leží na zemi",
+      "ikona": "🔦",
+      "vaha": 3,
+      "lokality": ["tunel", "tunel", "servis"],
+      "skill": "vsimavost",
+      "obtiaznost": "bezna",
+      "texty": [
+        "V kuželi svetla sa niečo zalesklo medzi podvalmi.",
+        "Pri stene leží roztrhnutý batoh. Niekto ho tu nechal v rýchlosti.",
+        "Pod lavičkou v servisnom výklenku je zastrčená krabica.",
+        "Na zemi sú rozsypané veci, akoby niekomu praskla taška."
+      ]
+    },
+    {
+      "id": "odbocka",
+      "nazov": "Odbočka",
+      "ikona": "🚪",
+      "vaha": 2,
+      "skill": "vsimavost",
+      "obtiaznost": "bezna",
+      "minutNavyse": 1,
+      "stretnutie": 0.3,
+      "miesta": [
+        { "typ": "vlak", "nazov": "Odstavený vlak", "text": "Na vedľajšej koľaji stojí odstavená súprava. Dvere niektorých vagónov sú pootvorené." },
+        { "typ": "servis", "nazov": "Servisná chodba", "text": "Bočné dvere do servisnej chodby sú vypáčené. Vedú do tmy medzi káblami." },
+        { "typ": "technicka", "nazov": "Technická miestnosť", "text": "Za mrežou je technická miestnosť s rozvodnými skriňami. Zámok je hrdzavý." },
+        { "typ": "sklad", "nazov": "Zabudnutý sklad", "text": "Plechové dvere s nápisom SKLAD. Pred nimi nikto nešliapal už roky." },
+        { "typ": "bunker", "nazov": "Hermetické dvere", "text": "V stene sú pootvorené hermetické dvere civilnej ochrany. Zvnútra ide zatuchnutý vzduch." }
+      ]
+    },
+    {
+      "id": "udalost",
+      "nazov": "Udalosť",
+      "ikona": "❗",
+      "vaha": 2
+    },
+    {
+      "id": "stretnutie",
+      "nazov": "Niečo je v tme",
+      "ikona": "👁",
+      "vaha": 2,
+      "vahaZaDc": 0.6,
+      "skill": "zakradanie",
+      "obtiaznost": "bezna",
+      "xpZaPrekradnutie": 4,
+      "texty": [
+        "Svetlo baterky zachytí pohyb. Pred tebou niečo je.",
+        "Počuješ škrabanie a dych. Nie si v tuneli sám.",
+        "Z bočnej chodby sa ozve vrčanie."
+      ]
+    }
+  ]
+}

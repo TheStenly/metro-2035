@@ -128,10 +128,11 @@ test('tajné činy: spiaci cieľ je ľahší, nočná hliadka ťažšia; klebety
 });
 
 test('svet stanice beží v hernom čase: 1 skutočná hodina = 6 herných hodín prepočtu', () => {
+  // Posledný prepočet nastavíme presne hodinu do minulosti (iné testy posúvajú hodiny hry, preto nie relatívne k starému času).
   sprava.aktualizuj('kacerov');
-  const pred = db.prepare("SELECT cas FROM sprava_stanice WHERE stanica = 'kacerov'").get().cas;
-  db.prepare("UPDATE sprava_stanice SET cas = cas - ? WHERE stanica = 'kacerov'").run(cas.minut(60));
+  const pred = cas.teraz() - cas.minut(60);
+  db.prepare("UPDATE sprava_stanice SET cas = ? WHERE stanica = 'kacerov'").run(pred);
   sprava.aktualizuj('kacerov');
   const po = db.prepare("SELECT cas FROM sprava_stanice WHERE stanica = 'kacerov'").get().cas;
-  assert.ok(po - (pred - cas.minut(60)) >= 6 * cas.svetMinut(60) - 1, 'prepočítalo sa 6 herných hodín');
+  assert.ok(po - pred >= 6 * cas.svetMinut(60) - 1, 'prepočítalo sa 6 herných hodín');
 });

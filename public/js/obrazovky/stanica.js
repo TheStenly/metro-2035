@@ -5,6 +5,7 @@ import { akcia, prepni } from '../main.js';
 import { otvorPostavu } from './ludia.js';
 import { zobrazSpravu } from './sprava.js';
 import { vybavaHtml, napojVybavu } from './npcVybava.js';
+import { zobrazCestu, cestovanieSekcia, napojCestovanie, poslednaCesta, dalsiUsek } from './cesta.js';
 
 const OPUSTENA = '<section class="karta"><h3>🏚 Opustená stanica</h3><p class="slabe"><small>Nikto tu neobchoduje ani neošetruje. Stanicu môžeš preskúmať a po splnení podmienok obsadiť (záložka Správa).</small></p></section>';
 let pohlad = sessionStorage.getItem('stanicaPohlad') || 'zivot';   // život na stanici / správa stanice
@@ -37,6 +38,8 @@ function dielna(s) {
 function rada(s) {
   const p = s.postava, pr = s.prieskum;
   if (pr.udalost) return ['Na prieskume ťa čaká rozhodnutie.', 'prieskum', 'Na prieskum'];
+  const t = dalsiUsek(s);
+  if (t) return [`Si na ceste do stanice ${s.cesta.mapa.stanice[t.ciel].nazov}. Ďalší úsek nájdeš dole pri mape.`, null];
   if (pr.aktivna?.stav === 'prebieha') return ['Práve si na prieskume. Keď sa vrátiš, vyhodnotíš korisť.', 'prieskum', 'Pozrieť'];
   if (s.ludia.postavy.some(n => n.tu && n.pozna !== 'stretnuta' && n.stav === 'zivy')) return ['Na stanici sú ľudia, ktorých ešte nepoznáš. Prihovor sa im – niektorí potrebujú pomoc a niektorí sa k tebe môžu pridať.', 'ludia', 'Ľudia'];
   if (p.zivoty < p.maxZivoty * 0.5) return ['Si zranený. Odpočiň si (životy sa na stanici dopĺňajú) alebo zájdi na ošetrovňu.', null];
@@ -88,16 +91,6 @@ function udalostiSekcia(s) {
   </section>`;
 }
 
-let odpocetCesty;
-// Cestovanie: kam sa dá ísť, alebo prebiehajúca cesta s odpočtom.
-function cestovanie(s) {
-  const c = s.cesta;
-  if (c.aktivna) return '';
-  return `<section class="karta"><h3>🚇 Cestovanie</h3>
-    <p class="slabe"><small>Cesta tunelom trvá a môže byť nebezpečná (hod na prežitie). Sklad ostáva na stanici, kde si ho nechal.</small></p>
-    <div class="miesta">${c.spojenia.map(x => `<button class="miesto" data-cesta="${x.ciel}"><b>${esc(x.nazov)}</b><span class="slabe">${formatCasu(x.trvanieMs)}</span>
-      <small>Linka ${esc(x.linka)} · ${esc(x.popis)} · bezpečne prejdeš na ${x.sanca} %${x.poplatok ? ` · povolenka ${x.poplatok} 💰` : ''}${x.vstupne ? ` · vstupné ${x.vstupne} 💰` : ''}</small></button>`).join('')}</div></section>`;
-}
 // Rekruti: ponuka na najatie a vlastní najatí ľudia (práca, plat, lojalita).
 const otvoreny = new Set();   // ktoré karty rekrutov má hráč rozbalené
 function rekruti(s) {
@@ -156,25 +149,6 @@ function ludiaNaStanici(s) {
       ${n.povolanie ? `<small class="povolanie">${esc(n.povolanie)}</small>` : ''}
       <small>${esc(n.ikona)} ${esc(n.text)} · ${esc(n.miesto.ikona)} ${esc(n.miesto.nazov)}</small></div></button>`).join('')}</div></section>`;
 }
-function zobrazCestu(s) {
-  const c = s.cesta.aktivna, rozdiel = s.cas - Date.now();
-  // Obrázok tunela: najprv konkrétny úsek (tunely/z__do), potom tunel linky (tunely/linka-B).
-  const tunel = obrUrlZ([['tunely', `${c.z}__${c.ciel}`], ['tunely', `${c.ciel}__${c.z}`], ['tunely', `linka-${c.linka}`]]);
-  obsah().innerHTML = `<section class="karta prieskum-bezi">${banner(tunel)}<h3>🚇 Cesta na stanicu ${esc(c.nazov)}</h3>
-    <p>Kráčaš tunelom. Môžeš zatvoriť hru, cesta beží ďalej.</p><div class="odpocet" id="odpocet"></div>
-    <button class="hlavne" id="dorazit" hidden>Doraziť</button></section>`;
-  const el = document.getElementById('odpocet'), btn = document.getElementById('dorazit');
-  btn.onclick = () => { btn.disabled = true; akcia('/cesta/dorazit', {}, r => r.sprava); };
-  const tik = () => {
-    const zostava = c.koniec - (Date.now() + rozdiel), celkom = c.koniec - c.zaciatok;
-    el.innerHTML = zostava > 0 ? `<b>${formatCasu(zostava)}</b><div class="pruh"><span style="width:${100 - (zostava / celkom) * 100}%"></span></div>` : '<b>Si na mieste</b>';
-    btn.hidden = zostava > 0;
-    if (zostava <= 0) clearInterval(odpocetCesty);
-  };
-  clearInterval(odpocetCesty); tik();
-  odpocetCesty = setInterval(() => { if (!document.getElementById('odpocet')) return clearInterval(odpocetCesty); tik(); }, 1000);
-}
-
 // Situácia stanice: obyvatelia, bezpečnosť, spokojnosť a na koľko dní vystačia zásoby (zo správy stanice).
 function situacia(st) {
   const x = st.situacia;
@@ -255,6 +229,7 @@ export function zobrazStanicu(s) {
     ${hlavicka}
     <div class="stanica-mriezka">
       <div class="stlpec">
+        ${poslednaCesta(s)}
         ${udalostiSekcia(s)}
         ${nadpis('01', 'Stanica a ľudia')}
         ${zivotNaStanici(s)}
@@ -268,9 +243,10 @@ export function zobrazStanicu(s) {
         ${o ? osetrovnaSekcia() : ''}
         ${dielna(s)}
         ${osadnici(s)}
-        ${cestovanie(s)}
       </div>
-    </div>`;
+    </div>
+    ${nadpis('04', 'Mapa a cestovanie')}
+    ${cestovanieSekcia(s)}`;
   napojPohlad();
   const q = sel => obsah().querySelectorAll(sel);
   q('[data-zal]').forEach(b => { b.onclick = () => { zalozka = b.dataset.zal; zobrazStanicu(s); }; });
@@ -279,7 +255,7 @@ export function zobrazStanicu(s) {
   q('[data-predaj]').forEach(b => { b.onclick = () => akcia('/obchod/predaj', { predmet: Number(b.dataset.predaj), mnozstvo: Number(b.dataset.n) }, r => `Predané za ${r.cena} 💰`); });
   q('[data-oprav]').forEach(b => { b.onclick = () => akcia('/obchod/oprav', { predmet: Number(b.dataset.oprav) }, r => `Opravené za ${r.cena} 💰`); });
   q('[data-npc]').forEach(b => { b.onclick = () => { otvorPostavu(b.dataset.npc); prepni('ludia'); }; });
-  q('[data-cesta]').forEach(b => { b.onclick = () => akcia('/cesta/zacni', { ciel: b.dataset.cesta }, r => r.sprava); });
+  napojCestovanie(s, () => zobrazStanicu(s));
   q('[data-rekrut-detail]').forEach(d => { d.ontoggle = () => { const id = Number(d.dataset.rekrutDetail); d.open ? otvoreny.add(id) : otvoreny.delete(id); }; });
   q('[data-rozhovor]').forEach(b => { b.onclick = () => akcia('/rekruti/rozhovor', { id: Number(b.dataset.rozhovor) }, r => r.sprava); });
   q('[data-rekrut-zmena]').forEach(sel => { sel.onchange = () => akcia('/rekruti/zmena', { id: Number(sel.dataset.rekrutZmena), zmena: sel.value }, r => r.sprava); });
