@@ -99,3 +99,10 @@
 - HUD ukazuje len skutočné stavy: čas a deň/noc, búrku na povrchu, náboje, strelivo do zbrane, lieky a jedlo v batohu, zdravie, ožiarenie, krvácanie, zranenie, preťaženie. Hlad, smäd a únavu hra nemá, preto sa neukazujú (žiadne atrapy).
 - Stanica: hlavička so situáciou (obyvatelia, bezpečnosť, spokojnosť, na koľko dní vystačia zásoby – nové pole `situacia` v stave, len na čítanie), panel Aktuálne udalosti poskladaný zo skutočného stavu, sekcie Stanica a ľudia / Obchody / Dostupné aktivity; na PC dva stĺpce.
 - Inventár: mriežka dlaždíc s farbou kategórie (nápoje = farba vody podľa podkategórie `napoje`). Herná logika, API ani dáta sa nemenili.
+
+## 2026-12-23 – Inventár ako vojenský batoh
+- Rozloženie: kategórie vľavo (Všetko, Jedlo, Voda, Lieky, Zbrane, Munícia, Náradie, Materiály, Ostatné), v strede štvorcové priehradky, vpravo detail. Na mobile sú kategórie vodorovný pás a detail sa vysunie zdola.
+- Herné kategórie sa do týchto skupín zlučujú len v rozhraní: nápoje (podkategória `napoje`) = Voda, suroviny = Materiály, oblečenie/brnenie/batohy/dokumenty/artefakty = Ostatné. Pôvod, rarita a stav ostali ako ďalšie filtre.
+- Hore: kapacita batohu, objem, počet kusov, vyhľadávanie a triedenie (kategória, názov, hmotnosť, hodnota). Batoh a sklad sú záložky.
+- Drag & drop (PC): pretiahnutie na záložku Sklad/Batoh = existujúci presun, do Výbavy = nasadenie. Pri kôpke sa dá presunúť aj 1 kus (API to už vedelo).
+- „Zahodiť“ sa nezobrazuje – hra zahadzovanie nemá. Server, API ani dáta sa nemenili.
