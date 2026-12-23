@@ -106,3 +106,8 @@
 - Hore: kapacita batohu, objem, počet kusov, vyhľadávanie a triedenie (kategória, názov, hmotnosť, hodnota). Batoh a sklad sú záložky.
 - Drag & drop (PC): pretiahnutie na záložku Sklad/Batoh = existujúci presun, do Výbavy = nasadenie. Pri kôpke sa dá presunúť aj 1 kus (API to už vedelo).
 - „Zahodiť“ sa nezobrazuje – hra zahadzovanie nemá. Server, API ani dáta sa nemenili.
+
+## 2026-12-23 – Prvé obrázky staníc
+- Autor dodal 12 obrázkov (1344×756). Uložené ako WebP 1280×720 (kvalita 82): stanice mustek, muzeum, florenc, vltavska, kacerov, depo_hostivar, namesti_republiky, smichovske_nadrazi; miesta/depo; ui/stanica-vseobecna (stanice bez vlastného obrázka), ui/opustena-stanica, ui/prieskum-bezi. Jeden obrázok bol dvakrát.
+- Obrázok stanice je filmový pás s názvom stanice cez spodný okraj (na PC výška 260–380 px).
+- Štýl dodaných obrázkov je maľovaný/realistický, nie tuš a farbičky – ďalšie obrázky treba robiť v tomto štýle, aby ladili.
