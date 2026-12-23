@@ -3,6 +3,23 @@
 Online multiplayerová browserová RPG hra v post-apokalyptickom pražskom metre. Beží na PC aj mobile.
 Survival, hody kockou k20, ťahový boj, prieskum v štýle Shakes & Fidget, povolania, neskôr NPC, skupiny, stanice a frakcie.
 
+## Hrať na mobile jedným kliknutím
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/TheStenly/metro-2035)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/TheStenly/metro-2035?quickstart=1)
+
+**Render (odporúčané na mobil)** – vlastná adresa `https://metro-2035-….onrender.com`, ktorú otvoríš na telefóne kdekoľvek.
+1. Klikni na **Deploy to Render**, prihlás sa cez GitHub a povoľ Renderu prístup k repozitáru `metro-2035`.
+2. Potvrď **Apply** (nastavenia sú v `render.yaml`, nič nevypĺňaš). Prvé nasadenie trvá pár minút.
+3. Adresu hry nájdeš v Render → služba `metro-2035` (hore). Otvor ju na mobile a cez menu prehliadača daj **Pridať na plochu** – hra sa otvorí ako aplikácia.
+4. Každý `git push` do `main` hru na Render sám aktualizuje.
+- Bezplatný plán: po 15 minútach bez návštevy server zaspí, prvé otvorenie potom trvá asi minútu. **Databáza sa pri zaspatí a pri každej aktualizácii vymaže** (účet si založíš znova). Na trvalú hru treba platený plán s diskom.
+
+**GitHub Codespaces** – hra beží v cloude GitHubu a **databáza ostane uložená**.
+1. Klikni na **Open in GitHub Codespaces** → **Create codespace**. Po spustení sa hra sama naštartuje.
+2. Dole v záložke **Ports** pri porte 3000 skopíruj adresu (🌐). Na mobile ju otvor v prehliadači, kde si prihlásený na GitHub.
+3. Codespace sa po 30 minútach nečinnosti uspí – znova ho spustíš na github.com/codespaces.
+
 ## Spustenie
 1. Nainštaluj [Node.js](https://nodejs.org) verziu **22.13 alebo novšiu**.
 2. V priečinku projektu: `npm install` (raz, a znova po zmene závislostí).

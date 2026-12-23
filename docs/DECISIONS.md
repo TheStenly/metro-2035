@@ -140,3 +140,8 @@
 - **Stavanie na stanici z prechádzky:** kto smie stavať, má v mriežke tlačidlo „🔨 Stavať“ – sú to tie isté investície ako v Správe stanice (rovnaké API `/sprava/stavba`, žiadna nová logika). Nová stavba sa objaví na nástupišti a dá sa presunúť.
 - **Mriežka stanice je širšia (21 × 11, 10 miestností)**, aby sa zmestili priestory frakcií. Stavby nesmú do slotov miestností (aby nová miestnosť nikdy nezakryla stavbu). Uložené polohy stavieb ostávajú platné.
 - **Priestory frakcií:** sídlo (hlavná stanica frakcie), zastúpenie (stanica na jej území), kontakt (na stanici žije človek frakcie) – najviac 3 na stanicu. V priestore: kto sú, tvoja reputácia a hodnosť, vstup do frakcie (existujúce členstvo), ich ľudia, akú prácu dávajú a čo u nich získaš, **príspevok**: 25 💰 = +1 reputácia, najviac +6 za herný deň u jednej frakcie (v kontakte polovica). Tabuľka `frakcie_dary`.
+
+## 2026-12-23 – Hranie z mobilu jedným kliknutím
+- `render.yaml` (Render Blueprint, bezplatný plán, Node 22.14, automatická aktualizácia po pushnutí do main) + tlačidlo „Deploy to Render“ v README. Bezplatný plán nemá trvalý disk: SQLite databáza sa vymaže pri zaspatí (15 min bez návštevy) a pri každom nasadení – na skúšanie z mobilu to stačí.
+- `.devcontainer/devcontainer.json` pre GitHub Codespaces (databáza ostáva uložená, hra sa spustí sama, port 3000).
+- Web manifest + ikony: hra sa dá na mobile pridať na plochu a otvára sa ako aplikácia (celá obrazovka, na výšku).

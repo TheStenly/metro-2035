@@ -1,0 +1,16 @@
+# Nasadenie na Render.com jedným kliknutím (tlačidlo „Deploy to Render“ v README).
+# Bezplatný plán: server zaspí po 15 minútach bez návštevy a databáza (SQLite súbor) sa vtedy
+# aj pri každom novom nasadení vymaže – na skúšanie hry z mobilu to stačí, na trvalú hru nie.
+# Po každom pushnutí do main sa hra na Render sama aktualizuje.
+services:
+  - type: web
+    name: metro-2035
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0

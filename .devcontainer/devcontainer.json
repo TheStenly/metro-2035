@@ -1,0 +1,9 @@
+{
+  "// poznámka": "GitHub Codespaces: hra beží v cloude GitHubu, databáza ostáva uložená, kým codespace nezmažeš. Port 3000 sa otvorí ako odkaz – na mobile funguje, keď si v prehliadači prihlásený na GitHub.",
+  "name": "Pražské metro 2035",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm ci",
+  "postAttachCommand": { "hra": "npm start" },
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "Hra", "onAutoForward": "openBrowser" } }
+}
