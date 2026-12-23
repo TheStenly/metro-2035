@@ -3,14 +3,15 @@
 // Naplánovaná trasa cez viac staníc sa pamätá v prehliadači (localStorage) – na každej stanici ponúkne ďalší úsek.
 import { obsah, esc, formatCasu, obrUrl, obrUrlZ, banner } from '../ui.js';
 import { akcia } from '../main.js';
+import { otvorMapu } from './mapa.js';
 
 // ---------- Trasa (plánovanie cez viac úsekov) ----------
 const KLUC = 'metroTrasa';
 export const trasa = () => { try { return JSON.parse(localStorage.getItem(KLUC)) || null; } catch { return null; } };
-const ulozTrasu = t => { try { t ? localStorage.setItem(KLUC, JSON.stringify(t)) : localStorage.removeItem(KLUC); } catch { /* bez úložiska trasa nebude */ } };
+export const ulozTrasu = t => { try { t ? localStorage.setItem(KLUC, JSON.stringify(t)) : localStorage.removeItem(KLUC); } catch { /* bez úložiska trasa nebude */ } };
 
 // Najkratšia cesta podľa minút (Dijkstra cez úseky mapy).
-function najdiTrasu(mapa, z, ciel) {
+export function najdiTrasu(mapa, z, ciel) {
   const sus = {};
   for (const u of mapa.useky) { (sus[u.z] ||= []).push([u.do, u.minuty]); (sus[u.do] ||= []).push([u.z, u.minuty]); }
   const dist = { [z]: 0 }, odkial = {}, hotove = new Set();
@@ -100,7 +101,7 @@ export function cestovanieSekcia(s) {
   return `<section class="karta cestovanie"><h3>🗺 Mapa metra</h3>
     ${dalsi ? `<div class="trasa-banner"><span>🧭 Trasa do <b>${esc(M.stanice[dalsi.ciel].nazov)}</b> · zostáva ${usekov(dalsi.zostava)}</span>
       <button class="hlavne maly" data-cesta="${dalsi.dalsi}">Pokračovať na ${esc(M.stanice[dalsi.dalsi].nazov)}</button><button class="mini" data-zrus-trasu>Zrušiť</button></div>` : ''}
-    <div class="mapa-ram" id="mapaRam">${mapaSvg(s, { vyber: vybrana, plan: plan?.stanice })}</div>
+    <div class="mapa-ram" id="mapaRam">${mapaSvg(s, { vyber: vybrana, plan: plan?.stanice })}<button class="mapa-velka" data-otvor-mapu>⛶ Veľká mapa</button></div>
     <p class="slabe mapa-legenda"><small><span class="lg ja"></span> tu si <span class="lg sused"></span> susedné stanice (tam sa dá ísť priamo) <span class="lg plan"></span> trasa · Ťukni na stanicu na mape.</small></p>
     ${detail}
     <h4>Priamo odtiaľto</h4>
@@ -124,6 +125,7 @@ export function napojCestovanie(s, prekresli) {
     akcia('/cesta/zacni', { ciel: p.stanice[1] }, r => r.sprava);
   }; });
   q('[data-zrus-trasu]').forEach(b => { b.onclick = () => { ulozTrasu(null); prekresli(); }; });
+  q('[data-otvor-mapu]').forEach(b => { b.onclick = () => otvorMapu(s); });
   // Na mobile posunie mapu tak, aby bola vidno aktuálnu stanicu.
   const ram = document.getElementById('mapaRam'), M = s.cesta.mapa, ja = M.stanice[s.stanica.id];
   if (ram && ja && ram.scrollWidth > ram.clientWidth) {
@@ -167,7 +169,23 @@ export function zobrazCestu(s) {
   const minimapa = `<div class="minimapa" id="minimapa">${mapaSvg(s, { hrac: { z: c.z, do: c.ciel, podiel: podiel() }, vyrez })}</div>`;
   let stred;
   const a = c.aktualny;
-  if (a) {
+  if (a?.typ === 'miestnost') {
+    // Odbočka na mriežke: hmla vojny ('?'), schránky, stráže, vchod. Ťuknutie = choď / otvor.
+    const g = a.mriezka, kod = { '#': 'stena', '.': 'podlaha', 'x': 'prekazka', 'D': 'vchod', '?': 'hmla' };
+    const sch = Object.fromEntries(g.schranky.map(x => [`${x.x},${x.y}`, x]));
+    const bunky = g.mapa.map((r, y) => [...r].map((c, x) => {
+      const k = `${x},${y}`, sc = sch[k], ja = g.hrac[0] === x && g.hrac[1] === y, straz = g.straz && g.straz.x === x && g.straz.y === y;
+      return `<button class="mb mb-${kod[c] || 'hmla'} ${sc ? `schranka ${sc.otvorena ? 'otvorena' : ''} ${sc.blizko && !sc.otvorena ? 'blizko' : ''}` : ''} ${straz ? 'straz' : ''}" data-mb="${x},${y}" ${sc ? `data-schranka="${sc.id}" title="${esc(sc.nazov)}${sc.zamknuta ? ' (zamknuté)' : ''}"` : ''}>${ja ? '<i class="mb-ja"></i>' : sc ? `<span>${sc.otvorena ? '·' : esc(sc.ikona)}${sc.zamknuta && !sc.otvorena ? '<b>🔒</b>' : ''}</span>` : straz ? '<span>👁</span>' : c === 'D' ? '<span>🚪</span>' : ''}</button>`;
+    }).join('')).join('');
+    stred = `<section class="karta bod-cesty bod-miestnost">
+      <small class="bod-cislo">Zastávka ${c.bod + 1} z ${c.pocet} · odbočka</small>
+      <h3>${a.ikona} ${esc(a.nazov)}</h3>
+      <div class="miestnost-hud"><span>📦 Neprehľadané: <b>${g.zostava}</b></span><span>🔒 ${esc(a.zamok.skill)}: ${a.zamok.sance.ciastocny} %</span>${g.straz ? '<span class="chyba">👁 Niekto tu je!</span>' : ''}</div>
+      <div class="miestnost" style="--w:${g.sirka};--h:${g.vyska}" id="miestnost">${bunky}</div>
+      <p class="slabe"><small>${esc(a.text)} Keď sa priblížiš k niekomu v tme, zaútočí.</small></p>
+      <button class="hlavne" data-odist ${g.priVchode ? '' : 'disabled'}>🚪 ${g.priVchode ? 'Odísť a pokračovať v ceste' : 'Odísť (najprv sa vráť k dverám)'}</button>
+    </section>`;
+  } else if (a) {
     const obr = a.typ === 'udalost' ? obrUrl('udalosti', a.obrazok) : a.typ === 'odbocka' ? obrUrl('miesta', a.lokalita) : a.typ === 'stretnutie' ? obrUrl('nepriatelia', a.nepriatel) : null;
     stred = `<section class="karta bod-cesty bod-${a.typ}">${banner(obr, 'nizky')}
       <small class="bod-cislo">Zastávka ${c.bod + 1} z ${c.pocet}</small>
@@ -185,9 +203,26 @@ export function zobrazCestu(s) {
   obsah().innerHTML = `
     <section class="karta cesta-hlavicka">${banner(tunel, 'nizky')}
       <div class="cesta-titul"><small>Tunel · linka ${esc(c.linka || '?')} · nebezpečenstvo ${lebky(c.nebezpecenstvo)}</small><h2>${esc(c.znazov)} → ${esc(c.nazov)}</h2></div>
-      ${trasaHtml}${minimapa}
+      ${trasaHtml}<div class="minimapa-ram">${minimapa}<button class="mapa-velka" data-otvor-mapu>⛶ Mapa</button></div>
     </section>
     ${stred}${zaznam}`;
+  obsah().querySelectorAll('[data-otvor-mapu]').forEach(b => { b.onclick = () => otvorMapu(s); });
+  // Miestnosť: ťuknutie na schránku vedľa seba = otvoriť, inak chôdza (server overí trasu a vráti kroky na animáciu).
+  obsah().querySelectorAll('[data-mb]').forEach(b => { b.onclick = async () => {
+    const [x, y] = b.dataset.mb.split(',').map(Number), g = c.aktualny.mriezka;
+    const sch = b.dataset.schranka && g.schranky.find(v => v.id === Number(b.dataset.schranka));
+    if (sch && sch.blizko && !sch.otvorena) return akcia('/cesta/miestnost', { akcia: 'otvor', id: sch.id }, r => r.sprava);
+    let ciel = [x, y];
+    if (sch || g.mapa[y][x] === 'x' || g.mapa[y][x] === '#') {
+      // Na prekážku sa nedá – choď na najbližšie voľné políčko vedľa nej.
+      const vedla = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [x + dx, y + dy]).filter(([a2, b2]) => ['.', 'D'].includes(g.mapa[b2]?.[a2]));
+      if (!vedla.length) return;
+      ciel = vedla.sort((p, q) => Math.abs(p[0] - g.hrac[0]) + Math.abs(p[1] - g.hrac[1]) - Math.abs(q[0] - g.hrac[0]) - Math.abs(q[1] - g.hrac[1]))[0];
+    }
+    obsah().querySelectorAll('[data-mb]').forEach(z => { z.disabled = true; });
+    await akcia('/cesta/miestnost', { akcia: 'chod', x: ciel[0], y: ciel[1] }, r => (r.boj ? '⚔ Prepadli ťa!' : null));
+  }; });
+  obsah().querySelectorAll('[data-odist]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/cesta/miestnost', { akcia: 'odist' }, () => 'Pokračuješ v ceste.'); }; });
   obsah().querySelectorAll('[data-volba]').forEach(b => { b.onclick = () => {
     obsah().querySelectorAll('[data-volba]').forEach(x => { x.disabled = true; });
     akcia('/cesta/volba', { volba: b.dataset.volba }, r => (r.boj ? 'Boj!' : null));

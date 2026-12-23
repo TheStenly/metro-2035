@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 14;
+const VERZIA = 15;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -588,6 +588,23 @@ db.exec(`
     PRIMARY KEY (hrac_id, schopnost)
   );
 `);
+// Mapa a mriežka staníc (verzia 15): vlastné značky hráča na mape metra, poloha stavieb na mriežke stanice (−1 = predvolená).
+db.exec(`
+  CREATE TABLE IF NOT EXISTS mapa_znacky (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    hrac_id   INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    x         REAL NOT NULL,
+    y         REAL NOT NULL,
+    ikona     TEXT NOT NULL,
+    text      TEXT NOT NULL DEFAULT '',
+    vytvorene INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS mapa_znacky_hrac ON mapa_znacky (hrac_id);
+`);
+if (!stlpce('sprava_stavby').includes('x')) {
+  db.exec('ALTER TABLE sprava_stavby ADD COLUMN x INTEGER NOT NULL DEFAULT -1');
+  db.exec('ALTER TABLE sprava_stavby ADD COLUMN y INTEGER NOT NULL DEFAULT -1');
+}
 db.exec(`PRAGMA user_version = ${VERZIA}`);
 
 // Transakcia: buď sa uloží všetko, alebo nič. Vnorená transakcia sa pridá k vonkajšej.

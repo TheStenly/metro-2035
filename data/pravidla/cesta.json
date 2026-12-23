@@ -24,7 +24,11 @@
       "nazov": "Niečo leží na zemi",
       "ikona": "🔦",
       "vaha": 3,
-      "lokality": ["tunel", "tunel", "servis"],
+      "lokality": [
+        "tunel",
+        "tunel",
+        "servis"
+      ],
       "skill": "vsimavost",
       "obtiaznost": "bezna",
       "texty": [
@@ -44,12 +48,167 @@
       "minutNavyse": 1,
       "stretnutie": 0.3,
       "miesta": [
-        { "typ": "vlak", "nazov": "Odstavený vlak", "text": "Na vedľajšej koľaji stojí odstavená súprava. Dvere niektorých vagónov sú pootvorené." },
-        { "typ": "servis", "nazov": "Servisná chodba", "text": "Bočné dvere do servisnej chodby sú vypáčené. Vedú do tmy medzi káblami." },
-        { "typ": "technicka", "nazov": "Technická miestnosť", "text": "Za mrežou je technická miestnosť s rozvodnými skriňami. Zámok je hrdzavý." },
-        { "typ": "sklad", "nazov": "Zabudnutý sklad", "text": "Plechové dvere s nápisom SKLAD. Pred nimi nikto nešliapal už roky." },
-        { "typ": "bunker", "nazov": "Hermetické dvere", "text": "V stene sú pootvorené hermetické dvere civilnej ochrany. Zvnútra ide zatuchnutý vzduch." }
-      ]
+        {
+          "typ": "vlak",
+          "nazov": "Odstavený vlak",
+          "text": "Na vedľajšej koľaji stojí odstavená súprava. Dvere niektorých vagónov sú pootvorené."
+        },
+        {
+          "typ": "servis",
+          "nazov": "Servisná chodba",
+          "text": "Bočné dvere do servisnej chodby sú vypáčené. Vedú do tmy medzi káblami."
+        },
+        {
+          "typ": "technicka",
+          "nazov": "Technická miestnosť",
+          "text": "Za mrežou je technická miestnosť s rozvodnými skriňami. Zámok je hrdzavý."
+        },
+        {
+          "typ": "sklad",
+          "nazov": "Zabudnutý sklad",
+          "text": "Plechové dvere s nápisom SKLAD. Pred nimi nikto nešliapal už roky."
+        },
+        {
+          "typ": "bunker",
+          "nazov": "Hermetické dvere",
+          "text": "V stene sú pootvorené hermetické dvere civilnej ochrany. Zvnútra ide zatuchnutý vzduch."
+        }
+      ],
+      "_poznamka": "Odbočka sa preskúma na malej mriežke: hráč chodí po miestnosti, otvára schránky (každá = 1 hod generátora koristi z lokality), zamknutú otvorí len hodom na skill. Ak padne stretnutie (šanca 'stretnutie'), v miestnosti čaká skupina nepriateľov a zaútočí, keď sa k nej hráč priblíži na 'dosahStraze' políčok.",
+      "mriezka": {
+        "sirka": 11,
+        "vyska": 9,
+        "schranky": [
+          3,
+          5
+        ],
+        "prekazky": [
+          4,
+          8
+        ],
+        "dohlad": 3,
+        "dosahStraze": 2,
+        "zamknuta": {
+          "sanca": 0.35,
+          "skill": "technika",
+          "obtiaznost": "bezna",
+          "bonusRarita": 80
+        }
+      },
+      "schranky": {
+        "vlak": [
+          [
+            "Batožinová polica",
+            "🧳"
+          ],
+          [
+            "Kabína rušňovodiča",
+            "🎛"
+          ],
+          [
+            "Sedadlo s taškou",
+            "👜"
+          ],
+          [
+            "Odpadkový kôš",
+            "🗑"
+          ],
+          [
+            "Skrinka sprievodcu",
+            "🗄"
+          ]
+        ],
+        "servis": [
+          [
+            "Kábelová skriňa",
+            "🗄"
+          ],
+          [
+            "Taška s náradím",
+            "🧰"
+          ],
+          [
+            "Debna",
+            "📦"
+          ],
+          [
+            "Vrecko na stene",
+            "👝"
+          ]
+        ],
+        "technicka": [
+          [
+            "Rozvodná skriňa",
+            "⚡"
+          ],
+          [
+            "Kovová skriňa",
+            "🗄"
+          ],
+          [
+            "Ponk",
+            "🛠"
+          ],
+          [
+            "Debna s náhradnými dielmi",
+            "📦"
+          ]
+        ],
+        "sklad": [
+          [
+            "Regál",
+            "🗃"
+          ],
+          [
+            "Paleta s debnami",
+            "📦"
+          ],
+          [
+            "Plechová skriňa",
+            "🗄"
+          ],
+          [
+            "Vrece",
+            "🛍"
+          ],
+          [
+            "Kartónová krabica",
+            "📦"
+          ]
+        ],
+        "bunker": [
+          [
+            "Skriňa civilnej ochrany",
+            "🗄"
+          ],
+          [
+            "Debna so zásobami",
+            "📦"
+          ],
+          [
+            "Lekárnička na stene",
+            "🩹"
+          ],
+          [
+            "Vojenská bedňa",
+            "🧰"
+          ]
+        ],
+        "_inak": [
+          [
+            "Debna",
+            "📦"
+          ],
+          [
+            "Taška",
+            "👜"
+          ],
+          [
+            "Skriňa",
+            "🗄"
+          ]
+        ]
+      }
     },
     {
       "id": "udalost",

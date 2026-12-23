@@ -23,7 +23,7 @@ test('cesta má body podľa dĺžky úseku a mapu so všetkými stanicami', () =
   assert.equal(Object.keys(h.mapa.stanice).length, new Set(data.linky.flatMap(l => l.stanice)).size);
 });
 
-test('nález a odbočka: korisť ide do batohu, odbočka predĺži cestu', () => {
+test('nález a odbočka: korisť z nálezu ide do batohu, odbočka sa prechádza na mriežke', () => {
   const p = na(novaPostava(), 'andel');
   cesta.zacni(p, 'karlovo_namesti');
   nastavBody(p, [{ typ: 'nalez', lokalita: 'tunel', text: 'x' }, { typ: 'odbocka', miesto: 0 }]);
@@ -31,14 +31,68 @@ test('nález a odbočka: korisť ide do batohu, odbočka predĺži cestu', () =>
   assert.equal(cesta.prehlad(q(p)).aktivna.aktualny.typ, 'nalez');
   assert.ok(cesta.volba(q(p), 'prehladat').ok);
   assert.ok(kBodu(p).ok);
-  const pred = JSON.parse(akt(p).data).seg;
-  const r = cesta.volba(q(p), 'preskumat');
-  assert.ok(r.ok, r.chyba);
-  const a = akt(p);
-  if (a.stav === 'prebieha') assert.ok(a.koniec - a.zaciatok > pred, 'odbočka zabrala čas navyše');
-  else { assert.equal(a.stav, 'boj'); boj.akcia(p.hrac_id, { typ: 'auto' }); }
-  const z = JSON.parse((akt(p) || db.prepare("SELECT * FROM aktivity WHERE hrac_id = ? AND typ = 'cesta' ORDER BY id DESC").get(p.hrac_id)).data).zaznam;
-  assert.ok(z.length >= 2, 'denník cesty má zápisy');
+  const seg = JSON.parse(akt(p).data).seg;
+  assert.ok(cesta.volba(q(p), 'preskumat').ok);
+  assert.equal(akt(p).stav, 'miestnost');
+  // Bez stráží (aby test nezávisel od náhody), potom k prvej schránke, otvoriť, späť k vchodu a odísť.
+  const a = akt(p), d = JSON.parse(a.data);
+  d.miestnost.straz = null;
+  db.prepare('UPDATE aktivity SET data = ? WHERE id = ?').run(JSON.stringify(d), a.id);
+  const m = d.miestnost, s0 = m.schranky[0];
+  assert.ok(s0, 'v miestnosti je aspoň jedna schránka');
+  assert.match(cesta.miestnost(q(p), { akcia: 'otvor', id: s0.id }).chyba || '', /bližšie|prehľadané/);
+  const sused = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [s0.x + dx, s0.y + dy]).find(([x, y]) => m.mapa[y][x] === '.');
+  assert.ok(cesta.miestnost(q(p), { akcia: 'chod', x: sused[0], y: sused[1] }).ok);
+  assert.ok(cesta.miestnost(q(p), { akcia: 'otvor', id: s0.id }).ok);
+  assert.ok(cesta.miestnost(q(p), { akcia: 'otvor', id: s0.id }).chyba, 'schránka sa otvára len raz');
+  assert.ok(cesta.miestnost(q(p), { akcia: 'chod', x: 5, y: 0 }).chyba, 'cez stenu sa nedá');
+  assert.match(cesta.miestnost(q(p), { akcia: 'odist' }).chyba || 'ok', /vchodu|ok/);
+  assert.ok(cesta.miestnost(q(p), { akcia: 'chod', x: m.vchod[0] + 1, y: m.vchod[1] }).ok);
+  assert.ok(cesta.miestnost(q(p), { akcia: 'odist' }).ok);
+  const po = akt(p);
+  assert.equal(po.stav, 'prebieha');
+  assert.ok(po.koniec - po.zaciatok > seg, 'odbočka zabrala čas navyše');
+  const z = JSON.parse(po.data).zaznam;
+  assert.ok(z.length >= 3, 'denník cesty má zápisy');
+});
+
+test('mapa: vlastné značky (len vlastné), vrstvy staníc, mriežka stanice a presun stavby', () => {
+  const mapa = require('../server/logika/mapa');
+  const M = require('../public/js/spolocne/stanica-mriezka.mjs');
+  const p = na(novaPostava(), 'andel'), iny = novaPostava();
+  assert.ok(mapa.pridajZnacku(p.hrac_id, { x: 100, y: 100, ikona: '💀', text: 'Hniezdo' }).ok);
+  assert.ok(mapa.pridajZnacku(p.hrac_id, { x: 5000, y: 1, ikona: '💀' }).chyba);
+  assert.ok(mapa.pridajZnacku(p.hrac_id, { x: 1, y: 1, ikona: '<b>' }).chyba);
+  const z = mapa.znacky(p.hrac_id);
+  assert.equal(z.length, 1);
+  assert.equal(mapa.znacky(iny.hrac_id).length, 0, 'značky iných hráčov nevidno');
+  assert.ok(mapa.zmazZnacku(iny.hrac_id, z[0].id).chyba, 'cudziu značku nezmažeš');
+  assert.ok(mapa.upravZnacku(p.hrac_id, z[0].id, { text: 'Potkany' }).ok);
+  assert.ok(mapa.zmazZnacku(p.hrac_id, z[0].id).ok);
+  const v = mapa.vrstvy(p);
+  assert.ok(v.mustek.some(x => x.typ === 'frakcia'), 'Můstek je hlavné sídlo frakcie');
+  assert.ok(v.mustek.some(x => x.typ === 'obchod'));
+  // Mriežka: všetky miestnosti sú dosiahnuteľné z nástupišťa.
+  for (const id of ['mustek', 'andel', 'luka', 'vltavska']) {
+    const m = M.rozlozenie(id, mapa.izby(id));
+    for (const r of Object.values(m.miestnosti)) assert.ok(M.cesta(m, [8, 5], r.stred), `${id}: miestnosť je dosiahnuteľná`);
+  }
+  // Presun stavby: bez práva nie; vodca áno, ale len na voľné nástupište.
+  assert.ok(mapa.umiestni(p, 'opevnenie', 1, 1).chyba);
+  const sprava = require('../server/logika/sprava');
+  sprava.aktualizuj('andel');
+  const povodny = sprava.vodcaStanice('andel');
+  db.prepare("UPDATE postavy SET obcan = 'andel' WHERE hrac_id = ?").run(p.hrac_id);
+  sprava.nastavVodcu('andel', `hrac:${p.hrac_id}`);
+  try {
+    db.prepare("UPDATE sprava_stavby SET uroven = MAX(uroven, 1) WHERE stanica = 'andel' AND stavba = 'opevnenie'").run();
+    const ja = postava.nacitaj(p.hrac_id);
+    const m = M.rozlozenie('andel', mapa.izby('andel')), izba = Object.values(m.miestnosti)[0];
+    assert.ok(mapa.umiestni(ja, 'opevnenie', izba.x, izba.y).chyba, 'do miestnosti nie');
+    assert.ok(mapa.umiestni(ja, 'opevnenie', 2, 2).chyba, 'na stĺp nie');
+    assert.ok(mapa.umiestni(ja, 'opevnenie', 3, 1).ok);
+    assert.deepEqual(mapa.stavbyNaMriezke('andel').filter(x => x.id === 'opevnenie').map(x => [x.x, x.y]), [[3, 1]]);
+  } finally { sprava.nastavVodcu('andel', povodny); }
 });
 
 test('stretnutie: boj na ceste sa po víťazstve vráti do cesty, prehra vráti hráča späť', () => {

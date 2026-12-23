@@ -16,6 +16,7 @@ const cas = require('./cas');
 const postava = require('./postava');
 const inventar = require('./inventar');
 const loot = require('./loot');
+const MN = require('./miestnost');
 
 const C = () => data.cesta;
 const TYP = id => C().typy.find(t => t.id === id);
@@ -160,19 +161,15 @@ function volba(p, volbaId) {
       const m = t.miesta[b.miesto];
       if (volbaId === 'obist') { zapis(a, t.ikona, `${m.nazov}: obišiel si to.`); return pokracuj(a); }
       if (volbaId !== 'preskumat') return { chyba: 'Neznáma voľba.' };
-      const h = postava.hodNaSkill(ja, t.skill, t.obtiaznost, 'cesta:odbocka');
-      const hodov = h.vysledok === 'kritickyUspech' ? 3 : kocky.uspel(h.vysledok) ? 2 : 1;
-      zapis(a, t.ikona, `${m.nazov}: ${textHodu(h)} – ${korist(ja, a, m.typ, hodov, h.vysledok === 'kritickyUspech' ? 150 : 0, m.nazov)}`);
-      // Hluk (artefakty) priťahuje nepriateľov, ticho ich odpudzuje.
+      // Vstup do miestnosti na mriežke. Či tam niekto striehne, sa rozhodne hneď pri vstupe.
       const sanca = t.stretnutie * Math.max(0, 1 + (postava.bonusy(ja).hluk || 0) / 100);
       const nepr = nepriateliaTunela(a.stanica, a.data.ciel);
-      if (nepr.length && kocky.sanca(sanca)) {
-        const s = P().vyberVahou(nepr, x => x.vaha);
-        zapis(a, '⚔', `Pri hľadaní si niečo vyrušil: ${data.nepriateliaPodlaId[s.nepriatel].nazov}!`);
-        a.data.poBoji = { minutNavyse: t.minutNavyse };
-        return zacniBoj(p, a, { nepriatel: s.nepriatel, pocet: kocky.medzi(s.pocet) });
-      }
-      return pokracuj(a, t.minutNavyse);
+      let straz = null;
+      if (nepr.length && kocky.sanca(sanca)) { const x = P().vyberVahou(nepr, v => v.vaha); straz = { nepriatel: x.nepriatel, pocet: kocky.medzi(x.pocet) }; }
+      a.data.miestnost = { ...MN.generuj(t.mriezka, t.schranky[m.typ] || t.schranky._inak, straz), lokalita: m.typ, nazov: m.nazov, otvorene: 0 };
+      zapis(a, t.ikona, `${m.nazov}: vošiel si dnu.`);
+      uloz(a, 'miestnost');
+      return { ok: true };
     }
     if (b.typ === 'udalost') {
       const v = { korist: {}, naboje: 0, xp: 0 };
@@ -200,21 +197,80 @@ function volba(p, volbaId) {
   });
 }
 
+// Akcie v miestnosti (odbočka na mriežke): chod {x, y}, otvor {id}, odist.
+function miestnost(p, b = {}) {
+  return db.transakcia(() => {
+    const a = rozbal(aktivna(p.hrac_id));
+    if (!a || a.stav !== 'miestnost' || !a.data.miestnost) return { chyba: 'Nie si v žiadnej miestnosti.' };
+    const m = a.data.miestnost, t = TYP('odbocka'), cfg = t.mriezka, ja = postava.nacitaj(p.hrac_id);
+    if (b.akcia === 'chod') {
+      const r = MN.chod(m, [Number(b.x), Number(b.y)], cfg);
+      if (r.chyba) return r;
+      if (r.prepadnutie) {
+        const n = data.nepriateliaPodlaId[m.straz.skupina.nepriatel];
+        zapis(a, '⚔', `${m.nazov}: z tmy vyrazil ${n.nazov}${m.straz.skupina.pocet > 1 ? ` ×${m.straz.skupina.pocet}` : ''}!`);
+        a.data.poBoji = { miestnost: true };
+        return { ...zacniBoj(p, a, m.straz.skupina), kroky: r.kroky };
+      }
+      uloz(a, 'miestnost');
+      return { ok: true, kroky: r.kroky };
+    }
+    if (b.akcia === 'otvor') {
+      const sch = m.schranky.find(x => x.id === Number(b.id));
+      if (!sch || sch.otvorena) return { chyba: 'Toto je už prehľadané.' };
+      if (!MN.priSchranke(m, sch)) return { chyba: 'Najprv k tomu prídi bližšie.' };
+      sch.otvorena = true;
+      let text, extra = 0, hodov = 1;
+      if (sch.zamknuta) {
+        const h = postava.hodNaSkill(ja, cfg.zamknuta.skill, cfg.zamknuta.obtiaznost, 'cesta:zamok');
+        if (!kocky.aspoňCiastocne(h.vysledok)) {
+          zapis(a, '🔒', `${sch.ikona} ${sch.nazov}: ${textHodu(h)} – zámok nepovolil.`);
+          uloz(a, 'miestnost');
+          return { ok: true, sprava: 'Zámok nepovolil.' };
+        }
+        extra = cfg.zamknuta.bonusRarita; hodov = h.vysledok === 'kritickyUspech' ? 3 : 2;
+        text = `${textHodu(h)} – zámok povolil. `;
+      }
+      const vysl = korist(ja, a, m.lokalita, hodov, extra, `${m.nazov}: ${sch.nazov}`);
+      m.otvorene++;
+      zapis(a, sch.ikona, `${sch.nazov}: ${text || ''}${vysl}`);
+      uloz(a, 'miestnost');
+      return { ok: true, sprava: vysl };
+    }
+    if (b.akcia === 'odist') {
+      if (!MN.priVchode(m)) return { chyba: 'Najprv sa vráť k vchodu.' };
+      zapis(a, '🚪', `${m.nazov}: odišiel si (prehľadané ${m.otvorene} z ${m.schranky.length}).`);
+      delete a.data.miestnost;
+      return pokracuj(a, t.minutNavyse);
+    }
+    return { chyba: 'Neznáma akcia.' };
+  });
+}
+
 // Volá boj.js po skončení boja, ktorý vznikol na ceste.
 function poBoji(hracId, aktivitaId, b) {
   const a = rozbal(db.prepare("SELECT * FROM aktivity WHERE id = ? AND hrac_id = ? AND stav = 'boj' AND typ = 'cesta'").get(aktivitaId, hracId));
   if (!a) return;
-  const p = postava.nacitaj(hracId), navyse = a.data.poBoji?.minutNavyse || 0;
+  const p = postava.nacitaj(hracId), navyse = a.data.poBoji?.minutNavyse || 0, vMiestnosti = !!a.data.poBoji?.miestnost && a.data.miestnost;
   delete a.data.poBoji;
   if (b.koniec === 'vyhra') {
     const zisk = odmena(p, a, b.korist, b.naboje, b.xp, b.nalezy || []);
     zapis(a, '🏆', `Vyhral si boj.${zisk ? ` Korisť: ${zisk}.` : ''}`);
+    if (vMiestnosti) { a.data.miestnost.straz.ziva = false; uloz(a, 'miestnost'); return; }
     return pokracuj(a, navyse);
   }
   if (b.koniec === 'prehra') {
     // Porážka: niekto ťa dovliekol späť na východziu stanicu. Cesta sa končí.
     zapis(a, '💀', 'Prehral si. Prebral si sa späť na stanici – niekto ťa dovliekol.');
     db.prepare("UPDATE aktivity SET stav = 'hotova', data = ?, vysledok = ? WHERE id = ?").run(JSON.stringify(a.data), JSON.stringify({ text: 'Cesta sa skončila porážkou.', zaznam: a.data.zaznam, prehra: true }), a.id);
+    return;
+  }
+  if (vMiestnosti) {
+    // Útek z miestnosti: späť k vchodu, stráže tam ostali.
+    const m = a.data.miestnost;
+    m.hrac = [m.vchod[0] + 1, m.vchod[1]];
+    zapis(a, '🏃', `Utiekol si späť k vchodu do miestnosti ${m.nazov}.`);
+    uloz(a, 'miestnost');
     return;
   }
   zapis(a, '🏃', 'Utiekol si a pokračuješ ďalej tunelom.');
@@ -264,10 +320,15 @@ function pohladBodu(p, a) {
   if (b.typ === 'ticho') return { typ: b.typ, ikona: t.ikona, nazov: t.nazov, text: b.text, volby: [{ id: 'dalej', text: 'Pokračovať' }] };
   if (b.typ === 'nalez') return { typ: b.typ, ikona: t.ikona, nazov: t.nazov, text: b.text,
     volby: [{ id: 'prehladat', text: 'Prehľadať', ...sanca(t.skill, t.obtiaznost) }, { id: 'dalej', text: 'Nechať tak' }] };
+  if (a.stav === 'miestnost') {
+    const m = a.data.miestnost;
+    return { typ: 'miestnost', ikona: t.ikona, nazov: m.nazov, text: 'Chodíš po miestnosti. Ťukni na políčko, kam chceš ísť, alebo na schránku vedľa seba.', mriezka: MN.pohlad(m),
+      zamok: { skill: data.skillyPodlaId[TYP('odbocka').mriezka.zamknuta.skill].nazov, sance: kocky.sance(postava.bonusHodu(p, TYP('odbocka').mriezka.zamknuta.skill).spolu, TYP('odbocka').mriezka.zamknuta.obtiaznost) } };
+  }
   if (b.typ === 'odbocka') {
     const m = t.miesta[b.miesto];
     return { typ: b.typ, ikona: t.ikona, nazov: m.nazov, text: m.text, lokalita: m.typ, riziko: Math.round(t.stretnutie * 100),
-      volby: [{ id: 'preskumat', text: `Preskúmať (+${t.minutNavyse} min)`, ...sanca(t.skill, t.obtiaznost), pozn: `riziko stretnutia ${Math.round(t.stretnutie * 100)} %` }, { id: 'obist', text: 'Obísť' }] };
+      volby: [{ id: 'preskumat', text: `🔦 Vojsť a preskúmať (+${t.minutNavyse} min)`, pozn: `riziko, že tam niekto je: ${Math.round(t.stretnutie * 100)} %` }, { id: 'obist', text: 'Obísť' }] };
   }
   if (b.typ === 'udalost') {
     const u = data.udalostiPodlaId[b.udalost];
@@ -299,7 +360,7 @@ function prehlad(p) {
       zaciatok: a.zaciatok, koniec: a.koniec, stav: a.stav, stary: !d.body, dc: d.dc, nebezpecenstvo: Math.max(1, Math.min(5, d.dc - 7)),
       pocet: body.length, bod: d.bod || 0,
       body: body.map((b, i) => (i < d.bod || (i === d.bod && a.stav !== 'prebieha') ? { typ: b.typ, ikona: TYP(b.typ).ikona } : null)),
-      aktualny: a.stav === 'bod' ? pohladBodu(p, a) : null,
+      aktualny: ['bod', 'miestnost'].includes(a.stav) ? pohladBodu(p, a) : null,
       zaznam: d.zaznam || [],
     };
   }
@@ -314,7 +375,10 @@ function prehlad(p) {
     aktivna: aktivnaCesta,
     posledna: vysl?.zaznam ? { zaznam: vysl.zaznam.slice(-8), prehra: !!vysl.prehra, id: posledna.id } : null,
     mapa: mapa(),
+    znacky: require('./mapa').znacky(p.hrac_id),
+    ikonyZnaciek: require('./mapa').IKONY,
+    vrstvy: require('./mapa').vrstvy(p),
   };
 }
 
-module.exports = { zacni, dalej, volba, poBoji, prehlad, aktivna, dorazit: dalej };
+module.exports = { zacni, dalej, volba, miestnost, poBoji, prehlad, aktivna, dorazit: dalej };

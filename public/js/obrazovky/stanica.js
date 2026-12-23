@@ -6,9 +6,16 @@ import { otvorPostavu } from './ludia.js';
 import { zobrazSpravu } from './sprava.js';
 import { vybavaHtml, napojVybavu } from './npcVybava.js';
 import { zobrazCestu, cestovanieSekcia, napojCestovanie, poslednaCesta, dalsiUsek } from './cesta.js';
+import { mriezkaHtml, napojMriezku } from './stanicaMriezka.js';
+import { otvorMapu } from './mapa.js';
 
 const OPUSTENA = '<section class="karta"><h3>🏚 Opustená stanica</h3><p class="slabe"><small>Nikto tu neobchoduje ani neošetruje. Stanicu môžeš preskúmať a po splnení podmienok obsadiť (záložka Správa).</small></p></section>';
-let pohlad = sessionStorage.getItem('stanicaPohlad') || 'zivot';   // život na stanici / správa stanice
+let pohlad = sessionStorage.getItem('stanicaPohlad') || 'zivot';   // život na stanici / prechádzka (mriežka) / správa stanice
+// Prepne pohľad stanice (napr. z mapy: „Vstúpiť do stanice“ = prechádzka po mriežke).
+// Pri otočení telefónu sa mriežka prekreslí (na výšku je stanica otočená).
+let onmriezka = null;
+addEventListener('mriezka-prekresli', () => { if (pohlad === 'mriezka' && document.getElementById('gridStanica')) onmriezka?.(); });
+export const nastavPohlad = p => { pohlad = p; try { sessionStorage.setItem('stanicaPohlad', p); } catch { /* nevadí */ } };
 
 let zalozka = 'kupit';
 let dielnaOtvorena = false;
@@ -170,13 +177,13 @@ export function zobrazStanicu(s) {
   const vsetky = [...inv.batoh, ...inv.sklad, ...Object.values(inv.vybava)];
   const podlaId = Object.fromEntries(vsetky.map(x => [x.id, x]));
   const hlavicka = `
-    <section class="karta stanica-hlavicka">
-      ${banner(obrUrlZ([['stanice', st.id], ['ui', s.obchod ? 'stanica-vseobecna' : 'opustena-stanica']]))}
+    <section class="karta stanica-hlavicka ${pohlad === 'mriezka' ? 'kompaktna' : ''}">
+      ${pohlad === 'mriezka' ? '' : banner(obrUrlZ([['stanice', st.id], ['ui', s.obchod ? 'stanica-vseobecna' : 'opustena-stanica']]))}
       <div class="stanica-nazov"><h2>${esc(st.nazov)}</h2><span class="linka linka-${esc(String(st.linka).charAt(0))}">Linka ${esc(st.linka)}</span></div>
       <p class="stanica-popis">${esc(st.popis)}</p>
       ${situacia(st)}
       <small class="slabe">Vládne: ${st.frakcia ? `${esc(st.frakcia.hud.ikona)} ${esc(st.frakcia.nazov)}` : esc(st.vodca || '—')}${st.risa ? ` · ríša ${esc(st.risa)}` : ''}${st.obcan ? ' · si tu občan' : st.domov ? ` · tvoj domov: ${esc(st.domov)}` : ''}</small>
-      <div class="prepinac pohlad-stanice">${[['zivot', '🏚 Život na stanici'], ['sprava', '🏛️ Správa stanice']].map(([id, n]) => `<button data-pohlad="${id}" class="${pohlad === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
+      <div class="prepinac pohlad-stanice">${[['zivot', '🏚 Život'], ['mriezka', '🧭 Prechádzka'], ['sprava', '🏛️ Správa']].map(([id, n]) => `<button data-pohlad="${id}" class="${pohlad === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
     </section>`;
   const napojPohlad = () => obsah().querySelectorAll('[data-pohlad]').forEach(b => { b.onclick = () => { pohlad = b.dataset.pohlad; sessionStorage.setItem('stanicaPohlad', pohlad); zobrazStanicu(s); window.scrollTo(0, 0); }; });
   if (pohlad === 'sprava') {
@@ -225,7 +232,23 @@ export function zobrazStanicu(s) {
       <p class="slabe"><small>Na stanici sa životy dopĺňajú samé (pomaly). Lekár ťa dá dokopy hneď${s.postava.zraneny ? ' a vylieči aj ťažké zranenie' : ''}.</small></p>
       <button ${o.lekar.cena > 0 && s.postava.naboje >= o.lekar.cena ? '' : 'disabled'} id="osetrit">${o.lekar.cena > 0 ? `Ošetriť za 💰 ${o.lekar.cena}` : 'Si zdravý'}</button>
     </section>`;
-  obsah().innerHTML = `
+  // Panely pre prechádzku po stanici (mriežka): tie isté sekcie ako v pohľade „Život“.
+  const izbaInfo = (id, tam) => { const i = st.mriezka.miesta[id] || { nazov: id, ikona: '•' };
+    return `<section class="karta"><h3>${esc(i.ikona)} ${esc(i.nazov)}</h3>${tam.length ? `<div class="profily">${tam.map(n => `<button class="clovek profil" data-npc="${n.id}">${portret(n.portret, 40, ['postavy', n.id])}<div><b>${esc(n.meno.replace(/ „.*“/, ''))}</b><small>${esc(n.ikona || '')} ${esc(n.text)}</small></div></button>`).join('')}</div>` : '<p class="slabe">Nikto tu teraz nie je.</p>'}</section>`; };
+  const panely = {
+    izbaInfo,
+    izby: {
+      trh: (id, tam) => (o ? obchodSekcia() : OPUSTENA) + (tam.length ? izbaInfo(id, tam) : ''),
+      osetrovna: (id, tam) => (o ? osetrovnaSekcia() : '') + (tam.length ? izbaInfo(id, tam) : ''),
+      dielna: (id, tam) => dielna(s) + (tam.length ? izbaInfo(id, tam) : ''),
+      krcma: (id, tam) => zivotNaStanici(s) + (tam.length ? izbaInfo(id, tam) : '') + rekruti(s) + osadnici(s),
+      kancelaria: (id, tam) => `<section class="karta"><h3>🏛 Kancelária rady</h3><p>Tu sa rozhoduje o zákonoch, stavbách a peniazoch stanice.</p><button class="hlavne" data-pohlad="sprava">Otvoriť správu stanice</button></section>` + (tam.length ? izbaInfo(id, tam) : ''),
+    },
+    cestovanie: () => cestovanieSekcia(s),
+    udalosti: () => poslednaCesta(s) + udalostiSekcia(s),
+  };
+  if (pohlad === 'mriezka') obsah().innerHTML = hlavicka + mriezkaHtml(s, panely);
+  else obsah().innerHTML = `
     ${hlavicka}
     <div class="stanica-mriezka">
       <div class="stlpec">
@@ -256,6 +279,8 @@ export function zobrazStanicu(s) {
   q('[data-oprav]').forEach(b => { b.onclick = () => akcia('/obchod/oprav', { predmet: Number(b.dataset.oprav) }, r => `Opravené za ${r.cena} 💰`); });
   q('[data-npc]').forEach(b => { b.onclick = () => { otvorPostavu(b.dataset.npc); prepni('ludia'); }; });
   napojCestovanie(s, () => zobrazStanicu(s));
+  if (pohlad === 'mriezka') { napojMriezku(s, () => zobrazStanicu(s), id => { otvorPostavu(id); prepni('ludia'); }); onmriezka = () => zobrazStanicu(s); }
+  q('[data-otvor-mapu]').forEach(b => { b.onclick = () => otvorMapu(s); });
   q('[data-rekrut-detail]').forEach(d => { d.ontoggle = () => { const id = Number(d.dataset.rekrutDetail); d.open ? otvoreny.add(id) : otvoreny.delete(id); }; });
   q('[data-rozhovor]').forEach(b => { b.onclick = () => akcia('/rekruti/rozhovor', { id: Number(b.dataset.rozhovor) }, r => r.sprava); });
   q('[data-rekrut-zmena]').forEach(sel => { sel.onchange = () => akcia('/rekruti/zmena', { id: Number(sel.dataset.rekrutZmena), zmena: sel.value }, r => r.sprava); });

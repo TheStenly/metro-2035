@@ -89,7 +89,7 @@ function stav(hracId) {
     stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: (f => f ? (({ id, nazov, hud }) => ({ id, nazov, hud }))(f) : null)(require('../logika/frakcieRast').frakciaStanice(s.id) || (require('../logika/rise').hlavnaPre(s.id) ? null : data.frakciePodlaId[s.frakcia])), obcan: p.obcan === s.id,
       // Kto stanicu vedie (pri osídlených staniciach bez frakcie), prípadne ku ktorej ríši patrí.
       vodca: sprava.konfig(s.id) ? (sprava.vodcaStanice(s.id) || (sprava.aktualizuj(s.id), sprava.vodcaStanice(s.id))) && sprava.menoKto(sprava.vodcaStanice(s.id)) : null, risa: (h => h && h !== s.id ? data.stanicePodlaId[h].nazov : null)(require('../logika/rise').hlavnaPre(s.id)), domov: data.stanicePodlaId[p.obcan]?.nazov || null,
-      situacia: situaciaStanice(s.id) },
+      situacia: situaciaStanice(s.id), mriezka: require('../logika/mapa').prehladMriezky(p) },
     inventar: inventar.prehlad(hracId),
     obchod: obchod.prehlad(p),
     vyroba: vyroba.prehlad(p),
@@ -156,6 +156,13 @@ r.post('/cesta/zacni', vyzadujPrihlasenie, akcia((p, b) => cesta.zacni(p, b.ciel
 r.post('/cesta/dorazit', vyzadujPrihlasenie, akcia(p => cesta.dalej(p)));   // staré meno (starší klient)
 r.post('/cesta/dalej', vyzadujPrihlasenie, akcia(p => cesta.dalej(p)));
 r.post('/cesta/volba', vyzadujPrihlasenie, akcia((p, b) => cesta.volba(p, b.volba)));
+r.post('/cesta/miestnost', vyzadujPrihlasenie, akcia((p, b) => cesta.miestnost(p, b)));
+// Mapa: vlastné značky hráča a rozmiestnenie stavieb na mriežke stanice.
+const mapa = require('../logika/mapa');
+r.post('/mapa/znacka', vyzadujPrihlasenie, akcia((p, b) => mapa.pridajZnacku(p.hrac_id, b)));
+r.post('/mapa/znacka/uprav', vyzadujPrihlasenie, akcia((p, b) => mapa.upravZnacku(p.hrac_id, b.id, b)));
+r.post('/mapa/znacka/zmaz', vyzadujPrihlasenie, akcia((p, b) => mapa.zmazZnacku(p.hrac_id, b.id)));
+r.post('/stanica/umiestni', vyzadujPrihlasenie, akcia(naStanici((p, b) => mapa.umiestni(p, b.stavba, b.x, b.y))));
 // NPC: profil sa načíta zvlášť (je veľký), akcie vracajú celý stav ako ostatné.
 r.get('/npc/:id', vyzadujPrihlasenie, (req, res) => {
   const p = postava.nacitaj(req.hracId);

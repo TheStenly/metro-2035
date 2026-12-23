@@ -269,6 +269,10 @@ for (const t of data.cesta.typy) {
   for (const l of t.lokality || []) if (!data.lokalityPodlaId[l]) chyby.push(`pravidla/cesta.json ${t.id}: neznáma lokalita "${l}"`);
   for (const m of t.miesta || []) if (!data.lokalityPodlaId[m.typ]) chyby.push(`pravidla/cesta.json ${t.id}: neznáma lokalita "${m.typ}"`);
   if (t.skill && !data.skillyPodlaId[t.skill]) chyby.push(`pravidla/cesta.json ${t.id}: neznámy skill "${t.skill}"`);
+  if (t.id === 'odbocka') {
+    if (!t.mriezka || !t.schranky?._inak?.length) chyby.push('pravidla/cesta.json odbocka: chýba mriezka alebo schranky._inak');
+    else if (!data.skillyPodlaId[t.mriezka.zamknuta?.skill]) chyby.push(`pravidla/cesta.json odbocka: neznámy skill zámku "${t.mriezka.zamknuta?.skill}"`);
+  }
   if (t.obtiaznost && data.kocky.obtiaznosti[t.obtiaznost] === undefined) chyby.push(`pravidla/cesta.json ${t.id}: neznáma obtiažnosť "${t.obtiaznost}"`);
 }
 for (const l of data.linky) for (const s of l.stanice) if (!data.mapa.stanice[s]) chyby.push(`stanice/mapa.json: chýbajú súradnice stanice "${s}"`);

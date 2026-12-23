@@ -9,6 +9,7 @@ import { zobrazInventar } from './obrazovky/inventar.js';
 import { zobrazPrieskum } from './obrazovky/prieskum.js';
 import { zobrazBoj } from './obrazovky/boj.js';
 import { zobrazMenu } from './obrazovky/menu.js';
+import { obnovMapu, zavriMapu, otvorMapu } from './obrazovky/mapa.js';
 import { zobrazLudi } from './obrazovky/ludia.js';
 import { nastavVzhladData } from './vzhlad.js';
 
@@ -22,6 +23,7 @@ const SEKCIE = [
 ];
 let sekcia = sessionStorage.getItem('sekcia') || 'stanica';
 let stav = null;
+export const stavHry = () => stav;   // aktuálny stav hry (pre vrstvy mimo hlavného obsahu, napr. mapu)
 
 // Akcia na serveri. Server vráti nový stav, obrazovka sa prekreslí.
 export async function akcia(cesta, telo = {}, sprava) {
@@ -144,7 +146,9 @@ function hud() {
       <span class="hud-merac ${hp <= 0.3 ? 'krit' : hp <= 0.6 ? 'pozor' : ''}" title="Životy ${p.zivoty} / ${p.maxZivoty}"><small>❤ Zdravie</small>${pruh(p.zivoty, p.maxZivoty, 'hp')}</span>
       <span class="hud-merac ${r.hladina >= 70 ? 'krit' : r.uroven ? 'pozor' : ''}" title="Ožiarenie ${r.hladina || 0} / ${r.max || 120}${r.uroven ? ` – ${r.uroven}` : ''}"><small>☢ Ožiarenie</small>${pruh(r.hladina || 0, r.max || 120, 'rad')}</span>
       ${stavy.length ? `<span class="hud-stavy">${stavy.map(([u, i, t]) => `<i class="hud-stav ${u}" title="${esc(t)}">${i}</i>`).join('')}</span>` : ''}
-    </div>`;
+    </div>
+    <button class="hud-mapa" data-hud-mapa title="Mapa metra" aria-label="Mapa metra">🗺</button>`;
+  el.querySelector('[data-hud-mapa]').onclick = () => otvorMapu(stav);
   tikHodin();
 }
 
@@ -171,7 +175,8 @@ export function vykresli() {
   if (!stav) return;
   if (!stav.postava) { lista(); return zobrazTvorbu(obnov); }
   lista();
-  if (stav.boj) { document.body.classList.add('v-boji'); return zobrazBoj(stav); }   // boj má prednosť pred všetkým
+  if (stav.boj) { zavriMapu(); document.body.classList.add('v-boji'); return zobrazBoj(stav); }   // boj má prednosť pred všetkým
+  obnovMapu(stav);
   document.body.classList.remove('v-boji');
   document.body.dataset.sekcia = sekcia;   // každá sekcia môže mať vlastné rozloženie (CSS)
   ({ stanica: zobrazStanicu, postava: zobrazPostavu, inventar: zobrazInventar, prieskum: zobrazPrieskum, menu: zobrazMenu, ludia: zobrazLudi }[sekcia] || zobrazStanicu)(stav);
