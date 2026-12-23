@@ -41,7 +41,8 @@ export function banner(url, trieda = '') {
 // Ikona predmetu: obrázok podľa ID definície, inak emoji. (Riadok inventára má číselné id a definíciu v 'definicia'.)
 export function ikonaPredmetu(x) {
   const id = typeof x?.id === 'string' ? x.id : x?.definicia;
-  return `<span class="ikona">${obr('predmety', id, esc(x?.ikona || ''), 'obr-ikona')}</span>`;
+  // Artefakty majú vlastný priečinok obrázkov (obrazky/artefakty), ostatné veci obrazky/predmety.
+  return `<span class="ikona">${obr(obrUrl('artefakty', id) ? 'artefakty' : 'predmety', id, esc(x?.ikona || ''), 'obr-ikona')}</span>`;
 }
 
 // Portrét postavy (SVG skladané z vrstiev: tvar tváre, pleť, vlasy, brada, oči, jazva, špina).

@@ -15,7 +15,8 @@
     "npc": "node nastroje/npc.js",
     "stanice": "node nastroje/stanice.js",
     "frakcie": "node nastroje/frakcie.js",
-    "obrazky": "node nastroje/obrazky.js"
+    "obrazky": "node nastroje/obrazky.js",
+    "artefakty": "node nastroje/artefakty.js"
   },
   "engines": {
     "node": ">=22.13"

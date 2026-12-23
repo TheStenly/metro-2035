@@ -86,6 +86,8 @@
 - 2026-12-23 – **Radiácia**: ožiarenie 0–120, artefakty žiaria (na opasku naplno, v batohu z polovice; olovené puzdro a olovený opasok tienia), anomálie ožarujú, za hodinu klesá o 1,5. Úrovne (20/45/70/95) dávajú postihy. Z ožiarenia sa neumiera (životy neklesnú pod 1). Protiradiačné tabletky −35, pálenka −10.
 - 2026-12-23 – **Anomálne zóny len vo vybraných miestach**: 4 podzemné (Vltavská, Pankrác, Vyšehrad, Jiřího z Poděbrad) sa dopĺňajú samy časom, 4 povrchové (Petřín, Letná, Staré Mesto, Žižkovská veža) len po radiačnej búrke. Búrka sa plánuje sama (každých 60–120 herných hodín, ohlásená 6 h vopred, trvá 4 h); počas nej sa na povrch nedá. Niektoré artefakty vznikajú len v noci alebo len po búrke.
 
+- 2026-12-23 – **Atlas Zóny a obrázky anomálií**: v Menu je Atlas Zóny (búrka, zóny, anomálie, katalóg artefaktov – neobjavené sú „???“, objavené po prvom získaní). Obrázky: vlastné priečinky `artefakty`, `anomalie`, `zony` (+ UI `burka`, `atlas-zony`, `opasok-slot`). Prehľad a návod na pridávanie: `npm run artefakty` → `docs/ARTEFAKTY.md`.
+
 ## Otvorené (rozhodne autor)
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).
 - Menšie frakcie a ich stanice (veľké tri majú hlavné stanice od 2026-12-22).

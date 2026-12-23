@@ -103,6 +103,15 @@ const MIGRACIE = [
       require('./rise').pripoj('mustek', 'namesti_republiky', 'pripojenie', t);
     },
   },
+  {
+    // 2026-12-23: Atlas Zóny – artefakty, ktoré už hráči majú, sa zapíšu ako objavené.
+    id: 'atlas-objavene',
+    urob() {
+      const t = cas.teraz();
+      for (const r of db.prepare('SELECT DISTINCT hrac_id, definicia FROM predmety').all())
+        if (data.predmetyPodlaId[r.definicia]?.kategoria === 'artefakty') db.prepare('INSERT OR IGNORE INTO artefakty_objavene VALUES (?, ?, ?)').run(r.hrac_id, r.definicia, t);
+    },
+  },
 ];
 
 function spusti() {

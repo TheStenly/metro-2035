@@ -404,3 +404,16 @@ img.obr-lista { width: 26px; height: 26px; object-fit: contain; margin: 0 auto; 
 .anomalia-info { border-left: 3px solid #8f6ad6; padding-left: 0.5rem; margin: 0.3rem 0; }
 .nebezpecnost { color: #ef9a85; letter-spacing: 1px; }
 .prechod { margin: 0.15rem 0; }
+/* Atlas Zóny */
+.atlas h4 { margin: 0.8rem 0 0.3rem; }
+.zona-karta, .anomalie-zoznam details { border: 1px solid var(--okraj); border-left: 3px solid #8f6ad6; border-radius: 8px; padding: 0.4rem 0.6rem; margin: 0.35rem 0; background: rgba(0,0,0,0.18); }
+.zona-karta summary, .anomalie-zoznam summary, .artefakt-karta summary { cursor: pointer; list-style: none; }
+.artefakty-zoznam { display: grid; grid-template-columns: 1fr; gap: 0.35rem; }
+@media (min-width: 700px) { .artefakty-zoznam { grid-template-columns: 1fr 1fr; } }
+.artefakt-karta { border: 1px solid var(--okraj); border-left: 3px solid var(--q); border-radius: 8px; padding: 0.35rem 0.5rem; background: rgba(0,0,0,0.18); }
+.artefakt-karta summary, .artefakt-karta.neobjaveny { display: flex; gap: 0.5rem; align-items: center; }
+.artefakt-karta.neobjaveny { opacity: 0.6; }
+.filtre-atlas { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.4rem; }
+.karta-burka { border: 1px solid #5a7fb0; border-radius: 8px; padding: 0.4rem 0.6rem; background: rgba(90,127,176,0.12); }
+details.atlas > summary { cursor: pointer; list-style: none; }
+details.atlas > summary h3 { display: inline; }

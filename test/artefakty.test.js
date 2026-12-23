@@ -172,3 +172,17 @@ test('boj: štít pohltí zásah, Posledná šanca zachráni pred smrťou', () =
   assert.ok(postava.nacitaj(p.hrac_id).zivoty >= 1);
   assert.ok(A.cooldown(p.hrac_id, 'posledna_sanca') > cas.teraz() || /štít pohltil/.test(log));
 });
+
+test('Atlas Zóny: neobjavené artefakty sú skryté, po získaní sa ukážu aj v zóne', () => {
+  const p = novaPostava();
+  let a = A.atlas(p.hrac_id);
+  assert.equal(a.objavene, 0);
+  assert.equal(a.zony.length, data.anomalie.zony.length);
+  assert.ok(a.artefakty.every(x => !x.objaveny && !x.nazov));
+  inventar.pridaj(p.hrac_id, 'iskrivy_kamien', 1);
+  a = A.atlas(p.hrac_id);
+  assert.equal(a.objavene, 1);
+  assert.equal(a.artefakty.find(x => x.id === 'iskrivy_kamien').nazov, 'Iskrivý kameň');
+  assert.ok(a.zony.find(z => z.id === 'iskriace_kolektory').artefakty.some(x => x.nazov === 'Iskrivý kameň'));
+  assert.ok(a.zony.find(z => z.id === 'iskriace_kolektory').artefakty.some(x => x.nazov === '???'));
+});

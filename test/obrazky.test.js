@@ -7,7 +7,11 @@ const O = require('../server/logika/obrazky');
 
 test('zoznam pokrýva všetko, čo hráč vidí (predmety, nepriatelia, postavy, stanice, tunely, UI…)', () => {
   const z = O.zoznam(), pocet = k => z.filter(x => x.kategoria === k).length;
-  assert.equal(pocet('predmety'), data.predmety.length);
+  const art = data.predmety.filter(p => p.kategoria === 'artefakty').length;
+  assert.equal(pocet('predmety'), data.predmety.length - art);
+  assert.equal(pocet('artefakty'), art, 'artefakty majú vlastný priečinok');
+  assert.equal(pocet('zony'), data.anomalie.zony.length);
+  assert.equal(pocet('anomalie'), data.anomalie.anomalie.length);
   assert.equal(pocet('nepriatelia'), data.nepriatelia.length);
   assert.equal(pocet('postavy'), data.npc.length);
   assert.equal(pocet('stanice'), data.stanice.length);

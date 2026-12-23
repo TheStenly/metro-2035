@@ -41,6 +41,58 @@ function frakcieHtml(F) {
     <h4>Menšie frakcie</h4>${F.frakcie.filter(f => f.typ === 'mensia').map(karta).join('')}</section>
     <section class="karta"><h3>☠️ Hrozby v tuneloch</h3>${F.hrozby.map(h => `<p>${obrUrl('hrozby', h.id) ? `<img class="obr miesto-obr" src="${obrUrl('hrozby', h.id)}" alt="" loading="lazy">` : ''}<b>${esc(h.nazov)}</b> <small class="slabe">nebezpečenstvo: ${esc(h.nebezpecenstvo)}</small><br><small>${esc(h.popis)}</small><br><small class="slabe">Čo z nich: ${esc(h.zdroj)}</small></p>`).join('')}</section>`;
 }
+// ---------- Atlas Zóny: zóny, anomálie a katalóg artefaktov ----------
+const FARBA_TRIEDY = { bezny: '#a8b88a', neobvykly: '#7fb0d8', vzacny: '#b48ee0', velmi_vzacny: '#e0a04a', legendarny: '#e85a4a' };
+let atlasFilter = 'vsetko', atlasOtvoreny = false;
+function atlasHtml(A) {
+  const b = A.burka;
+  const burka = b ? `<div class="karta-burka">${obrUrl('ui', 'burka') ? `<img class="miesto-obr" src="${obrUrl('ui', 'burka')}" alt="" loading="lazy">` : ''}
+    <b>🌩 ${b.stav === 'prebieha' ? 'Na povrchu zúri radiačná búrka' : 'Blíži sa radiačná búrka'}</b><br>
+    <small>${b.stav === 'prebieha' ? `Skončí o ${Math.max(1, Math.round((b.koniec - Date.now()) / 60000))} min. Potom budú na povrchu nové artefakty.` : `Začne o ${Math.max(1, Math.round((b.zaciatok - Date.now()) / 60000))} min. Kto bude na povrchu, schytá ťažkú dávku.`}</small></div>` : '<p class="slabe"><small>Obloha je zatiaľ pokojná. Búrka sa ohlási v hlavičke hry.</small></p>';
+  const zona = z => `<details class="zona-karta"><summary>${obrUrl('zony', z.id) ? `<img class="miesto-obr" src="${obrUrl('zony', z.id)}" alt="" loading="lazy">` : ''}
+      <b>${z.povrch ? '🏚️' : '🕳️'} ${esc(z.nazov)}</b> <small class="slabe">${esc(z.stanica)}</small><br>
+      <small><span class="nebezpecnost">${'☠'.repeat(z.nebezpecnost)}</span> · ☢ ${z.radiacia} · ${z.anomalie.map(a => `${obr('anomalie', a.id, a.ikona)} ${esc(a.nazov)}`).join(', ')}</small></summary>
+    <p><small>${esc(z.popis)}</small></p>
+    <p><small>Obnova artefaktov: ${esc(z.obnova)} · Strážia ju: ${z.strazcovia.map(esc).join(', ')}</small></p>
+    <p><small>Môže tu vzniknúť: ${z.artefakty.map(a => `<span class="efekt" style="color:${FARBA_TRIEDY[a.rarita]};border-color:${FARBA_TRIEDY[a.rarita]}">${a.ikona ? esc(a.ikona) + ' ' : ''}${esc(a.nazov)} · ${esc(a.trieda)}${a.podmienka ? ` · ${esc(a.podmienka)}` : ''}</span>`).join(' ')}</small></p>
+    <p class="slabe"><small>Choď na stanicu ${esc(z.stanica)} → Prieskum → ${esc(z.nazov)}.</small></p></details>`;
+  const art = a => a.objaveny
+    ? `<details class="artefakt-karta" style="--q:${FARBA_TRIEDY[a.rarita]}"><summary><span class="ikona">${obr('artefakty', a.id, esc(a.ikona), 'obr-ikona')}</span>
+        <span><b>${esc(a.nazov)}</b><br><small style="color:${FARBA_TRIEDY[a.rarita]}">${esc(a.trieda)}</small> <small class="slabe">· ${esc(a.anomalia)}</small></span></summary>
+        <p class="pribeh"><small>${esc(a.pribeh)}</small></p><p><small>${esc(a.popis)}</small></p>
+        <div class="efekty-artefaktu">${a.efekty.map(e => `<span class="efekt ${e.schopnost ? 'schopnost' : e.dobre ? 'dobre' : 'zle'}">${esc(e.text)}</span>`).join('')}</div>
+        <small class="slabe">💰 ${a.cena} · ${a.vaha} kg</small></details>`
+    : `<div class="artefakt-karta neobjaveny" style="--q:${FARBA_TRIEDY[a.rarita]}"><span class="ikona">❔</span><span><b>???</b><br><small style="color:${FARBA_TRIEDY[a.rarita]}">${esc(a.trieda)}</small> <small class="slabe">· ${esc(a.anomalia)}</small></span></div>`;
+  const zobraz = A.artefakty.filter(a => atlasFilter === 'vsetko' || (atlasFilter === 'objavene' ? a.objaveny : a.rarita === atlasFilter));
+  return `<details class="karta atlas" ${atlasOtvoreny ? 'open' : ''}><summary>${obrUrl('ui', 'atlas-zony') ? `<img class="miesto-obr" src="${obrUrl('ui', 'atlas-zony')}" alt="" loading="lazy">` : ''}
+    <h3>☢ Atlas Zóny <small class="slabe">artefakty ${A.objavene}/${A.spolu}${A.burka ? ' · 🌩' : ''}</small></h3></summary>${burka}
+    <h4>Anomálne zóny</h4>${A.zony.map(zona).join('')}
+    <h4>Anomálie</h4>
+    <div class="anomalie-zoznam">${A.anomalie.map(a => `<details><summary>${obr('anomalie', a.id, a.ikona)} <b>${esc(a.nazov)}</b> <small class="slabe">· ${esc(a.typ)}</small></summary>
+      ${obrUrl('anomalie', a.id) ? `<img class="miesto-obr" src="${obrUrl('anomalie', a.id)}" alt="" loading="lazy">` : ''}
+      <p><small>${esc(a.popis)}</small></p><p class="slabe"><small>Zásah: ${a.poskodenie[0]}–${a.poskodenie[1]} (${esc(a.typ)}) · ☢ +${a.radiacia} pri prechode</small></p></details>`).join('')}</div>
+    <h4>Artefakty <small class="slabe">objavené ${A.objavene}/${A.spolu}</small></h4>
+    <div class="filtre-atlas">${[['vsetko', 'Všetky'], ['objavene', 'Objavené'], ['bezny', 'Bežné'], ['neobvykly', 'Neobvyklé'], ['vzacny', 'Vzácne'], ['velmi_vzacny', 'Epické'], ['legendarny', 'Legendárne']]
+      .map(([id, n]) => `<button class="maly ${atlasFilter === id ? '' : 'vedlajsie'}" data-atlas="${id}">${n}</button>`).join('')}</div>
+    <div class="artefakty-zoznam">${zobraz.map(art).join('') || '<p class="slabe"><small>Nič.</small></p>'}</div>
+    ${A.synergie.length ? `<h4>Známe kombinácie</h4>${A.synergie.map(x => `<p><small class="${x.synergia ? 'zlato' : 'varovanie'}">${x.synergia ? '✦' : '⚠'} <b>${esc(x.nazov)}</b> (${x.artefakty.map(esc).join(' + ')}) – ${esc(x.popis)}</small></p>`).join('')}` : ''}
+    <p class="slabe"><small>Artefakt sa ukáže v atlase, keď ho prvý raz držíš v rukách. Bez detektora nájdeš len bežné.</small></p>
+  </details>`;
+}
+async function nacitajAtlas() {
+  const el = document.getElementById('atlas');
+  if (!el) return;
+  try {
+    const A = await api('GET', '/atlas');
+    const vykresli = () => {
+      el.innerHTML = atlasHtml(A);
+      el.querySelectorAll('[data-atlas]').forEach(b => { b.onclick = () => { atlasFilter = b.dataset.atlas; vykresli(); }; });
+      el.querySelector('details.atlas').ontoggle = e => { atlasOtvoreny = e.target.open; };
+    };
+    vykresli();
+  } catch (e) { el.innerHTML = `<section class="karta"><p class="chyba">${esc(e.message)}</p></section>`; }
+}
+
 async function nacitajFrakcie() {
   const el = document.getElementById('frakcie');
   if (!el) return;
@@ -63,6 +115,7 @@ export function zobrazMenu(s) {
     <section class="karta"><h3>✨ Kronika vzácnych nálezov</h3><p class="slabe"><small>Čo našli obyvatelia metra.</small></p>
       ${s.kronika.map(n => `<p class="vzacny-nalez" style="--q:${n.rarita.farba}">${esc(n.ikona || '')} <b>${esc(n.predmet || '?')}</b> <small style="color:${n.rarita.farba}">${esc(n.rarita.nazov)}</small><br>
         <small class="slabe">${esc(n.hrac || 'niekto')} · ${esc(n.stanica || '')}${n.miesto ? `, ${esc(n.miesto)}` : ''} · ${new Date(n.cas).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}</small></p>`).join('') || '<p class="slabe">Zatiaľ nikto nič vzácne nenašiel.</p>'}</section>
+    <div id="atlas"><section class="karta"><h3>☢ Atlas Zóny</h3><p class="slabe"><small>Načítavam…</small></p></section></div>
     <div id="frakcie"><section class="karta"><h3>🏴 Frakcie podzemia</h3><p class="slabe"><small>Načítavam…</small></p></section></div>
     <section class="karta"><h3>🐀 Bestiár</h3>${s.bestiar.map(n => `<p><b><span class="znak">${obr('nepriatelia', n.id, esc(n.ikona))}</span> ${esc(n.nazov)}</b> <small class="slabe">úroveň ${n.uroven}</small><br><small>${esc(n.popis)}</small></p>`).join('')}</section>
     <section class="karta"><h3>❓ Ako sa hrá</h3>
@@ -75,4 +128,5 @@ export function zobrazMenu(s) {
     <section class="karta"><button class="vedlajsie" id="odhlasit">Odhlásiť sa</button></section>`;
   document.getElementById('odhlasit').onclick = odhlas;
   nacitajFrakcie();
+  nacitajAtlas();
 }

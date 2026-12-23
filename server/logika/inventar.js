@@ -27,6 +27,8 @@ function nahodnaKvalita() {
 // Pridá predmet. moznosti: { stav, zivotnost, nalez } (inak dobrý stav a plná životnosť).
 // Stohovateľné sa pripočítajú k riadku s rovnakým miestom a stavom.
 function pridaj(hracId, id, n = 1, miesto = 'batoh', kvalita = null, moznosti = {}) {
+  // Prvý artefakt daného druhu v rukách = objavený v Atlase Zóny.
+  if (def(id)?.kategoria === 'artefakty') db.prepare('INSERT OR IGNORE INTO artefakty_objavene VALUES (?, ?, ?)').run(hracId, id, Date.now());
   const d = def(id);
   if (!d || n <= 0) return;
   const nalez = moznosti.nalez ? JSON.stringify(moznosti.nalez) : null;

@@ -575,6 +575,12 @@ db.exec(`
     koniec    INTEGER NOT NULL,
     spracovana INTEGER NOT NULL DEFAULT 0
   );
+  CREATE TABLE IF NOT EXISTS artefakty_objavene (
+    hrac_id  INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    artefakt TEXT NOT NULL,
+    cas      INTEGER NOT NULL,
+    PRIMARY KEY (hrac_id, artefakt)
+  );
   CREATE TABLE IF NOT EXISTS artefakty_cd (
     hrac_id    INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
     schopnost  TEXT NOT NULL,

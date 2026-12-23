@@ -205,6 +205,7 @@ r.post('/osadnici/prepust', vyzadujPrihlasenie, akcia(p => require('../logika/ob
 r.post('/rise/pokladnica', vyzadujPrihlasenie, akcia((p, b) => rise.presunPokladnice(p, b.z, b.kam, b.naboje)));
 r.post('/stanica/obsadit', vyzadujPrihlasenie, akcia(naStanici(p => require('../logika/obsadenie').obsad(p))));
 r.post('/sprava/obcianstvo', vyzadujPrihlasenie, spr(naStanici(p => sprava.zmenObcianstvo(p))));
+r.get('/atlas', vyzadujPrihlasenie, (req, res) => res.json(require('../logika/artefakty').atlas(req.hracId)));
 r.get('/uspechy', vyzadujPrihlasenie, (req, res) => res.json(require('../logika/uspechy').prehlad(req.hracId)));
 r.post('/postava/vzhlad', vyzadujPrihlasenie, akcia((p, b) => postava.zmenVzhlad(p, b.vzhlad)));
 r.post('/frakcie/vstup', vyzadujPrihlasenie, akcia(naStanici(p => require('../logika/clenstvo').vstup(p))));

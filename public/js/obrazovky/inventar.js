@@ -105,8 +105,8 @@ function opasok(inv, p) {
     <h3>Opasok – artefakty <small class="slabe">${nosene.filter(Boolean).length}/${n}</small></h3>
     ${n ? '' : '<p class="slabe"><small>Nemáš kam zavesiť artefakty. Sloty dáva opasok (slot Opasok) a niektoré brnenia.</small></p>'}
     <div class="opasok-sloty">${nosene.map((x, i) => x
-      ? `<div class="opasok-slot plny" data-vyber="${x.id}" title="${esc(x.nazov)}"><span class="ikona">${esc(x.ikona)}</span>${esc(x.nazov)}</div>`
-      : `<div class="opasok-slot ${i < n ? '' : 'zamknuty'}">${i < n ? 'voľné' : '🔒'}</div>`).join('')}</div>
+      ? `<div class="opasok-slot plny" data-vyber="${x.id}" title="${esc(x.nazov)}">${ikonaPredmetu(x)}${esc(x.nazov)}</div>`
+      : `<div class="opasok-slot ${i < n ? '' : 'zamknuty'}">${i < n ? (obrUrl('ui', 'opasok-slot') ? `<img class="obr-ikona" src="${obrUrl('ui', 'opasok-slot')}" alt="">` : '') + 'voľné' : '🔒'}</div>`).join('')}</div>
     ${nosene.filter(Boolean).map(riadok).join('')}
     ${(p.synergie || []).map(x => `<p><small class="${x.synergia ? 'zlato' : 'varovanie'}">${x.synergia ? '✦' : '⚠'} <b>${esc(x.nazov)}</b> – ${esc(x.popis)}</small></p>`).join('')}
     <div class="stat-riadok"><span title="Ožiarenie">☢ Ožiarenie</span>${pruh(r.hladina || 0, r.max || 120, r.uroven ? 'pretazeny' : 'vaha')}</div>

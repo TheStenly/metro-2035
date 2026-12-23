@@ -1,5 +1,5 @@
 // Prieskum okolia stanice: výber dĺžky, odpočet, udalosť s voľbou (k20), výsledok.
-import { obsah, esc, formatCasu, obrUrl, obrUrlZ, banner } from '../ui.js';
+import { obsah, esc, formatCasu, obr, obrUrl, obrUrlZ, banner } from '../ui.js';
 import { akcia } from '../main.js';
 
 let odpocet;
@@ -9,8 +9,8 @@ const hodText = h => `k20: ${h.k20} ${h.bonus >= 0 ? '+' : '−'} ${Math.abs(h.b
 
 // Popis anomálnej zóny na karte miesta.
 function anomaliaInfo(a) {
-  return `<small class="anomalia-info">${a.povrch ? '🏚️ Povrch' : '🕳️ Podzemie'} · nebezpečnosť <span class="nebezpecnost">${'☠'.repeat(a.nebezpecnost)}</span> · ☢ ${a.radiacia}
-    <br>${a.anomalie.map(x => `${x.ikona} ${esc(x.nazov)}`).join(', ')}
+  return `${obrUrl('zony', a.id) ? `<img class="miesto-obr" src="${obrUrl('zony', a.id)}" alt="" loading="lazy">` : ''}<small class="anomalia-info">${a.povrch ? '🏚️ Povrch' : '🕳️ Podzemie'} · nebezpečnosť <span class="nebezpecnost">${'☠'.repeat(a.nebezpecnost)}</span> · ☢ ${a.radiacia}
+    <br>${a.anomalie.map(x => `${obr('anomalie', x.id, x.ikona)} ${esc(x.nazov)}`).join(', ')}
     <br>${a.zatvorena ? '<b class="varovanie">🌩 Zúri radiačná búrka – na povrch sa teraz nedá.</b>' : a.detektor ? `📡 ${esc(a.detektor)}: ${a.signaly ? `${a.signaly} signál(y) artefaktov` : 'žiadny signál'}` : 'Bez detektora nájdeš len bežné artefakty.'}
     <br>${esc(a.popis)}</small>`;
 }

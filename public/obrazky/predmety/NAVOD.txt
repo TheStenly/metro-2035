@@ -1,4 +1,4 @@
 Sem patria obrázky: Predmety.
 Rozmer: 512×512 (pomer 1:1). Formát: webp, png alebo jpg.
-Názov súboru = ID z hry, napr. iskrivy_kamien.webp
+Názov súboru = ID z hry, napr. detektor_tikac.webp
 Úplný zoznam s promptami: docs/OBRAZKY.md a docs/obrazky.csv (vytvorí npm run obrazky).

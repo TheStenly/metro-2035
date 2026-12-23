@@ -12,7 +12,11 @@ const O = () => require('../../data/obrazky.json');
 function polozky(zdroj) {
   const ludia = () => O().ludia.flatMap(s => Array.from({ length: s.pocet }, (_, i) => ({ id: `${s.id}-${String(i + 1).padStart(2, '0')}`, nazov: `${s.id} ${i + 1}`, popis: s.popis })));
   const Z = {
-    predmety: () => data.predmety.map(p => ({ id: p.id, nazov: p.nazov, popis: p.popis })),
+    predmety: () => data.predmety.filter(p => p.kategoria !== 'artefakty').map(p => ({ id: p.id, nazov: p.nazov, popis: p.popis })),
+    // Anomálie a artefakty (Atlas Zóny, inventár, prieskum).
+    artefakty: () => data.predmety.filter(p => p.kategoria === 'artefakty').map(p => ({ id: p.id, nazov: p.nazov, popis: p.popis, anomalia: data.anomaliePodlaId[p.anomalia].nazov })),
+    anomalie: () => data.anomalie.anomalie.map(a => ({ id: a.id, nazov: a.nazov, popis: a.popis })),
+    zony: () => data.anomalie.zony.map(z => ({ id: z.id, nazov: z.nazov, popis: z.popis, kde: z.povrch ? 'on the surface of ruined Prague' : 'underground' })),
     nepriatelia: () => data.nepriatelia.map(n => ({ id: n.id, nazov: n.nazov, popis: n.popis })),
     npc: () => data.npc.map(n => ({ id: n.id, nazov: n.meno, popis: n.vzhlad, vzhlad: n.vzhlad, pohlavie: n.pohlavie === 'žena' ? 'woman' : 'man', vek: n.vek ?? 'unknown', povolanie: n.povolanie })),
     ludia,

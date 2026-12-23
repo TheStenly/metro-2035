@@ -1,53 +1,392 @@
 {
   "_poznamka": "Obrázky hry. Každý obrázok patrí do priečinka public/obrazky/<kategória>/ a volá sa podľa ID z dát, napr. public/obrazky/predmety/obvaz.webp. Formát: webp (najlepší), png alebo jpg – stačí jeden. Kým obrázok nie je nahraný, hra ukazuje doterajšiu ikonu (emoji alebo kreslený portrét), takže nič sa nerozbije. Zoznam všetkých potrebných obrázkov aj s návrhom promptu pre AI vytvorí príkaz npm run obrazky (docs/OBRAZKY.md a docs/obrazky.csv – CSV otvoríš v Exceli). zdroj = odkiaľ sa berú ID (hra ich zistí sama z dát), rozmer = odporúčaná veľkosť v pixeloch (šírka × výška), pomer = ako sa obrázok v hre oreže, kde = kde ho hráč uvidí, prompt = čo do AI (štýl sa pridá automaticky), volitelne = hra ich nevyžaduje (použije všeobecný obrázok).",
   "styl": "hand-drawn illustration, ink and colored pencils, muted earthy tones (umber, rust, olive, ash grey), post-apocalyptic Prague metro 2035, gritty, atmospheric lamp light, no text, no logos",
-  "formaty": ["webp", "png", "jpg"],
+  "formaty": [
+    "webp",
+    "png",
+    "jpg"
+  ],
   "kategorie": [
-    { "id": "predmety", "nazov": "Predmety", "zdroj": "predmety", "rozmer": "512×512", "pomer": "1:1", "kde": "inventár, obchod, výbava, nálezy, dielňa", "prompt": "single object, centered, plain dark neutral background, item icon: {nazov} – {popis}" },
-    { "id": "nepriatelia", "nazov": "Nepriatelia", "zdroj": "nepriatelia", "rozmer": "768×768", "pomer": "1:1", "kde": "boj, bestiár", "prompt": "creature or enemy portrait, menacing, dark tunnel background: {nazov} – {popis}" },
-    { "id": "postavy", "nazov": "Hlavné postavy (NPC)", "zdroj": "npc", "rozmer": "640×800", "pomer": "4:5", "kde": "profil postavy, kto je kde, rozhovor", "prompt": "character portrait, chest up, {pohlavie}, age {vek}, {povolanie}: {vzhlad}" },
-    { "id": "ludia", "nazov": "Bežní ľudia (portréty pre obyvateľov a rekrutov)", "zdroj": "ludia", "rozmer": "640×800", "pomer": "4:5", "kde": "obyvatelia staníc, rekruti – hra vyberie portrét podľa pohlavia a veku (každý človek má stále ten istý)", "prompt": "anonymous underground survivor portrait, chest up, {popis}" },
-    { "id": "stanice", "nazov": "Stanice", "zdroj": "stanice", "rozmer": "1280×720", "pomer": "16:9", "kde": "hlavička stanice", "prompt": "wide view of the underground metro station {nazov} (line {linka}) turned into a survivor settlement: {popis}" },
-    { "id": "miesta", "nazov": "Miesta prieskumu", "zdroj": "lokality", "rozmer": "1280×720", "pomer": "16:9", "kde": "výber miesta na prieskum, výsledok prieskumu", "prompt": "abandoned location near a metro station, {nazov}: {popis}" },
-    { "id": "tunely", "nazov": "Tunely (všeobecné pre každú linku)", "zdroj": "linky", "rozmer": "1280×720", "pomer": "16:9", "kde": "cesta medzi stanicami", "prompt": "dark metro tunnel of line {nazov}, rails, cables, a single lamp beam" },
-    { "id": "tunely", "nazov": "Tunely (konkrétne úseky)", "zdroj": "spojenia", "volitelne": true, "rozmer": "1280×720", "pomer": "16:9", "kde": "cesta na konkrétnom úseku (inak sa použije tunel linky)", "prompt": "metro tunnel between {nazov}: {popis}" },
-    { "id": "udalosti", "nazov": "Udalosti prieskumu", "zdroj": "udalosti", "rozmer": "1024×576", "pomer": "16:9", "kde": "udalosť počas prieskumu", "prompt": "dramatic moment in the tunnels: {nazov} – {popis}" },
-    { "id": "udalosti-stanice", "nazov": "Udalosti stanice (rozhodnutia)", "zdroj": "spravaUdalosti", "rozmer": "1024×576", "pomer": "16:9", "kde": "Správa → Udalosti", "prompt": "scene inside a survivor metro station: {nazov} – {popis}" },
-    { "id": "stavby", "nazov": "Stavby stanice", "zdroj": "stavby", "rozmer": "512×512", "pomer": "1:1", "kde": "Správa → Investície", "prompt": "improvised underground facility: {nazov} – {popis}" },
-    { "id": "frakcie", "nazov": "Znaky frakcií", "zdroj": "frakcie", "rozmer": "512×512", "pomer": "1:1", "kde": "Menu → Frakcie, reputácia, profil postavy", "prompt": "faction emblem, painted on rusty metal, symbol: {popis}" },
-    { "id": "hrozby", "nazov": "Hrozby v tuneloch", "zdroj": "hrozby", "rozmer": "768×768", "pomer": "1:1", "kde": "Menu → Hrozby", "prompt": "{nazov}: {popis}" },
-    { "id": "povolania", "nazov": "Povolania hráča", "zdroj": "povolania", "rozmer": "640×800", "pomer": "4:5", "kde": "tvorba postavy", "prompt": "character archetype portrait, full figure, {nazov}: {popis}" },
-    { "id": "tvorba", "nazov": "Karty tvorby postavy (vek a voľby v krokoch)", "zdroj": "tvorba", "rozmer": "1024×576", "pomer": "16:9", "kde": "tvorba postavy – karta voľby (id = krok-moznost, napr. povod-panelak)", "prompt": "Prague life story scene, {popis}" },
-    { "id": "vzhlad", "nazov": "Vrstvy vzhľadu postavy (nepovinné – inak sa kreslí SVG)", "zdroj": "vzhlad", "rozmer": "400×600", "pomer": "2:3", "volitelne": true, "kde": "postava – jedna vrstva vzhľadu (id = vrstva-moznost), priehľadné PNG v rovnakom rámci", "prompt": "transparent PNG layer of a full-body character portrait, only the {popis}, ink and colored pencil, muted earthy tones" },
-    { "id": "ikony", "nazov": "Ikony atribútov a zručností", "zdroj": "ikony", "rozmer": "128×128", "pomer": "1:1", "kde": "postava", "prompt": "simple engraved icon on dark metal: {nazov}" },
-    { "id": "ui", "nazov": "Rozhranie", "zdroj": "ui", "rozmer": "podľa riadku", "pomer": "podľa riadku", "kde": "podľa riadku", "prompt": "{popis}" }
+    {
+      "id": "predmety",
+      "nazov": "Predmety",
+      "zdroj": "predmety",
+      "rozmer": "512×512",
+      "pomer": "1:1",
+      "kde": "inventár, obchod, výbava, nálezy, dielňa",
+      "prompt": "single object, centered, plain dark neutral background, item icon: {nazov} – {popis}"
+    },
+    {
+      "id": "artefakty",
+      "nazov": "Artefakty",
+      "zdroj": "artefakty",
+      "rozmer": "512×512",
+      "pomer": "1:1",
+      "kde": "inventár, opasok, Atlas Zóny, nález v anomálii",
+      "prompt": "single glowing anomalous artifact, centered, dark background with faint eerie light, mysterious and dangerous: {nazov} – {popis}"
+    },
+    {
+      "id": "anomalie",
+      "nazov": "Anomálie",
+      "zdroj": "anomalie",
+      "rozmer": "768×768",
+      "pomer": "1:1",
+      "kde": "Atlas Zóny, karta zóny v prieskume",
+      "prompt": "anomaly phenomenon in a ruined place, distortion of air and light: {nazov} – {popis}"
+    },
+    {
+      "id": "zony",
+      "nazov": "Anomálne zóny",
+      "zdroj": "zony",
+      "rozmer": "1280×720",
+      "pomer": "16:9",
+      "kde": "Atlas Zóny, prieskum (karta zóny), výsledok výpravy",
+      "prompt": "wide view of an anomalous zone {kde}: {nazov} – {popis}"
+    },
+    {
+      "id": "nepriatelia",
+      "nazov": "Nepriatelia",
+      "zdroj": "nepriatelia",
+      "rozmer": "768×768",
+      "pomer": "1:1",
+      "kde": "boj, bestiár",
+      "prompt": "creature or enemy portrait, menacing, dark tunnel background: {nazov} – {popis}"
+    },
+    {
+      "id": "postavy",
+      "nazov": "Hlavné postavy (NPC)",
+      "zdroj": "npc",
+      "rozmer": "640×800",
+      "pomer": "4:5",
+      "kde": "profil postavy, kto je kde, rozhovor",
+      "prompt": "character portrait, chest up, {pohlavie}, age {vek}, {povolanie}: {vzhlad}"
+    },
+    {
+      "id": "ludia",
+      "nazov": "Bežní ľudia (portréty pre obyvateľov a rekrutov)",
+      "zdroj": "ludia",
+      "rozmer": "640×800",
+      "pomer": "4:5",
+      "kde": "obyvatelia staníc, rekruti – hra vyberie portrét podľa pohlavia a veku (každý človek má stále ten istý)",
+      "prompt": "anonymous underground survivor portrait, chest up, {popis}"
+    },
+    {
+      "id": "stanice",
+      "nazov": "Stanice",
+      "zdroj": "stanice",
+      "rozmer": "1280×720",
+      "pomer": "16:9",
+      "kde": "hlavička stanice",
+      "prompt": "wide view of the underground metro station {nazov} (line {linka}) turned into a survivor settlement: {popis}"
+    },
+    {
+      "id": "miesta",
+      "nazov": "Miesta prieskumu",
+      "zdroj": "lokality",
+      "rozmer": "1280×720",
+      "pomer": "16:9",
+      "kde": "výber miesta na prieskum, výsledok prieskumu",
+      "prompt": "abandoned location near a metro station, {nazov}: {popis}"
+    },
+    {
+      "id": "tunely",
+      "nazov": "Tunely (všeobecné pre každú linku)",
+      "zdroj": "linky",
+      "rozmer": "1280×720",
+      "pomer": "16:9",
+      "kde": "cesta medzi stanicami",
+      "prompt": "dark metro tunnel of line {nazov}, rails, cables, a single lamp beam"
+    },
+    {
+      "id": "tunely",
+      "nazov": "Tunely (konkrétne úseky)",
+      "zdroj": "spojenia",
+      "volitelne": true,
+      "rozmer": "1280×720",
+      "pomer": "16:9",
+      "kde": "cesta na konkrétnom úseku (inak sa použije tunel linky)",
+      "prompt": "metro tunnel between {nazov}: {popis}"
+    },
+    {
+      "id": "udalosti",
+      "nazov": "Udalosti prieskumu",
+      "zdroj": "udalosti",
+      "rozmer": "1024×576",
+      "pomer": "16:9",
+      "kde": "udalosť počas prieskumu",
+      "prompt": "dramatic moment in the tunnels: {nazov} – {popis}"
+    },
+    {
+      "id": "udalosti-stanice",
+      "nazov": "Udalosti stanice (rozhodnutia)",
+      "zdroj": "spravaUdalosti",
+      "rozmer": "1024×576",
+      "pomer": "16:9",
+      "kde": "Správa → Udalosti",
+      "prompt": "scene inside a survivor metro station: {nazov} – {popis}"
+    },
+    {
+      "id": "stavby",
+      "nazov": "Stavby stanice",
+      "zdroj": "stavby",
+      "rozmer": "512×512",
+      "pomer": "1:1",
+      "kde": "Správa → Investície",
+      "prompt": "improvised underground facility: {nazov} – {popis}"
+    },
+    {
+      "id": "frakcie",
+      "nazov": "Znaky frakcií",
+      "zdroj": "frakcie",
+      "rozmer": "512×512",
+      "pomer": "1:1",
+      "kde": "Menu → Frakcie, reputácia, profil postavy",
+      "prompt": "faction emblem, painted on rusty metal, symbol: {popis}"
+    },
+    {
+      "id": "hrozby",
+      "nazov": "Hrozby v tuneloch",
+      "zdroj": "hrozby",
+      "rozmer": "768×768",
+      "pomer": "1:1",
+      "kde": "Menu → Hrozby",
+      "prompt": "{nazov}: {popis}"
+    },
+    {
+      "id": "povolania",
+      "nazov": "Povolania hráča",
+      "zdroj": "povolania",
+      "rozmer": "640×800",
+      "pomer": "4:5",
+      "kde": "tvorba postavy",
+      "prompt": "character archetype portrait, full figure, {nazov}: {popis}"
+    },
+    {
+      "id": "tvorba",
+      "nazov": "Karty tvorby postavy (vek a voľby v krokoch)",
+      "zdroj": "tvorba",
+      "rozmer": "1024×576",
+      "pomer": "16:9",
+      "kde": "tvorba postavy – karta voľby (id = krok-moznost, napr. povod-panelak)",
+      "prompt": "Prague life story scene, {popis}"
+    },
+    {
+      "id": "vzhlad",
+      "nazov": "Vrstvy vzhľadu postavy (nepovinné – inak sa kreslí SVG)",
+      "zdroj": "vzhlad",
+      "rozmer": "400×600",
+      "pomer": "2:3",
+      "volitelne": true,
+      "kde": "postava – jedna vrstva vzhľadu (id = vrstva-moznost), priehľadné PNG v rovnakom rámci",
+      "prompt": "transparent PNG layer of a full-body character portrait, only the {popis}, ink and colored pencil, muted earthy tones"
+    },
+    {
+      "id": "ikony",
+      "nazov": "Ikony atribútov a zručností",
+      "zdroj": "ikony",
+      "rozmer": "128×128",
+      "pomer": "1:1",
+      "kde": "postava",
+      "prompt": "simple engraved icon on dark metal: {nazov}"
+    },
+    {
+      "id": "ui",
+      "nazov": "Rozhranie",
+      "zdroj": "ui",
+      "rozmer": "podľa riadku",
+      "pomer": "podľa riadku",
+      "kde": "podľa riadku",
+      "prompt": "{popis}"
+    }
   ],
   "ludia": [
-    { "id": "muz-mlady", "pocet": 8, "popis": "young man 16–35 born underground", "pohlavie": "muž", "vek": [0, 35] },
-    { "id": "muz-stredny", "pocet": 8, "popis": "man 36–55", "pohlavie": "muž", "vek": [36, 55] },
-    { "id": "muz-stary", "pocet": 8, "popis": "old man 56+", "pohlavie": "muž", "vek": [56, 200] },
-    { "id": "zena-mlada", "pocet": 8, "popis": "young woman 16–35 born underground", "pohlavie": "žena", "vek": [0, 35] },
-    { "id": "zena-stredna", "pocet": 8, "popis": "woman 36–55", "pohlavie": "žena", "vek": [36, 55] },
-    { "id": "zena-stara", "pocet": 8, "popis": "old woman 56+", "pohlavie": "žena", "vek": [56, 200] }
+    {
+      "id": "muz-mlady",
+      "pocet": 8,
+      "popis": "young man 16–35 born underground",
+      "pohlavie": "muž",
+      "vek": [
+        0,
+        35
+      ]
+    },
+    {
+      "id": "muz-stredny",
+      "pocet": 8,
+      "popis": "man 36–55",
+      "pohlavie": "muž",
+      "vek": [
+        36,
+        55
+      ]
+    },
+    {
+      "id": "muz-stary",
+      "pocet": 8,
+      "popis": "old man 56+",
+      "pohlavie": "muž",
+      "vek": [
+        56,
+        200
+      ]
+    },
+    {
+      "id": "zena-mlada",
+      "pocet": 8,
+      "popis": "young woman 16–35 born underground",
+      "pohlavie": "žena",
+      "vek": [
+        0,
+        35
+      ]
+    },
+    {
+      "id": "zena-stredna",
+      "pocet": 8,
+      "popis": "woman 36–55",
+      "pohlavie": "žena",
+      "vek": [
+        36,
+        55
+      ]
+    },
+    {
+      "id": "zena-stara",
+      "pocet": 8,
+      "popis": "old woman 56+",
+      "pohlavie": "žena",
+      "vek": [
+        56,
+        200
+      ]
+    }
   ],
   "ui": [
-    { "id": "logo", "rozmer": "600×160", "popis": "game logo 'Pražské metro 2035' hand-lettered, stencil on rusty sheet metal, transparent background", "kde": "hlavička" },
-    { "id": "prihlasenie", "rozmer": "1080×1920", "popis": "vertical key art: lone survivor with a lamp on an empty metro platform, gas mask, steam", "kde": "prihlásenie a tvorba postavy (pozadie)" },
-    { "id": "pozadie", "rozmer": "1024×1024", "popis": "seamless dark texture of stained concrete and tiles, very dark, subtle", "kde": "pozadie celej hry (opakuje sa)" },
-    { "id": "pozadie-noc", "rozmer": "1024×1024", "popis": "same seamless texture, even darker, faint blue night tint", "kde": "pozadie v hernej noci" },
-    { "id": "karta", "rozmer": "800×800", "popis": "seamless subtle texture of old paper and soot for UI cards, very dark", "kde": "podklad kariet (nepovinné)" },
-    { "id": "lista-stanica", "rozmer": "128×128", "popis": "icon: metro station symbol, engraved", "kde": "spodná lišta – Stanica" },
-    { "id": "lista-ludia", "rozmer": "128×128", "popis": "icon: group of people silhouettes", "kde": "spodná lišta – Ľudia" },
-    { "id": "lista-postava", "rozmer": "128×128", "popis": "icon: gas mask", "kde": "spodná lišta – Postava" },
-    { "id": "lista-prieskum", "rozmer": "128×128", "popis": "icon: flashlight beam", "kde": "spodná lišta – Prieskum" },
-    { "id": "lista-inventar", "rozmer": "128×128", "popis": "icon: backpack", "kde": "spodná lišta – Inventár" },
-    { "id": "lista-menu", "rozmer": "128×128", "popis": "icon: notebook", "kde": "spodná lišta – Menu" },
-    { "id": "prieskum-bezi", "rozmer": "1280×720", "popis": "survivor walking into a dark tunnel with a lamp, seen from behind", "kde": "prieskum prebieha" },
-    { "id": "boj", "rozmer": "1280×720", "popis": "tense tunnel battlefield, muzzle flashes, very dark", "kde": "pozadie boja" },
-    { "id": "porazka", "rozmer": "1024×576", "popis": "wounded survivor lying by the rails, someone dragging him to safety", "kde": "prehra v boji" },
-    { "id": "vzacny-nalez", "rozmer": "1024×576", "popis": "hands opening an old box, warm light spilling out", "kde": "vzácny nález" },
-    { "id": "nova-uroven", "rozmer": "1024×576", "popis": "survivor standing taller on a platform, lamp raised", "kde": "nová úroveň" },
-    { "id": "opustena-stanica", "rozmer": "1280×720", "popis": "empty abandoned metro station, dust, collapsed ceiling, no people", "kde": "opustená stanica bez vlastného obrázka" },
-    { "id": "stanica-vseobecna", "rozmer": "1280×720", "popis": "generic inhabited metro station, tents, lamps, laundry lines", "kde": "obývaná stanica bez vlastného obrázka" }
+    {
+      "id": "logo",
+      "rozmer": "600×160",
+      "popis": "game logo 'Pražské metro 2035' hand-lettered, stencil on rusty sheet metal, transparent background",
+      "kde": "hlavička"
+    },
+    {
+      "id": "prihlasenie",
+      "rozmer": "1080×1920",
+      "popis": "vertical key art: lone survivor with a lamp on an empty metro platform, gas mask, steam",
+      "kde": "prihlásenie a tvorba postavy (pozadie)"
+    },
+    {
+      "id": "pozadie",
+      "rozmer": "1024×1024",
+      "popis": "seamless dark texture of stained concrete and tiles, very dark, subtle",
+      "kde": "pozadie celej hry (opakuje sa)"
+    },
+    {
+      "id": "pozadie-noc",
+      "rozmer": "1024×1024",
+      "popis": "same seamless texture, even darker, faint blue night tint",
+      "kde": "pozadie v hernej noci"
+    },
+    {
+      "id": "karta",
+      "rozmer": "800×800",
+      "popis": "seamless subtle texture of old paper and soot for UI cards, very dark",
+      "kde": "podklad kariet (nepovinné)"
+    },
+    {
+      "id": "lista-stanica",
+      "rozmer": "128×128",
+      "popis": "icon: metro station symbol, engraved",
+      "kde": "spodná lišta – Stanica"
+    },
+    {
+      "id": "lista-ludia",
+      "rozmer": "128×128",
+      "popis": "icon: group of people silhouettes",
+      "kde": "spodná lišta – Ľudia"
+    },
+    {
+      "id": "lista-postava",
+      "rozmer": "128×128",
+      "popis": "icon: gas mask",
+      "kde": "spodná lišta – Postava"
+    },
+    {
+      "id": "lista-prieskum",
+      "rozmer": "128×128",
+      "popis": "icon: flashlight beam",
+      "kde": "spodná lišta – Prieskum"
+    },
+    {
+      "id": "lista-inventar",
+      "rozmer": "128×128",
+      "popis": "icon: backpack",
+      "kde": "spodná lišta – Inventár"
+    },
+    {
+      "id": "lista-menu",
+      "rozmer": "128×128",
+      "popis": "icon: notebook",
+      "kde": "spodná lišta – Menu"
+    },
+    {
+      "id": "prieskum-bezi",
+      "rozmer": "1280×720",
+      "popis": "survivor walking into a dark tunnel with a lamp, seen from behind",
+      "kde": "prieskum prebieha"
+    },
+    {
+      "id": "boj",
+      "rozmer": "1280×720",
+      "popis": "tense tunnel battlefield, muzzle flashes, very dark",
+      "kde": "pozadie boja"
+    },
+    {
+      "id": "porazka",
+      "rozmer": "1024×576",
+      "popis": "wounded survivor lying by the rails, someone dragging him to safety",
+      "kde": "prehra v boji"
+    },
+    {
+      "id": "vzacny-nalez",
+      "rozmer": "1024×576",
+      "popis": "hands opening an old box, warm light spilling out",
+      "kde": "vzácny nález"
+    },
+    {
+      "id": "nova-uroven",
+      "rozmer": "1024×576",
+      "popis": "survivor standing taller on a platform, lamp raised",
+      "kde": "nová úroveň"
+    },
+    {
+      "id": "opustena-stanica",
+      "rozmer": "1280×720",
+      "popis": "empty abandoned metro station, dust, collapsed ceiling, no people",
+      "kde": "opustená stanica bez vlastného obrázka"
+    },
+    {
+      "id": "stanica-vseobecna",
+      "rozmer": "1280×720",
+      "popis": "generic inhabited metro station, tents, lamps, laundry lines",
+      "kde": "obývaná stanica bez vlastného obrázka"
+    },
+    {
+      "id": "burka",
+      "rozmer": "1280×400",
+      "popis": "radiation storm over ruined Prague skyline, green-yellow sky, lightning, wide banner",
+      "kde": "Atlas Zóny – keď sa blíži alebo zúri radiačná búrka"
+    },
+    {
+      "id": "atlas-zony",
+      "rozmer": "1280×400",
+      "popis": "old hand-drawn stalker map of Prague with marked anomaly zones and notes, wide banner",
+      "kde": "Atlas Zóny (hlavička)"
+    },
+    {
+      "id": "opasok-slot",
+      "rozmer": "256×256",
+      "popis": "empty leather artifact pouch on a belt, top view, transparent background",
+      "kde": "inventár – prázdny slot na opasku"
+    }
   ]
 }

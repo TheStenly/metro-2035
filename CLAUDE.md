@@ -42,6 +42,7 @@ Si game designer a programátor. Autor má len základy programovania:
 ## Anomálie a artefakty
 
 - Anomálie, zóny, radiácia, búrka, synergie a texty efektov: `data/anomalie.json`. Artefakty, detektory, opasky a puzdrá: `data/predmety/artefakty.json`. Schopnosti artefaktov sú v `data/pravidla/boj.json` (pasívne majú `pasivna: true`). Logika: `server/logika/artefakty.js`.
+- Návod a prehľad všetkého: `docs/ARTEFAKTY.md` (vytvára `npm run artefakty`, spusti po každej zmene dát). Obrázky: `public/obrazky/artefakty|anomalie|zony/<id>.png`.
 - Každý artefakt musí mať aspoň 1 plus a 1 mínus (server to kontroluje). Mená sú vlastné – nepoužívaj názvy zo hry S.T.A.L.K.E.R.
 
 ## Technické požiadavky

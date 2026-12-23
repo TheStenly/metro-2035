@@ -229,7 +229,7 @@ function prehladZony(hracId, zonaId) {
   const det = detektor(hracId), lezia = vZone(zonaId);
   return {
     id: z.id, povrch: z.povrch, nebezpecnost: z.nebezpecnost, popis: z.popis,
-    anomalie: z.anomalie.map(a => ({ nazov: data.anomaliePodlaId[a].nazov, ikona: data.anomaliePodlaId[a].ikona, popis: data.anomaliePodlaId[a].popis })),
+    anomalie: z.anomalie.map(a => ({ id: a, nazov: data.anomaliePodlaId[a].nazov, ikona: data.anomaliePodlaId[a].ikona, popis: data.anomaliePodlaId[a].popis })),
     radiacia: z.radiacia, detektor: det.nazov,
     signaly: det.trieda ? lezia.filter(r => inventar.def(r.artefakt).detektor <= det.trieda).length : null,
     zatvorena: z.povrch && burkaPrebieha(),
@@ -291,7 +291,36 @@ function popisEfektu(efekt = {}) {
 const cooldown = (hracId, sch) => db.prepare('SELECT do_casu FROM artefakty_cd WHERE hrac_id = ? AND schopnost = ?').get(hracId, sch)?.do_casu || 0;
 const nastavCooldown = (hracId, sch, hodin) => db.prepare('INSERT INTO artefakty_cd VALUES (?, ?, ?) ON CONFLICT (hrac_id, schopnost) DO UPDATE SET do_casu = excluded.do_casu').run(hracId, sch, cas.teraz() + hodin * HODINA());
 
-module.exports = {
+// ---------- Atlas Zóny (Menu) ----------
+// Zóny, anomálie a katalóg artefaktov. Neobjavené artefakty sú skryté (len trieda a anomália).
+function atlas(hracId) {
+  const objavene = new Set(db.prepare('SELECT artefakt FROM artefakty_objavene WHERE hrac_id = ?').all(hracId).map(r => r.artefakt));
+  const T = AN().triedy, poradie = Object.keys(T);
+  const art = data.predmety.filter(p => p.kategoria === 'artefakty').sort((a, b) => poradie.indexOf(a.rarita) - poradie.indexOf(b.rarita) || a.nazov.localeCompare(b.nazov));
+  const karta = a => (objavene.has(a.id)
+    ? { id: a.id, objaveny: true, nazov: a.nazov, ikona: a.ikona, popis: a.popis, pribeh: a.pribeh, trieda: T[a.rarita], rarita: a.rarita, anomalia: data.anomaliePodlaId[a.anomalia].nazov, cena: a.cena, vaha: a.vaha, efekty: popisEfektu(a.efekt) }
+    : { id: a.id, objaveny: false, trieda: T[a.rarita], rarita: a.rarita, anomalia: data.anomaliePodlaId[a.anomalia].nazov });
+  return {
+    burka: stavBurky(),
+    anomalie: AN().anomalie.map(a => ({ id: a.id, nazov: a.nazov, ikona: a.ikona, popis: a.popis, typ: AN().odolnosti[a.typ], poskodenie: a.poskodenie, radiacia: a.radiacia })),
+    zony: AN().zony.map(z => ({
+      id: z.id, nazov: z.nazov, stanica: data.stanicePodlaId[z.stanica].nazov, povrch: z.povrch, nebezpecnost: z.nebezpecnost, popis: z.popis, radiacia: z.radiacia,
+      obnova: z.povrch ? `po radiačnej búrke (${z.poBurke} ks)` : `sama, asi každých ${z.obnovaHodin} herných hodín`,
+      anomalie: z.anomalie.map(a => ({ id: a, nazov: data.anomaliePodlaId[a].nazov, ikona: data.anomaliePodlaId[a].ikona })),
+      strazcovia: [...new Set(z.strazcovia.map(s => data.nepriateliaPodlaId[s.nepriatel].nazov))],
+      // Čo tu môže vzniknúť: objavené menom (aj s podmienkou), neobjavené len triedou.
+      artefakty: z.artefakty.map(x => { const a = inventar.def(x.id); return objavene.has(x.id)
+        ? { id: x.id, nazov: a.nazov, ikona: a.ikona, trieda: T[a.rarita], rarita: a.rarita, podmienka: [x.podmienka?.noc && 'len v noci', x.podmienka?.burka && 'len po búrke'].filter(Boolean).join(', ') || null }
+        : { id: null, nazov: '???', trieda: T[a.rarita], rarita: a.rarita }; }),
+    })),
+    artefakty: art.map(karta),
+    objavene: art.filter(a => objavene.has(a.id)).length, spolu: art.length,
+    synergie: [...AN().synergie.map(x => ({ ...x, synergia: true })), ...AN().konflikty].filter(x => x.artefakty.every(a => objavene.has(a)))
+      .map(x => ({ nazov: x.nazov, popis: x.popis, synergia: !!x.synergia, artefakty: x.artefakty.map(a => inventar.def(a).nazov) })),
+  };
+}
+
+module.exports = { atlas,
   slotyArtefaktov, naOpasku, upratOpasok, extraEfekty, urovenRadiacie, odolnost, poOdolnosti,
   aktualizuj, ozar, znizRadiaciu, ziarenieBatohu, doplnZonu, vZone, detektor, vyprava, prehladZony,
   aktualnaBurka, burkaPrebieha, udrzbaBurky, stavBurky, popisEfektu, cooldown, nastavCooldown, vytvor,

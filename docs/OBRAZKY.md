@@ -2,7 +2,7 @@
 
 > Vytvára sa automaticky príkazom `npm run obrazky`. Tabuľka pre Excel s promptmi pre AI: `docs/obrazky.csv`.
 
-**Hotovo 0 z 626** povinných obrázkov (+ 94 nepovinných).
+**Hotovo 0 z 643** povinných obrázkov (+ 94 nepovinných).
 
 ## Ako nahrať obrázok
 
@@ -15,44 +15,12 @@
 
 Štýl (pridáva sa ku každému promptu): *hand-drawn illustration, ink and colored pencils, muted earthy tones (umber, rust, olive, ash grey), post-apocalyptic Prague metro 2035, gritty, atmospheric lamp light, no text, no logos*
 
-## Predmety – `public/obrazky/predmety/` (0/269)
+## Predmety – `public/obrazky/predmety/` (0/237)
 
 Rozmer **512×512** (1:1) · kde: inventár, obchod, výbava, nálezy, dielňa
 
 | | súbor | čo | rozmer |
 |---|---|---|---|
-| ⬜ | `iskrivy_kamien` | Iskrivý kameň | 512×512 |
-| ⬜ | `skvarok` | Škvarok | 512×512 |
-| ⬜ | `kysla_perla` | Kyslá perla | 512×512 |
-| ⬜ | `tazky_kamienok` | Ťažký kamienok | 512×512 |
-| ⬜ | `mliecne_sklo` | Mliečne sklo | 512×512 |
-| ⬜ | `hrdzava_slza` | Hrdzavá slza | 512×512 |
-| ⬜ | `kostene_vlakna` | Kostené vlákna | 512×512 |
-| ⬜ | `teply_uhlik` | Teplý uhlík | 512×512 |
-| ⬜ | `bludicka` | Bludička | 512×512 |
-| ⬜ | `kamenna_koza` | Kamenná koža | 512×512 |
-| ⬜ | `spevavy_kristal` | Spevavý kryštál | 512×512 |
-| ⬜ | `medena_pavucina` | Medená pavučina | 512×512 |
-| ⬜ | `zelena_hniloba` | Zelená hniloba | 512×512 |
-| ⬜ | `sopecne_sklo` | Sopečné sklo | 512×512 |
-| ⬜ | `zrkadlovy_strep` | Zrkadlový črep | 512×512 |
-| ⬜ | `olovena_hruda` | Olovená hruda | 512×512 |
-| ⬜ | `krvavy_kristal` | Krvavý kryštál | 512×512 |
-| ⬜ | `elektricke_jadro` | Elektrické jadro | 512×512 |
-| ⬜ | `gravitacne_srdce` | Gravitačné srdce | 512×512 |
-| ⬜ | `tienova_esencia` | Tieňová esencia | 512×512 |
-| ⬜ | `fenixovo_oko` | Fénixovo oko | 512×512 |
-| ⬜ | `lovcova_zrenicka` | Lovcova zrenička | 512×512 |
-| ⬜ | `kvapka_ticha` | Kvapka ticha | 512×512 |
-| ⬜ | `pancierova_skrupina` | Pancierová škrupina | 512×512 |
-| ⬜ | `presypacie_hodiny` | Presýpacie hodiny | 512×512 |
-| ⬜ | `cierna_bublina` | Čierna bublina | 512×512 |
-| ⬜ | `fazove_klbko` | Fázové klbko | 512×512 |
-| ⬜ | `kyselinove_srdce` | Kyselinové srdce | 512×512 |
-| ⬜ | `posledny_dych` | Posledný dych | 512×512 |
-| ⬜ | `slnko_podzemia` | Slnko podzemia | 512×512 |
-| ⬜ | `srdce_burky` | Srdce búrky | 512×512 |
-| ⬜ | `kamen_mlcania` | Kameň mlčania | 512×512 |
 | ⬜ | `detektor_tikac` | Tikač | 512×512 |
 | ⬜ | `detektor_ozvena` | Ozvena | 512×512 |
 | ⬜ | `detektor_svetluska` | Svetluška | 512×512 |
@@ -290,6 +258,73 @@ Rozmer **512×512** (1:1) · kde: inventár, obchod, výbava, nálezy, dielňa
 | ⬜ | `kusa_armatura` | Kuša na armatúru | 512×512 |
 | ⬜ | `pistol_velitela` | Pištoľ veliteľa stanice | 512×512 |
 | ⬜ | `brokovnica_majstra` | Brokovnica majstra Hynka | 512×512 |
+
+## Artefakty – `public/obrazky/artefakty/` (0/32)
+
+Rozmer **512×512** (1:1) · kde: inventár, opasok, Atlas Zóny, nález v anomálii
+
+| | súbor | čo | rozmer |
+|---|---|---|---|
+| ⬜ | `iskrivy_kamien` | Iskrivý kameň | 512×512 |
+| ⬜ | `skvarok` | Škvarok | 512×512 |
+| ⬜ | `kysla_perla` | Kyslá perla | 512×512 |
+| ⬜ | `tazky_kamienok` | Ťažký kamienok | 512×512 |
+| ⬜ | `mliecne_sklo` | Mliečne sklo | 512×512 |
+| ⬜ | `hrdzava_slza` | Hrdzavá slza | 512×512 |
+| ⬜ | `kostene_vlakna` | Kostené vlákna | 512×512 |
+| ⬜ | `teply_uhlik` | Teplý uhlík | 512×512 |
+| ⬜ | `bludicka` | Bludička | 512×512 |
+| ⬜ | `kamenna_koza` | Kamenná koža | 512×512 |
+| ⬜ | `spevavy_kristal` | Spevavý kryštál | 512×512 |
+| ⬜ | `medena_pavucina` | Medená pavučina | 512×512 |
+| ⬜ | `zelena_hniloba` | Zelená hniloba | 512×512 |
+| ⬜ | `sopecne_sklo` | Sopečné sklo | 512×512 |
+| ⬜ | `zrkadlovy_strep` | Zrkadlový črep | 512×512 |
+| ⬜ | `olovena_hruda` | Olovená hruda | 512×512 |
+| ⬜ | `krvavy_kristal` | Krvavý kryštál | 512×512 |
+| ⬜ | `elektricke_jadro` | Elektrické jadro | 512×512 |
+| ⬜ | `gravitacne_srdce` | Gravitačné srdce | 512×512 |
+| ⬜ | `tienova_esencia` | Tieňová esencia | 512×512 |
+| ⬜ | `fenixovo_oko` | Fénixovo oko | 512×512 |
+| ⬜ | `lovcova_zrenicka` | Lovcova zrenička | 512×512 |
+| ⬜ | `kvapka_ticha` | Kvapka ticha | 512×512 |
+| ⬜ | `pancierova_skrupina` | Pancierová škrupina | 512×512 |
+| ⬜ | `presypacie_hodiny` | Presýpacie hodiny | 512×512 |
+| ⬜ | `cierna_bublina` | Čierna bublina | 512×512 |
+| ⬜ | `fazove_klbko` | Fázové klbko | 512×512 |
+| ⬜ | `kyselinove_srdce` | Kyselinové srdce | 512×512 |
+| ⬜ | `posledny_dych` | Posledný dych | 512×512 |
+| ⬜ | `slnko_podzemia` | Slnko podzemia | 512×512 |
+| ⬜ | `srdce_burky` | Srdce búrky | 512×512 |
+| ⬜ | `kamen_mlcania` | Kameň mlčania | 512×512 |
+
+## Anomálie – `public/obrazky/anomalie/` (0/6)
+
+Rozmer **768×768** (1:1) · kde: Atlas Zóny, karta zóny v prieskume
+
+| | súbor | čo | rozmer |
+|---|---|---|---|
+| ⬜ | `elektricka` | Iskrisko | 768×768 |
+| ⬜ | `ohniva` | Výheň | 768×768 |
+| ⬜ | `gravitacna` | Ťažisko | 768×768 |
+| ⬜ | `chemicka` | Kyselinová hmla | 768×768 |
+| ⬜ | `radiacna` | Žiarič | 768×768 |
+| ⬜ | `psychicka` | Šepot | 768×768 |
+
+## Anomálne zóny – `public/obrazky/zony/` (0/8)
+
+Rozmer **1280×720** (16:9) · kde: Atlas Zóny, prieskum (karta zóny), výsledok výpravy
+
+| | súbor | čo | rozmer |
+|---|---|---|---|
+| ⬜ | `iskriace_kolektory` | Iskriace kolektory | 1280×720 |
+| ⬜ | `horiaci_plynovod` | Horiaci plynovod | 1280×720 |
+| ⬜ | `tazka_stolna` | Ťažká štôlňa pod skalou | 1280×720 |
+| ⬜ | `kysla_krypta` | Kyslá krypta | 1280×720 |
+| ⬜ | `petrinske_zrkadla` | Petřín – Krivé zrkadlá | 1280×720 |
+| ⬜ | `letenska_plan` | Letenská pláň | 1280×720 |
+| ⬜ | `spalene_stare_mesto` | Spálené Staré Mesto | 1280×720 |
+| ⬜ | `zizkovsky_ziaric` | Žižkovská veža – Žiarič | 1280×720 |
 
 ## Nepriatelia – `public/obrazky/nepriatelia/` (0/10)
 
@@ -836,7 +871,7 @@ Rozmer **128×128** (1:1) · kde: postava
 | ⬜ | `skill-vyjednavanie` | Vyjednávanie | 128×128 |
 | ⬜ | `skill-vsimavost` | Všímavosť | 128×128 |
 
-## Rozhranie – `public/obrazky/ui/` (0/18)
+## Rozhranie – `public/obrazky/ui/` (0/21)
 
 Rozmer **podľa riadku** (podľa riadku) · kde: podľa riadku
 
@@ -860,3 +895,6 @@ Rozmer **podľa riadku** (podľa riadku) · kde: podľa riadku
 | ⬜ | `nova-uroven` | nova-uroven | 1024×576 |
 | ⬜ | `opustena-stanica` | opustena-stanica | 1280×720 |
 | ⬜ | `stanica-vseobecna` | stanica-vseobecna | 1280×720 |
+| ⬜ | `burka` | burka | 1280×400 |
+| ⬜ | `atlas-zony` | atlas-zony | 1280×400 |
+| ⬜ | `opasok-slot` | opasok-slot | 256×256 |
