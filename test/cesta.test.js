@@ -40,14 +40,17 @@ test('nález a odbočka: korisť z nálezu ide do batohu, odbočka sa prechádza
   db.prepare('UPDATE aktivity SET data = ? WHERE id = ?').run(JSON.stringify(d), a.id);
   const m = d.miestnost, s0 = m.schranky[0];
   assert.ok(s0, 'v miestnosti je aspoň jedna schránka');
-  assert.match(cesta.miestnost(q(p), { akcia: 'otvor', id: s0.id }).chyba || '', /bližšie|prehľadané/);
-  const sused = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [s0.x + dx, s0.y + dy]).find(([x, y]) => m.mapa[y][x] === '.');
-  assert.ok(cesta.miestnost(q(p), { akcia: 'chod', x: sused[0], y: sused[1] }).ok);
+  const blizko = Math.max(Math.abs(m.hrac[0] - s0.x), Math.abs(m.hrac[1] - s0.y)) <= 1;
+  if (!blizko) {
+    assert.match(cesta.miestnost(q(p), { akcia: 'otvor', id: s0.id }).chyba || '', /bližšie/);
+    const sused = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [s0.x + dx, s0.y + dy]).find(([x, y]) => '.~=U'.includes(m.mapa[y]?.[x]));
+    assert.ok(cesta.miestnost(q(p), { akcia: 'chod', x: sused[0], y: sused[1] }).ok);
+  }
   assert.ok(cesta.miestnost(q(p), { akcia: 'otvor', id: s0.id }).ok);
   assert.ok(cesta.miestnost(q(p), { akcia: 'otvor', id: s0.id }).chyba, 'schránka sa otvára len raz');
-  assert.ok(cesta.miestnost(q(p), { akcia: 'chod', x: 5, y: 0 }).chyba, 'cez stenu sa nedá');
-  assert.match(cesta.miestnost(q(p), { akcia: 'odist' }).chyba || 'ok', /vchodu|ok/);
-  assert.ok(cesta.miestnost(q(p), { akcia: 'chod', x: m.vchod[0] + 1, y: m.vchod[1] }).ok);
+  assert.ok(cesta.miestnost(q(p), { akcia: 'chod', x: 0, y: 0 }).chyba, 'do steny sa nedá');
+  const spat = cesta.miestnost(q(p), { akcia: 'chod', x: m.vchod[0] + 1, y: m.vchod[1] });
+  assert.ok(spat.ok, spat.chyba + ' ' + m.rozlozenie);
   assert.ok(cesta.miestnost(q(p), { akcia: 'odist' }).ok);
   const po = akt(p);
   assert.equal(po.stav, 'prebieha');
@@ -137,4 +140,29 @@ test('stará cesta (bez bodov) sa dokončí pôvodne', () => {
   db.prepare("INSERT INTO aktivity (hrac_id, typ, stanica, data, zaciatok, koniec, stav) VALUES (?, 'cesta', 'andel', ?, ?, 0, 'prebieha')").run(p.hrac_id, JSON.stringify({ ciel: 'karlovo_namesti', dc: 10 }), t);
   assert.ok(cesta.dalej(q(p)).ok);
   assert.equal(q(p).stanica, 'karlovo_namesti');
+});
+
+test('priestory frakcií na stanici a príspevky frakcii s denným limitom', () => {
+  const mapa = require('../server/logika/mapa');
+  const frakcie = require('../server/logika/frakcie');
+  const M = require('../public/js/spolocne/stanica-mriezka.mjs');
+  const pr = mapa.priestoryFrakcii('mustek');
+  assert.ok(pr.some(x => x.frakcia === 'cech' && x.typ === 'sidlo'), 'Můstek má sídlo Cechu');
+  assert.ok(mapa.izby('mustek').includes('frakcia:cech'));
+  // Stavby nesmú do slotov miestností.
+  const m = M.rozlozenie('mustek', mapa.izby('mustek'));
+  for (const [sx, sy] of M.SLOTY) assert.ok(!M.miestoNaStavbu(m, sx, sy), 'slot miestnosti nie je miesto na stavbu');
+  const p = na(novaPostava(), 'mustek');
+  db.prepare('UPDATE postavy SET naboje = 1000 WHERE hrac_id = ?').run(p.hrac_id);
+  const pred = frakcie.reputacia(p.hrac_id, 'cech');
+  assert.ok(frakcie.prispej(q(p), 'cech', 10).chyba, 'pod minimum nie');
+  assert.ok(frakcie.prispej(q(p), 'cech', 50).ok);
+  assert.equal(frakcie.reputacia(p.hrac_id, 'cech'), pred + 2);
+  const max = data.frakcieSubor.priestoryPravidla.maxRepZaDen;
+  frakcie.prispej(q(p), 'cech', 10000);
+  assert.equal(frakcie.reputacia(p.hrac_id, 'cech'), pred + max, 'denný limit');
+  assert.ok(frakcie.prispej(q(p), 'cech', 100).chyba, 'nad limit nie');
+  assert.ok(frakcie.prispej(q(p), 'ruda_zastava', 100).chyba || !mapa.priestoryFrakcii('mustek').some(x => x.frakcia === 'ruda_zastava'), 'frakcia bez priestoru na stanici nie');
+  const v = frakcie.priestor(q(p), 'cech');
+  assert.equal(v.prispevok.zostava, 0);
 });

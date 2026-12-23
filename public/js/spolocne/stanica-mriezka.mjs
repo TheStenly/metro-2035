@@ -5,11 +5,11 @@
 //
 // Kódy dlaždíc: k = koľaj, t = ústie tunela, h = hrana nástupišťa, p = nástupište, s = stĺp, r = podlaha miestnosti.
 
-export const SIRKA = 17, VYSKA = 11;
-// Sloty miestností (x, y, šírka, výška): 4 hore a 4 dole, medzi nimi chodba v riadku 5.
-const SLOTY = [[1, 3, 3, 2], [5, 3, 3, 2], [9, 3, 3, 2], [13, 3, 3, 2], [1, 6, 3, 2], [5, 6, 3, 2], [9, 6, 3, 2], [13, 6, 3, 2]];
+export const SIRKA = 21, VYSKA = 11;
+// Sloty miestností (x, y, šírka, výška): 5 hore a 5 dole, medzi nimi chodba v riadku 5.
+export const SLOTY = [[1, 3, 3, 2], [5, 3, 3, 2], [9, 3, 3, 2], [13, 3, 3, 2], [17, 3, 3, 2], [1, 6, 3, 2], [5, 6, 3, 2], [9, 6, 3, 2], [13, 6, 3, 2], [17, 6, 3, 2]];
 // Predvolené miesta stavieb (pri hranách nástupišťa, mimo stĺpov a miestností).
-export const MIESTA_STAVIEB = [[1, 1], [4, 1], [7, 1], [10, 1], [13, 1], [16, 1], [1, 9], [4, 9], [7, 9], [10, 9], [13, 9], [16, 9], [0, 5], [16, 5], [4, 2], [12, 8]];
+export const MIESTA_STAVIEB = [[1, 1], [4, 1], [7, 1], [10, 1], [13, 1], [16, 1], [1, 9], [4, 9], [7, 9], [10, 9], [13, 9], [16, 9], [19, 1], [19, 9], [4, 2], [12, 8]];
 
 // Jednoduchý deterministický generátor (z ID stanice).
 function seed(text) {
@@ -18,7 +18,7 @@ function seed(text) {
   return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
 }
 
-// izby = zoznam ID priestorov (najviac 8, v poradí dôležitosti). Vráti mriežku a polohy miestností.
+// izby = zoznam ID priestorov (najviac 10, v poradí dôležitosti). Vráti mriežku a polohy miestností.
 export function rozlozenie(stanicaId, izby = []) {
   const r = seed(stanicaId);
   const d = Array.from({ length: VYSKA }, (_, y) => Array.from({ length: SIRKA }, (_, x) => {
@@ -43,8 +43,10 @@ export function rozlozenie(stanicaId, izby = []) {
 // Dá sa na dlaždicu stúpiť? (Stavby a stĺpy sú prekážky, miestnosti sú priechodné.)
 export const priechodna = (m, x, y, prekazky = new Set()) => x >= 0 && y >= 0 && x < m.sirka && y < m.vyska && ['p', 'h', 'r'].includes(m.dlazdice[y][x]) && !prekazky.has(`${x},${y}`);
 // Dá sa sem postaviť stavba? (voľné nástupište, nie miestnosť, nie chodba v strede, nie obsadené)
+// Stavby nesmú ani do voľných slotov miestností – keď stanica získa nový priestor (napr. frakcie), miestnosť sa tam zmestí.
+const vSlote = (x, y) => SLOTY.some(([sx, sy, w, h]) => x >= sx && x < sx + w && y >= sy && y < sy + h);
 export const miestoNaStavbu = (m, x, y, obsadene = new Set()) => x >= 0 && y >= 0 && x < m.sirka && y < m.vyska
-  && ['p', 'h'].includes(m.dlazdice[y][x]) && !obsadene.has(`${x},${y}`);
+  && ['p', 'h'].includes(m.dlazdice[y][x]) && !vSlote(x, y) && !obsadene.has(`${x},${y}`);
 
 // Najkratšia cesta po mriežke (BFS, 4 smery). Vráti zoznam krokov [[x, y], …] bez štartu, alebo null.
 export function cesta(m, z, ciel, prekazky = new Set(), doSusedstva = false) {

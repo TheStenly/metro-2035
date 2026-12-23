@@ -5,6 +5,8 @@
 // Poloha postavičky je len v prehliadači (sessionStorage) – chôdza po stanici nič nemení v hre.
 import { esc, portret, hlaska } from '../ui.js';
 import { akcia } from '../main.js';
+import { api } from '../api.js';
+import { investicie } from './sprava.js';
 import { rozlozenie, cesta, priechodna, miestoNaStavbu } from '../spolocne/stanica-mriezka.mjs';
 
 let panel = null;        // otvorený panel: { typ: 'izba' | 'tunel' | 'stavba' | 'udalosti' | 'clovek', id }
@@ -63,7 +65,8 @@ export function mriezkaHtml(s, panely) {
   }).join('')).join('');
   const izby = Object.entries(m.miestnosti).map(([id, r]) => {
     const info = M.miesta[id] || { nazov: id, ikona: '•' }, tam = ludia.filter(n => n.miesto.id === id).length;
-    return `<button class="izba izba-${id} ${panel?.typ === 'izba' && panel.id === id ? 'aktivna' : ''}" data-izba="${id}" style="grid-area:${ga(r.x, r.y, r.w, r.h)}">
+    const fr = id.startsWith('frakcia:');
+    return `<button class="izba izba-${id.replace(':', '-')} ${fr ? `izba-frakcia typ-${esc(info.typ)}` : ''} ${panel?.typ === 'izba' && panel.id === id ? 'aktivna' : ''}" data-izba="${id}" style="grid-area:${ga(r.x, r.y, r.w, r.h)}${fr && info.farba ? `;--f:${info.farba}` : ''}">
       <span class="izba-stitok"><i>${esc(info.ikona)}</i>${esc(info.nazov)}${tam ? ` <b>${tam}</b>` : ''}</span></button>`;
   }).join('');
   const pulty = Object.entries(m.miestnosti).map(([id, r]) => `<span class="pult" style="grid-area:${ga(r.stred[0], r.stred[1])}">${esc((M.miesta[id] || {}).ikona || '•')}</span>`).join('');
@@ -73,18 +76,19 @@ export function mriezkaHtml(s, panely) {
   const hrac = `<span class="hrac-token" id="hracToken" style="grid-area:${ga(ja[0], ja[1])}"><i></i></span>`;
   // Panel (spodná zásuvka) – obsah z rovnakých sekcií ako pohľad „Život na stanici“.
   let obsahPanela = '';
-  if (panel?.typ === 'izba') obsahPanela = (panely.izby[panel.id] || panely.izbaInfo)(panel.id, ludia.filter(n => n.miesto.id === panel.id));
+  if (panel?.typ === 'izba') obsahPanela = (panely.izby[panel.id] || (panel.id.startsWith('frakcia:') ? panely.frakcia : panely.izbaInfo))(panel.id, ludia.filter(n => n.miesto.id === panel.id || (panel.id.startsWith('frakcia:') && n.frakcia === panel.id.slice(8))));
+  else if (panel?.typ === 'stavat') obsahPanela = '<section class="karta" id="panelStavat"><h3>🔨 Stavby stanice</h3><p class="slabe">Načítavam…</p></section>';
   else if (panel?.typ === 'tunel') obsahPanela = panely.cestovanie();
   else if (panel?.typ === 'udalosti') obsahPanela = panely.udalosti();
   else if (panel?.typ === 'stavba') {
     const v = stavby.find(x => x.id === panel.id);
     obsahPanela = v ? `<section class="karta"><h3>${esc(v.ikona)} ${esc(v.nazov)}</h3><p>${v.stavia ? 'Stavia sa.' : `Úroveň ${v.uroven}.`} Čo robí, nájdeš v Správe stanice → Investície.</p>
-      ${M.mozeStavat ? `<button class="hlavne" data-presun-stavbu="${v.id}">${presuvam === v.id ? 'Zrušiť presun' : '↔ Presunúť na iné miesto'}</button>${presuvam === v.id ? '<p class="slabe"><small>Ťukni na zvýraznené voľné políčko nástupišťa.</small></p>' : ''}` : ''}</section>` : '';
+      ${M.mozeStavat ? `<button class="vedlajsie" data-grid-stavat>🔨 Vylepšiť / stavať ďalšie</button> <button class="hlavne" data-presun-stavbu="${v.id}">${presuvam === v.id ? 'Zrušiť presun' : '↔ Presunúť na iné miesto'}</button>${presuvam === v.id ? '<p class="slabe"><small>Ťukni na zvýraznené voľné políčko nástupišťa.</small></p>' : ''}` : ''}</section>` : '';
   }
   return `<section class="stanica-grid karta">
     <div class="grid-hud">
       <span class="grid-titul"><b>${esc(st.nazov)}</b><small>${ludia.length} ľudí · ${s.hodiny?.noc ? '🌙 noc' : '☀️ deň'}</small></span>
-      <span class="grid-tlacidla"><button class="maly vedlajsie" data-grid-udalosti>📻 Udalosti</button><button class="maly vedlajsie" data-otvor-mapu>🗺 Mapa</button></span>
+      <span class="grid-tlacidla">${M.mozeStavat ? '<button class="maly vedlajsie" data-grid-stavat>🔨 Stavať</button>' : ''}<button class="maly vedlajsie" data-grid-udalosti>📻 Udalosti</button><button class="maly vedlajsie" data-otvor-mapu>🗺 Mapa</button></span>
     </div>
     <div class="grid-ram"><div class="grid-stanica ${svisle() ? 'svisle' : ''}" id="gridStanica" style="--w:${svisle() ? m.vyska : m.sirka};--h:${svisle() ? m.sirka : m.vyska}">${bunky}${izby}${pulty}${tunely}${stavbyHtml}${ludiaHtml}${hrac}</div></div>
     <p class="slabe grid-napoveda"><small>Ťukni kam chceš ísť. Miestnosť otvorí jej panel, človek jeho profil, 🚇 tunel cestovanie.${M.mozeStavat ? ' Stavby môžeš presúvať.' : ''}</small></p>
@@ -144,5 +148,13 @@ export function napojMriezku(s, prekresli, otvorPostavu) {
   }; });
   document.querySelectorAll('[data-zavri-panel]').forEach(b => { b.onclick = () => { panel = null; presuvam = null; prekresli(); }; });
   document.querySelectorAll('[data-grid-udalosti]').forEach(b => { b.onclick = () => otvor(panel?.typ === 'udalosti' ? null : { typ: 'udalosti' }); });
+  document.querySelectorAll('[data-grid-stavat]').forEach(b => { b.onclick = () => otvor({ typ: 'stavat' }); });
+  // Panel „Stavať“: rovnaké investície ako v Správe stanice (rovnaké API), nová stavba sa objaví na nástupišti.
+  const ps = document.getElementById('panelStavat');
+  if (ps) api('GET', '/sprava').then(d => {
+    if (!document.getElementById('panelStavat')) return;
+    ps.innerHTML = `<h3>🔨 Stavby stanice <small class="slabe">pokladnica 💰 ${d.rozpocet}</small></h3>${investicie(d)}`;
+    ps.querySelectorAll('[data-stavba]').forEach(x => { x.onclick = () => { x.disabled = true; akcia('/sprava/stavba', { stavba: x.dataset.stavba, dokupit: !!x.dataset.dokupit }, r => r.sprava); }; });
+  }).catch(e => { ps.innerHTML = `<p class="chyba">${esc(e.message)}</p>`; });
   document.querySelectorAll('[data-presun-stavbu]').forEach(b => { b.onclick = () => { presuvam = presuvam === b.dataset.presunStavbu ? null : b.dataset.presunStavbu; prekresli(); }; });
 }

@@ -993,7 +993,7 @@ body.mapa-otvorena { overflow: hidden; }
 .grid-tlacidla { display: flex; gap: 0.3rem; }
 .grid-ram { overflow-x: auto; margin: 0 -0.3rem; padding: 0 0.3rem 0.2rem; }
 .grid-stanica { --t: clamp(19px, calc((100vw - 3rem) / var(--w)), 46px); display: grid; grid-template-columns: repeat(var(--w), var(--t)); grid-template-rows: repeat(var(--h), var(--t)); width: max-content; margin: 0 auto; border: 2px solid #2a2622; border-radius: 3px; background: #121110; box-shadow: inset 0 0 30px rgba(0,0,0,0.7); position: relative; }
-@media (min-width: 900px) { .grid-stanica { --t: clamp(30px, calc((min(100vw, 1180px) - 6rem) / var(--w)), 52px); } body[data-sekcia="stanica"] main:has(.stanica-grid) { max-width: 1000px; } }
+@media (min-width: 900px) { .grid-stanica { --t: clamp(28px, calc((min(100vw, 1000px) - 5rem) / var(--w)), 52px); } body[data-sekcia="stanica"] main:has(.stanica-grid) { max-width: 1000px; } }
 .d { display: block; }
 .d-k { background: repeating-linear-gradient(90deg, #1a1816 0 6px, #2b2620 6px 8px), #1a1816; box-shadow: inset 0 3px 0 #4a3d2c, inset 0 -3px 0 #4a3d2c; }
 .d-t { background: radial-gradient(circle at 50% 50%, #000 40%, #1a1816 70%); }
@@ -1097,3 +1097,23 @@ body.mapa-otvorena { overflow: hidden; }
 .skrysa .pruh { margin-bottom: 0.4rem; }
 .ml-ukryt circle { fill: #2a2119; stroke: var(--mosadz); stroke-width: 1.5; }
 .ml-ukryt text { font-size: 11px; }
+
+/* Vybavenie úkrytu */
+.vybavenie-ukrytu .miestnost { margin-bottom: 0.6rem; }
+.mb.kus { background: #3a3027; box-shadow: inset 0 0 0 1px var(--mosadz); }
+.mb.moze-stavat { background-color: rgba(113,132,92,0.35); box-shadow: inset 0 0 0 2px var(--mach); animation: pulz 1.4s ease-in-out infinite; cursor: pointer; }
+.vybavenie-ukrytu .mb:disabled { opacity: 1; }
+.umiestnovanie { color: var(--mach); font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+.kusy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+@media (min-width: 640px) { .kusy { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kus-karta { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.45rem 0.55rem; border: 1px solid #3a352f; border-left: 3px solid #5a544c; border-radius: 3px; background: rgba(0,0,0,0.2); }
+.kus-karta.postaveny { border-left-color: var(--mosadz); }
+.kus-karta.zamknuty { opacity: 0.55; }
+.kus-karta small { color: #b8ae9d; }
+.kus-karta .tlacidla { margin-top: 0.3rem; }
+/* Priestory frakcií na stanici */
+.izba.izba-frakcia { border-color: color-mix(in srgb, var(--f, var(--mosadz)) 70%, #4d4339); background: linear-gradient(180deg, color-mix(in srgb, var(--f, var(--mosadz)) 22%, transparent), rgba(0,0,0,0.25)); }
+.izba.izba-frakcia.typ-sidlo { border-width: 2px; }
+.izba.izba-frakcia .izba-stitok { color: var(--text); }
+.frakcia-priestor { border-top: 3px solid var(--f); }
+.frakcia-rep { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0.4rem 0; font-size: 0.88rem; }

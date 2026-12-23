@@ -2,15 +2,331 @@
   "_poznamka": "Úkryt hráča v tuneli. Postaví sa na políčku 'U' v odbočke (data/miestnosti.json). Hráč má najviac 'max' úkrytov. Pri každej ceste týmto úsekom tunela je úkryt jednou zo zastávok. Úrovne: cena vylepšenia (náboje + suroviny z batohu), skrýša (kg), odpočinok (koľko % životov vráti, či zastaví krvácanie, o koľko zníži ožiarenie; cooldown v herných hodinách), ochrana (% – o toľko menšia šanca na vykradnutie). Vykradnutie: za každý deň bez návštevy šanca 'sancaZaDen' × (1 − ochrana/100); zlodeji zoberú 'podiel' z každého druhu vecí v skrýši.",
   "max": 1,
   "urovne": [
-    { "uroven": 1, "nazov": "Provizórny úkryt", "popis": "Plachta, matrac z handier a pár debien. Lepšie ako nič.", "ikona": "⛺",
-      "cena": { "naboje": 25, "suroviny": { "textil": 4, "drevo": 3, "srot": 4 } },
-      "skrysaKg": 15, "odpocinok": { "zivoty": 30, "krvacanie": true, "radiacia": 0, "cooldownHodin": 6, "minut": 1 }, "ochrana": 0 },
-    { "uroven": 2, "nazov": "Zabezpečený úkryt", "popis": "Plechové dvere so zámkom, pasca na drôte a poriadne lôžko.", "ikona": "🏕",
-      "cena": { "naboje": 60, "suroviny": { "plech": 6, "spojovaci": 6, "drot": 3, "textil": 2 } },
-      "skrysaKg": 35, "odpocinok": { "zivoty": 50, "krvacanie": true, "radiacia": 5, "cooldownHodin": 5, "minut": 1 }, "ochrana": 50 },
-    { "uroven": 3, "nazov": "Opevnený úkryt", "popis": "Zabarikádovaný vchod, filter na vzduch a skrýša v stene, o ktorej nikto nevie.", "ikona": "🏰",
-      "cena": { "naboje": 140, "suroviny": { "ocel": 4, "filtracne_vlozky": 1, "tesnenia": 2, "kabel": 2, "spojovaci": 8 } },
-      "skrysaKg": 70, "odpocinok": { "zivoty": 75, "krvacanie": true, "radiacia": 15, "cooldownHodin": 4, "minut": 1 }, "ochrana": 85 }
+    {
+      "uroven": 1,
+      "nazov": "Provizórny úkryt",
+      "popis": "Plachta, matrac z handier a pár debien. Lepšie ako nič.",
+      "ikona": "⛺",
+      "cena": {
+        "naboje": 25,
+        "suroviny": {
+          "textil": 4,
+          "drevo": 3,
+          "srot": 4
+        }
+      },
+      "skrysaKg": 15,
+      "odpocinok": {
+        "zivoty": 30,
+        "krvacanie": true,
+        "radiacia": 0,
+        "cooldownHodin": 6,
+        "minut": 1
+      },
+      "ochrana": 0,
+      "vybavenieMax": 2
+    },
+    {
+      "uroven": 2,
+      "nazov": "Zabezpečený úkryt",
+      "popis": "Plechové dvere so zámkom, pasca na drôte a poriadne lôžko.",
+      "ikona": "🏕",
+      "cena": {
+        "naboje": 60,
+        "suroviny": {
+          "plech": 6,
+          "spojovaci": 6,
+          "drot": 3,
+          "textil": 2
+        }
+      },
+      "skrysaKg": 35,
+      "odpocinok": {
+        "zivoty": 50,
+        "krvacanie": true,
+        "radiacia": 5,
+        "cooldownHodin": 5,
+        "minut": 1
+      },
+      "ochrana": 50,
+      "vybavenieMax": 4
+    },
+    {
+      "uroven": 3,
+      "nazov": "Opevnený úkryt",
+      "popis": "Zabarikádovaný vchod, filter na vzduch a skrýša v stene, o ktorej nikto nevie.",
+      "ikona": "🏰",
+      "cena": {
+        "naboje": 140,
+        "suroviny": {
+          "ocel": 4,
+          "filtracne_vlozky": 1,
+          "tesnenia": 2,
+          "kabel": 2,
+          "spojovaci": 8
+        }
+      },
+      "skrysaKg": 70,
+      "odpocinok": {
+        "zivoty": 75,
+        "krvacanie": true,
+        "radiacia": 15,
+        "cooldownHodin": 4,
+        "minut": 1
+      },
+      "ochrana": 85,
+      "vybavenieMax": 6
+    }
   ],
-  "lupez": { "sancaZaDen": 0.15, "podiel": 0.4 }
+  "lupez": {
+    "sancaZaDen": 0.15,
+    "podiel": 0.4
+  },
+  "_poznamkaVybavenie": "Vybavenie úkrytu: hráč ho stavia na voľné políčka podlahy v miestnosti úkrytu (mriežka podľa data/miestnosti.json). Úroveň úkrytu určuje, koľko kusov vybavenia sa zmestí ('vybavenieMax' v úrovni) a od ktorej úrovne sa dá daný kus postaviť ('odUrovne'). Každý kus má úrovne s cenou (náboje + suroviny z batohu) a účinkom, ktorý sa pripočíta k úkrytu: skrysaKg, ochrana (%), odpocinokZivoty (%), odpocinokRadiacia, cooldown (o koľko herných hodín kratšie čakanie na odpočinok). Účinky sa sčítajú; ochrana najviac 95 %, odpočinok najviac 100 % životov, čakanie najmenej 1 h.",
+  "vybavenie": [
+    {
+      "id": "lozko",
+      "nazov": "Lôžko",
+      "ikona": "🛏",
+      "popis": "Rám z paliet a matrac. Na tvrdej zemi sa nevyspíš.",
+      "odUrovne": 1,
+      "urovne": [
+        {
+          "cena": {
+            "naboje": 10,
+            "suroviny": {
+              "drevo": 3,
+              "textil": 3
+            }
+          },
+          "ucinok": {
+            "odpocinokZivoty": 10
+          }
+        },
+        {
+          "cena": {
+            "naboje": 30,
+            "suroviny": {
+              "pruzina": 2,
+              "textil": 4,
+              "drevo": 2
+            }
+          },
+          "ucinok": {
+            "odpocinokZivoty": 20,
+            "cooldown": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "truhla",
+      "nazov": "Truhlica",
+      "ikona": "🧰",
+      "popis": "Kovová debna na veci, ktoré nechceš nosiť.",
+      "odUrovne": 1,
+      "urovne": [
+        {
+          "cena": {
+            "naboje": 10,
+            "suroviny": {
+              "plech": 3,
+              "spojovaci": 2
+            }
+          },
+          "ucinok": {
+            "skrysaKg": 15
+          }
+        },
+        {
+          "cena": {
+            "naboje": 35,
+            "suroviny": {
+              "zelezo": 4,
+              "spojovaci": 4
+            }
+          },
+          "ucinok": {
+            "skrysaKg": 35
+          }
+        }
+      ]
+    },
+    {
+      "id": "pasca",
+      "nazov": "Pasca na drôte",
+      "ikona": "🪤",
+      "popis": "Natiahnutý drôt s plechovkami a niečím ostrým. Zlodeji radšej idú inam.",
+      "odUrovne": 1,
+      "urovne": [
+        {
+          "cena": {
+            "naboje": 15,
+            "suroviny": {
+              "drot": 2,
+              "plech": 1
+            }
+          },
+          "ucinok": {
+            "ochrana": 20
+          }
+        },
+        {
+          "cena": {
+            "naboje": 40,
+            "suroviny": {
+              "drot": 3,
+              "pruzina": 2,
+              "srot": 3
+            }
+          },
+          "ucinok": {
+            "ochrana": 35
+          }
+        }
+      ]
+    },
+    {
+      "id": "ohnisko",
+      "nazov": "Ohnisko",
+      "ikona": "🔥",
+      "popis": "Kruh z kameňov a plechový komín do vetracej šachty. Teplo a horúce jedlo.",
+      "odUrovne": 2,
+      "urovne": [
+        {
+          "cena": {
+            "naboje": 20,
+            "suroviny": {
+              "srot": 3,
+              "drevo": 4
+            }
+          },
+          "ucinok": {
+            "odpocinokZivoty": 10,
+            "cooldown": 1
+          }
+        },
+        {
+          "cena": {
+            "naboje": 45,
+            "suroviny": {
+              "plech": 3,
+              "zelezo": 2,
+              "drevo": 4
+            }
+          },
+          "ucinok": {
+            "odpocinokZivoty": 15,
+            "cooldown": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "filter",
+      "nazov": "Vzduchový filter",
+      "ikona": "🌀",
+      "popis": "Ventilátor s uhlíkovou vložkou. Pri spánku sa telo čistí od žiarenia.",
+      "odUrovne": 2,
+      "urovne": [
+        {
+          "cena": {
+            "naboje": 30,
+            "suroviny": {
+              "filtracne_uhlie": 1,
+              "kabel": 1,
+              "plech": 2
+            }
+          },
+          "ucinok": {
+            "odpocinokRadiacia": 10
+          }
+        },
+        {
+          "cena": {
+            "naboje": 70,
+            "suroviny": {
+              "filtracne_vlozky": 1,
+              "elektronika": 1,
+              "tesnenia": 1
+            }
+          },
+          "ucinok": {
+            "odpocinokRadiacia": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "svetlo",
+      "nazov": "Lampy",
+      "ikona": "🏮",
+      "popis": "Pár lámp na batériách. Kto chodí v tme, vidí svetlo a obíde ho.",
+      "odUrovne": 2,
+      "urovne": [
+        {
+          "cena": {
+            "naboje": 20,
+            "suroviny": {
+              "baterie": 1,
+              "kabel": 1,
+              "sklo": 1
+            }
+          },
+          "ucinok": {
+            "ochrana": 10
+          }
+        },
+        {
+          "cena": {
+            "naboje": 45,
+            "suroviny": {
+              "baterie": 2,
+              "elektronika": 1,
+              "kabel": 1
+            }
+          },
+          "ucinok": {
+            "ochrana": 20,
+            "cooldown": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "barikada",
+      "nazov": "Barikáda pri vchode",
+      "ikona": "🧱",
+      "popis": "Vrecia s pieskom a plechy. Nikto sa dnu nedostane potichu.",
+      "odUrovne": 3,
+      "urovne": [
+        {
+          "cena": {
+            "naboje": 50,
+            "suroviny": {
+              "ocel": 2,
+              "plech": 4,
+              "textil": 3
+            }
+          },
+          "ucinok": {
+            "ochrana": 25
+          }
+        },
+        {
+          "cena": {
+            "naboje": 90,
+            "suroviny": {
+              "ocel": 4,
+              "spojovaci": 6
+            }
+          },
+          "ucinok": {
+            "ochrana": 40,
+            "skrysaKg": 10
+          }
+        }
+      ]
+    }
+  ]
 }

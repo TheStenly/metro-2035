@@ -97,7 +97,7 @@ function stav(hracId) {
     ludia: npc.katalog(p),
     rekruti: rekruti.prehlad(p),
     klebetyCena: npc.cenaKlebiet(p.stanica),
-    ktoKde: require('../logika/den').naStanicke(p.stanica, hracId).map(g => ({ miesto: g.miesto, ludia: g.ludia.map(x => ({ id: x.id, meno: x.meno, portret: x.portret, text: x.text, ikona: x.ikona, spi: x.spi, pozna: x.pozna, povolanie: data.npcPodlaId[x.id]?.povolanie || null })) })),
+    ktoKde: require('../logika/den').naStanicke(p.stanica, hracId).map(g => ({ miesto: g.miesto, ludia: g.ludia.map(x => ({ id: x.id, meno: x.meno, portret: x.portret, text: x.text, ikona: x.ikona, spi: x.spi, pozna: x.pozna, povolanie: data.npcPodlaId[x.id]?.povolanie || null, frakcia: data.npcPodlaId[x.id]?.frakcia || null })) })),
     osadnici: require('../logika/obsadenie').verbovaniePrehlad(p),
     obyvatelia: require('../logika/obyvatelia').prehlad(hracId, p.stanica),
     kronika: loot.posledneNalezy(10).map(n => ({ cas: n.cas, hrac: n.meno, predmet: data.predmetyPodlaId[n.definicia]?.nazov, ikona: data.predmetyPodlaId[n.definicia]?.ikona,
@@ -158,6 +158,7 @@ r.post('/cesta/dalej', vyzadujPrihlasenie, akcia(p => cesta.dalej(p)));
 r.post('/cesta/volba', vyzadujPrihlasenie, akcia((p, b) => cesta.volba(p, b.volba)));
 r.post('/cesta/miestnost', vyzadujPrihlasenie, akcia((p, b) => cesta.miestnost(p, b)));
 r.post('/cesta/skrysa', vyzadujPrihlasenie, akcia((p, b) => cesta.skrysa(p, b)));
+r.post('/cesta/ukryt', vyzadujPrihlasenie, akcia((p, b) => cesta.stavbaUkrytu(p, b)));
 // Mapa: vlastné značky hráča a rozmiestnenie stavieb na mriežke stanice.
 const mapa = require('../logika/mapa');
 r.post('/mapa/znacka', vyzadujPrihlasenie, akcia((p, b) => mapa.pridajZnacku(p.hrac_id, b)));
@@ -228,6 +229,7 @@ r.get('/atlas', vyzadujPrihlasenie, (req, res) => res.json(require('../logika/ar
 r.get('/uspechy', vyzadujPrihlasenie, (req, res) => res.json(require('../logika/uspechy').prehlad(req.hracId)));
 r.post('/postava/vzhlad', vyzadujPrihlasenie, akcia((p, b) => postava.zmenVzhlad(p, b.vzhlad)));
 r.post('/frakcie/vstup', vyzadujPrihlasenie, akcia(naStanici(p => require('../logika/clenstvo').vstup(p))));
+r.post('/frakcie/prispej', vyzadujPrihlasenie, akcia(naStanici((p, b) => require('../logika/frakcie').prispej(p, b.frakcia, b.naboje))));
 r.post('/frakcie/odchod', vyzadujPrihlasenie, akcia(p => require('../logika/clenstvo').odchod(p)));
 r.post('/sprava/rada/vstup', vyzadujPrihlasenie, spr(p => sprava.vstupDoRady(p)));
 r.post('/sprava/rada/odstup', vyzadujPrihlasenie, spr(p => sprava.odstupZRady(p)));

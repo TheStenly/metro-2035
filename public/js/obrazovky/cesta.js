@@ -143,8 +143,35 @@ export function poslednaCesta(s) {
     <ol class="zaznam">${p.zaznam.map(z => `<li><i>${z.ikona}</i><span>${esc(z.text)}</span></li>`).join('')}</ol></details>`;
 }
 
+// ---------- Vybavenie úkrytu: mriežka miestnosti + kusy (lôžko, truhlica, pasca…) ----------
+function vybavenieHtml(u) {
+  const g = u.mriezka, kusy = Object.fromEntries(g.vybavenie.map(v => [`${v.x},${v.y}`, v]));
+  const kod = { '#': 'stena', '.': 'podlaha', 'x': 'prekazka', 'D': 'vchod', '~': 'voda', '=': 'kolaje', 'U': 'ukryt' };
+  const volne = (c, k) => '.~='.includes(c) && !kusy[k];
+  const bunky = g.mapa.map((r, y) => [...r].map((c, x) => {
+    const k = `${x},${y}`, v = kusy[k], moze = umiestnujem && volne(c, k);
+    return `<button class="mb mb-${kod[c] || 'podlaha'} ${v ? 'kus' : ''} ${moze ? 'moze-stavat' : ''}" data-uk="${x},${y}" ${v ? `data-uk-kus="${v.kus}" title="${esc(v.nazov)} ${v.uroven}"` : ''} ${umiestnujem && !moze ? 'disabled' : ''}>${v ? `<span>${esc(v.ikona)}</span>` : c === 'U' ? `<span>${esc(u.ikona)}</span>` : c === 'D' ? '<span>🚪</span>' : ''}</button>`;
+  }).join('')).join('');
+  const plne = u.vybaveniePocet >= u.vybavenieMax;
+  return `<section class="karta vybavenie-ukrytu" id="vybavenieUkrytu"><h3>🔨 Vybavenie <small class="slabe">${u.vybaveniePocet}/${u.vybavenieMax}</small></h3>
+    ${umiestnujem ? `<p class="umiestnovanie">📍 Ťukni na zvýraznené voľné políčko. <button class="mini" data-uk-zrus>Zrušiť</button></p>` : '<p class="slabe"><small>Vybavenie stavaj na voľnú podlahu. Koľko sa ho zmestí, určuje úroveň úkrytu.</small></p>'}
+    <div class="miestnost" style="--w:${g.mapa[0].length};--h:${g.mapa.length}">${bunky}</div>
+    <div class="kusy">${u.kusy.map(k => `<div class="kus-karta ${k.uroven ? 'postaveny' : ''} ${k.zamknute ? 'zamknuty' : ''}">
+      <b>${esc(k.ikona)} ${esc(k.nazov)}</b> <small class="slabe">${k.uroven ? `úroveň ${k.uroven}/${k.max}` : k.zamknute ? `od úrovne úkrytu ${k.odUrovne}` : 'nepostavené'}</small>
+      <small>${esc(k.popis)}</small>
+      ${k.teraz ? `<small class="ok">Teraz: ${esc(k.teraz)}</small>` : ''}
+      ${k.dalsia && !k.zamknute ? `<small class="plus">${k.uroven ? 'Vylepšenie' : 'Prinesie'}: ${esc(k.dalsia.ucinok)}</small>${cenaHtml(k.dalsia.cena)}` : ''}
+      <div class="tlacidla">
+        ${!k.uroven && !k.zamknute ? `<button class="maly" data-kus-postav="${k.id}" ${splnene(k.dalsia.cena) && !plne ? '' : 'disabled'}>${plne ? 'Nezmestí sa' : 'Postaviť'}</button>` : ''}
+        ${k.uroven && k.dalsia ? `<button class="maly" data-kus-vylepsi="${k.id}" ${splnene(k.dalsia.cena) ? '' : 'disabled'}>Vylepšiť</button>` : ''}
+        ${k.uroven ? `<button class="maly vedlajsie" data-kus-presun="${k.id}">Presunúť</button><button class="maly nebezpecne" data-kus-zburat="${k.id}">Rozobrať</button>` : ''}
+      </div></div>`).join('')}</div>
+  </section>`;
+}
+
 // ---------- Obrazovka cesty tunelom ----------
 let odpocet;
+let umiestnujem = null;   // stavanie v úkryte: { akcia: 'postav' | 'presun', kus }
 const ZNACKY = { ticho: '🕯', nalez: '🔦', odbocka: '🚪', udalost: '❗', stretnutie: '👁', ukryt: '🏕' };
 // Cena (náboje + suroviny) s tým, čo hráč má – zelené splnené, červené chýba.
 const cenaHtml = c => `<div class="cena-zoznam"><span class="${c.mamNaboje >= c.naboje ? 'ok' : 'chyba'}">💰 ${c.mamNaboje}/${c.naboje}</span>${c.suroviny.map(x => `<span class="${x.mam >= x.treba ? 'ok' : 'chyba'}">${esc(x.ikona)} ${esc(x.nazov)} ${x.mam}/${x.treba}</span>`).join('')}</div>`;
@@ -207,6 +234,7 @@ export function zobrazCestu(s) {
       <h4>V skrýši</h4><div class="zoznam">${sk.veci.map(x => vec(x, 'batoh')).join('') || '<p class="slabe"><small>Prázdna.</small></p>'}</div>
       <details><summary><h4 style="display:inline">V batohu (${u.batoh.length})</h4></summary><div class="zoznam">${u.batoh.map(x => vec(x, 'ukryt')).join('') || '<p class="slabe"><small>Batoh je prázdny.</small></p>'}</div></details>
     </section>
+    ${vybavenieHtml(u)}
     <section class="karta"><h3>🔨 Úkryt</h3>
       ${u.dalsia ? `<p><b>${u.dalsia.ikona} ${esc(u.dalsia.nazov)}</b> – ${esc(u.dalsia.popis)}</p><p class="slabe"><small>Skrýša ${u.dalsia.skrysaKg} kg · odpočinok +${u.dalsia.odpocinok.zivoty} % ❤${u.dalsia.odpocinok.radiacia ? `, −${u.dalsia.odpocinok.radiacia} ☢` : ''} · ochrana ${u.dalsia.ochrana} %</small></p>
         ${cenaHtml(u.dalsia.cena)}<button class="hlavne" data-volba="vylepsit" ${splnene(u.dalsia.cena) ? '' : 'disabled'}>Vylepšiť úkryt</button>` : '<p class="slabe">Úkryt je na najvyššej úrovni.</p>'}
@@ -248,6 +276,22 @@ export function zobrazCestu(s) {
     }
     obsah().querySelectorAll('[data-mb]').forEach(z => { z.disabled = true; });
     await akcia('/cesta/miestnost', { akcia: 'chod', x: ciel[0], y: ciel[1] }, r => (r.boj ? '⚔ Prepadli ťa!' : null));
+  }; });
+  // Stavanie vybavenia v úkryte.
+  const prekresliCestu = () => { zobrazCestu(s); document.getElementById('vybavenieUkrytu')?.scrollIntoView({ block: 'nearest' }); };
+  obsah().querySelectorAll('[data-kus-postav]').forEach(b => { b.onclick = () => { umiestnujem = { akcia: 'postav', kus: b.dataset.kusPostav }; prekresliCestu(); }; });
+  obsah().querySelectorAll('[data-kus-presun]').forEach(b => { b.onclick = () => { umiestnujem = { akcia: 'presun', kus: b.dataset.kusPresun }; prekresliCestu(); }; });
+  obsah().querySelectorAll('[data-uk-zrus]').forEach(b => { b.onclick = () => { umiestnujem = null; prekresliCestu(); }; });
+  obsah().querySelectorAll('[data-kus-vylepsi]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/cesta/ukryt', { akcia: 'vylepsi', kus: b.dataset.kusVylepsi }, r => r.sprava); }; });
+  obsah().querySelectorAll('[data-kus-zburat]').forEach(b => { b.onclick = () => {
+    if (!b.dataset.potvrd) { b.dataset.potvrd = '1'; b.textContent = 'Naozaj? Suroviny sa nevrátia'; return; }
+    akcia('/cesta/ukryt', { akcia: 'zburat', kus: b.dataset.kusZburat }, r => r.sprava);
+  }; });
+  obsah().querySelectorAll('[data-uk]').forEach(b => { b.onclick = () => {
+    if (!umiestnujem) return;
+    const [x, y] = b.dataset.uk.split(',').map(Number), u = umiestnujem;
+    umiestnujem = null;
+    akcia('/cesta/ukryt', { akcia: u.akcia, kus: u.kus, x, y }, r => r.sprava).then(r => { if (!r) zobrazCestu(s); });
   }; });
   obsah().querySelectorAll('[data-postav-ukryt]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/cesta/miestnost', { akcia: 'ukryt' }, r => r.sprava); }; });
   obsah().querySelectorAll('[data-skrysa]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/cesta/skrysa', { predmet: Number(b.dataset.skrysa), kam: b.dataset.kam, ...(b.dataset.n ? { mnozstvo: Number(b.dataset.n) } : {}) }, r => r.sprava); }; });

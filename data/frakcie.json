@@ -843,5 +843,11 @@
         "rada": true
       }
     ]
+  },
+  "priestoryPravidla": {
+    "_poznamka": "Priestory frakcií na staniciach (prechádzka po stanici): sídlo = hlavná stanica frakcie, zastúpenie = stanica na jej území, kontakt = žije tu človek frakcie. V priestore sa dá frakcii prispieť nábojmi: za každých 'darZaRep' nábojov +1 reputácia, najviac 'maxRepZaDen' za herný deň u jednej frakcie. 'kontaktPolovica' = v kontaktnom priestore (nie sídlo ani zastúpenie) sa dá prispieť len do polovice denného maxima.",
+    "darZaRep": 25,
+    "maxRepZaDen": 6,
+    "kontaktPolovica": true
   }
 }

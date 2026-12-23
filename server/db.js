@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 16;
+const VERZIA = 17;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -640,6 +640,24 @@ db.exec(`
     odpocinok   INTEGER NOT NULL DEFAULT 0 -- kedy sa naposledy oddychovalo (cooldown)
   );
   CREATE INDEX IF NOT EXISTS ukryty_hrac ON ukryty (hrac_id);
+`);
+// Vybavenie úkrytov a príspevky frakciám (verzia 17).
+db.exec(`
+  CREATE TABLE IF NOT EXISTS ukryt_vybavenie (
+    ukryt_id INTEGER NOT NULL REFERENCES ukryty(id) ON DELETE CASCADE,
+    kus      TEXT NOT NULL,
+    uroven   INTEGER NOT NULL DEFAULT 1,
+    x        INTEGER NOT NULL,
+    y        INTEGER NOT NULL,
+    PRIMARY KEY (ukryt_id, kus)
+  );
+  CREATE TABLE IF NOT EXISTS frakcie_dary (
+    hrac_id INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    frakcia TEXT NOT NULL,
+    den     INTEGER NOT NULL,
+    rep     INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (hrac_id, frakcia, den)
+  );
 `);
 db.exec(`PRAGMA user_version = ${VERZIA}`);
 

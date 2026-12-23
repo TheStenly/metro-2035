@@ -68,4 +68,41 @@ function prehlad(hracId) {
   return { frakcie, hrozby: I().hrozby, urovne: I().urovne, priatelOd: PRIATEL(), tajomstvoOd: I().tajomstvoOd };
 }
 
-module.exports = { zaistiRiadky, reputacia, zmenReputaciu, uroven, reputacie, prehlad };
+// Príspevok frakcii v jej priestore na stanici (sídlo / zastúpenie / kontakt): náboje → reputácia, s denným limitom.
+function prispej(p, frakciaId, naboje) {
+  const P = data.frakcieSubor.priestoryPravidla, f = data.frakciePodlaId[frakciaId];
+  const priestor = require('./mapa').priestoryFrakcii(p.stanica).find(x => x.frakcia === frakciaId);
+  if (!f || !priestor) return { chyba: 'Táto frakcia tu nemá priestor.' };
+  const den = Math.floor(require('./cas').svetUplynulo(require('./cas').teraz()) / 1440);
+  const uz = db.prepare('SELECT rep FROM frakcie_dary WHERE hrac_id = ? AND frakcia = ? AND den = ?').get(p.hrac_id, frakciaId, den)?.rep || 0;
+  const max = priestor.typ === 'kontakt' && P.kontaktPolovica ? Math.floor(P.maxRepZaDen / 2) : P.maxRepZaDen;
+  const rep = Math.min(Math.floor(Number(naboje) / P.darZaRep), max - uz, Math.floor(p.naboje / P.darZaRep));
+  if (max - uz <= 0) return { chyba: `${f.nazov} dnes od teba viac neprijme. Príď zajtra.` };
+  if (rep <= 0) return { chyba: `Najmenší príspevok je ${P.darZaRep} 💰.` };
+  return db.transakcia(() => {
+    const cena = rep * P.darZaRep;
+    if (!db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ? AND naboje >= ?').run(cena, p.hrac_id, cena).changes) return { chyba: 'Nemáš dosť nábojov.' };
+    db.prepare('INSERT INTO frakcie_dary (hrac_id, frakcia, den, rep) VALUES (?, ?, ?, ?) ON CONFLICT (hrac_id, frakcia, den) DO UPDATE SET rep = rep + excluded.rep').run(p.hrac_id, frakciaId, den, rep);
+    zmenReputaciu(p.hrac_id, frakciaId, rep);
+    return { ok: true, sprava: `${f.nazov}: prispel si ${cena} 💰, reputácia +${rep}.` };
+  });
+}
+// Čo sa ukáže v priestore frakcie na stanici.
+function priestor(p, frakciaId) {
+  const P = data.frakcieSubor.priestoryPravidla, f = data.frakciePodlaId[frakciaId];
+  const pr = require('./mapa').priestoryFrakcii(p.stanica).find(x => x.frakcia === frakciaId);
+  if (!f || !pr) return null;
+  const den = Math.floor(require('./cas').svetUplynulo(require('./cas').teraz()) / 1440);
+  const uz = db.prepare('SELECT rep FROM frakcie_dary WHERE hrac_id = ? AND frakcia = ? AND den = ?').get(p.hrac_id, frakciaId, den)?.rep || 0;
+  const max = pr.typ === 'kontakt' && P.kontaktPolovica ? Math.floor(P.maxRepZaDen / 2) : P.maxRepZaDen;
+  const rep = reputacia(p.hrac_id, frakciaId), cl = require('./clenstvo');
+  const c = cl.clenom(p.hrac_id), vlada = require('./frakcieRast').frakciaStanice(p.stanica);
+  return { id: f.id, nazov: f.nazov, ikona: f.hud.ikona, farba: f.hud.farba, typ: pr.typ, ideologia: f.ideologia, zivi: f.zivi, uvitanie: f.uvitanie,
+    ulohy: f.hrac?.ulohy || [], tovar: f.hrac?.tovar || [], reputacia: rep, uroven: uroven(rep).nazov,
+    clen: c?.frakcia === f.id ? { hodnost: cl.hodnost(rep).nazov } : null,
+    mozeVstupit: !c && vlada?.id === f.id ? { prah: data.frakcieSubor.clenstvoPravidla.prahVstupu, mozne: rep >= data.frakcieSubor.clenstvoPravidla.prahVstupu } : null,
+    prispevok: { zaRep: P.darZaRep, dnes: uz, max, zostava: Math.max(0, max - uz) },
+    hlavna: data.stanicePodlaId[f.hlavnaStanica]?.nazov || null };
+}
+
+module.exports = { zaistiRiadky, reputacia, zmenReputaciu, uroven, reputacie, prehlad, prispej, priestor };

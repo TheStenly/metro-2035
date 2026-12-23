@@ -108,3 +108,32 @@ test('vykradnutie skrýše po dlhej neprítomnosti (bez ochrany)', () => {
   assert.equal(inventar.pocet(p.hrac_id, 'textil', 'ukryt'), 6);
   assert.equal(UK.navsteva(p.hrac_id, UK.nacitaj(p.hrac_id, id)), null, 'hneď znova už nie');
 });
+
+test('vybavenie úkrytu: stavanie na voľnú podlahu, limit podľa úrovne, vylepšenie a účinky', () => {
+  const p = novaPostava();
+  db.prepare('UPDATE postavy SET naboje = 2000 WHERE hrac_id = ?').run(p.hrac_id);
+  const t = cas.teraz();
+  const id = db.prepare("INSERT INTO ukryty (hrac_id, z, do_stanice, rozlozenie, nazov, uroven, vytvorene, navsteva) VALUES (?, 'andel', 'karlovo_namesti', 'servis_sachta', 'Test', 1, ?, ?)").run(p.hrac_id, t, t).lastInsertRowid;
+  const u = () => UK.nacitaj(p.hrac_id, id);
+  const vsetko = {};
+  for (const k of data.ukryt.vybavenie) for (const ur of k.urovne) for (const [s, n] of Object.entries(ur.cena.suroviny)) vsetko[s] = (vsetko[s] || 0) + n;
+  daj(p, vsetko);
+  const zaklad = UK.ucinky(u());
+  assert.ok(UK.postavKus(q(p), u(), 'lozko', 0, 0).chyba, 'do steny nie');
+  assert.ok(UK.postavKus(q(p), u(), 'lozko', 1, 5).chyba, 'na miesto úkrytu nie');
+  assert.ok(UK.postavKus(q(p), u(), 'lozko', 2, 1).ok);
+  assert.ok(UK.postavKus(q(p), u(), 'truhla', 2, 1).chyba, 'na obsadené pole nie');
+  assert.ok(UK.postavKus(q(p), u(), 'lozko', 3, 1).chyba, 'dvakrát to isté nie');
+  assert.ok(UK.postavKus(q(p), u(), 'ohnisko', 3, 1).chyba, 'ohnisko až od úrovne 2');
+  assert.ok(UK.postavKus(q(p), u(), 'truhla', 3, 1).ok);
+  assert.match(UK.postavKus(q(p), u(), 'pasca', 6, 1).chyba, /nezmestí/, 'úroveň 1 = najviac 2 kusy');
+  const e = UK.ucinky(u());
+  assert.equal(e.odpocinok.zivoty, zaklad.odpocinok.zivoty + 10);
+  assert.equal(e.skrysaKg, zaklad.skrysaKg + 15);
+  assert.ok(UK.vylepsiKus(q(p), u(), 'truhla').ok);
+  assert.equal(UK.ucinky(u()).skrysaKg, zaklad.skrysaKg + 35);
+  assert.ok(UK.vylepsiKus(q(p), u(), 'truhla').chyba, 'nad maximum nie');
+  assert.ok(UK.presunKus(u(), 'truhla', 7, 1).ok);
+  assert.ok(UK.zburatKus(u(), 'truhla').ok);
+  assert.equal(UK.vybavenie(id).length, 1);
+});

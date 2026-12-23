@@ -288,14 +288,30 @@ function miestnost(p, b = {}) {
 }
 
 // Presun vecí medzi batohom a skrýšou – len keď hráč práve stojí vo svojom úkryte.
+// Úkryt, v ktorom hráč práve stojí (zastávka na ceste), alebo null.
+function ukrytTeraz(p) {
+  const a = rozbal(aktivna(p.hrac_id));
+  const bod = a?.stav === 'bod' && a.data.body?.[a.data.bod];
+  return bod?.typ === 'ukryt' ? UK.nacitaj(p.hrac_id, bod.id) : null;
+}
 function skrysa(p, b = {}) {
   return db.transakcia(() => {
-    const a = rozbal(aktivna(p.hrac_id));
-    const bod = a?.stav === 'bod' && a.data.body?.[a.data.bod];
-    if (!bod || bod.typ !== 'ukryt') return { chyba: 'Skrýšu otvoríš len vo svojom úkryte.' };
-    const u = UK.nacitaj(p.hrac_id, bod.id);
-    if (!u) return { chyba: 'Úkryt tu už nie je.' };
+    const u = ukrytTeraz(p);
+    if (!u) return { chyba: 'Skrýšu otvoríš len vo svojom úkryte.' };
     return UK.presun(postava.nacitaj(p.hrac_id), u, b.predmet, b.kam, b.mnozstvo);
+  });
+}
+// Stavanie vybavenia v úkryte: postav {kus, x, y}, vylepsi {kus}, presun {kus, x, y}, zburat {kus}.
+function stavbaUkrytu(p, b = {}) {
+  return db.transakcia(() => {
+    const u = ukrytTeraz(p);
+    if (!u) return { chyba: 'Stavať môžeš len vo svojom úkryte.' };
+    const ja = postava.nacitaj(p.hrac_id);
+    if (b.akcia === 'postav') return UK.postavKus(ja, u, b.kus, b.x, b.y);
+    if (b.akcia === 'vylepsi') return UK.vylepsiKus(ja, u, b.kus);
+    if (b.akcia === 'presun') return UK.presunKus(u, b.kus, b.x, b.y);
+    if (b.akcia === 'zburat') return UK.zburatKus(u, b.kus);
+    return { chyba: 'Neznáma akcia.' };
   });
 }
 
@@ -441,4 +457,4 @@ function prehlad(p) {
   };
 }
 
-module.exports = { zacni, dalej, volba, miestnost, skrysa, poBoji, prehlad, aktivna, dorazit: dalej };
+module.exports = { zacni, dalej, volba, miestnost, skrysa, stavbaUkrytu, poBoji, prehlad, aktivna, dorazit: dalej };

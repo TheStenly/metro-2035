@@ -299,6 +299,10 @@ for (const [typ, zoznam] of Object.entries(data.miestnosti.rozlozenia)) {
 }
 if (!data.miestnosti.rozlozenia._inak?.length) chyby.push('miestnosti.json: chýba všeobecné rozloženie _inak');
 data.rozlozeniaPodlaId = Object.fromEntries(Object.values(data.miestnosti.rozlozenia).flat().map(r => [r.id, r]));
+for (const k of data.ukryt.vybavenie || []) for (const [i, u] of k.urovne.entries()) {
+  for (const id of Object.keys(u.cena.suroviny)) if (!data.predmetyPodlaId[id]) chyby.push(`pravidla/ukryt.json vybavenie ${k.id} ${i + 1}: neznámy predmet "${id}"`);
+  for (const e of Object.keys(u.ucinok)) if (!['skrysaKg', 'ochrana', 'odpocinokZivoty', 'odpocinokRadiacia', 'cooldown'].includes(e)) chyby.push(`pravidla/ukryt.json vybavenie ${k.id}: neznámy účinok "${e}"`);
+}
 for (const u of data.ukryt.urovne) for (const id of Object.keys(u.cena.suroviny)) if (!data.predmetyPodlaId[id]) chyby.push(`pravidla/ukryt.json úroveň ${u.uroven}: neznámy predmet "${id}"`);
 for (const l of data.linky) for (const s of l.stanice) if (!data.mapa.stanice[s]) chyby.push(`stanice/mapa.json: chýbajú súradnice stanice "${s}"`);
 for (const s of Object.keys(data.mapa.stanice)) if (!data.stanicePodlaId[s]) chyby.push(`stanice/mapa.json: neznáma stanica "${s}"`);

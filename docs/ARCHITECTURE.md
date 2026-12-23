@@ -33,8 +33,8 @@ Stav: 2026-12-21, etapa 1 + looting systém. Jednoduchý monolit: jeden Node.js 
 | `sprava.js` | správa stanice: hodnoty, zásoby, obyvatelia, zákony a hlasovanie, rada a funkcie, stavby, udalosti, diplomacia; účinky na obchod, cesty a dane (podrobne `docs/SPRAVA.md`) |
 | `cesta.js` | cestovanie tunelom po bodoch (`data/pravidla/cesta.json`): tichý úsek, nález, odbočka, udalosť, stretnutie; boj cez boj.js, príchod len raz; mapa metra (`data/stanice/mapa.json`) |
 | `miestnost.js` | odbočka v tuneli ako malá mriežka podľa rozloženia z `data/miestnosti.json`: hmla, chôdza (server overuje trasu), schránky, stráže, miesto na úkryt |
-| `ukryt.js` | úkryt hráča v tuneli (`data/pravidla/ukryt.json`, tabuľka `ukryty`): stavba, odpočinok, skrýša (predmety s miesto = 'ukryt'), vylepšenie, vykradnutie, opustenie |
-| `mapa.js` | vlastné značky hráča na mape (tabuľka `mapa_znacky`), vrstvy mapy (čo je na stanici), priestory stanice pre mriežku a poloha stavieb (`sprava_stavby.x/y`) |
+| `ukryt.js` | úkryt hráča v tuneli (`data/pravidla/ukryt.json`, tabuľky `ukryty`, `ukryt_vybavenie`): stavba, vybavenie na mriežke, odpočinok, skrýša (predmety s miesto = 'ukryt'), vylepšenie, vykradnutie, opustenie |
+| `mapa.js` | priestory frakcií na staniciach; vlastné značky hráča na mape (tabuľka `mapa_znacky`), vrstvy mapy (čo je na stanici), priestory stanice pre mriežku a poloha stavieb (`sprava_stavby.x/y`) |
 | `public/js/spolocne/stanica-mriezka.mjs` | rozloženie stanice na mriežke – spoločné pre prehliadač aj server |
 
 ## Databáza (SQLite, `hra.db`)

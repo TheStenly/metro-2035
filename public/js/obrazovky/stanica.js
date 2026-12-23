@@ -244,6 +244,23 @@ export function zobrazStanicu(s) {
       krcma: (id, tam) => zivotNaStanici(s) + (tam.length ? izbaInfo(id, tam) : '') + rekruti(s) + osadnici(s),
       kancelaria: (id, tam) => `<section class="karta"><h3>🏛 Kancelária rady</h3><p>Tu sa rozhoduje o zákonoch, stavbách a peniazoch stanice.</p><button class="hlavne" data-pohlad="sprava">Otvoriť správu stanice</button></section>` + (tam.length ? izbaInfo(id, tam) : ''),
     },
+    // Priestor frakcie: kto sú, tvoja reputácia, členstvo, príspevok a ich ľudia.
+    frakcia: (id, tam) => {
+      const f = st.mriezka.frakcie?.[id];
+      if (!f) return izbaInfo(id, tam);
+      const typ = { sidlo: 'Sídlo frakcie', zastupenie: 'Zastúpenie frakcie', kontakt: 'Kontakt frakcie' }[f.typ];
+      return `<section class="karta frakcia-priestor" style="--f:${f.farba || 'var(--mosadz)'}"><h3>${esc(f.ikona)} ${esc(f.nazov)} <small class="slabe">· ${typ}</small></h3>
+        ${f.uvitanie ? `<p class="pribeh">„${esc(f.uvitanie)}“</p>` : ''}
+        <p><small><span class="slabe">Čomu veria:</span> ${esc(f.ideologia || '—')}<br><span class="slabe">Živí sa:</span> ${esc(f.zivi || '—')}${f.hlavna ? `<br><span class="slabe">Hlavná stanica:</span> ${esc(f.hlavna)}` : ''}</small></p>
+        <div class="frakcia-rep"><span>Reputácia <b>${f.reputacia}</b> · ${esc(f.uroven)}</span>${f.clen ? `<span class="ok">Si člen – ${esc(f.clen.hodnost)}</span>` : ''}</div>
+        ${f.mozeVstupit ? `<button class="hlavne" id="frakcia-vstup" ${f.mozeVstupit.mozne ? '' : 'disabled'}>Vstúpiť do frakcie${f.mozeVstupit.mozne ? '' : ` (treba reputáciu ${f.mozeVstupit.prah})`}</button>` : ''}
+        <h4>Príspevok frakcii</h4>
+        <p class="slabe"><small>Za každých ${f.prispevok.zaRep} 💰 +1 reputácia. Dnes ešte najviac +${f.prispevok.zostava}${f.typ === 'kontakt' ? ' (v kontakte len polovica – viac prijmú v sídle alebo zastúpení)' : ''}.</small></p>
+        <div class="dar"><input type="number" id="prispevok-n" min="${f.prispevok.zaRep}" step="${f.prispevok.zaRep}" value="${f.prispevok.zaRep}" ${f.prispevok.zostava ? '' : 'disabled'}><button class="maly" data-prispej="${f.id}" ${f.prispevok.zostava ? '' : 'disabled'}>Prispieť</button></div>
+        ${f.ulohy.length ? `<h4>Akú prácu dávajú</h4><ul class="drobny">${f.ulohy.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        ${f.tovar.length ? `<h4>Čo sa u nich dá získať</h4><ul class="drobny">${f.tovar.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      </section>` + (tam.length ? izbaInfo(id, tam) : '');
+    },
     cestovanie: () => cestovanieSekcia(s),
     udalosti: () => poslednaCesta(s) + udalostiSekcia(s),
   };
@@ -281,6 +298,9 @@ export function zobrazStanicu(s) {
   napojCestovanie(s, () => zobrazStanicu(s));
   if (pohlad === 'mriezka') { napojMriezku(s, () => zobrazStanicu(s), id => { otvorPostavu(id); prepni('ludia'); }); onmriezka = () => zobrazStanicu(s); }
   q('[data-otvor-mapu]').forEach(b => { b.onclick = () => otvorMapu(s); });
+  q('[data-prispej]').forEach(b => { b.onclick = () => akcia('/frakcie/prispej', { frakcia: b.dataset.prispej, naboje: Number(document.getElementById('prispevok-n').value) }, r => r.sprava); });
+  const fv = document.getElementById('frakcia-vstup');
+  if (fv && fv.closest('.frakcia-priestor')) fv.onclick = () => akcia('/frakcie/vstup', {}, r => r.sprava);
   q('[data-rekrut-detail]').forEach(d => { d.ontoggle = () => { const id = Number(d.dataset.rekrutDetail); d.open ? otvoreny.add(id) : otvoreny.delete(id); }; });
   q('[data-rozhovor]').forEach(b => { b.onclick = () => akcia('/rekruti/rozhovor', { id: Number(b.dataset.rozhovor) }, r => r.sprava); });
   q('[data-rekrut-zmena]').forEach(sel => { sel.onchange = () => akcia('/rekruti/zmena', { id: Number(sel.dataset.rekrutZmena), zmena: sel.value }, r => r.sprava); });

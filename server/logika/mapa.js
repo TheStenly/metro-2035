@@ -56,8 +56,27 @@ function vrstvy(p) {
 // ---------- Mriežka stanice ----------
 const ZAKLAD = ['krcma', 'kancelaria', 'ubytovna', 'vyvarovna', 'sklad'];
 const izbyCache = {};
-// Priestory stanice: služby stanice, bežné priestory a tie, kam chodia jej postavy (podľa rozvrhov). Najviac 8.
+// Priestory frakcií na stanici: sídlo (hlavná stanica frakcie), zastúpenie (územie frakcie), kontakt (žije tu jej človek).
+function priestoryFrakcii(stanicaId) {
+  const out = [], vladne = require('./frakcieRast').frakciaStanice(stanicaId);
+  if (vladne) out.push({ id: `frakcia:${vladne.id}`, frakcia: vladne.id, typ: vladne.hlavnaStanica === stanicaId ? 'sidlo' : 'zastupenie' });
+  for (const n of data.npc.filter(x => x.stanica === stanicaId && x.frakcia && data.frakciePodlaId[x.frakcia])) {
+    if (!out.some(o => o.frakcia === n.frakcia)) out.push({ id: `frakcia:${n.frakcia}`, frakcia: n.frakcia, typ: 'kontakt' });
+  }
+  return out.slice(0, 3);
+}
+const TYPY_PRIESTOROV = { sidlo: ['Sídlo', '🏛'], zastupenie: ['Zastúpenie', '🏴'], kontakt: ['Kontakt', '✉'] };
+function popisPriestoru(p) {
+  const f = data.frakciePodlaId[p.frakcia], [t] = TYPY_PRIESTOROV[p.typ];
+  return { nazov: `${t}: ${f.nazov}`, ikona: f.hud?.ikona || TYPY_PRIESTOROV[p.typ][1], frakcia: f.id, typ: p.typ, farba: f.hud?.farba || null };
+}
+// Priestory stanice: služby, priestory frakcií, bežné priestory a tie, kam chodia jej postavy (podľa rozvrhov). Najviac 10.
 function izby(stanicaId) {
+  const zaklad = zakladneIzby(stanicaId), frakcie = priestoryFrakcii(stanicaId).map(p => p.id);
+  const sluzby = zaklad.filter(id => ['trh', 'osetrovna', 'dielna'].includes(id)), ostatne = zaklad.filter(id => !sluzby.includes(id));
+  return [...sluzby, ...frakcie, ...ostatne].slice(0, 10);
+}
+function zakladneIzby(stanicaId) {
   if (izbyCache[stanicaId]) return izbyCache[stanicaId];
   const s = data.stanicePodlaId[stanicaId], miesta = data.rozvrhy.miesta;
   const zoznam = [];
@@ -67,7 +86,7 @@ function izby(stanicaId) {
   if (s.dielna) pridaj('dielna');
   ZAKLAD.forEach(pridaj);
   for (const n of data.npc.filter(x => x.stanica === stanicaId)) for (const b of [...(n.rezim || []), ...Object.values(n.rezimDni || {}).flat()]) pridaj(b.miesto);
-  return (izbyCache[stanicaId] = zoznam.slice(0, 8));
+  return (izbyCache[stanicaId] = zoznam.slice(0, 10));
 }
 const mriezka = stanicaId => M.rozlozenie(stanicaId, izby(stanicaId));
 // Stavby stanice na mriežke (postavené alebo rozostavané). Bez uloženej polohy stoja na predvolenom mieste.
@@ -96,7 +115,8 @@ function umiestni(p, stavbaId, x, y) {
 function prehladMriezky(p) {
   return { izby: izby(p.stanica), stavby: stavbyNaMriezke(p.stanica),
     mozeStavat: p.obcan === p.stanica && require('./sprava').smie(p, p.stanica, 'stavba'),
-    miesta: data.rozvrhy.miesta };
+    miesta: { ...data.rozvrhy.miesta, ...Object.fromEntries(priestoryFrakcii(p.stanica).map(x => [x.id, popisPriestoru(x)])) },
+    frakcie: Object.fromEntries(priestoryFrakcii(p.stanica).map(x => [x.id, require('./frakcie').priestor(p, x.frakcia)])) };
 }
 
-module.exports = { IKONY, znacky, pridajZnacku, upravZnacku, zmazZnacku, vrstvy, izby, umiestni, prehladMriezky, stavbyNaMriezke };
+module.exports = { priestoryFrakcii, IKONY, znacky, pridajZnacku, upravZnacku, zmazZnacku, vrstvy, izby, umiestni, prehladMriezky, stavbyNaMriezke };

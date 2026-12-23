@@ -164,7 +164,8 @@ function ekonomika(d) {
     ${d.zakony.filter(z => ['praca', 'jedlo', 'obchod', 'vlastnictvo', 'prispevky', 'rodiny'].includes(z.id)).map(z => zakonKarta(z, d)).join('')}`;
 }
 
-function investicie(d) {
+// Investície (stavby stanice) – používa aj prechádzka po stanici (panel „Stavať“).
+export function investicie(d) {
   const smie = d.ja.prava.includes('stavba');
   return `<p class="slabe"><small>Stavby platí pokladnica stanice. Suroviny sa berú zo skladu, chýbajúce sa dajú dokúpiť od karaván za dvojnásobok. Počas stavby chýbajú pracovníci vo výrobe.</small></p>${kto(d.opravnenia.stavba)}
   ${d.stavby.map(s => `<section class="karta stavba"><b><span class="znak">${obr('stavby', s.id, esc(s.ikona))}</span> ${esc(s.nazov)}</b> <small class="slabe">úroveň ${s.uroven}/${s.max}</small><p><small>${esc(s.popis)}</small></p>
