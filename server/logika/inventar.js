@@ -10,8 +10,9 @@ const kocky = require('./kocky');
 const loot = require('./loot');
 
 const def = id => data.predmetyPodlaId[id];
-const riadky = hracId => db.prepare('SELECT * FROM predmety WHERE hrac_id = ? ORDER BY id').all(hracId);
-const kusDb = (hracId, id) => db.prepare('SELECT * FROM predmety WHERE hrac_id = ? AND id = ?').get(hracId, Number(id));
+// Predmety hráča okrem skrýše v úkryte (tá je v tuneli, nie pri ňom – rieši ju server/logika/ukryt.js).
+const riadky = hracId => db.prepare("SELECT * FROM predmety WHERE hrac_id = ? AND miesto != 'ukryt' ORDER BY id").all(hracId);
+const kusDb = (hracId, id) => db.prepare("SELECT * FROM predmety WHERE hrac_id = ? AND id = ? AND miesto != 'ukryt'").get(hracId, Number(id));
 
 // Bez batohu sa zmestí len to, čo máš vo vreckách (litre).
 const OBJEM_VRECIEK = 8;
@@ -68,7 +69,7 @@ function odoberRiadok(r, k) {
 const pocet = (hracId, id, miesto = 'batoh') =>
   db.prepare('SELECT COALESCE(SUM(mnozstvo), 0) AS n FROM predmety WHERE hrac_id = ? AND definicia = ? AND miesto = ?').get(hracId, id, miesto).n;
 // Má hráč predmet kdekoľvek (batoh, sklad, výbava)? Na náradie pri výrobe.
-const ma = (hracId, id) => !!db.prepare("SELECT 1 FROM predmety WHERE hrac_id = ? AND definicia = ? AND (zivotnost IS NULL OR zivotnost > 0)").get(hracId, id);
+const ma = (hracId, id) => !!db.prepare("SELECT 1 FROM predmety WHERE hrac_id = ? AND definicia = ? AND miesto != 'ukryt' AND (zivotnost IS NULL OR zivotnost > 0)").get(hracId, id);
 
 const vybava = hracId => Object.fromEntries(db.prepare("SELECT * FROM predmety WHERE hrac_id = ? AND miesto = 'vybava'").all(hracId).map(r => [r.slot, r]));
 

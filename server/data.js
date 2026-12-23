@@ -53,6 +53,8 @@ const data = {
   anomalie: nacitaj('anomalie.json'),
   prieskum: nacitaj('pravidla/prieskum.json'),
   cesta: nacitaj('pravidla/cesta.json'),
+  miestnosti: nacitaj('miestnosti.json'),
+  ukryt: nacitaj('pravidla/ukryt.json'),
   mapa: nacitaj('stanice/mapa.json'),
   nepriatelia: nacitaj('nepriatelia.json').nepriatelia,
   korist: nacitaj('korist.json').tabulky,
@@ -265,7 +267,7 @@ for (const n of data.nepriatelia) {
 }
 // Cestovanie po bodoch a mapa metra.
 for (const t of data.cesta.typy) {
-  if (!['ticho', 'nalez', 'odbocka', 'udalost', 'stretnutie'].includes(t.id)) chyby.push(`pravidla/cesta.json: neznámy typ bodu "${t.id}"`);
+  if (!['ticho', 'nalez', 'odbocka', 'udalost', 'stretnutie', 'ukryt'].includes(t.id)) chyby.push(`pravidla/cesta.json: neznámy typ bodu "${t.id}"`);
   for (const l of t.lokality || []) if (!data.lokalityPodlaId[l]) chyby.push(`pravidla/cesta.json ${t.id}: neznáma lokalita "${l}"`);
   for (const m of t.miesta || []) if (!data.lokalityPodlaId[m.typ]) chyby.push(`pravidla/cesta.json ${t.id}: neznáma lokalita "${m.typ}"`);
   if (t.skill && !data.skillyPodlaId[t.skill]) chyby.push(`pravidla/cesta.json ${t.id}: neznámy skill "${t.skill}"`);
@@ -275,6 +277,29 @@ for (const t of data.cesta.typy) {
   }
   if (t.obtiaznost && data.kocky.obtiaznosti[t.obtiaznost] === undefined) chyby.push(`pravidla/cesta.json ${t.id}: neznáma obtiažnosť "${t.obtiaznost}"`);
 }
+// Rozloženia miest v tuneloch: rovnaká šírka riadkov, jeden vchod na okraji, všetko dosiahnuteľné (aj keď sú na všetkých 'S' schránky).
+for (const [typ, zoznam] of Object.entries(data.miestnosti.rozlozenia)) {
+  if (typ !== '_inak' && !data.lokalityPodlaId[typ]) chyby.push(`miestnosti.json: neznámy typ lokality "${typ}"`);
+  for (const r of zoznam) {
+    const kde = `miestnosti.json ${r.id}`, m = r.mapa, W = m[0]?.length;
+    if (!m.length || m.some(x => x.length !== W)) { chyby.push(`${kde}: riadky nemajú rovnakú dĺžku`); continue; }
+    if (/[^#.xSZDU~=]/.test(m.join(''))) chyby.push(`${kde}: neznámy znak v mape`);
+    const dvere = [];
+    m.forEach((riadok, y) => [...riadok].forEach((c, x) => { if (c === 'D') dvere.push([x, y]); }));
+    if (dvere.length !== 1 || !(dvere[0][0] === 0 || dvere[0][1] === 0 || dvere[0][0] === W - 1 || dvere[0][1] === m.length - 1)) { chyby.push(`${kde}: musí mať presne jeden vchod 'D' na okraji`); continue; }
+    if (!m.join('').includes('S')) chyby.push(`${kde}: chýba miesto na schránku 'S'`);
+    const pod = (x, y) => '.ZU~=D'.includes(m[y]?.[x] ?? '#');
+    const [dx, dy] = dvere[0], videl = new Set([`${dx},${dy}`]), fronta = [[dx, dy]];
+    while (fronta.length) { const [x, y] = fronta.shift(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = `${x + a},${y + b}`; if (!videl.has(k) && pod(x + a, y + b)) { videl.add(k); fronta.push([x + a, y + b]); } } }
+    m.forEach((riadok, y) => [...riadok].forEach((c, x) => {
+      if (pod(x, y) && !videl.has(`${x},${y}`)) chyby.push(`${kde}: políčko ${x},${y} je nedosiahnuteľné`);
+      if (c === 'S' && ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => videl.has(`${x + a},${y + b}`))) chyby.push(`${kde}: k schránke ${x},${y} sa nedá prísť`);
+    }));
+  }
+}
+if (!data.miestnosti.rozlozenia._inak?.length) chyby.push('miestnosti.json: chýba všeobecné rozloženie _inak');
+data.rozlozeniaPodlaId = Object.fromEntries(Object.values(data.miestnosti.rozlozenia).flat().map(r => [r.id, r]));
+for (const u of data.ukryt.urovne) for (const id of Object.keys(u.cena.suroviny)) if (!data.predmetyPodlaId[id]) chyby.push(`pravidla/ukryt.json úroveň ${u.uroven}: neznámy predmet "${id}"`);
 for (const l of data.linky) for (const s of l.stanice) if (!data.mapa.stanice[s]) chyby.push(`stanice/mapa.json: chýbajú súradnice stanice "${s}"`);
 for (const s of Object.keys(data.mapa.stanice)) if (!data.stanicePodlaId[s]) chyby.push(`stanice/mapa.json: neznáma stanica "${s}"`);
 for (const u of data._zleUpravy) chyby.push(`stanice/spojenia.json: úsek ${u.z} – ${u.do} nie sú susedné stanice na linke`);

@@ -17,6 +17,7 @@ const postava = require('./postava');
 const inventar = require('./inventar');
 const loot = require('./loot');
 const MN = require('./miestnost');
+const UK = require('./ukryt');
 
 const C = () => data.cesta;
 const TYP = id => C().typy.find(t => t.id === id);
@@ -35,7 +36,7 @@ const kandidatiUdalosti = () => data.udalosti.filter(u => u.prostredie.includes(
 // Jeden bod na ceste (určí sa pri odchode).
 function vytvorBod(z, ciel, dc) {
   const zaDc = Math.max(0, dc - C().dcZaklad);
-  const typy = C().typy.filter(t => t.id !== 'udalost' || kandidatiUdalosti().length).filter(t => t.id !== 'stretnutie' || nepriateliaTunela(z, ciel).length);
+  const typy = C().typy.filter(t => t.id !== 'ukryt').filter(t => t.id !== 'udalost' || kandidatiUdalosti().length).filter(t => t.id !== 'stretnutie' || nepriateliaTunela(z, ciel).length);
   const t = P().vyberVahou(typy, x => x.vaha + (x.vahaZaDc || 0) * zaDc);
   const b = { typ: t.id };
   if (t.texty) b.text = nahodny(t.texty);
@@ -71,6 +72,9 @@ function zacni(p, ciel) {
     const pocet = Math.max(C().bodyMin, Math.min(C().bodyMax, Math.round(minuty * C().bodyZaMinutu)));
     const seg = Math.round(cas.minut(minuty) / (pocet + 1));
     const body = Array.from({ length: pocet }, () => vytvorBod(p.stanica, ciel, dc));
+    // Vlastný úkryt na tomto úseku je jednou zo zastávok (v strede cesty).
+    const uk = UK.naUseku(p.hrac_id, p.stanica, ciel);
+    if (uk) body.splice(Math.floor(body.length / 2), 0, { typ: 'ukryt', id: uk.id });
     const t = cas.teraz();
     db.prepare("INSERT INTO aktivity (hrac_id, typ, stanica, data, zaciatok, koniec, stav) VALUES (?, 'cesta', ?, ?, ?, ?, 'prebieha')")
       .run(p.hrac_id, p.stanica, JSON.stringify({ ciel, dc, body, bod: 0, seg, zaznam: [] }), t, t + seg);
@@ -86,7 +90,16 @@ function dalej(p) {
     if (!a.data.body) return staryPrichod(p, a);
     if (a.stav !== 'prebieha') return { chyba: 'Najprv sa rozhodni, čo urobíš.' };
     if (cas.teraz() < a.koniec) return { chyba: 'Ešte si tam nedošiel.' };
-    if (a.data.bod < a.data.body.length) { uloz(a, 'bod'); return { ok: true }; }
+    if (a.data.bod < a.data.body.length) {
+      const b = a.data.body[a.data.bod];
+      // Úkryt: pri príchode sa vyhodnotí, či ho medzitým niekto nevykradol.
+      if (b.typ === 'ukryt') {
+        const u = UK.nacitaj(p.hrac_id, b.id);
+        if (u) { const t = UK.navsteva(p.hrac_id, u); if (t) zapis(a, '🦝', t); }
+      }
+      uloz(a, 'bod');
+      return { ok: true };
+    }
     return prichod(p, a);
   });
 }
@@ -148,6 +161,21 @@ function volba(p, volbaId) {
       zapis(a, t.ikona, b.text);
       return pokracuj(a);
     }
+    if (b.typ === 'ukryt') {
+      const u = UK.nacitaj(p.hrac_id, b.id);
+      if (!u || volbaId === 'dalej') { zapis(a, t.ikona, u ? `Úkryt ${u.nazov}: pokračuješ ďalej.` : 'Úkryt tu už nie je.'); const m = a.data.odpocinokMinut || 0; delete a.data.odpocinokMinut; return pokracuj(a, m); }
+      let r;
+      if (volbaId === 'odpocinok') r = UK.odpocinok(ja, u);
+      else if (volbaId === 'vylepsit') r = UK.vylepsi(ja, u);
+      else if (volbaId === 'opustit') r = UK.opustit(ja, u);
+      else return { chyba: 'Neznáma voľba.' };
+      if (r.chyba) return r;
+      if (r.minut) a.data.odpocinokMinut = (a.data.odpocinokMinut || 0) + r.minut;
+      zapis(a, t.ikona, r.sprava);
+      if (volbaId === 'opustit') { return pokracuj(a); }
+      uloz(a, 'bod');
+      return r;
+    }
     if (b.typ === 'nalez') {
       if (volbaId === 'dalej') { zapis(a, t.ikona, 'Nechal si to tak a pokračoval si.'); return pokracuj(a); }
       if (volbaId !== 'prehladat') return { chyba: 'Neznáma voľba.' };
@@ -166,7 +194,9 @@ function volba(p, volbaId) {
       const nepr = nepriateliaTunela(a.stanica, a.data.ciel);
       let straz = null;
       if (nepr.length && kocky.sanca(sanca)) { const x = P().vyberVahou(nepr, v => v.vaha); straz = { nepriatel: x.nepriatel, pocet: kocky.medzi(x.pocet) }; }
-      a.data.miestnost = { ...MN.generuj(t.mriezka, t.schranky[m.typ] || t.schranky._inak, straz), lokalita: m.typ, nazov: m.nazov, otvorene: 0 };
+      const moznosti = data.miestnosti.rozlozenia[m.typ] || data.miestnosti.rozlozenia._inak;
+      const rozl = moznosti[kocky.medzi([0, moznosti.length - 1])];
+      a.data.miestnost = { ...MN.generuj(t.mriezka, t.schranky[m.typ] || t.schranky._inak, straz, rozl), lokalita: m.typ, nazov: m.nazov, podnazov: rozl.nazov, otvorene: 0 };
       zapis(a, t.ikona, `${m.nazov}: vošiel si dnu.`);
       uloz(a, 'miestnost');
       return { ok: true };
@@ -237,6 +267,16 @@ function miestnost(p, b = {}) {
       uloz(a, 'miestnost');
       return { ok: true, sprava: vysl };
     }
+    if (b.akcia === 'ukryt') {
+      if (!MN.priUkryte(m)) return { chyba: 'Úkryt sa dá postaviť len na označenom mieste ⛺ – prídi k nemu.' };
+      if (m.straz?.ziva) return { chyba: 'Nie, kým tu niekto striehne.' };
+      const r = UK.postav(ja, [a.stanica, a.data.ciel], m);
+      if (r.chyba) return r;
+      m.ukrytPostaveny = true;
+      zapis(a, '⛺', r.sprava);
+      uloz(a, 'miestnost');
+      return r;
+    }
     if (b.akcia === 'odist') {
       if (!MN.priVchode(m)) return { chyba: 'Najprv sa vráť k vchodu.' };
       zapis(a, '🚪', `${m.nazov}: odišiel si (prehľadané ${m.otvorene} z ${m.schranky.length}).`);
@@ -244,6 +284,18 @@ function miestnost(p, b = {}) {
       return pokracuj(a, t.minutNavyse);
     }
     return { chyba: 'Neznáma akcia.' };
+  });
+}
+
+// Presun vecí medzi batohom a skrýšou – len keď hráč práve stojí vo svojom úkryte.
+function skrysa(p, b = {}) {
+  return db.transakcia(() => {
+    const a = rozbal(aktivna(p.hrac_id));
+    const bod = a?.stav === 'bod' && a.data.body?.[a.data.bod];
+    if (!bod || bod.typ !== 'ukryt') return { chyba: 'Skrýšu otvoríš len vo svojom úkryte.' };
+    const u = UK.nacitaj(p.hrac_id, bod.id);
+    if (!u) return { chyba: 'Úkryt tu už nie je.' };
+    return UK.presun(postava.nacitaj(p.hrac_id), u, b.predmet, b.kam, b.mnozstvo);
   });
 }
 
@@ -320,9 +372,16 @@ function pohladBodu(p, a) {
   if (b.typ === 'ticho') return { typ: b.typ, ikona: t.ikona, nazov: t.nazov, text: b.text, volby: [{ id: 'dalej', text: 'Pokračovať' }] };
   if (b.typ === 'nalez') return { typ: b.typ, ikona: t.ikona, nazov: t.nazov, text: b.text,
     volby: [{ id: 'prehladat', text: 'Prehľadať', ...sanca(t.skill, t.obtiaznost) }, { id: 'dalej', text: 'Nechať tak' }] };
+  if (b.typ === 'ukryt') {
+    const u = UK.nacitaj(p.hrac_id, b.id);
+    if (!u) return { typ: 'ukryt', ikona: t.ikona, nazov: 'Opustený úkryt', text: 'Tvoj úkryt tu už nie je.', volby: [{ id: 'dalej', text: 'Pokračovať' }] };
+    const v = UK.pohlad(p, u);
+    return { typ: 'ukryt', ikona: v.ikona, nazov: v.nazov, text: `${v.urovenNazov}. ${v.popis}`, ukryt: v,
+      volby: [{ id: 'dalej', text: 'Pokračovať v ceste' }] };
+  }
   if (a.stav === 'miestnost') {
     const m = a.data.miestnost;
-    return { typ: 'miestnost', ikona: t.ikona, nazov: m.nazov, text: 'Chodíš po miestnosti. Ťukni na políčko, kam chceš ísť, alebo na schránku vedľa seba.', mriezka: MN.pohlad(m),
+    return { typ: 'miestnost', ikona: t.ikona, nazov: m.nazov, podnazov: m.podnazov, ukrytCena: m.ukrytMiesto && !m.ukrytPostaveny ? UK.cenaStavby(p) : null, text: 'Chodíš po miestnosti. Ťukni na políčko, kam chceš ísť, alebo na schránku vedľa seba.', mriezka: MN.pohlad(m),
       zamok: { skill: data.skillyPodlaId[TYP('odbocka').mriezka.zamknuta.skill].nazov, sance: kocky.sance(postava.bonusHodu(p, TYP('odbocka').mriezka.zamknuta.skill).spolu, TYP('odbocka').mriezka.zamknuta.obtiaznost) } };
   }
   if (b.typ === 'odbocka') {
@@ -359,7 +418,7 @@ function prehlad(p) {
       ciel: d.ciel, z: a.stanica, linka: s?.linka || null, nazov: data.stanicePodlaId[d.ciel].nazov, znazov: data.stanicePodlaId[a.stanica].nazov,
       zaciatok: a.zaciatok, koniec: a.koniec, stav: a.stav, stary: !d.body, dc: d.dc, nebezpecenstvo: Math.max(1, Math.min(5, d.dc - 7)),
       pocet: body.length, bod: d.bod || 0,
-      body: body.map((b, i) => (i < d.bod || (i === d.bod && a.stav !== 'prebieha') ? { typ: b.typ, ikona: TYP(b.typ).ikona } : null)),
+      body: body.map((b, i) => (i < d.bod || (i === d.bod && a.stav !== 'prebieha') || b.typ === 'ukryt' ? { typ: b.typ, ikona: TYP(b.typ).ikona } : null)),
       aktualny: ['bod', 'miestnost'].includes(a.stav) ? pohladBodu(p, a) : null,
       zaznam: d.zaznam || [],
     };
@@ -378,7 +437,8 @@ function prehlad(p) {
     znacky: require('./mapa').znacky(p.hrac_id),
     ikonyZnaciek: require('./mapa').IKONY,
     vrstvy: require('./mapa').vrstvy(p),
+    ukryty: UK.mojeUkryty(p.hrac_id).map(u => ({ id: u.id, z: u.z, do: u.do_stanice, nazov: u.nazov, uroven: u.uroven, ikona: data.ukryt.urovne[u.uroven - 1].ikona })),
   };
 }
 
-module.exports = { zacni, dalej, volba, miestnost, poBoji, prehlad, aktivna, dorazit: dalej };
+module.exports = { zacni, dalej, volba, miestnost, skrysa, poBoji, prehlad, aktivna, dorazit: dalej };

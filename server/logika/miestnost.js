@@ -1,5 +1,6 @@
 // Malá mriežka na preskúmanie miesta (odbočka v tuneli). Čisté funkcie – stav ukladá cesta.js do aktivity.
-// Mapa: '#' stena, '.' podlaha, 'x' prekážka (sutina, vagónové sedadlá…), 'D' vchod (zároveň východ).
+// Mapa: '#' stena, '.' podlaha, 'x' prekážka (aj schránka), 'D' vchod (zároveň východ), '~' voda, '=' koľaje, 'U' miesto na úkryt.
+// Rozloženia sú v data/miestnosti.json (server ich pri štarte overí).
 // Hráč chodí len po podlahe (server overuje celú trasu), vidí do vzdialenosti 'dohlad' (hmla vojny).
 // Schránky = miesta s korisťou (otvoria sa raz), stráže = skupina nepriateľov, ktorá zaútočí, keď sa priblížiš.
 
@@ -8,58 +9,39 @@ const kocky = require('./kocky');
 const kluc = (x, y) => `${x},${y}`;
 const vzdialenost = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
 
-function generuj(cfg, schrankyNazvy, strazcovia) {
-  const { sirka: W, vyska: H } = cfg;
-  const mapa = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (x === 0 || y === 0 || x === W - 1 || y === H - 1 ? '#' : '.')));
-  const vchod = [0, Math.floor(H / 2)], start = [1, Math.floor(H / 2)];
-  mapa[vchod[1]][vchod[0]] = 'D';
-  const volne = () => { for (let i = 0; i < 200; i++) { const x = kocky.medzi([2, W - 2]), y = kocky.medzi([1, H - 2]); if (mapa[y][x] === '.' && vzdialenost([x, y], start) > 1) return [x, y]; } return null; };
-  // Prekážky – ale tak, aby sa dalo dostať všade (inak sa prekážka vráti).
-  const n = kocky.medzi(cfg.prekazky);
-  for (let i = 0; i < n; i++) {
-    const b = volne();
-    if (!b) break;
-    mapa[b[1]][b[0]] = 'x';
-    if (!vsetkoDosiahnutelne(mapa, start)) mapa[b[1]][b[0]] = '.';
-  }
+// Miestnosť podľa rozloženia z data/miestnosti.json: zo 'S' sa vyberú schránky, zo 'Z' miesto stráže, 'U' ostane (úkryt).
+function generuj(cfg, schrankyNazvy, strazcovia, rozlozenie) {
+  const mapa = rozlozenie.mapa.map(r => [...r]), H = mapa.length, W = mapa[0].length;
+  const najdi = c => { const out = []; mapa.forEach((r, y) => r.forEach((z, x) => { if (z === c) out.push([x, y]); })); return out; };
+  const vchod = najdi('D')[0];
+  const start = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [vchod[0] + dx, vchod[1] + dy]).find(([x, y]) => '.~=U'.includes(mapa[y]?.[x] ?? '#'));
+  const zamiesaj = z => { for (let i = z.length - 1; i > 0; i--) { const j = kocky.medzi([0, i]); [z[i], z[j]] = [z[j], z[i]]; } return z; };
+  // Schránky: náhodný výber z miest 'S' (zvyšok je podlaha).
+  const miestaS = zamiesaj(najdi('S')), pocet = Math.min(miestaS.length, kocky.medzi(cfg.schranky));
   const schranky = [];
-  const pocet = kocky.medzi(cfg.schranky);
-  for (let i = 0; i < pocet; i++) {
-    const b = volne();
-    if (!b) break;
-    const [nazov, ikona] = schrankyNazvy[kocky.medzi([0, schrankyNazvy.length - 1])];
-    mapa[b[1]][b[0]] = 'x';   // schránka je prekážka (otvára sa zo susedného políčka)
-    if (!vsetkoDosiahnutelne(mapa, start) || !maSuseda(mapa, b)) { mapa[b[1]][b[0]] = '.'; continue; }
-    schranky.push({ id: i + 1, x: b[0], y: b[1], nazov, ikona, zamknuta: kocky.sanca(cfg.zamknuta.sanca), otvorena: false });
-  }
-  // Stráže stoja čo najďalej od vchodu.
+  miestaS.forEach(([x, y], i) => {
+    if (i < pocet) {
+      const [nazov, ikona] = schrankyNazvy[kocky.medzi([0, schrankyNazvy.length - 1])];
+      mapa[y][x] = 'x';
+      schranky.push({ id: i + 1, x, y, nazov, ikona, zamknuta: kocky.sanca(cfg.zamknuta.sanca), otvorena: false });
+    } else mapa[y][x] = '.';
+  });
+  // Stráž: jedno z miest 'Z' (inak čo najďalej od vchodu); ostatné 'Z' sú podlaha.
+  const miestaZ = najdi('Z');
+  miestaZ.forEach(([x, y]) => { mapa[y][x] = '.'; });
   let straz = null;
   if (strazcovia) {
-    let naj = null;
-    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (mapa[y][x] === '.' && (!naj || vzdialenost([x, y], start) > vzdialenost(naj, start))) naj = [x, y];
-    if (naj) straz = { x: naj[0], y: naj[1], skupina: strazcovia, ziva: true };
+    let b = miestaZ.length ? miestaZ[kocky.medzi([0, miestaZ.length - 1])] : null;
+    if (!b) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (mapa[y][x] === '.' && (!b || vzdialenost([x, y], start) > vzdialenost(b, start))) b = [x, y];
+    if (b) straz = { x: b[0], y: b[1], skupina: strazcovia, ziva: true };
   }
-  const m = { sirka: W, vyska: H, mapa: mapa.map(r => r.join('')), vchod, hrac: start, schranky, straz, videne: [] };
+  const ukryt = najdi('U')[0] || null;
+  const m = { sirka: W, vyska: H, mapa: mapa.map(r => r.join('')), vchod, hrac: start, schranky, straz, videne: [], rozlozenie: rozlozenie.id, ukrytMiesto: ukryt };
   odhal(m, cfg.dohlad);
   return m;
 }
 
-const podlaha = (m, x, y) => x >= 0 && y >= 0 && x < m.sirka && y < m.vyska && ['.', 'D'].includes(m.mapa[y][x]);
-function maSuseda(mapa, [x, y]) {
-  return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => mapa[y + dy]?.[x + dx] === '.');
-}
-function vsetkoDosiahnutelne(mapa, start) {
-  const m = { sirka: mapa[0].length, vyska: mapa.length, mapa: mapa.map(r => r.join('')) };
-  const videl = new Set([kluc(...start)]), fronta = [start];
-  while (fronta.length) {
-    const [x, y] = fronta.shift();
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = kluc(x + dx, y + dy); if (!videl.has(k) && m.mapa[y + dy]?.[x + dx] === '.') { videl.add(k); fronta.push([x + dx, y + dy]); } }
-  }
-  let podlah = 0;
-  mapa.forEach(r => r.forEach(c => { if (c === '.') podlah++; }));
-  return videl.size === podlah;
-}
-
+const podlaha = (m, x, y) => x >= 0 && y >= 0 && x < m.sirka && y < m.vyska && ['.', 'D', '~', '=', 'U'].includes(m.mapa[y][x]);
 // Hmla vojny: odhalí políčka v dohľade hráča.
 function odhal(m, dohlad) {
   const v = new Set(m.videne);
@@ -113,7 +95,11 @@ function pohlad(m) {
     straz: m.straz?.ziva && vid(m.straz.x, m.straz.y) ? { x: m.straz.x, y: m.straz.y } : null,
     zostava: m.schranky.filter(s => !s.otvorena).length,
     priVchode: priVchode(m),
+    ukrytMiesto: m.ukrytMiesto && vid(...m.ukrytMiesto) ? m.ukrytMiesto : null,
+    priUkryte: !!m.ukrytMiesto && vzdialenost(m.hrac, m.ukrytMiesto) <= 1,
   };
 }
 
-module.exports = { generuj, chod, priSchranke, priVchode, pohlad, odhal, trasa };
+const priUkryte = m => !!m.ukrytMiesto && vzdialenost(m.hrac, m.ukrytMiesto) <= 1;
+
+module.exports = { generuj, chod, priSchranke, priVchode, priUkryte, pohlad, odhal, trasa };

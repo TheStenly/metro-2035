@@ -1,0 +1,163 @@
+{
+  "_poznamka": "Rozloženia miest v tuneloch (odbočky). Kľúč = typ lokality (data/lokality.json), '_inak' = pre ostatné. Každé miesto má id, nazov a mapu (riadky rovnako dlhé). Legenda: '#' stena, '.' podlaha, 'x' prekážka, 'S' miesto, kde môže byť schránka s korisťou, 'Z' miesto, kde môže stáť stráž, 'D' vchod (presne jeden, na okraji), 'U' miesto, kde si hráč môže postaviť úkryt, '~' voda (dá sa prejsť), '=' koľaje (dá sa prejsť). Server pri štarte overí, že je všetko dosiahnuteľné. Nové rozloženie = nový záznam, kód netreba meniť.",
+  "rozlozenia": {
+    "vlak": [
+      {
+        "id": "vlak_dva_vozne",
+        "nazov": "Dva odstavené vozne",
+        "mapa": [
+          "###############",
+          "#S.x.x.#x.x.x.#",
+          "#......#....Z.#",
+          "D======.======#",
+          "#......#......#",
+          "#x.x.S.#x.S.x.#",
+          "###############"
+        ]
+      },
+      {
+        "id": "vlak_rozbita",
+        "nazov": "Rozbitá súprava",
+        "mapa": [
+          "#############",
+          "##S.x.#####.#",
+          "D.....#.S.#.#",
+          "#=====.==.=.#",
+          "#..x..#..Z..#",
+          "#U.#S.#x.#..#",
+          "#############"
+        ]
+      }
+    ],
+    "servis": [
+      {
+        "id": "servis_kanal",
+        "nazov": "Káblový kanál",
+        "mapa": [
+          "###############",
+          "#...Sx...#...S#",
+          "#.####.#.#.##.#",
+          "D....#.#...#..#",
+          "#.##.#.###.#Z.#",
+          "#U.#...#S.....#",
+          "###############"
+        ]
+      },
+      {
+        "id": "servis_sachta",
+        "nazov": "Čerpacia šachta",
+        "mapa": [
+          "#############",
+          "#S..~~~..x.S#",
+          "#.#.~~~.#...#",
+          "D...~~~...Z.#",
+          "#.#.......#.#",
+          "#U..x.S.x...#",
+          "#############"
+        ]
+      }
+    ],
+    "technicka": [
+      {
+        "id": "tech_rozvodna",
+        "nazov": "Rozvodňa",
+        "mapa": [
+          "#############",
+          "#SxS..#..xSx#",
+          "#.....#.....#",
+          "D...........#",
+          "#..x..#..Z..#",
+          "#U....#..S..#",
+          "#############"
+        ]
+      },
+      {
+        "id": "tech_ventilacia",
+        "nazov": "Ventilačná komora",
+        "mapa": [
+          "#############",
+          "#S.#.....#.S#",
+          "#..#.xxx.#..#",
+          "D.......Z...#",
+          "#..#.xxx.#..#",
+          "#U.#.....#.S#",
+          "#############"
+        ]
+      }
+    ],
+    "sklad": [
+      {
+        "id": "sklad_regaly",
+        "nazov": "Regálový sklad",
+        "mapa": [
+          "###############",
+          "#S.x.S.x.S.x.U#",
+          "#.............#",
+          "#x.x.x.x.x.x.##",
+          "D.............#",
+          "#x.x.x.x.x.x.##",
+          "#S.....Z...S..#",
+          "###############"
+        ]
+      },
+      {
+        "id": "sklad_zavaleny",
+        "nazov": "Zavalený sklad",
+        "mapa": [
+          "#############",
+          "#Sxx..x..xxS#",
+          "#...x...x...#",
+          "D.......x.Z.#",
+          "#.xx...xx...#",
+          "#U..S......S#",
+          "#############"
+        ]
+      }
+    ],
+    "bunker": [
+      {
+        "id": "bunker_kryt",
+        "nazov": "Kryt civilnej ochrany",
+        "mapa": [
+          "###############",
+          "#S.S.#U....#S.#",
+          "#....#.....#..#",
+          "#.........Z...#",
+          "#....#.....#..#",
+          "#S...#..S..#.S#",
+          "#######.#######",
+          "D.............#",
+          "###############"
+        ]
+      },
+      {
+        "id": "bunker_komora",
+        "nazov": "Hermetická komora",
+        "mapa": [
+          "###########",
+          "#S.......S#",
+          "#.xx...xx.#",
+          "D....Z....#",
+          "#.xx...xx.#",
+          "#U...S...S#",
+          "###########"
+        ]
+      }
+    ],
+    "_inak": [
+      {
+        "id": "vseob_chodba",
+        "nazov": "Bočná chodba",
+        "mapa": [
+          "#############",
+          "#S...x...S..#",
+          "#..x...x....#",
+          "D.....Z.....#",
+          "#..x...x..x.#",
+          "#S....S....U#",
+          "#############"
+        ]
+      }
+    ]
+  }
+}

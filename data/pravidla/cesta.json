@@ -74,17 +74,11 @@
           "text": "V stene sú pootvorené hermetické dvere civilnej ochrany. Zvnútra ide zatuchnutý vzduch."
         }
       ],
-      "_poznamka": "Odbočka sa preskúma na malej mriežke: hráč chodí po miestnosti, otvára schránky (každá = 1 hod generátora koristi z lokality), zamknutú otvorí len hodom na skill. Ak padne stretnutie (šanca 'stretnutie'), v miestnosti čaká skupina nepriateľov a zaútočí, keď sa k nej hráč priblíži na 'dosahStraze' políčok.",
+      "_poznamka": "Odbočka sa preskúma na mriežke podľa rozloženia z data/miestnosti.json (typ miesta, inak '_inak'). Schránky = miesta 'S' (koľko: 'schranky'), každá = 1 hod generátora koristi z lokality; zamknutú otvorí len hod na skill. Ak padne stretnutie (šanca 'stretnutie'), na mieste 'Z' čaká skupina nepriateľov a zaútočí, keď sa k nej hráč priblíži na 'dosahStraze' políčok. Na mieste 'U' si hráč môže postaviť úkryt.",
       "mriezka": {
-        "sirka": 11,
-        "vyska": 9,
         "schranky": [
           3,
           5
-        ],
-        "prekazky": [
-          4,
-          8
         ],
         "dohlad": 3,
         "dosahStraze": 2,
@@ -230,6 +224,13 @@
         "Počuješ škrabanie a dych. Nie si v tuneli sám.",
         "Z bočnej chodby sa ozve vrčanie."
       ]
+    },
+    {
+      "id": "ukryt",
+      "nazov": "Tvoj úkryt",
+      "ikona": "🏕",
+      "vaha": 0,
+      "_poznamka": "Nevyberá sa náhodne – je to zastávka, keď má hráč na úseku vlastný úkryt (data/pravidla/ukryt.json)."
     }
   ]
 }

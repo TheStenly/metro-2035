@@ -68,6 +68,8 @@ function vykresliMapu(s) {
   }).join('');
   const znacky = zapnuta('znacky') ? s.cesta.znacky.map(z => `<g class="ml-znacka ${vybranaZnacka === z.id ? 'vybrana' : ''}" data-znacka="${z.id}" transform="translate(${z.x} ${z.y})"><path d="M0 0 C-7 -9 -9 -13 -9 -17 A9 9 0 1 1 9 -17 C9 -13 7 -9 0 0Z"/><text y="-13" text-anchor="middle">${esc(z.ikona)}</text></g>`).join('') : '';
   const nova = novaZnacka ? `<g class="ml-znacka nova" transform="translate(${novaZnacka.x} ${novaZnacka.y})"><path d="M0 0 C-7 -9 -9 -13 -9 -17 A9 9 0 1 1 9 -17 C9 -13 7 -9 0 0Z"/><text y="-13" text-anchor="middle">${esc(novaZnacka.ikona)}</text></g>` : '';
+  // Úkryty hráča: v strede úseku tunela.
+  const ukryty = (s.cesta.ukryty || []).map(u => { const A = M.stanice[u.z], B = M.stanice[u.do]; return A && B ? `<g class="ml-ukryt" transform="translate(${(A.x + B.x) / 2} ${(A.y + B.y) / 2})"><title>${esc(u.nazov)} (tvoj úkryt, úroveň ${u.uroven})</title><circle r="10"/><text y="4" text-anchor="middle">${u.ikona}</text></g>` : ''; }).join('');
   const hrac = `<g class="ml-hrac" transform="translate(${poloha.x} ${poloha.y})"><circle r="14" class="aura"/><circle r="6"/></g>`;
 
   // Spodný panel: vybraná stanica / značka / nová značka.
@@ -109,7 +111,7 @@ function vykresliMapu(s) {
           <radialGradient id="mv"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient></defs>
         <rect x="-500" y="-500" width="${M.sirka + 1000}" height="${M.vyska + 1000}" fill="url(#mm)"/>
         <text class="ml-rieka" x="420" y="330" transform="rotate(-62 420 330)">V L T A V A</text>
-        ${linky}${cesty}${stanice}${znacky}${nova}${hrac}
+        ${linky}${cesty}${ukryty}${stanice}${znacky}${nova}${hrac}
       </svg>
     </div>
     <div class="mapa-hud-dole">

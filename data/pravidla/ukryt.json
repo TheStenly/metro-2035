@@ -1,0 +1,16 @@
+{
+  "_poznamka": "Úkryt hráča v tuneli. Postaví sa na políčku 'U' v odbočke (data/miestnosti.json). Hráč má najviac 'max' úkrytov. Pri každej ceste týmto úsekom tunela je úkryt jednou zo zastávok. Úrovne: cena vylepšenia (náboje + suroviny z batohu), skrýša (kg), odpočinok (koľko % životov vráti, či zastaví krvácanie, o koľko zníži ožiarenie; cooldown v herných hodinách), ochrana (% – o toľko menšia šanca na vykradnutie). Vykradnutie: za každý deň bez návštevy šanca 'sancaZaDen' × (1 − ochrana/100); zlodeji zoberú 'podiel' z každého druhu vecí v skrýši.",
+  "max": 1,
+  "urovne": [
+    { "uroven": 1, "nazov": "Provizórny úkryt", "popis": "Plachta, matrac z handier a pár debien. Lepšie ako nič.", "ikona": "⛺",
+      "cena": { "naboje": 25, "suroviny": { "textil": 4, "drevo": 3, "srot": 4 } },
+      "skrysaKg": 15, "odpocinok": { "zivoty": 30, "krvacanie": true, "radiacia": 0, "cooldownHodin": 6, "minut": 1 }, "ochrana": 0 },
+    { "uroven": 2, "nazov": "Zabezpečený úkryt", "popis": "Plechové dvere so zámkom, pasca na drôte a poriadne lôžko.", "ikona": "🏕",
+      "cena": { "naboje": 60, "suroviny": { "plech": 6, "spojovaci": 6, "drot": 3, "textil": 2 } },
+      "skrysaKg": 35, "odpocinok": { "zivoty": 50, "krvacanie": true, "radiacia": 5, "cooldownHodin": 5, "minut": 1 }, "ochrana": 50 },
+    { "uroven": 3, "nazov": "Opevnený úkryt", "popis": "Zabarikádovaný vchod, filter na vzduch a skrýša v stene, o ktorej nikto nevie.", "ikona": "🏰",
+      "cena": { "naboje": 140, "suroviny": { "ocel": 4, "filtracne_vlozky": 1, "tesnenia": 2, "kabel": 2, "spojovaci": 8 } },
+      "skrysaKg": 70, "odpocinok": { "zivoty": 75, "krvacanie": true, "radiacia": 15, "cooldownHodin": 4, "minut": 1 }, "ochrana": 85 }
+  ],
+  "lupez": { "sancaZaDen": 0.15, "podiel": 0.4 }
+}

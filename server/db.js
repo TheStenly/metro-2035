@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 15;
+const VERZIA = 16;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -605,6 +605,42 @@ if (!stlpce('sprava_stavby').includes('x')) {
   db.exec('ALTER TABLE sprava_stavby ADD COLUMN x INTEGER NOT NULL DEFAULT -1');
   db.exec('ALTER TABLE sprava_stavby ADD COLUMN y INTEGER NOT NULL DEFAULT -1');
 }
+// Úkryty v tuneloch (verzia 16): úkryt hráča v odbočke tunela a jeho skrýša (predmety s miesto = 'ukryt').
+// Tabuľka predmety má CHECK na miesto – SQLite ho nevie zmeniť, preto sa tabuľka bezpečne prestaví (kópia v transakcii).
+if (!db.prepare("SELECT sql FROM sqlite_master WHERE name = 'predmety'").get().sql.includes("'ukryt'")) {
+  db.exec('PRAGMA foreign_keys = OFF');
+  db.exec('BEGIN');
+  try {
+    // Nová tabuľka = presne doterajšia definícia, len s 'ukryt' v zozname povolených miest.
+    const sql = db.prepare("SELECT sql FROM sqlite_master WHERE name = 'predmety'").get().sql
+      .replace("('batoh', 'sklad', 'vybava')", "('batoh', 'sklad', 'vybava', 'ukryt')")
+      .replace(/^CREATE TABLE "?predmety"?/, 'CREATE TABLE predmety_nove');
+    const st = stlpce('predmety').join(', ');
+    db.exec(`${sql};
+      INSERT INTO predmety_nove (${st}) SELECT ${st} FROM predmety;
+      DROP TABLE predmety;
+      ALTER TABLE predmety_nove RENAME TO predmety;
+      CREATE INDEX IF NOT EXISTS predmety_hrac ON predmety (hrac_id, miesto);
+      CREATE INDEX IF NOT EXISTS predmety_npc ON predmety (npc, miesto);`);
+    db.exec('COMMIT');
+  } catch (e) { db.exec('ROLLBACK'); throw e; }
+  db.exec('PRAGMA foreign_keys = ON');
+}
+db.exec(`
+  CREATE TABLE IF NOT EXISTS ukryty (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    hrac_id     INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    z           TEXT NOT NULL,             -- úsek tunela (stanica, stanica)
+    do_stanice  TEXT NOT NULL,
+    rozlozenie  TEXT NOT NULL,             -- ID rozloženia miestnosti (data/miestnosti.json)
+    nazov       TEXT NOT NULL,
+    uroven      INTEGER NOT NULL DEFAULT 1,
+    vytvorene   INTEGER NOT NULL,
+    navsteva    INTEGER NOT NULL,          -- posledná návšteva (od nej sa počíta riziko vykradnutia)
+    odpocinok   INTEGER NOT NULL DEFAULT 0 -- kedy sa naposledy oddychovalo (cooldown)
+  );
+  CREATE INDEX IF NOT EXISTS ukryty_hrac ON ukryty (hrac_id);
+`);
 db.exec(`PRAGMA user_version = ${VERZIA}`);
 
 // Transakcia: buď sa uloží všetko, alebo nič. Vnorená transakcia sa pridá k vonkajšej.

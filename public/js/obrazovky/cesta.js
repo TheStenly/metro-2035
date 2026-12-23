@@ -1,7 +1,7 @@
 // Cestovanie: mapa metra (výber cieľa a plánovanie trasy) a obrazovka cesty tunelom po bodoch.
 // Všetko rozhoduje server (/cesta/zacni, /cesta/dalej, /cesta/volba); tu sa len zobrazuje a posielajú voľby.
 // Naplánovaná trasa cez viac staníc sa pamätá v prehliadači (localStorage) – na každej stanici ponúkne ďalší úsek.
-import { obsah, esc, formatCasu, obrUrl, obrUrlZ, banner } from '../ui.js';
+import { obsah, esc, formatCasu, obrUrl, obrUrlZ, banner, pruh, ikonaPredmetu } from '../ui.js';
 import { akcia } from '../main.js';
 import { otvorMapu } from './mapa.js';
 
@@ -145,7 +145,10 @@ export function poslednaCesta(s) {
 
 // ---------- Obrazovka cesty tunelom ----------
 let odpocet;
-const ZNACKY = { ticho: '🕯', nalez: '🔦', odbocka: '🚪', udalost: '❗', stretnutie: '👁' };
+const ZNACKY = { ticho: '🕯', nalez: '🔦', odbocka: '🚪', udalost: '❗', stretnutie: '👁', ukryt: '🏕' };
+// Cena (náboje + suroviny) s tým, čo hráč má – zelené splnené, červené chýba.
+const cenaHtml = c => `<div class="cena-zoznam"><span class="${c.mamNaboje >= c.naboje ? 'ok' : 'chyba'}">💰 ${c.mamNaboje}/${c.naboje}</span>${c.suroviny.map(x => `<span class="${x.mam >= x.treba ? 'ok' : 'chyba'}">${esc(x.ikona)} ${esc(x.nazov)} ${x.mam}/${x.treba}</span>`).join('')}</div>`;
+const splnene = c => c.mamNaboje >= c.naboje && c.suroviny.every(x => x.mam >= x.treba);
 export function zobrazCestu(s) {
   const c = s.cesta.aktivna, rozdiel = s.cas - Date.now(), M = s.cesta.mapa;
   const tunel = obrUrlZ([['tunely', `${c.z}__${c.ciel}`], ['tunely', `${c.ciel}__${c.z}`], ['tunely', `linka-${c.linka}`], ['ui', 'prieskum-bezi']]);
@@ -171,19 +174,43 @@ export function zobrazCestu(s) {
   const a = c.aktualny;
   if (a?.typ === 'miestnost') {
     // Odbočka na mriežke: hmla vojny ('?'), schránky, stráže, vchod. Ťuknutie = choď / otvor.
-    const g = a.mriezka, kod = { '#': 'stena', '.': 'podlaha', 'x': 'prekazka', 'D': 'vchod', '?': 'hmla' };
+    const g = a.mriezka, kod = { '#': 'stena', '.': 'podlaha', 'x': 'prekazka', 'D': 'vchod', '?': 'hmla', '~': 'voda', '=': 'kolaje', 'U': 'ukryt' };
     const sch = Object.fromEntries(g.schranky.map(x => [`${x.x},${x.y}`, x]));
     const bunky = g.mapa.map((r, y) => [...r].map((c, x) => {
       const k = `${x},${y}`, sc = sch[k], ja = g.hrac[0] === x && g.hrac[1] === y, straz = g.straz && g.straz.x === x && g.straz.y === y;
-      return `<button class="mb mb-${kod[c] || 'hmla'} ${sc ? `schranka ${sc.otvorena ? 'otvorena' : ''} ${sc.blizko && !sc.otvorena ? 'blizko' : ''}` : ''} ${straz ? 'straz' : ''}" data-mb="${x},${y}" ${sc ? `data-schranka="${sc.id}" title="${esc(sc.nazov)}${sc.zamknuta ? ' (zamknuté)' : ''}"` : ''}>${ja ? '<i class="mb-ja"></i>' : sc ? `<span>${sc.otvorena ? '·' : esc(sc.ikona)}${sc.zamknuta && !sc.otvorena ? '<b>🔒</b>' : ''}</span>` : straz ? '<span>👁</span>' : c === 'D' ? '<span>🚪</span>' : ''}</button>`;
+      return `<button class="mb mb-${kod[c] || 'hmla'} ${sc ? `schranka ${sc.otvorena ? 'otvorena' : ''} ${sc.blizko && !sc.otvorena ? 'blizko' : ''}` : ''} ${straz ? 'straz' : ''}" data-mb="${x},${y}" ${sc ? `data-schranka="${sc.id}" title="${esc(sc.nazov)}${sc.zamknuta ? ' (zamknuté)' : ''}"` : ''}>${ja ? '<i class="mb-ja"></i>' : sc ? `<span>${sc.otvorena ? '·' : esc(sc.ikona)}${sc.zamknuta && !sc.otvorena ? '<b>🔒</b>' : ''}</span>` : straz ? '<span>👁</span>' : c === 'D' ? '<span>🚪</span>' : c === 'U' ? `<span>${a.ukrytCena ? '⛺' : '🏕'}</span>` : ''}</button>`;
     }).join('')).join('');
     stred = `<section class="karta bod-cesty bod-miestnost">
       <small class="bod-cislo">Zastávka ${c.bod + 1} z ${c.pocet} · odbočka</small>
-      <h3>${a.ikona} ${esc(a.nazov)}</h3>
+      <h3>${a.ikona} ${esc(a.nazov)}${a.podnazov ? ` <small class="slabe">· ${esc(a.podnazov)}</small>` : ''}</h3>
       <div class="miestnost-hud"><span>📦 Neprehľadané: <b>${g.zostava}</b></span><span>🔒 ${esc(a.zamok.skill)}: ${a.zamok.sance.ciastocny} %</span>${g.straz ? '<span class="chyba">👁 Niekto tu je!</span>' : ''}</div>
       <div class="miestnost" style="--w:${g.sirka};--h:${g.vyska}" id="miestnost">${bunky}</div>
       <p class="slabe"><small>${esc(a.text)} Keď sa priblížiš k niekomu v tme, zaútočí.</small></p>
+      ${a.ukrytCena ? `<div class="ukryt-stavba"><b>⛺ Tu sa dá postaviť úkryt</b><small>Miesto na odpočinok a skrýšu na veci. Pri každej ceste týmto tunelom sa tu zastavíš.</small>
+        ${a.ukrytCena.maUkryt ? '<p class="slabe"><small>Úkryt už máš. Nový postavíš, až keď starý opustíš.</small></p>' : `${cenaHtml(a.ukrytCena)}
+        <button class="vedlajsie" data-postav-ukryt ${g.priUkryte && splnene(a.ukrytCena) && !g.straz ? '' : 'disabled'}>${g.priUkryte ? '🔨 Postaviť úkryt' : '🔨 Postaviť úkryt (prídi k ⛺)'}</button>`}</div>` : ''}
       <button class="hlavne" data-odist ${g.priVchode ? '' : 'disabled'}>🚪 ${g.priVchode ? 'Odísť a pokračovať v ceste' : 'Odísť (najprv sa vráť k dverám)'}</button>
+    </section>`;
+  } else if (a?.typ === 'ukryt' && a.ukryt) {
+    const u = a.ukryt, sk = u.skrysa;
+    const vec = (x, kam) => `<div class="riadok-predmetu" style="--q:${x.rarita.farba}">${ikonaPredmetu(x)}<div><b>${esc(x.nazov)}</b>${x.mnozstvo > 1 ? ` ×${x.mnozstvo}` : ''}<small>${x.vaha} kg${x.mnozstvo > 1 ? '/ks' : ''}</small></div>
+      <div class="tlacidla"><button class="maly" data-skrysa="${x.id}" data-kam="${kam}">${kam === 'ukryt' ? '⬇ Do skrýše' : '⬆ Do batohu'}</button>${x.mnozstvo > 1 ? `<button class="maly vedlajsie" data-skrysa="${x.id}" data-kam="${kam}" data-n="1">1 ks</button>` : ''}</div></div>`;
+    stred = `<section class="karta bod-cesty bod-ukryt">
+      <small class="bod-cislo">Zastávka ${c.bod + 1} z ${c.pocet} · tvoj úkryt</small>
+      <h3>${u.ikona} ${esc(u.nazov)} <small class="slabe">· ${esc(u.urovenNazov)}</small></h3>
+      <p class="pribeh">${esc(u.popis)}</p>
+      <div class="ukryt-cisla"><span>🛏 Odpočinok: +${u.odpocinok.zivoty} % ❤${u.odpocinok.krvacanie ? ', zastaví krvácanie' : ''}${u.odpocinok.radiacia ? `, −${u.odpocinok.radiacia} ☢` : ''}</span><span>📦 Skrýša ${sk.vaha}/${sk.kapacita} kg</span><span>🛡 Ochrana pred zlodejmi ${u.ochrana} %</span></div>
+      <div class="volby"><button class="volba" data-volba="odpocinok" ${u.odpocinok.mozne ? '' : 'disabled'}><span>🛏 Odpočinúť si</span><small>${u.odpocinok.mozne ? `predĺži cestu o ${u.odpocinok.minut} min` : `ďalší odpočinok o ${u.odpocinok.zaHodin} h herného času`}</small></button>
+        <button class="volba hlavne" data-volba="dalej"><span>🚇 Pokračovať v ceste</span></button></div>
+    </section>
+    <section class="karta skrysa"><h3>📦 Skrýša</h3>${pruh(sk.vaha, sk.kapacita, sk.vaha > sk.kapacita * 0.9 ? 'pretazeny' : 'vaha')}
+      <h4>V skrýši</h4><div class="zoznam">${sk.veci.map(x => vec(x, 'batoh')).join('') || '<p class="slabe"><small>Prázdna.</small></p>'}</div>
+      <details><summary><h4 style="display:inline">V batohu (${u.batoh.length})</h4></summary><div class="zoznam">${u.batoh.map(x => vec(x, 'ukryt')).join('') || '<p class="slabe"><small>Batoh je prázdny.</small></p>'}</div></details>
+    </section>
+    <section class="karta"><h3>🔨 Úkryt</h3>
+      ${u.dalsia ? `<p><b>${u.dalsia.ikona} ${esc(u.dalsia.nazov)}</b> – ${esc(u.dalsia.popis)}</p><p class="slabe"><small>Skrýša ${u.dalsia.skrysaKg} kg · odpočinok +${u.dalsia.odpocinok.zivoty} % ❤${u.dalsia.odpocinok.radiacia ? `, −${u.dalsia.odpocinok.radiacia} ☢` : ''} · ochrana ${u.dalsia.ochrana} %</small></p>
+        ${cenaHtml(u.dalsia.cena)}<button class="hlavne" data-volba="vylepsit" ${splnene(u.dalsia.cena) ? '' : 'disabled'}>Vylepšiť úkryt</button>` : '<p class="slabe">Úkryt je na najvyššej úrovni.</p>'}
+      <button class="maly nebezpecne" data-opustit-ukryt>Opustiť úkryt</button>
     </section>`;
   } else if (a) {
     const obr = a.typ === 'udalost' ? obrUrl('udalosti', a.obrazok) : a.typ === 'odbocka' ? obrUrl('miesta', a.lokalita) : a.typ === 'stretnutie' ? obrUrl('nepriatelia', a.nepriatel) : null;
@@ -222,10 +249,16 @@ export function zobrazCestu(s) {
     obsah().querySelectorAll('[data-mb]').forEach(z => { z.disabled = true; });
     await akcia('/cesta/miestnost', { akcia: 'chod', x: ciel[0], y: ciel[1] }, r => (r.boj ? '⚔ Prepadli ťa!' : null));
   }; });
+  obsah().querySelectorAll('[data-postav-ukryt]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/cesta/miestnost', { akcia: 'ukryt' }, r => r.sprava); }; });
+  obsah().querySelectorAll('[data-skrysa]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/cesta/skrysa', { predmet: Number(b.dataset.skrysa), kam: b.dataset.kam, ...(b.dataset.n ? { mnozstvo: Number(b.dataset.n) } : {}) }, r => r.sprava); }; });
+  obsah().querySelectorAll('[data-opustit-ukryt]').forEach(b => { b.onclick = () => {
+    if (!b.dataset.potvrd) { b.dataset.potvrd = '1'; b.textContent = 'Naozaj opustiť? Ťukni znova'; return; }
+    akcia('/cesta/volba', { volba: 'opustit' }, r => r.sprava);
+  }; });
   obsah().querySelectorAll('[data-odist]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/cesta/miestnost', { akcia: 'odist' }, () => 'Pokračuješ v ceste.'); }; });
   obsah().querySelectorAll('[data-volba]').forEach(b => { b.onclick = () => {
     obsah().querySelectorAll('[data-volba]').forEach(x => { x.disabled = true; });
-    akcia('/cesta/volba', { volba: b.dataset.volba }, r => (r.boj ? 'Boj!' : null));
+    akcia('/cesta/volba', { volba: b.dataset.volba }, r => (r.boj ? 'Boj!' : r.sprava || null));
   }; });
   const el = document.getElementById('odpocet'), btn = document.getElementById('cestaDalej');
   if (btn) btn.onclick = () => { btn.disabled = true; akcia('/cesta/dalej', {}, r => r.sprava || null); };

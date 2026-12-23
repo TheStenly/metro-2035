@@ -157,6 +157,7 @@ r.post('/cesta/dorazit', vyzadujPrihlasenie, akcia(p => cesta.dalej(p)));   // s
 r.post('/cesta/dalej', vyzadujPrihlasenie, akcia(p => cesta.dalej(p)));
 r.post('/cesta/volba', vyzadujPrihlasenie, akcia((p, b) => cesta.volba(p, b.volba)));
 r.post('/cesta/miestnost', vyzadujPrihlasenie, akcia((p, b) => cesta.miestnost(p, b)));
+r.post('/cesta/skrysa', vyzadujPrihlasenie, akcia((p, b) => cesta.skrysa(p, b)));
 // Mapa: vlastné značky hráča a rozmiestnenie stavieb na mriežke stanice.
 const mapa = require('../logika/mapa');
 r.post('/mapa/znacka', vyzadujPrihlasenie, akcia((p, b) => mapa.pridajZnacku(p.hrac_id, b)));
