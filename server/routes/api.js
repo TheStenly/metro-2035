@@ -63,6 +63,14 @@ r.post('/postava', vyzadujPrihlasenie, (req, res) => {
 });
 
 // ---------- Celý stav hráča ----------
+// Situácia stanice pre hlavičku (len na čítanie): obyvatelia, bezpečnosť, spokojnosť a na koľko dní vystačia zásoby.
+function situaciaStanice(id) {
+  if (!sprava.konfig(id)) return null;
+  sprava.aktualizuj(id);
+  const r = sprava.nacitajRiadok(id), Z = data.sprava.pravidla.zasoby.spotreba;
+  const dni = k => (r.obyvatelia ? Math.floor(r.zasoby[k] / (r.obyvatelia / 100 * Z[k] * 24)) : null);
+  return { obyvatelia: r.obyvatelia, bezpecnost: Math.round(r.hodnoty.bezpecnost), spokojnost: Math.round(r.hodnoty.spokojnost ?? r.hodnoty.dovera), zasobyDni: { jedlo: dni('jedlo'), voda: dni('voda'), energia: dni('energia') } };
+}
 function stav(hracId) {
   postava.regeneruj(hracId);
   if (postava.nacitaj(hracId)) db.transakcia(() => rekruti.dopocitaj(hracId));   // platy, lojalita, výroba rekrutov
@@ -80,7 +88,8 @@ function stav(hracId) {
     skilly: data.skilly.skilly, atributy: data.atributy.atributy,
     stanica: { id: s.id, nazov: s.nazov, linka: s.linka, typ: s.typ, popis: s.popis, frakcia: (f => f ? (({ id, nazov, hud }) => ({ id, nazov, hud }))(f) : null)(require('../logika/frakcieRast').frakciaStanice(s.id) || (require('../logika/rise').hlavnaPre(s.id) ? null : data.frakciePodlaId[s.frakcia])), obcan: p.obcan === s.id,
       // Kto stanicu vedie (pri osídlených staniciach bez frakcie), prípadne ku ktorej ríši patrí.
-      vodca: sprava.konfig(s.id) ? (sprava.vodcaStanice(s.id) || (sprava.aktualizuj(s.id), sprava.vodcaStanice(s.id))) && sprava.menoKto(sprava.vodcaStanice(s.id)) : null, risa: (h => h && h !== s.id ? data.stanicePodlaId[h].nazov : null)(require('../logika/rise').hlavnaPre(s.id)), domov: data.stanicePodlaId[p.obcan]?.nazov || null },
+      vodca: sprava.konfig(s.id) ? (sprava.vodcaStanice(s.id) || (sprava.aktualizuj(s.id), sprava.vodcaStanice(s.id))) && sprava.menoKto(sprava.vodcaStanice(s.id)) : null, risa: (h => h && h !== s.id ? data.stanicePodlaId[h].nazov : null)(require('../logika/rise').hlavnaPre(s.id)), domov: data.stanicePodlaId[p.obcan]?.nazov || null,
+      situacia: situaciaStanice(s.id) },
     inventar: inventar.prehlad(hracId),
     obchod: obchod.prehlad(p),
     vyroba: vyroba.prehlad(p),
@@ -88,7 +97,7 @@ function stav(hracId) {
     ludia: npc.katalog(p),
     rekruti: rekruti.prehlad(p),
     klebetyCena: npc.cenaKlebiet(p.stanica),
-    ktoKde: require('../logika/den').naStanicke(p.stanica, hracId).map(g => ({ miesto: g.miesto, ludia: g.ludia.map(x => ({ id: x.id, meno: x.meno, portret: x.portret, text: x.text, ikona: x.ikona, spi: x.spi, pozna: x.pozna })) })),
+    ktoKde: require('../logika/den').naStanicke(p.stanica, hracId).map(g => ({ miesto: g.miesto, ludia: g.ludia.map(x => ({ id: x.id, meno: x.meno, portret: x.portret, text: x.text, ikona: x.ikona, spi: x.spi, pozna: x.pozna, povolanie: data.npcPodlaId[x.id]?.povolanie || null })) })),
     osadnici: require('../logika/obsadenie').verbovaniePrehlad(p),
     obyvatelia: require('../logika/obyvatelia').prehlad(hracId, p.stanica),
     kronika: loot.posledneNalezy(10).map(n => ({ cas: n.cas, hrac: n.meno, predmet: data.predmetyPodlaId[n.definicia]?.nazov, ikona: data.predmetyPodlaId[n.definicia]?.ikona,

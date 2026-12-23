@@ -92,3 +92,10 @@
 - Názov hry: „Pražské metro 2035“ je pracovný. „Metro 2035“ je názov knihy zo série Metro – pred zverejnením odporúčame iný názov (napr. „Podzemie 2035“).
 - Menšie frakcie a ich stanice (veľké tri majú hlavné stanice od 2026-12-22).
 - Prémiová mena, dĺžka sezóny.
+
+## 2026-12-23 – Redesign UI/UX
+- Nová paleta (uhlie, oceľ, betón, mosadz, tlmená oranžová, krv, mach), písma Oswald (tabule) a Barlow (text) uložené lokálne v `public/fonts` (licencia OFL). Textúry sú kreslené SVG šumom, bez obrázkov.
+- Navigácia je na PC druhý riadok hlavičky (už neprekrýva obsah), na mobile ostáva dole. Ikony sú vlastné SVG; obrázok `ui/lista-<id>` ich stále môže nahradiť.
+- HUD ukazuje len skutočné stavy: čas a deň/noc, búrku na povrchu, náboje, strelivo do zbrane, lieky a jedlo v batohu, zdravie, ožiarenie, krvácanie, zranenie, preťaženie. Hlad, smäd a únavu hra nemá, preto sa neukazujú (žiadne atrapy).
+- Stanica: hlavička so situáciou (obyvatelia, bezpečnosť, spokojnosť, na koľko dní vystačia zásoby – nové pole `situacia` v stave, len na čítanie), panel Aktuálne udalosti poskladaný zo skutočného stavu, sekcie Stanica a ľudia / Obchody / Dostupné aktivity; na PC dva stĺpce.
+- Inventár: mriežka dlaždíc s farbou kategórie (nápoje = farba vody podľa podkategórie `napoje`). Herná logika, API ani dáta sa nemenili.

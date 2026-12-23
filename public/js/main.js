@@ -1,4 +1,4 @@
-// Vstupný bod: prihlásenie -> tvorba postavy -> hra. Spodná lišta s 5 sekciami (mobil), na PC bočný panel.
+// Vstupný bod: prihlásenie -> tvorba postavy -> hra. HUD a navigácia v hlavičke (na mobile navigácia dole).
 import { api, token, zmazToken } from './api.js';
 import { obsah, esc, hlaska, pruh, nastavObrazky, obrUrl, obr } from './ui.js';
 import { zobrazPrihlasenie } from './obrazovky/prihlasenie.js';
@@ -83,18 +83,58 @@ function tikHodin() {
   const el = document.getElementById('hud-cas'), h = herneHodiny();
   if (!h) return;
   if (el) el.textContent = `${h.noc ? '🌙' : '☀️'} ${DNI[h.denTyzdna - 1]} ${h.text}`;
+  document.getElementById('hud-cas')?.closest('.hud-polozka')?.setAttribute('title', `Herný čas – ${h.noc ? 'noc' : 'deň'} (deň v hre trvá 4 hodiny)`);
   document.body.classList.toggle('noc', h.noc);
 }
 setInterval(tikHodin, 2500);
 
+// Ikony navigácie (vlastné, jednotné – kreslené čiarou). Ak autor nahrá obrázok ui/lista-<id>, použije sa ten.
+const IKONY = {
+  stanica: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-2 4M15 17l2 4"/><circle cx="8.5" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/>',
+  ludia: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c3 .3 5.5 2.6 5.5 5.8"/>',
+  postava: '<circle cx="12" cy="7" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/><path d="M10 7h4"/>',
+  prieskum: '<path d="M7 3h10l-2 6H9z"/><rect x="9" y="9" width="6" height="12" rx="1"/><path d="M12 13v2M4 4l2 1M20 4l-2 1M12 0v1"/>',
+  inventar: '<path d="M6 9a6 6 0 0 1 12 0v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M9 4.5V3h6v1.5M9 14h6v4H9z"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+};
+export const ikona = id => `<svg class="ikona-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKONY[id] || ''}</svg>`;
+
+// HUD: herný čas, podmienky vonku, peniaze, dôležité zásoby, životy, ožiarenie a stavy postavy.
+// Všetko sú skutočné údaje zo servera (hlad a smäd hra zatiaľ nemá, preto sa neukazujú).
 function hud() {
   const el = document.getElementById('hud');
   if (!stav?.postava) { el.innerHTML = ''; return; }
-  const p = stav.postava;
-  el.innerHTML = `<span id="hud-cas" class="hud-cas" title="Herný čas (deň v hre trvá 4 hodiny)"></span><span title="Úroveň">⭐ ${p.uroven}</span><span title="Armádne náboje">💰 ${p.naboje}</span>
-    ${p.radiacia?.hladina ? `<span class="hud-rad ${p.radiacia.uroven ? 'zle' : ''}" title="Ožiarenie${p.radiacia.uroven ? `: ${p.radiacia.uroven}` : ''}">☢ ${p.radiacia.hladina}</span>` : ''}
-    ${stav.burka ? `<span class="hud-burka" title="${stav.burka.stav === 'prebieha' ? 'Na povrchu zúri radiačná búrka' : 'Blíži sa radiačná búrka'}">🌩 ${stav.burka.stav === 'prebieha' ? 'búrka' : `o ${Math.max(1, Math.round((stav.burka.zaciatok - stav.cas) / 60000))} min`}</span>` : ''}
-    <span class="hud-hp" title="Životy">${pruh(p.zivoty, p.maxZivoty, 'hp')}</span>`;
+  const p = stav.postava, inv = stav.inventar, b = stav.burka;
+  const pocet = f => (inv?.batoh || []).filter(f).reduce((n, x) => n + (x.mnozstvo || 1), 0);
+  const zbran = inv?.vybava?.hlavna, strelivo = zbran?.zbran?.strelivo;
+  const naboje = strelivo ? pocet(x => x.nazov === strelivo || x.id === strelivo || x.definicia === strelivo) : null;
+  const hp = p.zivoty / p.maxZivoty, r = p.radiacia || {};
+  const vonku = b ? (b.stav === 'prebieha' ? ['zle', '🌩', 'Búrka zúri', 'Na povrchu zúri radiačná búrka – von sa nedá.'] : ['pozor', '🌩', `Búrka o ${Math.max(1, Math.round((b.zaciatok - stav.cas) / 60000))} min`, 'Blíži sa radiačná búrka.'])
+    : ['', '🌫', 'Povrch: pokoj', 'Na povrchu je zatiaľ pokoj.'];
+  const stavy = [
+    p.krvacanie && ['krit', '🩸', 'Krvácaš – použi obväz.'],
+    p.zraneny && ['pozor', '🤕', 'Ťažko zranený: −2 ku všetkým hodom.'],
+    r.uroven && [r.hladina >= 70 ? 'krit' : 'pozor', '☢', r.uroven],
+    inv && inv.nesene > p.nosnost && ['pozor', '⚖', 'Si preťažený.'],
+    (p.bodySchopnosti > 0 || p.bodyAtributov > 0) && ['info', '✦', 'Máš body na rozdanie.'],
+  ].filter(Boolean);
+  el.innerHTML = `
+    <div class="hud-skupina hud-svet">
+      <span class="hud-polozka" title="Herný čas (deň v hre trvá 4 hodiny)"><small>Čas</small><b id="hud-cas" class="hud-cas"></b></span>
+      <span class="hud-polozka ${vonku[0]}" title="${vonku[3]}"><small>Vonku</small><b>${vonku[1]} ${vonku[2]}</b></span>
+    </div>
+    <div class="hud-skupina hud-zasoby">
+      <span class="hud-polozka" title="Armádne náboje – peniaze metra"><small>Náboje</small><b>💰 ${p.naboje}</b></span>
+      ${naboje !== null ? `<span class="hud-polozka ${naboje === 0 ? 'zle' : ''}" title="Strelivo do ${esc(zbran.nazov)}"><small>Strelivo</small><b>🔸 ${naboje}</b></span>` : ''}
+      <span class="hud-polozka hud-mensie" title="Lieky a obväzy v batohu"><small>Lieky</small><b>✚ ${pocet(x => x.kategoria === 'lieky')}</b></span>
+      <span class="hud-polozka hud-mensie" title="Jedlo v batohu"><small>Jedlo</small><b>🍲 ${pocet(x => x.kategoria === 'jedlo')}</b></span>
+      <span class="hud-polozka hud-mensie" title="Úroveň"><small>Úroveň</small><b>⭐ ${p.uroven}</b></span>
+    </div>
+    <div class="hud-skupina hud-telo">
+      <span class="hud-merac ${hp <= 0.3 ? 'krit' : hp <= 0.6 ? 'pozor' : ''}" title="Životy ${p.zivoty} / ${p.maxZivoty}"><small>❤ Zdravie</small>${pruh(p.zivoty, p.maxZivoty, 'hp')}</span>
+      <span class="hud-merac ${r.hladina >= 70 ? 'krit' : r.uroven ? 'pozor' : ''}" title="Ožiarenie ${r.hladina || 0} / ${r.max || 120}${r.uroven ? ` – ${r.uroven}` : ''}"><small>☢ Ožiarenie</small>${pruh(r.hladina || 0, r.max || 120, 'rad')}</span>
+      ${stavy.length ? `<span class="hud-stavy">${stavy.map(([u, i, t]) => `<i class="hud-stav ${u}" title="${esc(t)}">${i}</i>`).join('')}</span>` : ''}
+    </div>`;
   tikHodin();
 }
 
@@ -108,7 +148,7 @@ function lista() {
     return '';
   };
   el.hidden = false;
-  el.innerHTML = SEKCIE.map(s => `<button data-sekcia="${s.id}" class="${sekcia === s.id ? 'aktivna' : ''}"><span>${obr('ui', `lista-${s.id}`, s.ikona, 'obr-lista')}</span>${esc(s.nazov)}${odznak(s.id)}</button>`).join('');
+  el.innerHTML = SEKCIE.map((s, i) => `<button data-sekcia="${s.id}" class="${sekcia === s.id ? 'aktivna' : ''}" title="${esc(s.nazov)}"><i class="lampa" aria-hidden="true"></i><span class="lista-ikona">${obr('ui', `lista-${s.id}`, ikona(s.id), 'obr-lista')}</span><span class="lista-nazov"><small class="lista-cislo">${String(i + 1).padStart(2, '0')}</small>${esc(s.nazov)}</span>${odznak(s.id)}</button>`).join('');
   el.querySelectorAll('[data-sekcia]').forEach(b => { b.onclick = () => prepni(b.dataset.sekcia); });
 }
 
@@ -121,6 +161,7 @@ export function vykresli() {
   lista();
   if (stav.boj) { document.body.classList.add('v-boji'); return zobrazBoj(stav); }   // boj má prednosť pred všetkým
   document.body.classList.remove('v-boji');
+  document.body.dataset.sekcia = sekcia;   // každá sekcia môže mať vlastné rozloženie (CSS)
   ({ stanica: zobrazStanicu, postava: zobrazPostavu, inventar: zobrazInventar, prieskum: zobrazPrieskum, menu: zobrazMenu, ludia: zobrazLudi }[sekcia] || zobrazStanicu)(stav);
 }
 

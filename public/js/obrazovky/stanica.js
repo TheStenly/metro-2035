@@ -1,5 +1,6 @@
-// Stanica: popis, rada "Čo teraz?", obchodník (kúpa, predaj, opravy, zberateľ), dielňa a ošetrovňa.
-import { obsah, esc, portret, formatCasu, ikonaPredmetu, obr, obrUrl, obrUrlZ, banner } from '../ui.js';
+// Stanica: hlavička so situáciou, aktuálne udalosti, život na stanici, obyvatelia, obchody a dostupné aktivity.
+// Rozloženie: na mobile pod sebou, na PC dva stĺpce. Všetky údaje sú skutočné (zo servera), nič vymyslené.
+import { obsah, esc, portret, formatCasu, ikonaPredmetu, obr, obrUrl, obrUrlZ, banner, farbaKategorie } from '../ui.js';
 import { akcia, prepni } from '../main.js';
 import { otvorPostavu } from './ludia.js';
 import { zobrazSpravu } from './sprava.js';
@@ -44,6 +45,47 @@ function rada(s) {
   if (s.vyroba.recepty.some(r => r.mozne)) return ['Z nazbieraných surovín sa dá niečo vyrobiť. Pozri dielňu nižšie.', null];
   if (s.inventar.batoh.some(x => x.kategoria === 'suroviny')) return ['Suroviny z prieskumu predaj obchodníkovi (záložka Predať) alebo si z nich niečo vyrob v dielni.', null];
   return ['Vyraz na prieskum okolia stanice. Nájdeš suroviny, ktoré sa dajú predať.', 'prieskum', 'Na prieskum'];
+}
+
+// Nadpis skupiny (ako tabuľa v metre): číslo + názov.
+const nadpis = (c, t, pozn = '') => `<div class="sekcia-nadpis"><span class="sekcia-cislo">${c}</span><h2>${t}</h2>${pozn ? `<small>${pozn}</small>` : ''}</div>`;
+
+// Aktuálne udalosti: krátke panely zoradené podľa dôležitosti (kritické → dôležité → informácie).
+// Skladajú sa výhradne zo skutočného stavu hry.
+function udalosti(s) {
+  const p = s.postava, o = s.obchod, inv = s.inventar, st = s.stanica, b = s.burka, z = [];
+  const pridaj = (uroven, ikona, text, ciel = null, tlacidlo = '') => z.push({ uroven, ikona, text, ciel, tlacidlo });
+  if (s.prieskum.udalost) pridaj(0, '⚠', 'Na prieskume ťa čaká rozhodnutie.', 'prieskum', 'Rozhodnúť');
+  if (p.krvacanie) pridaj(0, '🩸', 'Krvácaš. Použi obväz z batohu alebo choď na ošetrovňu.', 'inventar', 'Batoh');
+  if (b?.stav === 'prebieha') pridaj(0, '🌩', 'Na povrchu zúri radiačná búrka. Výpravy von počkajú.');
+  else if (b) pridaj(1, '🌩', 'Ohlásili radiačnú búrku. Po nej sa na povrchu objavia nové artefakty.');
+  if (p.radiacia?.uroven) pridaj(p.radiacia.hladina >= 70 ? 0 : 1, '☢', `Ožiarenie: ${p.radiacia.uroven}. Pomôžu protiradiačné tabletky.`, 'inventar', 'Batoh');
+  if (p.zraneny) pridaj(1, '🤕', 'Si ťažko zranený (−2 ku všetkým hodom). Lekár ťa vylieči.');
+  if (inv.nesene > p.nosnost) pridaj(1, '⚖', 'Si preťažený – na prieskum nepôjdeš, kým niečo neodložíš.', 'inventar', 'Inventár');
+  const sit = st.situacia;
+  if (sit) for (const [k, n] of [['jedlo', '🍲 jedla'], ['voda', '💧 vody'], ['energia', '⚡ energie']]) {
+    const d = sit.zasobyDni[k];
+    if (d !== null && d <= 2) pridaj(d < 1 ? 0 : 1, '📦', `Stanici dochádzajú zásoby ${n} (${d < 1 ? 'menej ako deň' : `na ${d} ${d === 1 ? 'deň' : 'dni'}`}).`);
+  }
+  for (const r of s.rekruti?.moji || []) {
+    if (r.lojalita < 30) pridaj(1, '😠', `${r.meno} je nespokojný (lojalita ${r.lojalita}). Hrozí, že odíde.`);
+    if (r.zraneny) pridaj(2, '🩹', `${r.meno} je zranený.`);
+  }
+  if (o?.dopyt.length) pridaj(2, '📈', `Stanica teraz potrebuje ${o.dopyt.map(k => KAT[k] || k).join(', ')} – platí za to viac.`);
+  if (o?.hodiny && !o.hodiny.otvorene) pridaj(2, '🌙', `Obchod je zatvorený – ${o.hodiny.meno} ${o.hodiny.text}.`);
+  if (s.osadnici?.osadnici) pridaj(2, '🏕', `Čaká na teba ${s.osadnici.osadnici} osadníkov.`);
+  if (s.ludia.postavy.some(n => n.tu && n.pozna !== 'stretnuta' && n.stav === 'zivy')) pridaj(2, '❔', 'Na stanici sú ľudia, ktorých ešte nepoznáš.', 'ludia', 'Ľudia');
+  return z.sort((a, b) => a.uroven - b.uroven);
+}
+const UROVNE = ['krit', 'dolezite', 'info'];
+function udalostiSekcia(s) {
+  const [radaText, radaCiel, radaTlacidlo] = rada(s);
+  const z = udalosti(s);
+  return `<section class="karta udalosti"><h3>📻 Aktuálne udalosti</h3>
+    <div class="rada"><b>🧭 Čo teraz?</b><p>${esc(radaText)}</p>${radaCiel ? `<button class="maly hlavne" data-ides="${radaCiel}">${esc(radaTlacidlo)}</button>` : ''}</div>
+    ${z.length ? `<div class="udalosti-zoznam">${z.map(u => `<div class="udalost-panel ${UROVNE[u.uroven]}"><i>${u.ikona}</i><p>${esc(u.text)}</p>${u.ciel ? `<button class="mini" data-ides="${u.ciel}">${esc(u.tlacidlo)}</button>` : ''}</div>`).join('')}</div>`
+      : '<p class="slabe"><small>Na stanici je pokoj. Nič naliehavé sa nedeje.</small></p>'}
+  </section>`;
 }
 
 let odpocetCesty;
@@ -91,15 +133,28 @@ function osadnici(s) {
       <small class="slabe">${O.volni ? `Dnes tu presvedčíš najviac ${O.volni} ľudí.` : 'Dnes tu už nikto ďalší odísť nechce.'}</small>` : ''}
     ${O.osadnici ? '<button class="maly vedlajsie" data-osadnici-prepust>Rozpustiť osadníkov</button>' : ''}</section>`;
 }
+// Život na stanici: kde sa čo deje (miesta a koľko ľudí tam práve je) + klebety.
+function zivotNaStanici(s) {
+  const g = s.ktoKde || [], h = s.hodiny;
+  const spolu = g.reduce((n, x) => n + x.ludia.length, 0), spia = g.reduce((n, x) => n + x.ludia.filter(c => c.spi).length, 0);
+  return `<section class="karta zivot"><h3>🏮 Život na stanici</h3>
+    <p class="slabe"><small>${h?.noc ? '🌙 Je noc – väčšina ľudí spí, stráže držia hliadku.' : '☀️ Deň – na stanici sa pracuje a obchoduje.'} ${spolu ? `Známych ľudí tu vidno ${spolu}${spia ? `, z toho ${spia} spí` : ''}.` : ''}</small></p>
+    ${g.length ? `<div class="miesta-stanice">${g.map(x => `<div class="miesto-stanice"><i>${esc(x.miesto.ikona)}</i><span>${esc(x.miesto.nazov)}</span><b>${x.ludia.length}</b></div>`).join('')}</div>` : ''}
+    <button class="maly vedlajsie" data-klebety>🍺 Vypočuť klebety (${s.klebetyCena} 💰)</button>
+  </section>`;
+}
+// Obyvatelia a NPC: profil (portrét, meno, povolanie, čo práve robí a kde). Ťuknutím sa otvorí postava.
 function ludiaNaStanici(s) {
-  // Kto je kde na stanici a čo robí (denný cyklus). Spoločníci sú s tebou.
   const moji = s.ludia.postavy.filter(n => n.tu && n.spolocnik?.moj);
   const skupiny = [...(moji.length ? [{ miesto: { ikona: '🎒', nazov: 'S tebou' }, ludia: moji.map(n => ({ ...n, text: 'je s tebou', ikona: '' })) }] : []), ...(s.ktoKde || [])];
-  if (!skupiny.length) return '<section class="karta"><h3>👥 Ľudia na stanici</h3><p class="slabe"><small>Nikoho známeho tu teraz nevidno.</small></p></section>';
+  if (!skupiny.length) return '<section class="karta"><h3>👥 Obyvatelia a NPC</h3><p class="slabe"><small>Nikoho známeho tu teraz nevidno.</small></p></section>';
   const kratke = m => esc(m.replace(/ „.*“/, ''));
-  return `<section class="karta kto-kde"><h3>👥 Kto je kde</h3><button class="maly vedlajsie" data-klebety>🍺 Vypočuť klebety (${s.klebetyCena} 💰)</button>
-    ${skupiny.map(g => `<div class="miesto-skupina"><small>${esc(g.miesto.ikona)} ${esc(g.miesto.nazov)}</small>
-      ${g.ludia.map(n => `<button class="clovek ${n.spi ? 'spi' : ''}" data-npc="${n.id}">${portret(n.portret, 36, ['postavy', n.id])}<div><b>${kratke(n.meno)}${n.pozna !== 'stretnuta' ? ' <i class="odznak">?</i>' : ''}</b><small>${esc(n.ikona)} ${esc(n.text)}</small></div></button>`).join('')}</div>`).join('')}</section>`;
+  const ludia = skupiny.flatMap(g => g.ludia.map(n => ({ ...n, miesto: g.miesto })));
+  return `<section class="karta kto-kde"><h3>👥 Obyvatelia a NPC <small class="slabe">${ludia.length}</small></h3>
+    <div class="profily">${ludia.map(n => `<button class="clovek profil ${n.spi ? 'spi' : ''}" data-npc="${n.id}">${portret(n.portret, 48, ['postavy', n.id])}<div>
+      <b>${kratke(n.meno)}${n.pozna !== 'stretnuta' ? ' <i class="odznak">?</i>' : ''}</b>
+      ${n.povolanie ? `<small class="povolanie">${esc(n.povolanie)}</small>` : ''}
+      <small>${esc(n.ikona)} ${esc(n.text)} · ${esc(n.miesto.ikona)} ${esc(n.miesto.nazov)}</small></div></button>`).join('')}</div></section>`;
 }
 function zobrazCestu(s) {
   const c = s.cesta.aktivna, rozdiel = s.cas - Date.now();
@@ -120,6 +175,21 @@ function zobrazCestu(s) {
   odpocetCesty = setInterval(() => { if (!document.getElementById('odpocet')) return clearInterval(odpocetCesty); tik(); }, 1000);
 }
 
+// Situácia stanice: obyvatelia, bezpečnosť, spokojnosť a na koľko dní vystačia zásoby (zo správy stanice).
+function situacia(st) {
+  const x = st.situacia;
+  if (!x) return '';
+  const stav = (v, zle, dobre) => (v <= zle ? 'zle' : v >= dobre ? 'dobre' : '');
+  const zasoby = Math.min(...Object.values(x.zasobyDni).filter(d => d !== null));
+  const bunka = (n, v, t, tr, tip) => `<div class="sit ${tr}" data-tip="${esc(tip)}" tabindex="0"><small>${n}</small><b>${v}</b>${t ? `<i>${t}</i>` : ''}</div>`;
+  return `<div class="situacia">
+    ${bunka('Obyvatelia', x.obyvatelia, '', '', 'Koľko ľudí na stanici žije.')}
+    ${bunka('Bezpečnosť', x.bezpecnost, '/100', stav(x.bezpecnost, 30, 65), 'Ako dobre je stanica chránená pred útokmi a zločinom.')}
+    ${bunka('Spokojnosť', x.spokojnost, '/100', stav(x.spokojnost, 30, 65), 'Nálada obyvateľov. Nespokojní ľudia odchádzajú a búria sa.')}
+    ${isFinite(zasoby) ? bunka('Zásoby', zasoby, zasoby === 1 ? 'deň' : zasoby < 5 ? 'dni' : 'dní', stav(zasoby, 2, 5), `Jedlo ${x.zasobyDni.jedlo ?? '–'} · voda ${x.zasobyDni.voda ?? '–'} · energia ${x.zasobyDni.energia ?? '–'} dní (najkratšie sa ukazuje).`) : ''}
+  </div>`;
+}
+
 export function zobrazStanicu(s) {
   if (s.cesta.aktivna) return zobrazCestu(s);
   const st = s.stanica, o = s.obchod, inv = s.inventar;
@@ -128,10 +198,11 @@ export function zobrazStanicu(s) {
   const hlavicka = `
     <section class="karta stanica-hlavicka">
       ${banner(obrUrlZ([['stanice', st.id], ['ui', s.obchod ? 'stanica-vseobecna' : 'opustena-stanica']]))}
-      <div class="stanica-nazov"><h2>${esc(st.nazov)}</h2><span class="linka">Linka ${esc(st.linka)}</span></div>
-      <p>${esc(st.popis)}</p>
+      <div class="stanica-nazov"><h2>${esc(st.nazov)}</h2><span class="linka linka-${esc(String(st.linka).charAt(0))}">Linka ${esc(st.linka)}</span></div>
+      <p class="stanica-popis">${esc(st.popis)}</p>
+      ${situacia(st)}
       <small class="slabe">Vládne: ${st.frakcia ? `${esc(st.frakcia.hud.ikona)} ${esc(st.frakcia.nazov)}` : esc(st.vodca || '—')}${st.risa ? ` · ríša ${esc(st.risa)}` : ''}${st.obcan ? ' · si tu občan' : st.domov ? ` · tvoj domov: ${esc(st.domov)}` : ''}</small>
-      <div class="prepinac">${[['zivot', '🏚 Život'], ['sprava', '🏛️ Správa']].map(([id, n]) => `<button data-pohlad="${id}" class="${pohlad === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
+      <div class="prepinac pohlad-stanice">${[['zivot', '🏚 Život na stanici'], ['sprava', '🏛️ Správa stanice']].map(([id, n]) => `<button data-pohlad="${id}" class="${pohlad === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
     </section>`;
   const napojPohlad = () => obsah().querySelectorAll('[data-pohlad]').forEach(b => { b.onclick = () => { pohlad = b.dataset.pohlad; sessionStorage.setItem('stanicaPohlad', pohlad); zobrazStanicu(s); window.scrollTo(0, 0); }; });
   if (pohlad === 'sprava') {
@@ -139,17 +210,16 @@ export function zobrazStanicu(s) {
     napojPohlad();
     return zobrazSpravu(s);
   }
-  const [radaText, radaCiel, radaTlacidlo] = rada(s);
   let tovar = '';
   if (!o) tovar = '';
   else if (zalozka === 'kupit') {
-    tovar = o.ponuka.map(d => `<div class="riadok-predmetu" style="--q:${d.rarita.farba}">
-      ${ikonaPredmetu(d)}<div><b>${esc(d.nazov)}</b><small>${esc(d.popis)}${d.poskodenie ? ` · poškodenie ${d.poskodenie[0]}–${d.poskodenie[1]}` : ''}${d.obrana ? ` · obrana +${d.obrana}` : ''} · ${d.vaha} kg${d.trh > 2 ? ` · <span class="chyba">dopyt ▲${d.trh} %</span>` : d.trh < -2 ? ` · lacnejšie ▼${-d.trh} %` : ''}</small></div>
-      <button class="maly" data-kup="${d.id}" ${s.postava.naboje >= d.cena ? '' : 'disabled'}>💰 ${d.cena}</button></div>`).join('');
+    tovar = o.ponuka.map(d => `<div class="riadok-predmetu tovar" style="--q:${d.rarita.farba};--k:${farbaKategorie(d)}" title="${esc(d.popis)}">
+      ${ikonaPredmetu(d)}<div><b>${esc(d.nazov)}</b><small>${esc(d.popis)}</small><small class="vlastnosti">${d.poskodenie ? `⚔ ${d.poskodenie[0]}–${d.poskodenie[1]} · ` : ''}${d.obrana ? `🛡 +${d.obrana} · ` : ''}⚖ ${d.vaha} kg${d.trh > 2 ? ` · <span class="chyba">dopyt ▲${d.trh} %</span>` : d.trh < -2 ? ` · <span class="ok">lacnejšie ▼${-d.trh} %</span>` : ''}</small></div>
+      <button class="maly kup" data-kup="${d.id}" ${s.postava.naboje >= d.cena ? '' : 'disabled'}>Kúpiť · 💰 ${d.cena}</button></div>`).join('');
   } else if (zalozka === 'predat') {
-    tovar = o.vykup.length ? o.vykup.map(v => { const x = podlaId[v.id]; return `<div class="riadok-predmetu">
+    tovar = o.vykup.length ? o.vykup.map(v => { const x = podlaId[v.id]; return `<div class="riadok-predmetu tovar" style="--q:${x.rarita?.farba || 'var(--okraj)'};--k:${farbaKategorie(x)}">
       ${ikonaPredmetu(x)}<div><b>${esc(x.nazov)}</b>${x.mnozstvo > 1 ? ` ×${x.mnozstvo}` : ''}<small>${x.miesto === 'sklad' ? 'v sklade' : 'v batohu'}${stavText(x) ? ` · ${stavText(x)}` : ''}</small></div>
-      <div class="tlacidla"><button class="maly" data-predaj="${v.id}" data-n="1">💰 ${v.cena}</button>${x.mnozstvo > 1 ? `<button class="maly vedlajsie" data-predaj="${v.id}" data-n="${x.mnozstvo}">Všetko ${v.cena * x.mnozstvo}</button>` : ''}</div></div>`; }).join('')
+      <div class="tlacidla"><button class="maly predaj" data-predaj="${v.id}" data-n="1">Predať · 💰 ${v.cena}</button>${x.mnozstvo > 1 ? `<button class="maly vedlajsie" data-predaj="${v.id}" data-n="${x.mnozstvo}">Všetko ${v.cena * x.mnozstvo}</button>` : ''}</div></div>`; }).join('')
       : '<p class="slabe">Nemáš nič, čo by obchodník kúpil. Nasadené veci najprv zlož.</p>';
   } else if (zalozka === 'zberatel' && o.zberatel) {
     tovar = `<p class="slabe"><small>${esc(o.zberatel.popis)}</small></p>` + (o.zberatel.vykup.length ? o.zberatel.vykup.map(v => { const x = podlaId[v.id]; return `<div class="riadok-predmetu" style="--q:${x.rarita.farba}">
@@ -164,17 +234,18 @@ export function zobrazStanicu(s) {
   }
   // Obchod a ošetrovňa (opustené stanice ich nemajú). Mimo otváracích hodín sa platí príplatok.
   const zatvorene = h => (h && !h.otvorene ? `<p class="zatvorene"><small>🌙 ${esc(h.meno)} teraz ${esc(h.text)}. ${h.spi ? 'Môžeš zaklopať' : 'Obslúžia ťa aj tak'} – za príplatok ${h.priplatok} %${h.spi ? ' a bude mrzutý' : ''}.${h.otvori ? ` Zvyčajne otvára okolo ${h.otvori.hodiny}.` : ''}</small></p>` : '');
-  const obchodSekcia = () => `<section class="karta">
+  const obchodSekcia = () => `<section class="karta obchod">
       <h3>🛒 ${esc(o.obchodnik.meno)}</h3><p class="slabe"><small>${esc(o.obchodnik.popis)}</small></p>
       ${zatvorene(o.hodiny)}
       ${o.zakony.zakaz ? `<p class="chyba"><small>${esc(o.zakony.zakaz)}</small></p>` : ''}
       ${o.zakony.nakup || o.zakony.vykup || o.zakony.dan ? `<p class="slabe"><small>Zákony stanice: ceny ${o.zakony.nakup >= 0 ? '+' : ''}${o.zakony.nakup} %, výkup ${o.zakony.vykup >= 0 ? '+' : ''}${o.zakony.vykup} %${o.zakony.clo ? ` (clo ${o.zakony.clo} %)` : ''}${o.zakony.dan ? ` · ${o.zakony.dan} % z nákupu ide do pokladnice` : ''}.</small></p>` : ''}
-      ${o.dopyt.length ? `<p class="slabe"><small>Stanica teraz potrebuje: ${o.dopyt.map(k => KAT[k] || k).join(', ')} – platí za to viac.</small></p>` : ''}
-      <div class="prepinac">${[['kupit', 'Kúpiť'], ['predat', 'Predať'], ['opravit', 'Opraviť'], ...(o.zberatel ? [['zberatel', 'Zberateľ']] : [])].map(([id, n]) => `<button data-zal="${id}" class="${zalozka === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
-      <div class="zoznam">${tovar}</div>
+      ${o.dopyt.length ? `<p class="dopyt"><small>📈 Stanica teraz potrebuje: ${o.dopyt.map(k => KAT[k] || k).join(', ')} – platí za to viac.</small></p>` : ''}
+      <div class="prepinac obchod-zalozky">${[['kupit', '⬇ Kúpiť'], ['predat', '⬆ Predať'], ['opravit', '🔧 Opraviť'], ...(o.zberatel ? [['zberatel', '🏺 Zberateľ']] : [])].map(([id, n]) => `<button data-zal="${id}" class="zal-${id} ${zalozka === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
+      <div class="obchod-pult pult-${zalozka}"><p class="pult-info">${{ kupit: `Kupuješ od obchodníka · máš <b>💰 ${s.postava.naboje}</b>`, predat: 'Predávaš obchodníkovi · cena podľa stavu veci a dopytu', opravit: 'Oprava výbavy u obchodníka', zberatel: 'Zberateľ vykupuje vzácne a zberateľské veci' }[zalozka] || ''}</p>
+      <div class="zoznam mriezka-tovaru">${tovar}</div></div>
       <p class="slabe"><small>Kúpené veci idú do batohu, a ak sa nezmestia, do skladu na stanici.</small></p>
     </section>`;
-  const osetrovnaSekcia = () => `<section class="karta">
+  const osetrovnaSekcia = () => `<section class="karta osetrovna">
       <h3>🩺 Ošetrovňa – ${esc(o.lekar.meno)}</h3>
       ${zatvorene(o.lekar.hodiny)}
       <p class="slabe"><small>Na stanici sa životy dopĺňajú samé (pomaly). Lekár ťa dá dokopy hneď${s.postava.zraneny ? ' a vylieči aj ťažké zranenie' : ''}.</small></p>
@@ -182,14 +253,24 @@ export function zobrazStanicu(s) {
     </section>`;
   obsah().innerHTML = `
     ${hlavicka}
-    ${ludiaNaStanici(s)}
-    <section class="karta rada"><b>🧭 Čo teraz?</b><p>${esc(radaText)}</p>${radaCiel ? `<button class="maly" data-ides="${radaCiel}">${esc(radaTlacidlo)}</button>` : ''}</section>
-    ${o ? obchodSekcia() : OPUSTENA}
-    ${dielna(s)}
-    ${rekruti(s)}
-    ${osadnici(s)}
-    ${cestovanie(s)}
-    ${o ? osetrovnaSekcia() : ''}`;
+    <div class="stanica-mriezka">
+      <div class="stlpec">
+        ${udalostiSekcia(s)}
+        ${nadpis('01', 'Stanica a ľudia')}
+        ${zivotNaStanici(s)}
+        ${ludiaNaStanici(s)}
+        ${rekruti(s)}
+      </div>
+      <div class="stlpec">
+        ${nadpis('02', 'Obchody', o ? '' : 'nikto tu neobchoduje')}
+        ${o ? obchodSekcia() : OPUSTENA}
+        ${nadpis('03', 'Dostupné aktivity', 'ošetrovňa, dielňa, cestovanie')}
+        ${o ? osetrovnaSekcia() : ''}
+        ${dielna(s)}
+        ${osadnici(s)}
+        ${cestovanie(s)}
+      </div>
+    </div>`;
   napojPohlad();
   const q = sel => obsah().querySelectorAll(sel);
   q('[data-zal]').forEach(b => { b.onclick = () => { zalozka = b.dataset.zal; zobrazStanicu(s); }; });

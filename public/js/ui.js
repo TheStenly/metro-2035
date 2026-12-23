@@ -90,3 +90,13 @@ export function portret(p = {}, velkost = 120, obrazok = null) {
     ${jazva}${brada}${vrstvaVlasov}
   </svg>`;
 }
+
+// Farba kategórie predmetu (dlaždice v inventári a v obchode). Neznáma kategória = „ostatné“.
+const FARBY_KATEGORII = {
+  jedlo: '#8f7a3e', lieky: '#a84335', zbrane: '#7d8189', municia: '#c77b36', naradie: '#5f7f9a',
+  suroviny: '#71845c', brnenie: '#6c5f50', oblecenie: '#6c5f50', ochrana: '#6c5f50', batohy: '#6c5f50',
+  artefakty: '#8b6ab8', dokumenty: '#b58b45', voda: '#4f7f8f',
+};
+// Vstup: kategória (reťazec) alebo celý predmet – nápoje (podkategória „napoje“) majú farbu vody.
+export const farbaKategorie = k => (typeof k === 'object' && k ? (k.podkategoria === 'napoje' ? FARBY_KATEGORII.voda : FARBY_KATEGORII[k.kategoria]) : FARBY_KATEGORII[k]) || '#5a544c';
+export const nazovKategorie = x => (x.podkategoria === 'napoje' ? 'voda' : ({ suroviny: 'materiály', naradie: 'náradie', municia: 'munícia' }[x.kategoria] || x.kategoria));

@@ -1,6 +1,6 @@
 // Inventár (looting §12): výbava (sloty), batoh (váha a objem), sklad na stanici.
 // Filtre: kategória, pôvod, rarita, stav. Ťuknutím na vec sa otvorí karta s príbehom, hodnotami a akciami.
-import { obsah, esc, pruh, ikonaPredmetu, obr, obrUrl, obrUrlZ, banner } from '../ui.js';
+import { obsah, esc, pruh, ikonaPredmetu, obr, obrUrl, obrUrlZ, banner, farbaKategorie, nazovKategorie } from '../ui.js';
 import { akcia } from '../main.js';
 
 const SLOTY = { hlavna: 'Strelná zbraň', chladna: 'Chladná zbraň', hlava: 'Hlava', maska: 'Maska', telo: 'Telo', brnenie: 'Brnenie', ruky: 'Ruky', nohy: 'Nohy', batoh: 'Batoh', nastroj: 'Nástroj', opasok: 'Opasok', detektor: 'Detektor' };
@@ -80,6 +80,32 @@ function riadok(x) {
       ${otvoreny ? karta(x) : ''}</div></div>`;
 }
 
+// Dlaždica predmetu v mriežke batohu a skladu: ikona, názov, počet, váha, hodnota a stav.
+// Farba vľavo hore = kategória, spodná linka = rarita. Ťuknutím sa dlaždica roztiahne na celý riadok s kartou.
+const kg = n => (Math.round(n * 10) / 10).toString().replace('.', ',');
+function dlazdica(x) {
+  const otvoreny = vybrany === x.id;
+  const stav = x.zivotnost !== null && x.maxZivotnost ? Math.round((x.zivotnost / x.maxZivotnost) * 100) : null;
+  return `<div class="dlazdica ${otvoreny ? 'otvoreny' : ''}" data-vyber="${x.id}" style="--q:${x.rarita.farba};--k:${farbaKategorie(x)}" tabindex="0">
+    <div class="dl-telo">
+      <div class="dl-ikona">${ikonaPredmetu(x)}${x.mnozstvo > 1 ? `<span class="dl-pocet">×${x.mnozstvo}</span>` : ''}</div>
+      <div class="dl-text">
+        <small class="dl-kat">${esc(nazovKategorie(x))}</small>
+        <b class="dl-nazov">${esc(x.nazov)}</b>
+        <div class="dl-udaje"><span title="Váha${x.mnozstvo > 1 ? ' (spolu)' : ''}">⚖ ${kg(x.vaha * (x.mnozstvo || 1))}</span><span title="Obchodná hodnota za kus">💰 ${x.hodnoty?.obchodna ?? '–'}</span></div>
+        ${stav !== null ? `<div class="dl-stav" title="Stav ${x.zivotnost}/${x.maxZivotnost}${x.stav ? ` – ${esc(x.stav.nazov)}` : ''}"><span style="width:${stav}%;background:${farbaStavu(x.stav?.id)}"></span></div>` : x.stav ? `<small class="dl-stav-text" style="color:${farbaStavu(x.stav.id)}">${esc(x.stav.nazov)}</small>` : ''}
+      </div>
+    </div>
+    ${otvoreny ? `<div class="dl-detail"><small>${kratko(x)}</small>${karta(x)}</div>` : ''}
+  </div>`;
+}
+// Legenda farieb kategórií (len tie, ktoré naozaj máš).
+function legenda(zoznam) {
+  const k = new Map();
+  for (const x of zoznam) k.set(nazovKategorie(x), farbaKategorie(x));
+  return k.size > 1 ? `<div class="legenda">${[...k].map(([n, f]) => `<span style="--k:${f}">${esc(n)}</span>`).join('')}</div>` : '';
+}
+
 const prejdeFiltrom = x => (!filter.kategoria || x.kategoria === filter.kategoria) && (!filter.povod || x.povod === filter.povod)
   && (!filter.rarita || x.rarita.id === filter.rarita) && (!filter.stav || x.stav?.id === filter.stav);
 
@@ -102,7 +128,7 @@ function opasok(inv, p) {
   const nosene = Array.from({ length: MAX_SLOTOV }, (_, i) => inv.vybava[`artefakt${i + 1}`]);
   const odol = Object.entries(p.odolnost || {}).filter(([, v]) => v);
   return `<section class="karta">
-    <h3>Opasok – artefakty <small class="slabe">${nosene.filter(Boolean).length}/${n}</small></h3>
+    <h3>🔗 Opasok – artefakty <small class="slabe">${nosene.filter(Boolean).length}/${n}</small></h3>
     ${n ? '' : '<p class="slabe"><small>Nemáš kam zavesiť artefakty. Sloty dáva opasok (slot Opasok) a niektoré brnenia.</small></p>'}
     <div class="opasok-sloty">${nosene.map((x, i) => x
       ? `<div class="opasok-slot plny" data-vyber="${x.id}" title="${esc(x.nazov)}">${ikonaPredmetu(x)}${esc(x.nazov)}</div>`
@@ -121,11 +147,11 @@ export function zobrazInventar(s) {
   const skupiny = zoznam => {
     const z = zoznam.filter(prejdeFiltrom);
     if (!z.length) return `<p class="slabe">${zoznam.length ? 'Nič nevyhovuje filtru.' : 'Prázdne.'}</p>`;
-    return z.slice().sort((a, b) => a.kategoria.localeCompare(b.kategoria) || a.nazov.localeCompare(b.nazov)).map(riadok).join('');
+    return `<div class="mriezka-predmetov">${z.slice().sort((a, b) => a.kategoria.localeCompare(b.kategoria) || a.nazov.localeCompare(b.nazov)).map(dlazdica).join('')}</div>`;
   };
   obsah().innerHTML = `
     <section class="karta">
-      <h3>Výbava</h3>
+      <h3>🧥 Výbava</h3>
       <div class="sloty">${Object.entries(SLOTY).map(([id, n]) => {
         const x = inv.vybava[id];
         return x ? riadok(x).replace('class="riadok-predmetu', `data-slot-nazov="${n}" class="riadok-predmetu slot`) : `<div class="riadok-predmetu slot prazdny"><span class="ikona">·</span><div><small>${n}</small><small class="slabe">prázdne</small></div></div>`;
@@ -133,19 +159,21 @@ export function zobrazInventar(s) {
     </section>
     ${opasok(inv, p)}
     <section class="karta">
-      <h3>Batoh</h3>
+      <h3>🎒 Batoh</h3>
       <div class="stat-riadok"><span>Váha</span>${pruh(inv.nesene, p.nosnost, inv.nesene > p.nosnost ? 'pretazeny' : 'vaha')}</div>
       <div class="stat-riadok"><span>Objem</span>${pruh(inv.objem, inv.kapacita, inv.objem > inv.kapacita ? 'pretazeny' : 'vaha')}</div>
       ${inv.nesene > p.nosnost ? '<p class="varovanie">Si preťažený. Na prieskum nepôjdeš, kým niečo neodložíš do skladu.</p>' : ''}
       ${filtre(inv)}${aktivny ? '<button class="maly vedlajsie" id="zrusFilter">Zrušiť filtre</button>' : ''}
-      <div class="zoznam">${skupiny(inv.batoh)}</div>
+      ${legenda([...inv.batoh, ...inv.sklad])}
+      ${skupiny(inv.batoh)}
     </section>
     <section class="karta">
-      <h3>Sklad na stanici</h3><p class="slabe"><small>Bez limitu. Na prieskum sa z neho nič neberie. Sem idú aj výrobky z dielne.</small></p>
-      <div class="zoznam">${skupiny(inv.sklad)}</div>
+      <h3>📦 Sklad na stanici</h3><p class="slabe"><small>Bez limitu. Na prieskum sa z neho nič neberie. Sem idú aj výrobky z dielne.</small></p>
+      ${skupiny(inv.sklad)}
     </section>`;
   const q = sel => obsah().querySelectorAll(sel);
   q('[data-vyber]').forEach(el => { el.onclick = e => { if (e.target.closest('button, select')) return; vybrany = vybrany === Number(el.dataset.vyber) ? null : Number(el.dataset.vyber); zobrazInventar(s); }; });
+  q('.dlazdica[data-vyber]').forEach(el => { el.onkeydown = e => { if (e.key === 'Enter' && e.target === el) el.click(); }; });
   q('[data-filter]').forEach(el => { el.onchange = () => { filter[el.dataset.filter] = el.value; zobrazInventar(s); }; });
   const zrus = document.getElementById('zrusFilter');
   if (zrus) zrus.onclick = () => { Object.keys(filter).forEach(k => { filter[k] = ''; }); zobrazInventar(s); };
