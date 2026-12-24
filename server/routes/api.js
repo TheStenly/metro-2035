@@ -30,6 +30,7 @@ r.post('/registracia', (req, res) => {
   if (typeof heslo !== 'string' || heslo.length < 6) return res.status(400).json({ chyba: 'Heslo musí mať aspoň 6 znakov.' });
   if (db.prepare('SELECT 1 FROM hraci WHERE meno = ?').get(meno)) return res.status(409).json({ chyba: 'Toto meno už niekto má.' });
   const id = db.prepare('INSERT INTO hraci (meno, heslo_hash, vytvorene) VALUES (?, ?, ?)').run(meno, bcrypt.hashSync(heslo, 10), Date.now()).lastInsertRowid;
+  require('../zaloha').coskoro(db);   // nový účet uložiť do zálohy hneď, nie až o pár minút
   res.json({ token: novyToken(Number(id)) });
 });
 r.post('/prihlasenie', (req, res) => {

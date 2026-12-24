@@ -1,6 +1,7 @@
 # Nasadenie na Render.com jedným kliknutím (tlačidlo „Deploy to Render“ v README).
-# Bezplatný plán: server zaspí po 15 minútach bez návštevy a databáza (SQLite súbor) sa vtedy
-# aj pri každom novom nasadení vymaže – na skúšanie hry z mobilu to stačí, na trvalú hru nie.
+# Bezplatný plán: server zaspí po 15 minútach bez návštevy a disk (SQLite súbor) sa vtedy aj pri každom
+# novom nasadení vymaže. Aby sa účty nestratili, vyplň ZALOHA_GITHUB_TOKEN a ZALOHA_GITHUB_REPO –
+# databáza sa potom zálohuje do súkromného GitHub repozitára a pri štarte sa obnoví (server/zaloha.js, návod v README).
 # Po každom pushnutí do main sa hra na Render sama aktualizuje.
 services:
   - type: web
@@ -14,3 +15,8 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 22.14.0
+      # Záloha databázy (Render sa na hodnoty opýta, do Gitu nejdú):
+      - key: ZALOHA_GITHUB_TOKEN
+        sync: false
+      - key: ZALOHA_GITHUB_REPO
+        sync: false

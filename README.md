@@ -13,7 +13,11 @@ Survival, hody kockou k20, ťahový boj, prieskum v štýle Shakes & Fidget, pov
 2. Potvrď **Apply** (nastavenia sú v `render.yaml`, nič nevypĺňaš). Prvé nasadenie trvá pár minút.
 3. Adresu hry nájdeš v Render → služba `metro-2035` (hore). Otvor ju na mobile a cez menu prehliadača daj **Pridať na plochu** – hra sa otvorí ako aplikácia.
 4. Každý `git push` do `main` hru na Render sám aktualizuje.
-- Bezplatný plán: po 15 minútach bez návštevy server zaspí, prvé otvorenie potom trvá asi minútu. **Databáza sa pri zaspatí a pri každej aktualizácii vymaže** (účet si založíš znova). Na trvalú hru treba platený plán s diskom.
+- Bezplatný plán: po 15 minútach bez návštevy server zaspí, prvé otvorenie potom trvá asi minútu. Disk sa pri zaspatí a pri každej aktualizácii vymaže – **aby sa účty a postavy nestratili, zapni zálohu do GitHubu:**
+  1. Na GitHube vytvor **súkromný** repozitár, napr. `metro-2035-zaloha` (zaškrtni *Add a README*).
+  2. Vytvor token: github.com → Settings → Developer settings → **Fine-grained tokens** → *Generate new token*. Repository access: *Only select repositories* → `metro-2035-zaloha`. Permissions → Repository → **Contents: Read and write**. Skopíruj token.
+  3. Render → služba `metro-2035` → **Environment** → pridaj `ZALOHA_GITHUB_TOKEN` (token) a `ZALOHA_GITHUB_REPO` (`TheStenly/metro-2035-zaloha`) → *Save, rebuild, and deploy*.
+  4. V Render → **Logs** má byť `Záloha: zapnutá`. Databáza sa ukladá každé 3 minúty, po registrácii a pred uspatím; pri štarte sa obnoví. Pri aktualizácii hry sa môže stratiť posledných pár minút.
 
 **GitHub Codespaces** – hra beží v cloude GitHubu a **databáza ostane uložená**.
 1. Klikni na **Open in GitHub Codespaces** → **Create codespace**. Po spustení sa hra sama naštartuje.

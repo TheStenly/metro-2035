@@ -155,3 +155,10 @@
 - Rozbehnuté časované prieskumy sa dokončia po starom (`zacniCasovany` / `vyhodnot`), migrácia netreba.
 - Cestovanie: `data/pravidla/cesta.json → bezCakania: true` – medzi zastávkami sa nečaká, ďalšia zastávka je hneď.
 - Starý časovaný prieskum (rozbehnutý pred výpravami na mape) sa dá dokončiť hneď, bez odpočtu. Statické súbory sa posielajú s `Cache-Control: no-cache`, aby mobil po nasadení nebral starý kód.
+
+## 2026-12-24 – Účty sa ukladajú aj na bezplatnom Render (záloha do GitHubu)
+- Bezplatný Render nemá trvalý disk – pri uspatí aj novom nasadení sa SQLite súbor zmaže. Riešenie bez ceny a bez zmeny databázy: `server/zaloha.js` ukladá databázu (VACUUM INTO + gzip) do súkromného GitHub repozitára cez Contents API každé 3 minúty (len ak sa zmenila), 15 s po registrácii a pri vypnutí (SIGTERM). Pri štarte, keď je disk prázdny, ju stiahne späť.
+- Zapína sa premennými `ZALOHA_GITHUB_TOKEN` a `ZALOHA_GITHUB_REPO`; bez nich sa nič nemení (lokálne hranie).
+- Ak obnova pri štarte zlyhá (zlý token, výpadok), ukladanie sa vypne, aby prázdna databáza neprepísala dobrú zálohu.
+- História commitov v repozitári = staršie zálohy (dá sa vrátiť k ľubovoľnej).
+- Obmedzenie: pri novom nasadení sa môže stratiť posledných pár minút hry (nový server sa spustí skôr, ako starý uloží). Trvalé riešenie bez tohto obmedzenia = platený plán s diskom (Render Starter + Disk, `DB_SUBOR` na disk).
