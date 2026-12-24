@@ -111,6 +111,9 @@ function utokHraca(hracId, s, ciel, { mierena = false, zblizka = false, extra = 
     db.prepare('UPDATE predmety SET zivotnost = MAX(0, zivotnost - 1) WHERE id = ?').run(zbran.id);
     if (zbran.zivotnost - 1 <= 0) log(s, `⚠ ${d.nazov} sa rozpadla. Daj ju opraviť.`);
   }
+  // Výprava na mriežke: kryt cieľa proti streľbe (prekážka medzi), spiaci cieľ sa ľahšie zasiahne.
+  if (!zblizka && n.kryt) utok -= B().krytie[n.kryt];
+  if (n.spi) utok += 2;
   const m = data.nepriateliaPodlaId[n.id];
   const h = kocky.k20();
   const spolu = h + utok;
@@ -468,4 +471,5 @@ function prehlad(hracId) {
   };
 }
 
-module.exports = { zacni, akcia, prehlad, nacitaj, hodKoristi, PASMA };
+// Pre výpravu na mriežke (vyprava.js) – rovnaké pravidlá boja, len pásma určuje vzdialenosť na mape.
+module.exports = { zacni, akcia, prehlad, nacitaj, hodKoristi, PASMA, vykonaj, zacniTah, utokNepriatela, ukonci, zbrane, log };

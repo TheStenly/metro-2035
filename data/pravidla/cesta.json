@@ -1,5 +1,5 @@
 {
-  "_poznamka": "Cestovanie tunelom po bodoch (body = zastávky na ceste). Počet bodov = minúty úseku × bodyZaMinutu, zaokrúhlené a obmedzené na [bodyMin, bodyMax]. Čas úseku sa rozdelí rovnako medzi časti cesty (body + cesta do cieľovej stanice). Každý bod má typ s váhou; váha stretnutia rastie s nebezpečnosťou tunela (dc úseku nad 'dcZaklad'). Hody: skill + obtiažnosť z pravidla/kocky.json. Korisť: generátor loot.js podľa typu lokality.",
+  "_poznamka": "Cestovanie tunelom po bodoch (body = zastávky na ceste). Počet bodov = minúty úseku × bodyZaMinutu, zaokrúhlené a obmedzené na [bodyMin, bodyMax]. Čas úseku sa rozdelí rovnako medzi časti cesty (body + cesta do cieľovej stanice). Každý bod má typ s váhou; váha stretnutia rastie s nebezpečnosťou tunela (dc úseku nad 'dcZaklad'). Hody: skill + obtiažnosť z pravidla/kocky.json. Korisť: generátor loot.js podľa typu lokality. bezCakania: true = medzi zastávkami sa nečaká (ďalšia zastávka hneď).",
   "bodyZaMinutu": 0.7,
   "bodyMin": 2,
   "bodyMax": 4,
@@ -232,5 +232,6 @@
       "vaha": 0,
       "_poznamka": "Nevyberá sa náhodne – je to zastávka, keď má hráč na úseku vlastný úkryt (data/pravidla/ukryt.json)."
     }
-  ]
+  ],
+  "bezCakania": true
 }

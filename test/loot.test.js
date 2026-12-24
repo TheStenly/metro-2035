@@ -210,7 +210,7 @@ test('prieskum: miesto, zámok, skryté miesto a zápis vzácneho nálezu', () =
   assert.ok(!pr.zona.miesta.some(m => m.skryte), 'skryté miesto ešte nevidno');
   assert.ok(pr.zona.skrytych >= 1);
   assert.ok(prieskum.zacni(q, 'kratky', 99).chyba, 'neznáme miesto');
-  assert.ok(prieskum.zacni(q, 'kratky', 0).ok);
+  assert.ok(prieskum.zacniCasovany(q, 'kratky', 0).ok);
   db.prepare("UPDATE aktivity SET koniec = 0 WHERE hrac_id = ?").run(q.hrac_id);
   sK20(20, () => prieskum.vyhodnot(q));    // k20 = 20 → objaví skryté miesto
   assert.ok(prieskum.prehlad(postava.nacitaj(q.hrac_id)).zona.miesta.some(m => m.skryte), 'skryté miesto objavené');

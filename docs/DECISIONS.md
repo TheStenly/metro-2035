@@ -145,3 +145,12 @@
 - `render.yaml` (Render Blueprint, bezplatný plán, Node 22.14, automatická aktualizácia po pushnutí do main) + tlačidlo „Deploy to Render“ v README. Bezplatný plán nemá trvalý disk: SQLite databáza sa vymaže pri zaspatí (15 min bez návštevy) a pri každom nasadení – na skúšanie z mobilu to stačí.
 - `.devcontainer/devcontainer.json` pre GitHub Codespaces (databáza ostáva uložená, hra sa spustí sama, port 3000).
 - Web manifest + ikony: hra sa dá na mobile pridať na plochu a otvára sa ako aplikácia (celá obrazovka, na výšku).
+
+## 2026-12-24 – Výprava na ťahovej mape, cestovanie bez čakania
+- Prieskum už nemá časovač. Výprava sa začne hneď na vygenerovanej mape (veľkosť podľa dĺžky výpravy) – `server/logika/vyprava.js`, pravidlá v `data/pravidla/prieskum.json → vyprava`.
+- Obmedzenie: najviac **3 výpravy za hodinu** (`vyprava.limit`). Počítajú sa začaté výpravy za poslednú hodinu (zrýchlený čas ju skráti).
+- Kým ťa nikto nevidí, chodíš voľne. Spiaci nepriateľ ťa zbadá na 3 políčka (`budenie`), výstrel zobudí okolie do 8 políčok (`hluk`). Potom je boj na ťahy: 4 políčka pohybu + 2 akčné body, potom ťah nepriateľov (strelci strieľajú cez priamy výhľad, ostatní dobehnú a útočia zblízka).
+- Boj nemá nový systém: pásmo (blízko/stredne/ďaleko) sa určí zo vzdialenosti na mape a akcie idú cez `boj.vykonaj` / `boj.utokNepriatela` – zbrane, schopnosti a artefakty fungujú rovnako. Nové: kryt cieľa (prekážka vedľa neho smerom k strelcovi) a +2 na spiaceho.
+- Korisť zo schránok a z nepriateľov sa zbiera do výsledku a do batohu ide pri odchode cez vchod. Útek cez vchod je možný aj v boji. Porážka = rovnaké následky ako prehratý boj (polovica koristi, 1 život).
+- Rozbehnuté časované prieskumy sa dokončia po starom (`zacniCasovany` / `vyhodnot`), migrácia netreba.
+- Cestovanie: `data/pravidla/cesta.json → bezCakania: true` – medzi zastávkami sa nečaká, ďalšia zastávka je hneď.

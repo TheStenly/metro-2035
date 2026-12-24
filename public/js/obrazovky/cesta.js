@@ -249,9 +249,10 @@ export function zobrazCestu(s) {
     </section>`;
   } else {
     const kStanici = c.stary || c.bod >= c.pocet;
+    const hned = c.koniec <= c.zaciatok;   // cesta bez čakania – ďalej sa ide hneď
     stred = `<section class="karta prieskum-bezi cesta-chodza"><h3>🔦 ${kStanici ? `K stanici ${esc(c.nazov)}` : `K zastávke ${c.bod + 1} z ${c.pocet}`}</h3>
-      <p class="slabe"><small>${kStanici ? 'Posledný kus tunela. Svetlo stanice už presvitá spredu.' : 'Kráčaš tmou. Čo ťa čaká pred tebou, uvidíš, až tam dôjdeš.'} Hru môžeš zavrieť – cesta beží ďalej.</small></p>
-      <div class="odpocet" id="odpocet"></div>
+      <p class="slabe"><small>${kStanici ? 'Posledný kus tunela. Svetlo stanice už presvitá spredu.' : 'Kráčaš tmou. Čo ťa čaká pred tebou, uvidíš, až tam dôjdeš.'}${hned ? '' : ' Hru môžeš zavrieť – cesta beží ďalej.'}</small></p>
+      ${hned ? '' : '<div class="odpocet" id="odpocet"></div>'}
       <button class="hlavne" id="cestaDalej" hidden>${kStanici ? '🚉 Vojsť na stanicu' : '🔦 Pozrieť sa, čo je predo mnou'}</button></section>`;
   }
   const zaznam = c.zaznam.length ? `<section class="karta"><h3>📓 Denník cesty</h3><ol class="zaznam">${c.zaznam.slice().reverse().map(z => `<li><i>${z.ikona}</i><span>${esc(z.text)}</span></li>`).join('')}</ol></section>` : '';
@@ -313,7 +314,7 @@ export function zobrazCestu(s) {
     if (ja) ja.style.left = `${p * 100}%`;
     const g = document.querySelector('#minimapa .mapa-hrac'), A = M.stanice[c.z], B = M.stanice[c.ciel];
     if (g) g.style.transform = `translate(${A.x + (B.x - A.x) * p}px, ${A.y + (B.y - A.y) * p}px)`;
-    if (!el) return;
+    if (!el) { if (btn) btn.hidden = false; return; }
     const zostava = c.koniec - (Date.now() + rozdiel), celkom = c.koniec - c.zaciatok;
     el.innerHTML = zostava > 0 ? `<b>${formatCasu(zostava)}</b><div class="pruh"><span style="width:${100 - (zostava / celkom) * 100}%"></span></div>` : '<b>Si tam</b>';
     btn.hidden = zostava > 0;

@@ -179,7 +179,8 @@ test('cestovanie: len po spojeniach, čas, príchod raz', () => {
   const p = na(novaPostava(), 'andel');
   assert.ok(cesta.zacni(p, 'florenc').chyba, 'z Anděla na Florenc nie priamo – cez stanice linky B');
   assert.ok(cesta.zacni(p, 'karlovo_namesti').ok);
-  assert.match(cesta.dorazit(p).chyba, /nedošiel/);
+  const a0 = db.prepare("SELECT * FROM aktivity WHERE hrac_id = ? AND typ = 'cesta' AND stav != 'hotova'").get(p.hrac_id);
+  assert.equal(a0.koniec, a0.zaciatok, 'bez čakania: prvá zastávka hneď');
   assert.ok(prieskum.zacni(p, 'kratky').chyba, 'počas cesty nie prieskum');
   // Tichá cesta: všetky body „tichý úsek“ – každý bod sa odhalí, potvrdí a ide sa ďalej.
   const a = db.prepare("SELECT * FROM aktivity WHERE hrac_id = ? AND typ = 'cesta' AND stav != 'hotova'").get(p.hrac_id), d = JSON.parse(a.data);

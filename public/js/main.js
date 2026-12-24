@@ -156,7 +156,7 @@ function lista() {
   const el = document.getElementById('lista');
   if (!stav?.postava) { el.hidden = true; return; }
   const odznak = id => {
-    if (id === 'prieskum' && (stav.prieskum?.udalost || (stav.prieskum?.aktivna && stav.prieskum.aktivna.koniec <= Date.now() + (stav.cas - Date.now()) && stav.prieskum.aktivna.stav === 'prebieha'))) return '<i class="odznak">!</i>';
+    if (id === 'prieskum' && (stav.prieskum?.udalost || stav.prieskum?.vyprava || (stav.prieskum?.aktivna && stav.prieskum.aktivna.koniec <= Date.now() + (stav.cas - Date.now()) && stav.prieskum.aktivna.stav === 'prebieha'))) return '<i class="odznak">!</i>';
     const c = stav.cesta?.aktivna;
     if (id === 'stanica' && c && (c.stav === 'bod' || c.koniec <= Date.now() + (stav.cas - Date.now()))) return '<i class="odznak">!</i>';
     if (id === 'ludia' && stav.ludia?.postavy.some(n => n.tu && n.pozna !== 'stretnuta' && n.stav === 'zivy')) return '<i class="odznak">?</i>';

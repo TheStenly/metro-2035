@@ -70,7 +70,8 @@ function zacni(p, ciel) {
     }
     const minuty = s.minuty * u.cas, dc = s.dc + u.dc;
     const pocet = Math.max(C().bodyMin, Math.min(C().bodyMax, Math.round(minuty * C().bodyZaMinutu)));
-    const seg = Math.round(cas.minut(minuty) / (pocet + 1));
+    // bezCakania (data/pravidla/cesta.json): ďalšia zastávka je hneď, bez časovača.
+    const seg = data.cesta.bezCakania ? 0 : Math.round(cas.minut(minuty) / (pocet + 1));
     const body = Array.from({ length: pocet }, () => vytvorBod(p.stanica, ciel, dc));
     // Vlastný úkryt na tomto úseku je jednou zo zastávok (v strede cesty).
     const uk = UK.naUseku(p.hrac_id, p.stanica, ciel);
@@ -140,7 +141,7 @@ function odmena(p, a, predmety, naboje, xp, nalezy = []) {
 function pokracuj(a, minutNavyse = 0) {
   a.data.bod++;
   a.zaciatok = cas.teraz();
-  a.koniec = a.zaciatok + a.data.seg + cas.minut(minutNavyse);
+  a.koniec = a.zaciatok + a.data.seg + (data.cesta.bezCakania ? 0 : cas.minut(minutNavyse));
   uloz(a, 'prebieha');
   return { ok: true };
 }
@@ -403,7 +404,7 @@ function pohladBodu(p, a) {
   if (b.typ === 'odbocka') {
     const m = t.miesta[b.miesto];
     return { typ: b.typ, ikona: t.ikona, nazov: m.nazov, text: m.text, lokalita: m.typ, riziko: Math.round(t.stretnutie * 100),
-      volby: [{ id: 'preskumat', text: `🔦 Vojsť a preskúmať (+${t.minutNavyse} min)`, pozn: `riziko, že tam niekto je: ${Math.round(t.stretnutie * 100)} %` }, { id: 'obist', text: 'Obísť' }] };
+      volby: [{ id: 'preskumat', text: `🔦 Vojsť a preskúmať${data.cesta.bezCakania ? "" : ` (+${t.minutNavyse} min)`}`, pozn: `riziko, že tam niekto je: ${Math.round(t.stretnutie * 100)} %` }, { id: 'obist', text: 'Obísť' }] };
   }
   if (b.typ === 'udalost') {
     const u = data.udalostiPodlaId[b.udalost];

@@ -54,7 +54,7 @@ test('nález a odbočka: korisť z nálezu ide do batohu, odbočka sa prechádza
   assert.ok(cesta.miestnost(q(p), { akcia: 'odist' }).ok);
   const po = akt(p);
   assert.equal(po.stav, 'prebieha');
-  assert.ok(po.koniec - po.zaciatok > seg, 'odbočka zabrala čas navyše');
+  assert.equal(po.koniec, po.zaciatok, 'bez čakania: ďalej sa ide hneď');
   const z = JSON.parse(po.data).zaznam;
   assert.ok(z.length >= 3, 'denník cesty má zápisy');
 });

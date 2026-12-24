@@ -44,6 +44,7 @@ function dielna(s) {
 // Jednoduchá rada pre nováčika (čo má zmysel urobiť ďalej).
 function rada(s) {
   const p = s.postava, pr = s.prieskum;
+  if (pr.vyprava) return ['Si na výprave. Prehľadaj ju a vráť sa k vchodu 🚪.', 'prieskum', 'Pokračovať'];
   if (pr.udalost) return ['Na prieskume ťa čaká rozhodnutie.', 'prieskum', 'Na prieskum'];
   const t = dalsiUsek(s);
   if (t) return [`Si na ceste do stanice ${s.cesta.mapa.stanice[t.ciel].nazov}. Ďalší úsek nájdeš dole pri mape.`, null];

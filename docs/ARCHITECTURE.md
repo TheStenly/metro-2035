@@ -26,7 +26,8 @@ Stav: 2026-12-21, etapa 1 + looting systém. Jednoduchý monolit: jeden Node.js 
 | `pouzitie.js` | jedlo a lieky: účinnosť podľa stavu, riziko otravy |
 | `obchod.js` | nákup, predaj, dopyt stanice a frakcie, nasýtenie trhu, zberateľ, opravy, ošetrovňa |
 | `vyroba.js` | recepty (náradie, dielňa, hod k20), technické plány, rozoberanie na suroviny, vlastné opravy |
-| `prieskum.js` | časovaný prieskum: miesta (skryté, zamknuté), spoločné vyčerpanie, korisť z generátora, udalosti, boj, idempotentné dokončenie |
+| `vyprava.js` | výprava = prieskum na ťahovej mape: generátor mapy (miestnosti, chodby, kryty, voda, anomálie, schránky, udalosť, spiaci nepriatelia), hmla vojny, viditeľnosť a kryt, voľný pohyb → boj na ťahy (pohyb + akčné body, akcie z `boj.vykonaj`, nepriatelia sa hýbu po mriežke), limit 3× za hodinu, odchod cez vchod / porážka cez `prieskum.dokonci` / `boj.ukonci`. Stav je v aktivite (`stav` taktika / udalost). API `POST /prieskum/akcia` |
+| `prieskum.js` | prieskum (spoločné časti): miesta (skryté, zamknuté), vyčerpanie, udalosti, dokončenie; stará časovaná verzia `zacniCasovany` len pre rozbehnuté prieskumy – miesta (skryté, zamknuté), spoločné vyčerpanie, korisť z generátora, udalosti, boj, idempotentné dokončenie |
 | `boj.js` | ťahový boj: pásma, krytie, akčné body, schopnosti, AI nepriateľov, automatický boj, korisť |
 | `npc.js` | unikátne NPC: vzťahy, nálada, rozhovory, dary, osobné úlohy, verbovanie a práca, smrť a následky, profil (len objavené informácie) |
 | `obyvatelia.js` | generátor bežných obyvateľov stanice (semienko podľa stanice, bez duplicít) |

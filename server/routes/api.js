@@ -249,6 +249,7 @@ r.post('/osetrovna', vyzadujPrihlasenie, akcia(naStanici(sObchodom(p => obchod.l
 r.post('/prieskum/zacni', vyzadujPrihlasenie, akcia((p, b) => prieskum.zacni(p, b.dlzka, b.miesto)));
 r.post('/prieskum/vyhodnot', vyzadujPrihlasenie, akcia(p => prieskum.vyhodnot(p)));
 r.post('/prieskum/udalost', vyzadujPrihlasenie, akcia((p, b) => prieskum.udalost(p, b.volba)));
+r.post('/prieskum/akcia', vyzadujPrihlasenie, akcia((p, b) => require('../logika/vyprava').akcia(p, b)));
 
 r.post('/boj', vyzadujPrihlasenie, akcia((p, b) => db.transakcia(() => boj.akcia(p.hrac_id, { typ: b.typ, ciel: b.ciel, predmet: b.predmet, schopnost: b.schopnost }))));
 

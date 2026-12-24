@@ -47,7 +47,11 @@ const vycerpanie = (hracId, stanica) => {
   return mm.reduce((s, m) => s + vycerpanieMiesta(stanica, m.i), 0) / Math.max(1, mm.length);
 };
 
+// Nová výprava = ťahová mapa (vyprava.js). Stará časovaná verzia ostáva len pre rozbehnuté prieskumy.
 function zacni(p, dlzkaId, miesto = null) {
+  return require('./vyprava').zacni(p, dlzkaId, miesto);
+}
+function zacniCasovany(p, dlzkaId, miesto = null) {
   const d = P().dlzky.find(x => x.id === dlzkaId);
   if (!d) return { chyba: 'Vyber dĺžku prieskumu.' };
   if (miesto !== null && miesto !== undefined && miesto !== '' && !dostupneMiesta(p.hrac_id, p.stanica).some(m => m.i === Number(miesto))) return { chyba: 'Toto miesto nepoznáš.' };
@@ -186,6 +190,7 @@ function udalost(p, volba) {
   return db.transakcia(() => {
     const a = rozbal(aktivna(p.hrac_id));
     if (!a || a.stav !== 'udalost') return { chyba: 'Žiadna udalosť nečaká.' };
+    if (a.data.vyprava) return require('./vyprava').akcia(p, { typ: 'volba', volba });
     const r = vyhodnotVolbu(p, a.data.udalost, volba, a.vysledok);
     if (r.chyba) return r;
     a.vysledok.udalost = r.zaznam;
@@ -318,7 +323,7 @@ function prehlad(p) {
   const z = zona(p), a = rozbal(aktivna(p.hrac_id)), h = rozbal(posledna(p.hrac_id));
   const nazvy = o => Object.entries(o || {}).map(([id, n]) => ({ nazov: inventar.def(id).nazov, ikona: inventar.def(id).ikona, n }));
   let udalost = null;
-  if (a?.stav === 'udalost') {
+  if (a?.stav === 'udalost' && !a.data.vyprava) {
     const u = data.udalostiPodlaId[a.data.udalost];
     udalost = { id: u.id, nazov: u.nazov, text: u.text, volby: volbyUdalosti(p, u) };
   }
@@ -335,11 +340,13 @@ function prehlad(p) {
         zamok: m.pristup ? { popis: m.pristup.popis, skill: data.skillyPodlaId[m.pristup.skill].nazov, dc: m.pristup.dc,
           sance: kocky.sance(postava.bonusHodu(p, m.pristup.skill).spolu, m.pristup.dc) } : null, skryte: !!m.skryte })),
       skrytych: z.miesta.filter(m => m.skryte).length - z.miesta.filter((m, i) => m.skryte && objavene(p.hrac_id, p.stanica).has(i)).length },
-    dlzky: P().dlzky.map(d => ({ ...d, trvanieMs: cas.minut(d.minuty) })),
+    dlzky: P().dlzky.map(d => ({ ...d, trvanieMs: cas.minut(d.minuty), mapa: P().vyprava.mapy[d.id] })),
     aktivna: a ? { stav: a.stav, zaciatok: a.zaciatok, koniec: a.koniec, dlzka: a.data.dlzka } : null,
+    vyprava: a && a.data.vyprava && ['taktika', 'udalost'].includes(a.stav) ? require('./vyprava').pohlad(p, a) : null,
+    limit: require('./vyprava').limit(p.hrac_id),
     udalost,
     posledny: vysl,
   };
 }
 
-module.exports = { zacni, vyhodnot, udalost, poBoji, prehlad, aktivna, vycerpanie, vycerpanieMiesta, dostupneMiesta, vyhodnotVolbu, volbyUdalosti, ulozNalezy, vyberVahou };
+module.exports = { zacniCasovany, dokonci, zona, objavene, vycerpanieMiesta, vycerpajMiesto, ulozAktivitu, rozbal, zacni, vyhodnot, udalost, poBoji, prehlad, aktivna, vycerpanie, vycerpanieMiesta, dostupneMiesta, vyhodnotVolbu, volbyUdalosti, ulozNalezy, vyberVahou };

@@ -10,8 +10,8 @@ const dobehni = id => db.prepare("UPDATE aktivity SET koniec = 0 WHERE hrac_id =
 
 test('prieskum: nedá sa vyhodnotiť skôr, odmena len raz', () => {
   const p = novaPostava();
-  assert.ok(prieskum.zacni(p, 'kratky').ok);
-  assert.ok(prieskum.zacni(p, 'kratky').chyba, 'dva naraz nie');
+  assert.ok(prieskum.zacniCasovany(p, 'kratky').ok);
+  assert.ok(prieskum.zacniCasovany(p, 'kratky').chyba, 'dva naraz nie');
   assert.match(prieskum.vyhodnot(p).chyba, /hotový/);
   dobehni(p.hrac_id);
   // bez udalosti a boja: vynútime čistý výsledok
@@ -37,7 +37,7 @@ test('prieskum: nedá sa vyhodnotiť skôr, odmena len raz', () => {
 
 test('udalosť: hod, odmena, boj po neúspechu', () => {
   const p = novaPostava();
-  prieskum.zacni(p, 'kratky');
+  prieskum.zacniCasovany(p, 'kratky');
   const a = aktivita(p.hrac_id);
   db.prepare("UPDATE aktivity SET stav = 'udalost', data = ?, vysledok = ? WHERE id = ?")
     .run(JSON.stringify({ dlzka: 'kratky', udalost: 'hniezdo' }), JSON.stringify({ korist: {}, naboje: 0, xp: 0, sprava: [] }), a.id);
@@ -84,7 +84,7 @@ test('všetky udalosti sa dajú prejsť každou voľbou', () => {
   const crypto = require('crypto'), pov = crypto.randomInt;
   for (const u of data.udalosti) for (let i = 0; i < u.volby.length; i++) for (const k of [1, 10, 20]) {
     const p = novaPostava();
-    prieskum.zacni(p, 'kratky');
+    prieskum.zacniCasovany(p, 'kratky');
     const a = aktivita(p.hrac_id);
     db.prepare("UPDATE aktivity SET stav = 'udalost', data = ?, vysledok = ? WHERE id = ?")
       .run(JSON.stringify({ dlzka: 'kratky', udalost: u.id }), JSON.stringify({ korist: {}, naboje: 0, xp: 0, sprava: [] }), a.id);
