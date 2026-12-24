@@ -35,12 +35,18 @@
     "minimum": 40
   },
   "vyprava": {
-    "_poznamka": "Výprava = prieskum na ťahovej mape (bez čakania). limit: koľko výprav za 'minut' herných minút (zrýchlený čas ich skráti). Ťah hráča: 'pohyb' políčok + akčné body z boja (data/pravidla/boj.json). Kým ťa nikto nevidí, chodíš voľne. Vzdialenosť → pásmo boja: do 'blizko' políčok blízko, do 'stredne' stredne, inak ďaleko; strieľať sa dá do 'dosahStrelby' a len cez priamu viditeľnosť (steny ju blokujú, prekážky dávajú kryt). videnie = dohľad hráča (bez svetla v tme 'videnieTma'), nepriatelia ťa zbadajú na 'budenie' políčok, výstrel zobudí nepriateľov do 'hluk' políčok. mapy = veľkosť mapy, počet miestností a skupín nepriateľov podľa dĺžky výpravy.",
+    "_poznamka": "Výprava = prieskum na ťahovej mape (bez čakania). limit: koľko výprav za 'minut' herných minút (zrýchlený čas ich skráti). Ťah hráča: pohyb (políčka) = pohyb.zaklad + bonus k hodu na zručnosť pohyb.skill × pohyb.zaBod (v rozsahu min–max) + akčné body z boja (data/pravidla/boj.json). Kým ťa nikto nevidí, chodíš voľne. Vzdialenosť → pásmo boja: do 'blizko' políčok blízko, do 'stredne' stredne, inak ďaleko; strieľať sa dá do 'dosahStrelby' a len cez priamu viditeľnosť (steny ju blokujú, prekážky dávajú kryt). videnie = dohľad hráča (bez svetla v tme 'videnieTma'), nepriatelia ťa zbadajú na 'budenie' políčok, výstrel zobudí nepriateľov do 'hluk' políčok. mapy = sektory (stĺpce × riadky; veľkosť mapy = sektory × sektor políčok – v každom miestnosť alebo križovatka chodieb), počet miestností, skupín nepriateľov, prekážok v miestnosti a slucky = šanca na chodbu navyše medzi susednými sektormi.",
     "limit": {
       "pocet": 3,
       "minut": 60
     },
-    "pohyb": 4,
+    "pohyb": {
+      "zaklad": 3,
+      "skill": "prezitie",
+      "zaBod": 0.5,
+      "min": 3,
+      "max": 8
+    },
     "videnie": 7,
     "videnieTma": 5,
     "budenie": 3,
@@ -59,8 +65,10 @@
     "radiaciaZaPole": 6,
     "mapy": {
       "kratky": {
-        "sirka": 15,
-        "vyska": 11,
+        "sektory": [
+          3,
+          2
+        ],
         "miestnosti": [
           3,
           4
@@ -72,14 +80,21 @@
         "kryty": [
           1,
           3
+        ],
+        "slucky": 0.15,
+        "sektor": [
+          7,
+          6
         ]
       },
       "stredny": {
-        "sirka": 19,
-        "vyska": 13,
-        "miestnosti": [
+        "sektory": [
           4,
-          6
+          3
+        ],
+        "miestnosti": [
+          6,
+          8
         ],
         "skupiny": [
           1,
@@ -88,22 +103,34 @@
         "kryty": [
           1,
           3
+        ],
+        "slucky": 0.2,
+        "sektor": [
+          7,
+          6
         ]
       },
       "dlhy": {
-        "sirka": 23,
-        "vyska": 15,
+        "sektory": [
+          5,
+          4
+        ],
         "miestnosti": [
-          6,
-          8
+          11,
+          14
         ],
         "skupiny": [
           2,
-          3
+          4
         ],
         "kryty": [
           2,
           4
+        ],
+        "slucky": 0.25,
+        "sektor": [
+          7,
+          6
         ]
       }
     }

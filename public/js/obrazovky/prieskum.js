@@ -16,6 +16,66 @@ function anomaliaInfo(a) {
     <br>${esc(a.popis)}</small>`;
 }
 
+// ---------- Kamera mapy výpravy: posúvanie (ťahanie), približovanie (dva prsty, koliesko, tlačidlá) ----------
+// Stav kamery prežije prekreslenie obrazovky. Po pohybe hráča sa kamera presunie na neho.
+const T = 32;   // veľkosť políčka v px pri priblížení 1
+let kamera = null;   // { kluc, x, y, z, ja }
+function napojKameru(v) {
+  const okno = document.getElementById('vpOkno'), mapa = document.getElementById('vpMapa');
+  if (!okno || !mapa) return;
+  const W = okno.clientWidth, H = okno.clientHeight, mw = v.sirka * T, mh = v.vyska * T;
+  const minZ = Math.min(1, W / mw, H / mh), maxZ = 2.2;
+  const kluc = `${v.miesto}|${v.sirka}x${v.vyska}|${v.vchod}`;
+  // Udrží mapu v okne (dá sa ísť kúsok za okraj, ale nie úplne preč).
+  const obmedz = () => {
+    const sw = mw * kamera.z, sh = mh * kamera.z, okrajX = W * 0.4, okrajY = H * 0.4;
+    kamera.x = sw + 2 * okrajX < W ? (W - sw) / 2 : Math.min(okrajX, Math.max(W - sw - okrajX, kamera.x));
+    kamera.y = sh + 2 * okrajY < H ? (H - sh) / 2 : Math.min(okrajY, Math.max(H - sh - okrajY, kamera.y));
+  };
+  const aplikuj = () => { obmedz(); mapa.style.transform = `translate(${kamera.x}px, ${kamera.y}px) scale(${kamera.z})`; };
+  const naHraca = () => { kamera.x = W / 2 - (v.hrac[0] + 0.5) * T * kamera.z; kamera.y = H / 2 - (v.hrac[1] + 0.5) * T * kamera.z; };
+  const zoom = (nz, cx = W / 2, cy = H / 2) => {
+    nz = Math.max(minZ, Math.min(maxZ, nz));
+    kamera.x = cx - (cx - kamera.x) * (nz / kamera.z); kamera.y = cy - (cy - kamera.y) * (nz / kamera.z); kamera.z = nz;
+  };
+  if (!kamera || kamera.kluc !== kluc) kamera = { kluc, x: 0, y: 0, z: Math.max(minZ, Math.min(1, W / (11 * T))), ja: null };
+  if (kamera.ja !== `${v.hrac}`) { kamera.ja = `${v.hrac}`; naHraca(); }   // hráč sa pohol → kamera za ním
+  aplikuj();
+  okno.querySelectorAll('[data-zoom]').forEach(b => { b.onclick = e => { e.stopPropagation();
+    const z = b.dataset.zoom;
+    if (z === 'ja') naHraca();
+    else if (z === 'cela') { kamera.z = minZ; kamera.x = (W - mw * minZ) / 2; kamera.y = (H - mh * minZ) / 2; }
+    else zoom(kamera.z * Number(z));
+    aplikuj(); }; });
+  // Ťahanie a dva prsty (pointer events). Ťuk bez posunu ostane obyčajným ťuknutím na políčko.
+  const prsty = new Map();
+  let posunute = false, start = null;
+  okno.onpointerdown = e => { if (e.target.closest('.vp-zoom')) return; prsty.set(e.pointerId, [e.clientX, e.clientY]); if (prsty.size === 1) { posunute = false; start = [e.clientX, e.clientY, kamera.x, kamera.y]; } };
+  okno.onpointermove = e => {
+    if (!prsty.has(e.pointerId)) return;
+    const pred = prsty.get(e.pointerId);
+    prsty.set(e.pointerId, [e.clientX, e.clientY]);
+    const r = okno.getBoundingClientRect();
+    if (prsty.size === 2) {
+      const [a, b] = [...prsty.values()], ina = [...prsty.entries()].find(([id]) => id !== e.pointerId)[1];
+      const d0 = Math.hypot(pred[0] - ina[0], pred[1] - ina[1]), d1 = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (d0 > 0) zoom(kamera.z * d1 / d0, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top);
+      posunute = true;
+    } else if (start) {
+      const dx = e.clientX - start[0], dy = e.clientY - start[1];
+      if (!posunute && Math.hypot(dx, dy) < 8) return;
+      posunute = true;
+      kamera.x = start[2] + dx; kamera.y = start[3] + dy;
+    }
+    aplikuj();
+  };
+  const koniec = e => { prsty.delete(e.pointerId); if (prsty.size === 1) { const [p] = prsty.values(); start = [p[0], p[1], kamera.x, kamera.y]; } if (!prsty.size) start = null; };
+  okno.onpointerup = koniec; okno.onpointercancel = koniec; okno.onpointerleave = e => { if (e.pointerType === 'mouse') koniec(e); };
+  // Po posúvaní nesmie ťuknutie spustiť pohyb na políčko.
+  okno.addEventListener('click', e => { if (posunute && !e.target.closest('.vp-zoom')) { e.stopPropagation(); e.preventDefault(); posunute = false; } }, true);
+  okno.onwheel = e => { e.preventDefault(); const r = okno.getBoundingClientRect(); zoom(kamera.z * (e.deltaY < 0 ? 1.15 : 0.87), e.clientX - r.left, e.clientY - r.top); aplikuj(); };
+}
+
 // ---------- Výprava na ťahovej mape ----------
 const PASMA = ['blízko', 'stredne', 'ďaleko'];
 const KOD = { '#': 'stena', '.': 'podlaha', 'k': 'prekazka', 'D': 'vchod', '?': 'hmla', '~': 'voda', 'a': 'anomalia', '!': 'udalost' };
@@ -51,10 +111,13 @@ function zobrazVypravu(s) {
     <section class="karta vyprava ${boj ? 'v-boji' : ''}">
       <div class="vp-hore"><div><small class="slabe">Výprava</small><h3>🔦 ${esc(v.miesto)}</h3></div>
         <div class="vp-stav">${boj ? `<b class="vp-rezim boj">⚔ Boj · kolo ${b.kolo}</b>` : '<b class="vp-rezim">🌑 Ticho</b>'}
-          ${boj ? `<span class="ab" title="Akčné body">${'●'.repeat(b.ab)}${'○'.repeat(Math.max(0, b.maxAb - b.ab))}</span><span class="vp-pohyb" title="Pohyb">👣 ${v.pohyb}/${v.maxPohyb}</span>` : ''}</div></div>
+          ${boj ? `<span class="ab" title="Akčné body">${'●'.repeat(b.ab)}${'○'.repeat(Math.max(0, b.maxAb - b.ab))}</span><span class="vp-pohyb" title="Pohyb za ťah podľa zručnosti ${esc(v.pohybSkill)}">👣 ${v.pohyb}/${v.maxPohyb}</span>` : `<span class="vp-pohyb" title="Pohyb za ťah v boji podľa zručnosti ${esc(v.pohybSkill)}">👣 ${v.maxPohyb}/ťah</span>`}</div></div>
       <div class="vp-ja">${pruh(b.zivoty, b.maxZivoty, 'hp')}
         <small>🛡 ${b.obranaHraca}${b.obrana ? ' +3' : ''}${b.krvacanie ? ' · 🩸 krvácaš' : ''}${b.pasca ? ' · 🪤 pasca' : ''} · ${b.strelna ? `🔫 ${b.strelna.zasobnik}/${b.strelna.max} (${b.strelna.vBatohu})` : '🔫 —'} · 🔪 ${esc(b.chladna || 'päste')}</small></div>
-      <div class="miestnost vp-mapa" style="--w:${v.sirka};--h:${v.vyska}">${bunky}</div>
+      <div class="vp-okno" id="vpOkno">
+        <div class="miestnost vp-mapa" id="vpMapa" style="--w:${v.sirka};--h:${v.vyska}">${bunky}</div>
+        <div class="vp-zoom"><button data-zoom="1.25" aria-label="Priblížiť">+</button><button data-zoom="0.8" aria-label="Oddialiť">−</button><button data-zoom="cela" aria-label="Celá mapa">▣</button><button data-zoom="ja" aria-label="Na mňa">⌖</button></div>
+      </div>
       ${c ? `<div class="ciel-info">🎯 <b>${esc(c.nazov)}</b> ${pruh(Math.max(0, c.hp), c.max, 'hp maly')} <small>${c.spi ? '💤 spí (+2 k útoku) · ' : ''}${c.vzdialenost} pol. (${PASMA[c.pasmo]}) · ${KRYT[c.kryt]}${b.strelna ? ` · ${!c.dostrel ? 'priďaleko' : mod === null ? 'zbraň sem nedostrelí' : `streľba ${mod >= 0 ? '+' : ''}${mod}`}` : ''}</small></div>`
         : `<p class="slabe vp-tip"><small>${boj ? 'Nikoho nevidíš. Presuň sa alebo ukonči ťah.' : 'Ťukni na políčko a choď. Nepriateľ ťa zbadá, keď ťa uvidí – potom sa hrá na ťahy.'}</small></p>`}
       <div class="akcie">
@@ -71,9 +134,10 @@ function zobrazVypravu(s) {
         <button class="${v.pri.vchod && !boj ? 'hlavne' : 'vedlajsie'}" data-va="odist" ${v.pri.vchod ? '' : 'disabled'}>🚪 ${v.pri.vchod ? (boj ? 'Utiecť von' : 'Odísť s korisťou') : 'Odísť (vráť sa k 🚪)'}</button>
       </div>
       <p class="vp-korist"><small>🎒 Nájdené: ${v.korist.nalezy} · 💰 ${v.korist.naboje} · ⭐ ${v.korist.xp} XP${v.korist.zabitych ? ` · ☠ ${v.korist.zabitych}` : ''} <span class="slabe">– do batohu pri odchode</span></small></p>
-      <details class="vp-legenda"><summary>Ako sa hrá</summary><small>Kým ťa nikto nevidí, chodíš voľne. Keď ťa zbadajú, hrá sa na ťahy: ${v.maxPohyb} políčok pohybu a ${b.maxAb} akčné body, potom idú nepriatelia. Prekážky ▣ dávajú kryt proti streľbe, steny blokujú výhľad. Výstrel zobudí okolie. ☢ = anomália (zraní a ožiari). 📦 prehľadáš, keď stojíš vedľa. Domov sa vrátiš len cez vchod 🚪 – ak padneš, polovica koristi ostane tu.</small></details>
+      <details class="vp-legenda"><summary>Ako sa hrá</summary><small>Kým ťa nikto nevidí, chodíš voľne. Keď ťa zbadajú, hrá sa na ťahy: ${v.maxPohyb} políčok pohybu (podľa zručnosti ${esc(v.pohybSkill)}) a ${b.maxAb} akčné body, potom idú nepriatelia. Mapu posúvaš prstom, približuješ dvoma prstami (na PC kolieskom) alebo tlačidlami + −. Prekážky ▣ dávajú kryt proti streľbe, steny blokujú výhľad. Výstrel zobudí okolie. ☢ = anomália (zraní a ožiari). 📦 prehľadáš, keď stojíš vedľa. Domov sa vrátiš len cez vchod 🚪 – ak padneš, polovica koristi ostane tu.</small></details>
       <div class="log">${b.log.slice().reverse().map(t => `<p>${esc(t)}</p>`).join('')}</div>
     </section>`;
+  napojKameru(v);
   const posli = (telo, text) => akcia('/prieskum/akcia', telo, r => (r?.prehra ? '☠ Padol si. Niekto ťa dovliekol späť.' : typeof text === 'function' ? text(r) : text));
   const zamkni = () => obsah().querySelectorAll('.vyprava button').forEach(x => { x.disabled = true; });
   obsah().querySelectorAll('[data-vvolba]').forEach(el => { el.onclick = () => { zamkni(); posli({ typ: 'volba', volba: Number(el.dataset.vvolba) }); }; });
@@ -131,7 +195,7 @@ export function zobrazPrieskum(s) {
       <p class="slabe"><small>Percentá = koľko ešte miesto vydá. Vyplienené miesta sa pomaly obnovujú – a plienia ich aj ostatní hráči. Môžeš stretnúť: ${pr.zona.nepriatelia.map(esc).join(', ')}</small></p>
       <h4>Kam?</h4>${miesta}<h4>Aká veľká výprava?</h4>
       <p class="vp-limit ${pr.limit.zostava ? '' : 'varovanie'}"><small>🎟 Výpravy: ${pr.limit.zostava ? `zostávajú <b>${pr.limit.zostava} z ${pr.limit.pocet}</b> v tejto hodine` : `vyčerpané – ďalšia o <b id="limitOdpocet">${formatCasu(pr.limit.dalsiaOd - (Date.now() + rozdiel))}</b>`}. Vyrážaš hneď, bez čakania.</small></p>
-      <div class="karty">${pr.dlzky.map(d => `<button class="vyber" data-dlzka="${d.id}" ${pr.limit.zostava ? '' : 'disabled'}><b>${esc(d.nazov)} – mapa ${d.mapa.sirka}×${d.mapa.vyska}</b>
+      <div class="karty">${pr.dlzky.map(d => `<button class="vyber" data-dlzka="${d.id}" ${pr.limit.zostava ? '' : 'disabled'}><b>${esc(d.nazov)} – mapa ${d.mapa.sektory[0] * d.mapa.sektor[0] + 2}×${d.mapa.sektory[1] * d.mapa.sektor[1] + 2}</b>
         <small>${d.mapa.miestnosti[0]}–${d.mapa.miestnosti[1]} miestnosti · ${d.hody}+ schránky · ${d.mapa.skupiny[0]}–${d.mapa.skupiny[1]} skupiny nepriateľov · +${d.xp} XP</small></button>`).join('')}</div>
       ${s.postava.zivoty < s.postava.maxZivoty * 0.5 ? '<p class="varovanie">Si zranený. Na prieskume ťa môže čakať boj.</p>' : ''}
       ${!s.inventar.vybava.hlavna ? '<p class="slabe"><small>Tip: so strelnou zbraňou a nábojmi sa bojuje oveľa ľahšie.</small></p>' : ''}</section>`;

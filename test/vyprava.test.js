@@ -19,7 +19,8 @@ test('výprava: mapa je prepojená, vchod, schránky a nepriatelia na podlahe', 
   for (const id of Object.keys(data.prieskum.vyprava.mapy)) for (let i = 0; i < 30; i++) {
     const cfg = data.prieskum.vyprava.mapy[id];
     const g = vyprava.generujMapu(cfg, 'tunel', i % 2 === 0);
-    assert.equal(g.m.length, cfg.vyska);
+    assert.equal(g.m.length, g.vyska);
+    assert.equal(g.izby.length, Math.min(cfg.sektory[0] * cfg.sektory[1], g.izby.length));
     assert.equal(g.m[g.vchod[1]][g.vchod[0]], 'D');
     // BFS od štartu – všetky pochôdzne polia sú dosiahnuteľné.
     const ok = c => '.~aD!'.includes(c), videl = new Set([g.start.join()]), q = [g.start];
@@ -97,7 +98,7 @@ test('výprava: nepriateľ ťa zbadá → boj na ťahy, pohyb je obmedzený, nep
   v = a2.data.vyprava;
   const d1 = Math.max(Math.abs(v.nepriatelia[0].x - v.hrac[0]), Math.abs(v.nepriatelia[0].y - v.hrac[1]));
   assert.ok(d1 < d0 || d1 <= 1, 'nepriateľ sa priblížil');
-  assert.equal(v.pohyb, data.prieskum.vyprava.pohyb, 'nový ťah = plný pohyb');
+  assert.equal(v.pohyb, v.maxPohyb, 'nový ťah = plný pohyb');
   // Bojujeme zblízka, kým potkan nepadne (alebo my).
   for (let i = 0; i < 60; i++) {
     const a = aktivita(p.hrac_id);
@@ -146,4 +147,16 @@ test('výprava: najviac 3× za hodinu', () => {
   assert.match(prieskum.zacni(postava.nacitaj(p.hrac_id), 'kratky').chyba, /3× za hodinu/);
   zabudni(p.hrac_id);
   assert.ok(prieskum.zacni(postava.nacitaj(p.hrac_id), 'kratky').ok, 'po hodine znova');
+});
+
+test('výprava: pohyb v boji podľa zručnosti Prežitie', () => {
+  const P = data.prieskum.vyprava.pohyb;
+  const slaby = novaPostava(), silny = novaPostava();
+  db.prepare('UPDATE postavy SET skilly = json_set(skilly, ?, 0) WHERE hrac_id = ?').run(`$.${P.skill}`, slaby.hrac_id);
+  db.prepare('UPDATE postavy SET skilly = json_set(skilly, ?, 100) WHERE hrac_id = ?').run(`$.${P.skill}`, silny.hrac_id);
+  assert.ok(prieskum.zacni(postava.nacitaj(slaby.hrac_id), 'kratky').ok);
+  assert.ok(prieskum.zacni(postava.nacitaj(silny.hrac_id), 'kratky').ok);
+  const a = aktivita(slaby.hrac_id).data.vyprava.maxPohyb, b = aktivita(silny.hrac_id).data.vyprava.maxPohyb;
+  assert.ok(a >= P.min && b <= P.max);
+  assert.ok(b > a, `zručnejší má väčší pohyb (${a} vs ${b})`);
 });

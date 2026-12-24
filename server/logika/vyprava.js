@@ -36,26 +36,65 @@ function limit(hracId) {
     dalsiaOd: zoznam.length >= L.pocet ? zoznam[0].zaciatok + cas.minut(L.minut) : null };
 }
 
+// Pohyb za ťah v boji podľa zručnosti (data: vyprava.pohyb = { zaklad, skill, zaBod, min, max }):
+// zaklad + bonus k hodu na zručnosť (stupeň + modifikátor vlastnosti + bonusy) × zaBod.
+function pohybHraca(p) {
+  const P2 = V().pohyb, b = postava.bonusHodu(p, P2.skill).spolu;
+  return Math.max(P2.min, Math.min(P2.max, P2.zaklad + Math.floor(b * P2.zaBod)));
+}
+
 // ---------- Generovanie mapy ----------
 function generujMapu(cfg, prostredie, anomalia) {
-  const W = cfg.sirka, H = cfg.vyska;
+  // Mapa je rozdelená na sektory (stĺpce × riadky). V niektorých sektoroch je miestnosť, v ostatných len
+  // križovatka chodieb. Susedné sektory spája chodba (najprv kostra – všetko prepojené, potom pár slučiek navyše),
+  // takže aj veľká mapa je prehľadná: miestnosti sú rozložené rovnomerne a chodby vedú rovno medzi nimi.
+  const [SX, SY] = cfg.sektory, [sw, sh] = cfg.sektor;   // počet sektorov a veľkosť jedného sektora (políčka)
+  const W = SX * sw + 2, H = SY * sh + 2;
   const m = Array.from({ length: H }, () => Array(W).fill('#'));
-  const izby = [];
-  const pocet = kocky.medzi(cfg.miestnosti);
-  for (let pokus = 0; izby.length < pocet && pokus < 300; pokus++) {
-    const w = kocky.medzi([3, 6]), h = kocky.medzi([3, 4]);
-    const x = izby.length === 0 ? 1 : kocky.medzi([1, W - w - 1]), y = kocky.medzi([1, H - h - 1]);
-    if (izby.some(r => x <= r.x + r.w && x + w >= r.x - 1 && y <= r.y + r.h && y + h >= r.y - 1)) continue;
-    izby.push({ x, y, w, h, stred: [x + Math.floor(w / 2), y + Math.floor(h / 2)] });
+  const startRiadok = kocky.medzi([0, SY - 1]);
+  // Ktoré sektory dostanú miestnosť: štartový (vľavo) vždy, ostatné náhodne.
+  const vsetky = [];
+  for (let r = 0; r < SY; r++) for (let c = 0; c < SX; c++) vsetky.push([c, r]);
+  const ostatneS = vsetky.filter(([c, r]) => !(c === 0 && r === startRiadok)).sort(() => Math.random() - 0.5);
+  const pocet = Math.min(vsetky.length, kocky.medzi(cfg.miestnosti));
+  const sIzbou = new Set([`0,${startRiadok}`, ...ostatneS.slice(0, pocet - 1).map(([c, r]) => `${c},${r}`)]);
+  const izby = [], body = {};   // body[sektor] = bod, kam vedú chodby (stred miestnosti alebo križovatka)
+  for (const [c, r] of [[0, startRiadok], ...ostatneS]) {
+    const x0 = 1 + c * sw, y0 = 1 + r * sh;
+    if (sIzbou.has(`${c},${r}`)) {
+      const w = kocky.medzi([3, Math.max(3, Math.min(7, sw - 1))]), h = kocky.medzi([3, Math.max(3, Math.min(5, sh - 1))]);
+      const x = x0 + kocky.medzi([0, Math.max(0, sw - w - 1)]), y = y0 + kocky.medzi([0, Math.max(0, sh - h - 1)]);
+      const izba = { x, y, w, h, stred: [x + Math.floor(w / 2), y + Math.floor(h / 2)] };
+      izby.push(izba);
+      for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) m[yy][xx] = '.';
+      body[`${c},${r}`] = izba.stred;
+    } else {
+      const b = [x0 + Math.floor((sw - 1) / 2), y0 + Math.floor((sh - 1) / 2)];
+      m[b[1]][b[0]] = '.';
+      body[`${c},${r}`] = b;
+    }
   }
-  for (const r of izby) for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) m[y][x] = '.';
-  // Chodby: každá miestnosť s predchádzajúcou (tvar L), aby bolo všetko prepojené.
-  izby.sort((a, b) => a.stred[0] - b.stred[0]);
-  for (let i = 1; i < izby.length; i++) {
-    const [x1, y1] = izby[i - 1].stred, [x2, y2] = izby[i].stred;
+  // Chodba v tvare L medzi dvoma bodmi.
+  const chodba = ([x1, y1], [x2, y2]) => {
     const vodorovne = kocky.sanca(0.5);
-    for (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) m[vodorovne ? y1 : y2][x] = m[vodorovne ? y1 : y2][x] === '#' ? '.' : m[vodorovne ? y1 : y2][x];
-    for (let y = Math.min(y1, y2); y <= Math.max(y1, y2); y++) m[y][vodorovne ? x2 : x1] = m[y][vodorovne ? x2 : x1] === '#' ? '.' : m[y][vodorovne ? x2 : x1];
+    const yy = vodorovne ? y1 : y2, xx = vodorovne ? x2 : x1;
+    for (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) if (m[yy][x] === '#') m[yy][x] = '.';
+    for (let y = Math.min(y1, y2); y <= Math.max(y1, y2); y++) if (m[y][xx] === '#') m[y][xx] = '.';
+  };
+  // Kostra: náhodné prehľadávanie sektorov do hĺbky (každý sektor je napojený), potom slučky.
+  const susedia = ([c, r]) => [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < SX && b < SY);
+  const navstivene = new Set([`0,${startRiadok}`]), zasobnik = [[0, startRiadok]], spojene = new Set();
+  while (zasobnik.length) {
+    const t = zasobnik[zasobnik.length - 1], dalsie = susedia(t).filter(([a, b]) => !navstivene.has(`${a},${b}`));
+    if (!dalsie.length) { zasobnik.pop(); continue; }
+    const n = nahodny(dalsie);
+    navstivene.add(`${n[0]},${n[1]}`); zasobnik.push(n);
+    chodba(body[`${t[0]},${t[1]}`], body[`${n[0]},${n[1]}`]);
+    spojene.add([`${t[0]},${t[1]}`, `${n[0]},${n[1]}`].sort().join('|'));
+  }
+  for (const [c, r] of vsetky) for (const n of susedia([c, r])) {
+    const k = [`${c},${r}`, `${n[0]},${n[1]}`].sort().join('|');
+    if (!spojene.has(k) && kocky.sanca(cfg.slucky ?? 0.2)) { spojene.add(k); chodba(body[`${c},${r}`], body[`${n[0]},${n[1]}`]); }
   }
   // Vchod na ľavom okraji pri prvej miestnosti.
   const prva = izby[0], vchod = [0, prva.stred[1]];
@@ -86,7 +125,7 @@ function generujMapu(cfg, prostredie, anomalia) {
   if (['tunel', 'kanal', 'stanica'].includes(prostredie)) for (const r of izby.slice(1)) if (kocky.sanca(0.3)) { const b = volnePole(r); if (b) { m[b[1]][b[0]] = '~'; if (m[b[1]][b[0] + 1] === '.') m[b[1]][b[0] + 1] = '~'; } }
   // Anomálne polia (len v anomálnej zóne).
   if (anomalia) for (let i = kocky.medzi(V().anomalnychPoli); i > 0; i--) { const b = volnePole(nahodny(izby.slice(1).length ? izby.slice(1) : izby)); if (b) m[b[1]][b[0]] = 'a'; }
-  return { m, izby, vchod, start };
+  return { m, izby, vchod, start, sirka: W, vyska: H };
 }
 
 // ---------- Viditeľnosť ----------
@@ -220,8 +259,8 @@ function zacni(p, dlzkaId, miestoI) {
       zasobnik: zb.strelna ? Math.min(inventar.def(zb.strelna.definicia).zasobnik, inventar.pocet(p.hrac_id, inventar.def(zb.strelna.definicia).strelivo)) : 0,
       nepriatelia: [], log: [], tma: true, zdroj: null, koniec: null, statistika: { strelba: 0, zblizka: 0 } };
     if (s.zasobnik) inventar.odoberStack(p.hrac_id, inventar.def(zb.strelna.definicia).strelivo, s.zasobnik);
-    const vy = { mapa: g.m.map(r => r.join('')), sirka: cfg.sirka, vyska: cfg.vyska, vchod: g.vchod, hrac: g.start, videne: [],
-      schranky, udalosti, nepriatelia, s, pohyb: V().pohyb, rezim: 'pokoj', lokalita, vnutri, vynosK: vnutri ? vynos : 1, miestoNazov: miesto.nazov, prostredie: z.prostredie, zabitych: 0 };
+    const vy = { mapa: g.m.map(r => r.join('')), sirka: g.sirka, vyska: g.vyska, vchod: g.vchod, hrac: g.start, videne: [],
+      schranky, udalosti, nepriatelia, s, pohyb: pohybHraca(p), maxPohyb: pohybHraca(p), rezim: 'pokoj', lokalita, vnutri, vynosK: vnutri ? vynos : 1, miestoNazov: miesto.nazov, prostredie: z.prostredie, zabitych: 0 };
     boj.log(s, `Vstupuješ: ${miesto.nazov}. ${v.sprava.join(' ')}`);
     odhal(vy, p.hrac_id);
     const t = cas.teraz();
@@ -313,7 +352,7 @@ function zacniBoj(a, hracId) {
   const v = a.data.vyprava;
   if (v.rezim === 'boj') return;
   v.rezim = 'boj';
-  v.s.kolo = 1; v.s.ab = B().akcneBody; v.pohyb = V().pohyb;
+  v.s.kolo = 1; v.s.ab = B().akcneBody; v.pohyb = v.maxPohyb ?? 4;
   const st = postava.statistiky(postava.nacitaj(hracId));
   const ja = kocky.k20() + st.iniciativa;
   const oni = Math.max(...bdiaci(v).map(n => kocky.k20() + data.nepriateliaPodlaId[n.id].iniciativa));
@@ -363,7 +402,7 @@ function tahNepriatelov(a, hracId) {
   boj.zacniTah(hracId, s);
   synchronizuj(v);
   odmenaZaZabitych(a, hracId);
-  v.pohyb = V().pohyb;
+  v.pohyb = v.maxPohyb ?? 4;
   if (s.koniec === 'utek') { s.koniec = null; for (const n of bdiaci(v)) n.spi = true; v.rezim = 'pokoj'; boj.log(s, 'Nepriatelia sa stiahli do tmy.'); }
   if (s.koniec === 'vyhra') s.koniec = null;
 }
@@ -474,7 +513,7 @@ function akcia(p, b = {}) {
     if (['strela', 'mierena'].includes(b.typ) || (b.typ === 'schopnost' && b.ciel !== undefined)) zobud(v, hracId, V().hluk);
     const ciel = b.ciel !== undefined && b.ciel !== null ? v.nepriatelia.find(q => q.uid === Number(b.ciel)) : null;
     if (ciel) for (const n of zivi(v).filter(x => x.spi && vzd([x.x, x.y], [ciel.x, ciel.y]) <= 4)) n.spi = false;
-    if (v.rezim === 'pokoj' && bdiaci(v).length) { v.rezim = 'boj'; v.s.kolo = 1; v.pohyb = V().pohyb; boj.log(s, '⚠ Začína boj!'); }
+    if (v.rezim === 'pokoj' && bdiaci(v).length) { v.rezim = 'boj'; v.s.kolo = 1; v.pohyb = v.maxPohyb ?? 4; boj.log(s, '⚠ Začína boj!'); }
     // Mimo boja sa akčné body hneď dopĺňajú (ťahy sa nepočítajú). V boji: keď dôjdu, idú nepriatelia.
     if (v.rezim === 'pokoj') s.ab = B().akcneBody;
     else if (s.ab <= 0 && !s.koniec) tahNepriatelov(a, hracId);
@@ -523,7 +562,7 @@ function pohlad(p, a) {
   const u = a.stav === 'udalost' ? v.udalosti.find(x => !x.hotova && x.x === v.hrac[0] && x.y === v.hrac[1]) : null;
   const ud = u ? data.udalostiPodlaId[u.udalost] : null;
   return {
-    sirka: v.sirka, vyska: v.vyska, hrac: v.hrac, vchod: v.vchod, rezim: v.rezim, pohyb: v.pohyb, maxPohyb: V().pohyb, miesto: v.miestoNazov,
+    sirka: v.sirka, vyska: v.vyska, hrac: v.hrac, vchod: v.vchod, rezim: v.rezim, pohyb: v.pohyb, maxPohyb: v.maxPohyb ?? 4, pohybSkill: data.skillyPodlaId[V().pohyb.skill].nazov, miesto: v.miestoNazov,
     mapa: v.mapa.map((riadok, y) => [...riadok].map((c, x) => (vid.has(y * v.sirka + x) ? c : '?')).join('')),
     vidno: [...teraz],
     schranky: v.schranky.filter(x => vid.has(x.y * v.sirka + x.x)).map(x => ({ id: x.id, x: x.x, y: x.y, nazov: x.nazov, ikona: x.ikona, otvorena: x.otvorena, blizko: vzd(v.hrac, [x.x, x.y]) <= 1 })),

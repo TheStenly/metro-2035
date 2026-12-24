@@ -1172,3 +1172,12 @@ body.mapa-otvorena { overflow: hidden; }
 .skryse-cena input { width: 100%; }
 .sklad-info .kap-riadok { display: flex; justify-content: space-between; font-size: 0.9rem; }
 @media (max-width: 520px) { .skryse-cena { grid-template-columns: 1fr 1fr; } }
+
+/* Výprava: okno mapy s posúvaním a približovaním */
+.vp-okno { position: relative; height: min(58vh, 560px); overflow: hidden; touch-action: none; background: #070605; border: 2px solid #2a2622; border-radius: 4px; margin-bottom: 0.4rem; user-select: none; -webkit-user-select: none; cursor: grab; }
+.vp-okno:active { cursor: grabbing; }
+.vp-okno .vp-mapa { --t: 32px; position: absolute; left: 0; top: 0; margin: 0; border: 0; transform-origin: 0 0; max-width: none; overflow: visible; will-change: transform; }
+.vp-zoom { position: absolute; right: 0.4rem; top: 0.4rem; display: flex; flex-direction: column; gap: 0.3rem; z-index: 2; }
+.vp-zoom button { width: 40px; height: 40px; min-height: 40px; padding: 0; font-size: 1.15rem; line-height: 1; background: rgba(20,18,16,0.85); border: 1px solid #5a4a3a; border-radius: 4px; }
+.vp-okno { background: #030302; }
+.vp-okno .mb-hmla { background: #0f0d0b; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.025); }

@@ -173,3 +173,8 @@
 - Nocľah v bare: oddych za poplatok (rovnaký výpočet ako odpočinok v úkryte – `postava.oddychni`).
 - Kam idú veci od systému: výroba, rozobratie a odmeny NPC do skladu stanice, ak tam hráč má skrýšu, inak do batohu; výroba rekrutov a spoločníkov do skladu na domovskej stanici. Nákup nad nosnosť bez skrýše sa odmietne.
 - Migrácia (DB v18): doterajší spoločný sklad sa presunul na domovskú stanicu hráča (tam má sklad občana). Existujúce stanice dostanú novú stavbu na úrovni 0 automaticky (`sprava.zaloz`).
+
+## 2026-12-24 – Výprava: veľké prehľadné mapy, posúvanie a približovanie, pohyb podľa zručnosti
+- Mapa výpravy sa generuje po sektoroch (stĺpce × riadky, `vyprava.mapy.*.sektory`, `sektor` = veľkosť sektora): v časti sektorov je miestnosť, v ostatných križovatka; susedné sektory spája chodba (kostra = všetko prepojené + pár slučiek). Veľké mapy sú tak rovnomerne rozložené a čitateľné. Veľkosti: krátka 23×14, stredná 30×20, dlhá 37×26.
+- Mapa je v okne s kamerou: posúvanie ťahaním, približovanie dvoma prstami / kolieskom / tlačidlami + −, ▣ celá mapa, ⌖ na hráča. Po pohybe hráča kamera ide za ním. Hmla vojny ostáva (vidíš len, kam dovidíš; videné miesta sú stmavené).
+- Pohyb za ťah v boji = 3 + polovica bonusu k hodu na **Prežitie** (stupeň + modifikátor Sily + bonusy), 3–8 políčok (`vyprava.pohyb`).
