@@ -274,7 +274,8 @@ function dopocitaj(hracId) {
         for (const [id, zaHod] of Object.entries(prac.produkcia)) {
           const spolu = (zv[id] || 0) + zaHod * Math.floor(hodin) * ucinnost, cele = Math.floor(spolu);
           zv[id] = spolu - cele;
-          if (cele > 0) inventar.pridaj(hracId, id, cele, 'sklad', 'bezne', { nalez: { kde: `vyrobil ${meno(r)}` } });
+          // Rekrut pracuje na domovskej stanici hráča – výrobky idú do skladu tam.
+          if (cele > 0) inventar.pridaj(hracId, id, cele, 'sklad', 'bezne', { nalez: { kde: `vyrobil ${meno(r)}` }, stanica: postava.nacitaj(hracId).obcan });
         }
       }
       db.prepare('UPDATE rekruti SET produkcia_cas = ?, zvysok = ? WHERE id = ?').run(r.produkcia_cas + Math.floor(hodin) * cas.minut(60), JSON.stringify(zv), r.id);

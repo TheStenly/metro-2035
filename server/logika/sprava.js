@@ -54,8 +54,13 @@ function historia(stanica, typ, kto, text, t = cas.teraz()) {
 }
 
 // ---------- Založenie stavu z dát (len raz) ----------
+const doplnene = new Set();
 function zaloz(stanica) {
-  if (db.prepare('SELECT 1 FROM sprava_stanice WHERE stanica = ?').get(stanica)) return;
+  if (db.prepare('SELECT 1 FROM sprava_stanice WHERE stanica = ?').get(stanica)) {
+    // Nová stavba v dátach (napr. umyvárne) → stanica, ktorá už existuje, ju dostane na úrovni 0 (raz za beh servera).
+    if (!doplnene.has(stanica)) { doplnene.add(stanica); for (const st of S().stavby) db.prepare('INSERT OR IGNORE INTO sprava_stavby (stanica, stavba, uroven) VALUES (?, ?, 0)').run(stanica, st.id); }
+    return;
+  }
   const k = konfig(stanica), t = Math.floor(cas.teraz() / HODINA()) * HODINA();
   db.transakcia(() => {
     const hodnoty = { ...k.zaklad, spokojnost: 50 };

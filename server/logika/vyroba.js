@@ -1,5 +1,5 @@
 // Výroba, recyklácia, vlastné opravy a technické plány (looting §7).
-// Suroviny sa berú zo skladu stanice aj z batohu (najprv sklad). Výsledok ide do skladu na stanici.
+// Suroviny sa berú zo skladu stanice, kde hráč je, aj z batohu (najprv sklad). Výsledok ide do skladu tam (ak tam má skrýšu), inak do batohu.
 // Hod k20 na skill receptu:
 //   kritický úspech = lepšia kvalita (alebo kus navyše pri stohovateľných)
 //   úspech          = predmet v dobrom stave
@@ -88,12 +88,13 @@ function rozober(p, predmetId) {
     const podiel = (st ? E().recyklacia[st.id] : 1) * (kocky.aspoňCiastocne(h.vysledok) ? 1 : 0.5) * (h.vysledok === 'kritickyUspech' ? 1.25 : 1);
     inventar.odoberRiadok(r, 1);
     const ziskane = [];
+    let kam = 'sklad';
     for (const [id, n] of Object.entries(d.recyklacia)) {
       const presne = n * podiel;
       const k = Math.floor(presne) + (kocky.sanca(presne - Math.floor(presne)) ? 1 : 0);
-      if (k > 0) { inventar.pridaj(p.hrac_id, id, k, 'sklad'); ziskane.push(`${k}× ${def(id).nazov}`); }
+      if (k > 0) { kam = inventar.pridaj(p.hrac_id, id, k, 'sklad'); ziskane.push(`${k}× ${def(id).nazov}`); }
     }
-    return { ok: true, sprava: `Rozobral si ${d.nazov}: ${ziskane.join(', ') || 'nič použiteľné'}. Suroviny sú v sklade.` };
+    return { ok: true, sprava: `Rozobral si ${d.nazov}: ${ziskane.join(', ') || 'nič použiteľné'}.${ziskane.length ? (kam === 'sklad' ? ' Suroviny sú v sklade.' : ' Suroviny sú v batohu.') : ''}` };
   });
 }
 

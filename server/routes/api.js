@@ -91,6 +91,7 @@ function stav(hracId) {
       // Kto stanicu vedie (pri osídlených staniciach bez frakcie), prípadne ku ktorej ríši patrí.
       vodca: sprava.konfig(s.id) ? (sprava.vodcaStanice(s.id) || (sprava.aktualizuj(s.id), sprava.vodcaStanice(s.id))) && sprava.menoKto(sprava.vodcaStanice(s.id)) : null, risa: (h => h && h !== s.id ? data.stanicePodlaId[h].nazov : null)(require('../logika/rise').hlavnaPre(s.id)), domov: data.stanicePodlaId[p.obcan]?.nazov || null,
       situacia: situaciaStanice(s.id), mriezka: require('../logika/mapa').prehladMriezky(p) },
+    skryse: (require('../logika/skryse').navsteva(hracId), require('../logika/skryse').pohlad(p)),   // vykradnutá bedňa / zhabané veci sa zapíšu do denníka
     inventar: inventar.prehlad(hracId),
     obchod: obchod.prehlad(p),
     vyroba: vyroba.prehlad(p),
@@ -231,6 +232,11 @@ r.get('/uspechy', vyzadujPrihlasenie, (req, res) => res.json(require('../logika/
 r.post('/postava/vzhlad', vyzadujPrihlasenie, akcia((p, b) => postava.zmenVzhlad(p, b.vzhlad)));
 r.post('/frakcie/vstup', vyzadujPrihlasenie, akcia(naStanici(p => require('../logika/clenstvo').vstup(p))));
 r.post('/frakcie/prispej', vyzadujPrihlasenie, akcia(naStanici((p, b) => require('../logika/frakcie').prispej(p, b.frakcia, b.naboje))));
+// Skrýše na staniciach a nocľah (server/logika/skryse.js).
+r.post('/skryse/prenajmi', vyzadujPrihlasenie, akcia(naStanici((p, b) => require('../logika/skryse').prenajmi(p, b.typ))));
+r.post('/skryse/nocleh', vyzadujPrihlasenie, akcia(naStanici(p => require('../logika/skryse').nocleh(p))));
+r.post('/skryse/bedna', vyzadujPrihlasenie, akcia(naStanici(p => require('../logika/skryse').bedna(p))));
+r.post('/skryse/nastav', vyzadujPrihlasenie, akcia(naStanici((p, b) => require('../logika/skryse').nastav(p, b.typ, b.platba, b.cena))));
 r.post('/frakcie/odchod', vyzadujPrihlasenie, akcia(p => require('../logika/clenstvo').odchod(p)));
 r.post('/sprava/rada/vstup', vyzadujPrihlasenie, spr(p => sprava.vstupDoRady(p)));
 r.post('/sprava/rada/odstup', vyzadujPrihlasenie, spr(p => sprava.odstupZRady(p)));

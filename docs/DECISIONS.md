@@ -162,3 +162,14 @@
 - Ak obnova pri štarte zlyhá (zlý token, výpadok), ukladanie sa vypne, aby prázdna databáza neprepísala dobrú zálohu.
 - História commitov v repozitári = staršie zálohy (dá sa vrátiť k ľubovoľnej).
 - Obmedzenie: pri novom nasadení sa môže stratiť posledných pár minút hry (nový server sa spustí skôr, ako starý uloží). Trvalé riešenie bez tohto obmedzenia = platený plán s diskom (Render Starter + Disk, `DB_SUBOR` na disk).
+
+## 2026-12-24 – Skrýše na staniciach namiesto spoločného skladu
+- Sklad už nie je jeden spoločný: veci ležia na konkrétnej stanici (`predmety.stanica`) a dajú sa použiť len tam (výroba, obchod, úlohy NPC). V tuneli (cesta, výprava) sklad nevidno.
+- Koľko sa na stanicu zmestí (kg), dávajú skrýše (`server/logika/skryse.js`, pravidlá `data/pravidla/skryse.json`):
+  - občan stanice má sklad zadarmo (40 kg),
+  - obývaná stanica: bedňa za barom (bar prenajíma len bedne a nocľah) a skrinka v umyvárňach – len ak stanica postavila novú stavbu **Umyvárne a šatne** (`umyvarne`, efekt `skrinkyKg`; lepšie umyvárne = väčšia skrinka),
+  - prázdna stanica: vlastná bedňa (2 úrovne, suroviny z batohu), ktorú môže niekto vykradnúť (rovnaký výpočet ako úkryt v tuneli – spoločná funkcia `skryse.lupez`).
+- Stanica si sama určuje platbu (jednorazovo / nájom na 7 herných dní) a cenu bedne, skrinky aj nocľahu (vodca, zástupca, správca ekonomiky). Peniaze idú do pokladnice stanice. Vypršaný nájom = k veciam sa nedostaneš; po ďalších 7 herných dňoch ich stanica zhabe.
+- Nocľah v bare: oddych za poplatok (rovnaký výpočet ako odpočinok v úkryte – `postava.oddychni`).
+- Kam idú veci od systému: výroba, rozobratie a odmeny NPC do skladu stanice, ak tam hráč má skrýšu, inak do batohu; výroba rekrutov a spoločníkov do skladu na domovskej stanici. Nákup nad nosnosť bez skrýše sa odmietne.
+- Migrácia (DB v18): doterajší spoločný sklad sa presunul na domovskú stanicu hráča (tam má sklad občana). Existujúce stanice dostanú novú stavbu na úrovni 0 automaticky (`sprava.zaloz`).

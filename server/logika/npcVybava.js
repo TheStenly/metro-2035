@@ -154,7 +154,7 @@ function vratDary(kto, hracId) {
   let n = 0;
   for (const r of riadky(kto)) {
     if (JSON.parse(r.nalez || '{}').odHraca !== hracId) continue;
-    db.prepare("UPDATE predmety SET npc = NULL, hrac_id = ?, miesto = 'sklad', slot = NULL WHERE id = ?").run(hracId, r.id);
+    db.prepare("UPDATE predmety SET npc = NULL, hrac_id = ?, miesto = 'sklad', slot = NULL, stanica = (SELECT obcan FROM postavy WHERE hrac_id = ?) WHERE id = ?").run(hracId, hracId, r.id);
     n++;
   }
   return n;

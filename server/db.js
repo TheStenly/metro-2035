@@ -10,7 +10,7 @@ db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
 
 // Verzia databázy. Pri zmene tabuliek ju zvýš a nižšie dopíš migráciu (staré dáta nesmú zmiznúť).
-const VERZIA = 17;
+const VERZIA = 18;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS hraci (
@@ -657,6 +657,42 @@ db.exec(`
     den     INTEGER NOT NULL,
     rep     INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (hrac_id, frakcia, den)
+  );
+`);
+// Skrýše na staniciach (verzia 18): veci v sklade ležia na konkrétnej stanici (predmety.stanica).
+// Doterajší spoločný sklad sa presunie na domovskú stanicu hráča (tam má ako občan sklad zadarmo).
+if (!stlpce('predmety').includes('stanica')) {
+  db.exec('BEGIN');
+  try {
+    db.exec('ALTER TABLE predmety ADD COLUMN stanica TEXT');
+    db.exec(`UPDATE predmety SET stanica = (SELECT COALESCE(p.obcan, p.stanica) FROM postavy p WHERE p.hrac_id = predmety.hrac_id)
+      WHERE miesto = 'sklad' AND hrac_id IS NOT NULL`);
+    db.exec('COMMIT');
+  } catch (e) { db.exec('ROLLBACK'); throw e; }
+}
+db.exec(`
+  CREATE TABLE IF NOT EXISTS skryse (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    hrac_id   INTEGER NOT NULL REFERENCES hraci(id) ON DELETE CASCADE,
+    stanica   TEXT NOT NULL,
+    typ       TEXT NOT NULL CHECK (typ IN ('bar', 'umyvaren', 'bedna')),
+    uroven    INTEGER NOT NULL DEFAULT 1,     -- bedňa: úroveň (data/pravidla/skryse.json)
+    plati_do  INTEGER,                        -- nájom: dokedy je zaplatené (NULL = kúpené natrvalo)
+    vytvorene INTEGER NOT NULL,
+    navsteva  INTEGER NOT NULL,               -- bedňa: posledná návšteva (od nej sa počíta riziko vykradnutia)
+    UNIQUE (hrac_id, stanica, typ)
+  );
+  -- Ako stanica prenajíma skrýše a nocľah (nastavuje vodca / zástupca / správca ekonomiky). Bez riadku platí predvolené.
+  CREATE TABLE IF NOT EXISTS skryse_ponuky (
+    stanica TEXT NOT NULL,
+    typ     TEXT NOT NULL CHECK (typ IN ('bar', 'umyvaren', 'nocleh')),
+    platba  TEXT NOT NULL DEFAULT 'jednorazovo',
+    cena    INTEGER NOT NULL,
+    PRIMARY KEY (stanica, typ)
+  );
+  CREATE TABLE IF NOT EXISTS nocleh (
+    hrac_id INTEGER PRIMARY KEY REFERENCES hraci(id) ON DELETE CASCADE,
+    cas     INTEGER NOT NULL
   );
 `);
 db.exec(`PRAGMA user_version = ${VERZIA}`);

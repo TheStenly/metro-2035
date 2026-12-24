@@ -113,10 +113,17 @@ function kup(p, id, n = 1) {
   n = Math.max(1, Math.min(99, Math.floor(Number(n) || 1)));
   const spolu = cenaNakup(p, id) * n;
   if (p.naboje < spolu) return { chyba: `Nemáš dosť nábojov (treba ${spolu}).` };
+  {
+    // Čo sa nezmestí do batohu, ide do skrýše na tejto stanici – ak tu žiadnu nemáš, kúpiš len toľko, koľko unesieš.
+    const st = postava.statistiky(p), zmesti = inventar.kolkoSaZmesti(p.hrac_id, { nosnost: st.nosnost, objem: st.objem }, id, n);
+    const tu = inventar.skladTu(p.hrac_id);
+    if (zmesti < n && (!tu || require('./skryse').kapacita(p.hrac_id, tu).kg <= 0))
+      return { chyba: zmesti ? `Unesieš len ${zmesti} ks a na tejto stanici nemáš skrýšu.` : 'Do batohu sa to nezmestí a na tejto stanici nemáš skrýšu.' };
+  }
   return db.transakcia(() => {
     const zmen = db.prepare('UPDATE postavy SET naboje = naboje - ? WHERE hrac_id = ? AND naboje >= ?').run(spolu, p.hrac_id, spolu);
     if (!zmen.changes) return { chyba: 'Nemáš dosť nábojov.' };
-    // Do batohu, ak sa zmestí, inak do skladu na stanici.
+    // Do batohu, ak sa zmestí, inak do skrýše na tejto stanici (bez skrýše sa vyššie nákup odmietol).
     const st = postava.statistiky(p);
     const zmesti = inventar.kolkoSaZmesti(p.hrac_id, { nosnost: st.nosnost, objem: st.objem }, id, n);
     inventar.pridaj(p.hrac_id, id, zmesti, 'batoh');

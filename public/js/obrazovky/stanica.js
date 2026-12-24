@@ -28,7 +28,7 @@ function dielna(s) {
   const recepty = v.recepty.slice().sort((a, b) => Number(b.mozne) - Number(a.mozne) || a.vysledok.nazov.localeCompare(b.vysledok.nazov));
   return `<section class="karta">
     <h3>🛠 ${esc(v.dielnaNazov)}</h3>
-    <p class="slabe"><small>Suroviny sa berú zo skladu aj z batohu, výrobok ide do skladu. Hod k20: úspech = výrobok, kritický úspech = lepší, neúspech minie polovicu surovín.${v.zamknutych ? ` Ďalších ${v.zamknutych} receptov odomknú technické plány.` : ''}</small></p>
+    <p class="slabe"><small>Suroviny sa berú zo skladu na tejto stanici aj z batohu, výrobok ide do skladu (ak tu máš skrýšu), inak do batohu. Hod k20: úspech = výrobok, kritický úspech = lepší, neúspech minie polovicu surovín.${v.zamknutych ? ` Ďalších ${v.zamknutych} receptov odomknú technické plány.` : ''}</small></p>
     <button class="maly vedlajsie" id="dielnaPrepni">${dielnaOtvorena ? 'Skryť recepty' : `Ukázať recepty (${recepty.filter(r => r.mozne).length} môžeš vyrobiť)`}</button>
     ${dielnaOtvorena ? `<div class="zoznam">${recepty.map(r => `<div class="riadok-predmetu recept" style="--q:${r.mozne ? 'var(--zelena)' : 'var(--okraj)'}">
       ${ikonaPredmetu(r.vysledok)}
@@ -158,6 +158,40 @@ function ludiaNaStanici(s) {
       <small>${esc(n.ikona)} ${esc(n.text)} · ${esc(n.miesto.ikona)} ${esc(n.miesto.nazov)}</small></div></button>`).join('')}</div></section>`;
 }
 // Situácia stanice: obyvatelia, bezpečnosť, spokojnosť a na koľko dní vystačia zásoby (zo správy stanice).
+// Skrýše na stanici (sklad občana, bedňa v bare, skrinka v umyvárňach, vlastná bedňa na prázdnej stanici) a nocľah.
+function skryseSekcia(s) {
+  const K = s.skryse;
+  if (!K) return '';
+  const hod = h => (h >= 48 ? `${Math.round(h / 24)} dní` : `${h} h`);
+  const zdroje = K.zdroje.map(z => `<li>${esc(z.ikona)} ${esc(z.nazov)} · ${z.kg} kg${z.platiDo ? (z.aktivna ? ` · <span class="slabe">nájom ešte ${hod(z.zostavaHodin)} herného času</span>` : ' · <span class="chyba">nájom vypršal</span>') : ''}</li>`).join('');
+  const cenaText = o => (o.platba === 'najom' ? `💰 ${o.cena} za ${K.najomDni} herných dní (nájom)` : `💰 ${o.cena} jednorazovo, natrvalo`);
+  const cenaSurovin = c => [c.naboje ? `<span class="${c.mamNaboje >= c.naboje ? 'ok' : 'chyba'}">💰 ${c.naboje}</span>` : '', ...c.suroviny.map(x => `<span class="${x.mam >= x.treba ? 'ok' : 'chyba'}">${esc(x.ikona)} ${esc(x.nazov)} ${x.mam}/${x.treba}</span>`)].filter(Boolean).join(' · ');
+  let telo = '';
+  if (K.obyvana) {
+    telo = `<p class="slabe"><small>${K.obcan ? `🏠 Ako občan tu máš sklad zadarmo (${K.clenKg} kg).` : `Občania stanice tu majú sklad zadarmo (${K.clenKg} kg). Ty si môžeš prenajať:`}</small></p>
+      <div class="zoznam">${K.ponuky.map(o => `<div class="riadok-predmetu skrysa-ponuka"><span class="ikona-velka">${esc(o.ikona)}</span>
+        <div><b>${esc(o.nazov)}</b>${o.dostupna ? ` · ${o.kg} kg` : ''}<small>${esc(o.popis)}</small>${o.dostupna ? `<small>${cenaText(o)}</small>` : '<small class="slabe">Stanica zatiaľ nepostavila umyvárne.</small>'}</div>
+        ${!o.dostupna ? '' : o.mam && !o.mam.platiDo ? '<span class="ok">✔ máš</span>'
+          : `<button class="maly" data-skrysa="${o.typ}" ${s.postava.naboje >= o.cena ? '' : 'disabled'}>${o.mam ? (o.platba === 'najom' ? 'Predĺžiť' : 'Kúpiť natrvalo') : o.platba === 'najom' ? 'Prenajať' : 'Kúpiť'}</button>`}</div>`).join('')}
+        <div class="riadok-predmetu skrysa-ponuka"><span class="ikona-velka">🛏</span><div><b>Nocľah v bare</b><small>+${K.nocleh.zivoty} % životov, zastaví krvácanie · 💰 ${K.nocleh.cena}</small>${K.nocleh.dalsiZaHodin ? `<small class="slabe">Ďalší nocľah o ${K.nocleh.dalsiZaHodin} h herného času.</small>` : ''}</div>
+          <button class="maly" id="nocleh" ${!K.nocleh.dalsiZaHodin && s.postava.naboje >= K.nocleh.cena ? '' : 'disabled'}>Prespať</button></div></div>
+      ${K.mozeNastavit ? `<details class="skryse-nastav"><summary>⚙ Ceny stanice (si vo vedení)</summary>
+        ${[...K.ponuky.map(o => [o.typ, o.nazov, o]), ['nocleh', 'Nocľah', { platba: 'jednorazovo', cena: K.nocleh.cena }]].map(([typ, n, o]) => `<div class="skryse-cena"><span>${esc(n)}</span>
+          ${typ === 'nocleh' ? '<span class="slabe"><small>za noc</small></span>' : `<select data-platba="${typ}"><option value="jednorazovo" ${o.platba === 'jednorazovo' ? 'selected' : ''}>jednorazovo</option><option value="najom" ${o.platba === 'najom' ? 'selected' : ''}>nájom / ${K.najomDni} dní</option></select>`}
+          <input type="number" data-cena="${typ}" min="${K.ceny.min}" max="${K.ceny.max}" value="${o.cena}"><button class="maly" data-nastav="${typ}">Uložiť</button></div>`).join('')}</details>` : ''}`;
+  } else {
+    const b = K.bedna;
+    telo = `<p class="slabe"><small>Na prázdnej stanici ti nikto nič neprenajme. Postav si vlastnú bedňu – ale pozor, keď tu nie si, môže ju niekto vykradnúť (${Math.round(b.sancaZaDen * (1 - b.ochrana / 100) * 100)} % za herný deň).</small></p>
+      ${b.dalsia ? `<div class="riadok-predmetu skrysa-ponuka"><span class="ikona-velka">${esc(b.dalsia.ikona)}</span><div><b>${b.mam ? 'Vylepšiť na: ' : ''}${esc(b.dalsia.nazov)}</b> · ${b.dalsia.kg} kg${b.dalsia.ochrana ? ` · zámok −${b.dalsia.ochrana} % riziko` : ''}<small>${cenaSurovin(b.dalsia.cena)}</small></div>
+        <button class="maly" id="bedna" ${b.dalsia.cena.mamNaboje >= b.dalsia.cena.naboje && b.dalsia.cena.suroviny.every(x => x.mam >= x.treba) ? '' : 'disabled'}>${b.mam ? 'Vylepšiť' : 'Postaviť'}</button></div>` : '<p class="ok"><small>Bedňa je najlepšia, aká sa dá.</small></p>'}`;
+  }
+  return `<section class="karta skryse"><h3>📦 Skrýše${K.obyvana ? ' a nocľah' : ''}</h3>
+    ${K.kg || K.zdroje.length ? `<p><small>Sklad na tejto stanici: <b>${K.uzite} / ${K.kg} kg</b></small></p><ul class="drobny">${zdroje}</ul>` : '<p class="slabe"><small>Na tejto stanici zatiaľ nemáš kam odložiť veci.</small></p>'}
+    ${K.zamknute ? `<p class="varovanie"><small>Nájom vypršal – k veciam sa nedostaneš, kým nezaplatíš. Po ${K.zhabanieDni} herných dňoch ich stanica zhabe.</small></p>` : ''}
+    ${telo}
+  </section>`;
+}
+
 function situacia(st) {
   const x = st.situacia;
   if (!x) return '';
@@ -225,7 +259,7 @@ export function zobrazStanicu(s) {
       <div class="prepinac obchod-zalozky">${[['kupit', '⬇ Kúpiť'], ['predat', '⬆ Predať'], ['opravit', '🔧 Opraviť'], ...(o.zberatel ? [['zberatel', '🏺 Zberateľ']] : [])].map(([id, n]) => `<button data-zal="${id}" class="zal-${id} ${zalozka === id ? 'aktivna' : ''}">${n}</button>`).join('')}</div>
       <div class="obchod-pult pult-${zalozka}"><p class="pult-info">${{ kupit: `Kupuješ od obchodníka · máš <b>💰 ${s.postava.naboje}</b>`, predat: 'Predávaš obchodníkovi · cena podľa stavu veci a dopytu', opravit: 'Oprava výbavy u obchodníka', zberatel: 'Zberateľ vykupuje vzácne a zberateľské veci' }[zalozka] || ''}</p>
       <div class="zoznam mriezka-tovaru">${tovar}</div></div>
-      <p class="slabe"><small>Kúpené veci idú do batohu, a ak sa nezmestia, do skladu na stanici.</small></p>
+      <p class="slabe"><small>Kúpené veci idú do batohu, a ak sa nezmestia, do tvojej skrýše na tejto stanici (ak tu nejakú máš).</small></p>
     </section>`;
   const osetrovnaSekcia = () => `<section class="karta osetrovna">
       <h3>🩺 Ošetrovňa – ${esc(o.lekar.meno)}</h3>
@@ -242,7 +276,7 @@ export function zobrazStanicu(s) {
       trh: (id, tam) => (o ? obchodSekcia() : OPUSTENA) + (tam.length ? izbaInfo(id, tam) : ''),
       osetrovna: (id, tam) => (o ? osetrovnaSekcia() : '') + (tam.length ? izbaInfo(id, tam) : ''),
       dielna: (id, tam) => dielna(s) + (tam.length ? izbaInfo(id, tam) : ''),
-      krcma: (id, tam) => zivotNaStanici(s) + (tam.length ? izbaInfo(id, tam) : '') + rekruti(s) + osadnici(s),
+      krcma: (id, tam) => zivotNaStanici(s) + skryseSekcia(s) + (tam.length ? izbaInfo(id, tam) : '') + rekruti(s) + osadnici(s),
       kancelaria: (id, tam) => `<section class="karta"><h3>🏛 Kancelária rady</h3><p>Tu sa rozhoduje o zákonoch, stavbách a peniazoch stanice.</p><button class="hlavne" data-pohlad="sprava">Otvoriť správu stanice</button></section>` + (tam.length ? izbaInfo(id, tam) : ''),
     },
     // Priestor frakcie: kto sú, tvoja reputácia, členstvo, príspevok a ich ľudia.
@@ -282,6 +316,7 @@ export function zobrazStanicu(s) {
         ${o ? obchodSekcia() : OPUSTENA}
         ${nadpis('03', 'Dostupné aktivity', 'ošetrovňa, dielňa, cestovanie')}
         ${o ? osetrovnaSekcia() : ''}
+        ${skryseSekcia(s)}
         ${dielna(s)}
         ${osadnici(s)}
       </div>
@@ -311,6 +346,10 @@ export function zobrazStanicu(s) {
   napojVybavu(obsah());
   q('[data-najmi]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/rekruti/najmi', { id: Number(b.dataset.najmi) }, r => r.sprava); }; });
   q('[data-rekrut-praca]').forEach(sel => { sel.onchange = () => { if (sel.value === 'prepustit' && !confirm('Naozaj prepustiť?')) return zobrazStanicu(s); akcia('/rekruti/prirad', { id: Number(sel.dataset.rekrutPraca), praca: sel.value }, r => r.sprava); }; });
+  q('[data-skrysa]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/skryse/prenajmi', { typ: b.dataset.skrysa }, r => r.sprava); }; });
+  q('[data-nastav]').forEach(b => { b.onclick = () => { const t = b.dataset.nastav; akcia('/skryse/nastav', { typ: t, platba: obsah().querySelector(`[data-platba="${t}"]`)?.value || 'jednorazovo', cena: Number(obsah().querySelector(`[data-cena="${t}"]`).value) }, r => r.sprava); }; });
+  if (document.getElementById('nocleh')) document.getElementById('nocleh').onclick = () => akcia('/skryse/nocleh', {}, r => r.sprava);
+  if (document.getElementById('bedna')) document.getElementById('bedna').onclick = () => akcia('/skryse/bedna', {}, r => r.sprava);
   q('[data-zberatel]').forEach(b => { b.onclick = () => akcia('/obchod/zberatel', { predmet: Number(b.dataset.zberatel) }, r => r.sprava); });
   q('[data-vyrob]').forEach(b => { b.onclick = () => { b.disabled = true; akcia('/vyroba/vyrob', { recept: b.dataset.vyrob }, r => r.sprava); }; });
   if (document.getElementById('dielnaPrepni')) document.getElementById('dielnaPrepni').onclick = () => { dielnaOtvorena = !dielnaOtvorena; zobrazStanicu(s); };

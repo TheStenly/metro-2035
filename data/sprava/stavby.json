@@ -733,6 +733,65 @@
           "energia": 1
         }
       ]
+    },
+    {
+      "id": "umyvarne",
+      "nazov": "Umyvárne a šatne",
+      "ikona": "🚿",
+      "popis": "Sprchy z prefiltrovanej vody, umývadlá a rady plechových skriniek, ktoré si hráči môžu prenajať.",
+      "urovne": [
+        {
+          "naboje": 90,
+          "suroviny": {
+            "zelezo": 6,
+            "drevo": 4
+          },
+          "hodin": 6,
+          "pracovnici": 6,
+          "hodnoty": {
+            "zivotnaUroven": 3
+          },
+          "efekty": {
+            "skrinkyKg": 25
+          },
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 200,
+          "suroviny": {
+            "zelezo": 10,
+            "textil": 4
+          },
+          "hodin": 12,
+          "pracovnici": 8,
+          "hodnoty": {
+            "zivotnaUroven": 3
+          },
+          "efekty": {
+            "skrinkyKg": 25
+          },
+          "produkcia": {},
+          "energia": 0
+        },
+        {
+          "naboje": 380,
+          "suroviny": {
+            "ocel": 8,
+            "izolacia": 6
+          },
+          "hodin": 24,
+          "pracovnici": 10,
+          "hodnoty": {
+            "zivotnaUroven": 4
+          },
+          "efekty": {
+            "skrinkyKg": 30
+          },
+          "produkcia": {},
+          "energia": 1
+        }
+      ]
     }
   ]
 }

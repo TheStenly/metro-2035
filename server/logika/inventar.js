@@ -1,5 +1,6 @@
 // Inventár (GAME_DESIGN §9, looting §12). Batoh (nosí so sebou: limit nosnosti v kg a objemu v litroch),
-// sklad na stanici (bez limitu) a nasadená výbava (sloty).
+// sklad (veci ležia na konkrétnej stanici – predmety.stanica; vidno a použiť sa dá len sklad stanice, kde hráč
+// práve je, a zmestí sa toľko kg, koľko dávajú jeho skrýše tam – server/logika/skryse.js) a nasadená výbava (sloty).
 // Stohovateľné veci majú jeden riadok s počtom pre každý stav (jedlo "dobré" a "poškodené" sú dva riadky),
 // ostatné majú každý kus zvlášť s kvalitou a životnosťou (z nej sa počíta stav).
 // Všetky presuny sú v transakcii, predmet nemôže byť na dvoch miestach naraz.
@@ -10,9 +11,16 @@ const kocky = require('./kocky');
 const loot = require('./loot');
 
 const def = id => data.predmetyPodlaId[id];
-// Predmety hráča okrem skrýše v úkryte (tá je v tuneli, nie pri ňom – rieši ju server/logika/ukryt.js).
-const riadky = hracId => db.prepare("SELECT * FROM predmety WHERE hrac_id = ? AND miesto != 'ukryt' ORDER BY id").all(hracId);
-const kusDb = (hracId, id) => db.prepare("SELECT * FROM predmety WHERE hrac_id = ? AND id = ? AND miesto != 'ukryt'").get(hracId, Number(id));
+// Sklad, ku ktorému má hráč práve prístup: stanica, kde je (nie v tuneli), a skrýša tam nie je zamknutá (nezaplatený nájom).
+function skladTu(hracId) {
+  const S = require('./skryse'), st = S.tuStanica(hracId);
+  return st && !S.zamknute(hracId, st) ? st : null;
+}
+// Predmety hráča pri ňom: batoh, výbava a sklad stanice, kde je (skrýša v úkryte je v tuneli – rieši ju ukryt.js,
+// sklady na iných staniciach sú ďaleko).
+const TU = "miesto != 'ukryt' AND (miesto != 'sklad' OR stanica IS ?)";
+const riadky = hracId => db.prepare(`SELECT * FROM predmety WHERE hrac_id = ? AND ${TU} ORDER BY id`).all(hracId, skladTu(hracId) ?? '-');
+const kusDb = (hracId, id) => db.prepare(`SELECT * FROM predmety WHERE hrac_id = ? AND id = ? AND ${TU}`).get(hracId, Number(id), skladTu(hracId) ?? '-');
 
 // Bez batohu sa zmestí len to, čo máš vo vreckách (litre).
 const OBJEM_VRECIEK = 8;
@@ -25,31 +33,39 @@ function nahodnaKvalita() {
   return 'bezne';
 }
 
-// Pridá predmet. moznosti: { stav, zivotnost, nalez } (inak dobrý stav a plná životnosť).
-// Stohovateľné sa pripočítajú k riadku s rovnakým miestom a stavom.
+// Pridá predmet. moznosti: { stav, zivotnost, nalez, stanica } (inak dobrý stav a plná životnosť).
+// Stohovateľné sa pripočítajú k riadku s rovnakým miestom, stanicou a stavom.
+// Do skladu: na stanicu moznosti.stanica (napr. výroba rekrutov doma), inak na stanicu, kde hráč je –
+// ak tam skrýšu nemá (alebo je v tuneli), ide to do batohu. Vráti miesto, kam to išlo.
 function pridaj(hracId, id, n = 1, miesto = 'batoh', kvalita = null, moznosti = {}) {
+  let stanica = null;
+  if (miesto === 'sklad') {
+    stanica = moznosti.stanica || skladTu(hracId);
+    if (!moznosti.stanica && (!stanica || require('./skryse').kapacita(hracId, stanica).kg <= 0)) { miesto = 'batoh'; stanica = null; }
+  }
   // Prvý artefakt daného druhu v rukách = objavený v Atlase Zóny.
   if (def(id)?.kategoria === 'artefakty') db.prepare('INSERT OR IGNORE INTO artefakty_objavene VALUES (?, ?, ?)').run(hracId, id, Date.now());
   const d = def(id);
-  if (!d || n <= 0) return;
+  if (!d || n <= 0) return miesto;
   const nalez = moznosti.nalez ? JSON.stringify(moznosti.nalez) : null;
   if (d.stack) {
     const stav = loot.maStav(d) ? (moznosti.stav || 'dobry') : null;
-    const r = db.prepare('SELECT id FROM predmety WHERE hrac_id = ? AND definicia = ? AND miesto = ? AND stav IS ?').get(hracId, id, miesto, stav);
+    const r = db.prepare('SELECT id FROM predmety WHERE hrac_id = ? AND definicia = ? AND miesto = ? AND stav IS ? AND stanica IS ?').get(hracId, id, miesto, stav, stanica);
     if (r) db.prepare('UPDATE predmety SET mnozstvo = mnozstvo + ? WHERE id = ?').run(n, r.id);
-    else db.prepare('INSERT INTO predmety (hrac_id, definicia, miesto, mnozstvo, stav) VALUES (?, ?, ?, ?, ?)').run(hracId, id, miesto, n, stav);
-    return;
+    else db.prepare('INSERT INTO predmety (hrac_id, definicia, miesto, mnozstvo, stav, stanica) VALUES (?, ?, ?, ?, ?, ?)').run(hracId, id, miesto, n, stav, stanica);
+    return miesto;
   }
   for (let i = 0; i < n; i++) {
-    db.prepare('INSERT INTO predmety (hrac_id, definicia, miesto, kvalita, zivotnost, nalez) VALUES (?, ?, ?, ?, ?, ?)')
-      .run(hracId, id, miesto, kvalita || 'bezne', moznosti.zivotnost ?? d.zivotnost, nalez);
+    db.prepare('INSERT INTO predmety (hrac_id, definicia, miesto, kvalita, zivotnost, nalez, stanica) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .run(hracId, id, miesto, kvalita || 'bezne', moznosti.zivotnost ?? d.zivotnost, nalez, stanica);
   }
+  return miesto;
 }
 
 // Odoberie n kusov stohovateľného predmetu z miesta (zo všetkých stavov, najhorší stav ide prvý –
 // na výrobu a do zbrane sa minie to horšie). Vráti false a nič nezmení, ak ich je málo.
 function odoberStack(hracId, id, n, miesto = 'batoh') {
-  const rr = db.prepare('SELECT * FROM predmety WHERE hrac_id = ? AND definicia = ? AND miesto = ?').all(hracId, id, miesto);
+  const rr = db.prepare('SELECT * FROM predmety WHERE hrac_id = ? AND definicia = ? AND miesto = ? AND (miesto != \'sklad\' OR stanica IS ?)').all(hracId, id, miesto, skladTu(hracId) ?? '-');
   if (rr.reduce((s, r) => s + r.mnozstvo, 0) < n) return false;
   const poradie = r => -(data.stavy.stavy.findIndex(s => s.id === r.stav));
   rr.sort((a, b) => poradie(a) - poradie(b));
@@ -67,9 +83,9 @@ function odoberRiadok(r, k) {
   else db.prepare('UPDATE predmety SET mnozstvo = mnozstvo - ? WHERE id = ?').run(k, r.id);
 }
 const pocet = (hracId, id, miesto = 'batoh') =>
-  db.prepare('SELECT COALESCE(SUM(mnozstvo), 0) AS n FROM predmety WHERE hrac_id = ? AND definicia = ? AND miesto = ?').get(hracId, id, miesto).n;
-// Má hráč predmet kdekoľvek (batoh, sklad, výbava)? Na náradie pri výrobe.
-const ma = (hracId, id) => !!db.prepare("SELECT 1 FROM predmety WHERE hrac_id = ? AND definicia = ? AND miesto != 'ukryt' AND (zivotnost IS NULL OR zivotnost > 0)").get(hracId, id);
+  db.prepare("SELECT COALESCE(SUM(mnozstvo), 0) AS n FROM predmety WHERE hrac_id = ? AND definicia = ? AND miesto = ? AND (miesto != 'sklad' OR stanica IS ?)").get(hracId, id, miesto, skladTu(hracId) ?? '-').n;
+// Má hráč predmet pri sebe (batoh, výbava, sklad tejto stanice)? Na náradie pri výrobe.
+const ma = (hracId, id) => !!db.prepare(`SELECT 1 FROM predmety WHERE hrac_id = ? AND definicia = ? AND ${TU} AND (zivotnost IS NULL OR zivotnost > 0)`).get(hracId, id, skladTu(hracId) ?? '-');
 
 const vybava = hracId => Object.fromEntries(db.prepare("SELECT * FROM predmety WHERE hrac_id = ? AND miesto = 'vybava'").all(hracId).map(r => [r.slot, r]));
 
@@ -113,11 +129,11 @@ function nasad(hracId, predmetId) {
   }
   return db.transakcia(() => {
     const stary = vybava(hracId)[slot];
-    if (stary) db.prepare("UPDATE predmety SET miesto = 'batoh', slot = NULL WHERE id = ?").run(stary.id);
+    if (stary) db.prepare("UPDATE predmety SET miesto = 'batoh', slot = NULL, stanica = NULL WHERE id = ?").run(stary.id);
     if (d.stack && r.mnozstvo > 1) {
       db.prepare('UPDATE predmety SET mnozstvo = mnozstvo - 1 WHERE id = ?').run(r.id);
       db.prepare("INSERT INTO predmety (hrac_id, definicia, miesto, slot, mnozstvo, stav) VALUES (?, ?, 'vybava', ?, 1, ?)").run(hracId, r.definicia, slot, r.stav);
-    } else db.prepare("UPDATE predmety SET miesto = 'vybava', slot = ? WHERE id = ?").run(slot, r.id);
+    } else db.prepare("UPDATE predmety SET miesto = 'vybava', slot = ?, stanica = NULL WHERE id = ?").run(slot, r.id);
     require('./artefakty').upratOpasok(hracId);   // menší opasok → artefakty navyše do batohu
     return { ok: true };
   });
@@ -137,9 +153,19 @@ function presun(hracId, predmetId, kam, n, limity) {
   if (!r || r.miesto === 'vybava' || r.miesto === kam || !['batoh', 'sklad'].includes(kam)) return { chyba: 'Tento presun sa nedá.' };
   n = Math.max(1, Math.min(r.mnozstvo, Math.floor(Number(n) || r.mnozstvo)));
   if (kam === 'batoh' && kolkoSaZmesti(hracId, limity, r.definicia, n) < n) return { chyba: 'Do batohu sa to nezmestí (váha alebo objem).' };
+  const stanica = kam === 'sklad' ? skladTu(hracId) : null;
+  if (kam === 'sklad') {
+    // Do skladu len toľko kg, koľko dávajú skrýše na tejto stanici.
+    const S = require('./skryse');
+    if (!stanica) return { chyba: 'Sklad je na stanici – tu ho nemáš.' };
+    const k = S.kapacita(hracId, stanica);
+    if (k.kg <= 0) return { chyba: 'Na tejto stanici nemáš skrýšu. Prenajmi si bedňu v bare alebo skrinku v umyvárňach (na prázdnej stanici si postav bedňu).' };
+    const vaha = (def(r.definicia).vaha || 0) * n, volne = Math.round((k.kg - S.uzite(hracId, stanica)) * 10) / 10;
+    if (vaha > volne + 1e-9) return { chyba: `Do skrýše sa to nezmestí (voľné ${Math.max(0, volne)} kg z ${k.kg} kg).` };
+  }
   return db.transakcia(() => {
-    if (def(r.definicia).stack) { odoberRiadok(r, n); pridaj(hracId, r.definicia, n, kam, null, { stav: r.stav }); }
-    else db.prepare('UPDATE predmety SET miesto = ? WHERE id = ?').run(kam, r.id);
+    if (def(r.definicia).stack) { odoberRiadok(r, n); pridaj(hracId, r.definicia, n, kam, null, { stav: r.stav, ...(stanica ? { stanica } : {}) }); }
+    else db.prepare('UPDATE predmety SET miesto = ?, stanica = ? WHERE id = ?').run(kam, stanica, r.id);
     return { ok: true };
   });
 }
@@ -183,6 +209,7 @@ function prehlad(hracId) {
     vybava: Object.fromEntries(vsetko.filter(x => x.miesto === 'vybava').map(x => [x.vybavaSlot, x])),
     batoh: vsetko.filter(x => x.miesto === 'batoh'),
     sklad: vsetko.filter(x => x.miesto === 'sklad'),
+    skrysa: require('./skryse').prehladSkladu(hracId),   // kde je sklad, koľko kg, kde inde mám veci
     nesene: nesena(hracId),
     objem: obsadene(hracId),
     kapacita: kapacita(hracId),
@@ -194,5 +221,5 @@ function prehlad(hracId) {
   };
 }
 
-module.exports = { def, pridaj, odoberStack, odoberRiadok, pocet, ma, vybava, nesena, obsadene, kapacita, kolkoSaZmesti,
+module.exports = { skladTu, def, pridaj, odoberStack, odoberRiadok, pocet, ma, vybava, nesena, obsadene, kapacita, kolkoSaZmesti,
   nasad, zloz, presun, prehlad, opis, hodnoty, nahodnaKvalita, kusDb, riadky };

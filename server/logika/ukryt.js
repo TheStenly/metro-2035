@@ -76,15 +76,9 @@ function navsteva(hracId, u) {
   const dni = Math.floor(cas.svetUplynulo(cas.teraz() - u.navsteva) / 1440);
   db.prepare('UPDATE ukryty SET navsteva = ? WHERE id = ?').run(cas.teraz(), u.id);
   if (dni <= 0) return null;
-  const sanca = U().lupez.sancaZaDen * (1 - ucinky(u).ochrana / 100);
-  let vykradnute = false;
-  for (let i = 0; i < Math.min(dni, 30); i++) if (kocky.sanca(sanca)) { vykradnute = true; break; }
-  if (!vykradnute) return null;
-  const zobrali = {};
-  for (const r of skrysaRiadky(hracId)) {
-    const n = inventar.def(r.definicia).stack ? Math.floor(r.mnozstvo * U().lupez.podiel) : (kocky.sanca(U().lupez.podiel) ? r.mnozstvo : 0);
-    if (n > 0) { inventar.odoberRiadok(r, n); zobrali[r.definicia] = (zobrali[r.definicia] || 0) + n; }
-  }
+  // Rovnaké vykradnutie ako bedňa na prázdnej stanici (skryse.lupez).
+  const zobrali = require('./skryse').lupez(skrysaRiadky(hracId), dni, U().lupez.sancaZaDen * (1 - ucinky(u).ochrana / 100), U().lupez.podiel);
+  if (!zobrali) return null;
   const text = Object.keys(zobrali).length ? `Niekto ti vykradol skrýšu! Zmizlo: ${Object.entries(zobrali).map(([id, n]) => `${inventar.def(id).nazov}${n > 1 ? ` ×${n}` : ''}`).join(', ')}.` : 'Niekto sa ti prehrabával v úkryte, ale nič nenašiel.';
   postava.zapisDennik(hracId, `Úkryt ${u.nazov}: ${text}`);
   return text;
@@ -94,16 +88,7 @@ function navsteva(hracId, u) {
 function odpocinok(p, u) {
   const o = ucinky(u).odpocinok, t = cas.teraz(), dalsi = u.odpocinok + cas.svetMinut(o.cooldownHodin * 60);
   if (u.odpocinok && t < dalsi) return { chyba: `Ešte nie si unavený. Ďalší odpočinok o ${Math.ceil(cas.svetUplynulo(dalsi - t) / 60)} h herného času.` };
-  const st = postava.statistiky(p), plus = Math.round(st.maxZivoty * o.zivoty / 100);
-  const pred = p.zivoty, po = Math.min(st.maxZivoty, p.zivoty + plus);
-  db.prepare('UPDATE postavy SET zivoty = ? WHERE hrac_id = ?').run(po, p.hrac_id);
-  const casti = [`+${po - pred} ❤`];
-  if (o.krvacanie && p.krvacanie) { db.prepare('UPDATE postavy SET krvacanie = 0 WHERE hrac_id = ?').run(p.hrac_id); casti.push('krvácanie zastavené'); }
-  if (o.radiacia && (p.radiacia || 0) > 0) {
-    const r = Math.min(p.radiacia, o.radiacia);
-    db.prepare('UPDATE postavy SET radiacia = radiacia - ? WHERE hrac_id = ?').run(r, p.hrac_id);
-    casti.push(`−${Math.round(r)} ☢`);
-  }
+  const casti = postava.oddychni(p, o);
   db.prepare('UPDATE ukryty SET odpocinok = ? WHERE id = ?').run(t, u.id);
   return { ok: true, sprava: `Oddýchol si v úkryte: ${casti.join(', ')}.`, minut: o.minut };
 }
@@ -223,4 +208,5 @@ function pohlad(p, u) {
 // Čo stojí postaviť úkryt (pre tlačidlo v odbočke).
 const cenaStavby = p => ({ ...cenaPohlad(p, U().urovne[0].cena), text: cenaText(U().urovne[0].cena), maUkryt: mojeUkryty(p.hrac_id).length >= U().max });
 
-module.exports = { mojeUkryty, naUseku, nacitaj, postav, navsteva, odpocinok, vylepsi, opustit, presun, pohlad, cenaStavby, postavKus, vylepsiKus, presunKus, zburatKus, ucinky, vybavenie };
+// Cena (náboje + suroviny z batohu) – používa aj bedňa na prázdnej stanici (skryse.js).
+module.exports = { chybaCeny: chyba, zaplatCenu: zaplat, cenaPohladu: cenaPohlad, mojeUkryty, naUseku, nacitaj, postav, navsteva, odpocinok, vylepsi, opustit, presun, pohlad, cenaStavby, postavKus, vylepsiKus, presunKus, zburatKus, ucinky, vybavenie };

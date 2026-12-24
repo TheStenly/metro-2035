@@ -55,6 +55,7 @@ const data = {
   cesta: nacitaj('pravidla/cesta.json'),
   miestnosti: nacitaj('miestnosti.json'),
   ukryt: nacitaj('pravidla/ukryt.json'),
+  skryse: nacitaj('pravidla/skryse.json'),
   mapa: nacitaj('stanice/mapa.json'),
   nepriatelia: nacitaj('nepriatelia.json').nepriatelia,
   korist: nacitaj('korist.json').tabulky,
@@ -303,6 +304,13 @@ for (const k of data.ukryt.vybavenie || []) for (const [i, u] of k.urovne.entrie
   for (const id of Object.keys(u.cena.suroviny)) if (!data.predmetyPodlaId[id]) chyby.push(`pravidla/ukryt.json vybavenie ${k.id} ${i + 1}: neznámy predmet "${id}"`);
   for (const e of Object.keys(u.ucinok)) if (!['skrysaKg', 'ochrana', 'odpocinokZivoty', 'odpocinokRadiacia', 'cooldown'].includes(e)) chyby.push(`pravidla/ukryt.json vybavenie ${k.id}: neznámy účinok "${e}"`);
 }
+// Skrýše na staniciach (pravidla/skryse.json)
+{
+  const K = data.skryse;
+  for (const [i, u] of K.bedna.urovne.entries()) for (const id of Object.keys(u.cena.suroviny)) if (!data.predmetyPodlaId[id]) chyby.push(`pravidla/skryse.json bedňa ${i + 1}: neznámy predmet "${id}"`);
+  for (const t of ['bar', 'umyvaren']) if (!['jednorazovo', 'najom'].includes(K[t].predvolene.platba)) chyby.push(`pravidla/skryse.json ${t}: platba musí byť jednorazovo alebo najom`);
+  if (!(K.najom.dni > 0)) chyby.push('pravidla/skryse.json: najom.dni musí byť kladné');
+}
 for (const u of data.ukryt.urovne) for (const id of Object.keys(u.cena.suroviny)) if (!data.predmetyPodlaId[id]) chyby.push(`pravidla/ukryt.json úroveň ${u.uroven}: neznámy predmet "${id}"`);
 for (const l of data.linky) for (const s of l.stanice) if (!data.mapa.stanice[s]) chyby.push(`stanice/mapa.json: chýbajú súradnice stanice "${s}"`);
 for (const s of Object.keys(data.mapa.stanice)) if (!data.stanicePodlaId[s]) chyby.push(`stanice/mapa.json: neznáma stanica "${s}"`);
@@ -408,7 +416,7 @@ for (const u of data.udalosti) for (const v of u.volby) {
   S.zakonyPodlaId.ustava.moznosti = S.formy.map(f => ({ id: f.id, nazov: f.nazov, popis: f.popis, hodnoty: f.hodnoty, efekty: f.efekty || {} }));
   const EF = ['cenaNakup', 'cenaVykup', 'lekarCena', 'opravaCena', 'danZKoristi', 'danZObchodu', 'vstupne', 'cudzinciObchod', 'poplatokOdchod',
     'produkcia', 'spotrebaJedla', 'spotrebaVody', 'spotrebaEnergie', 'prispevky', 'vydavky', 'rast', 'cenaZbrani', 'cestaDc', 'cestaCas',
-    'kapacita', 'xp', 'vyrobaBonus', 'strajkPovoleny', 'povstanieRiziko', 'bezpecnost'];
+    'kapacita', 'xp', 'vyrobaBonus', 'strajkPovoleny', 'povstanieRiziko', 'bezpecnost', 'skrinkyKg'];
   const overH = (kde, h) => Object.keys(h || {}).forEach(k => { if (!HOD.includes(k)) chyby.push(`${kde}: neznáma hodnota "${k}"`); });
   const overE = (kde, e) => Object.keys(e || {}).forEach(k => { if (!EF.includes(k)) chyby.push(`${kde}: neznámy efekt "${k}"`); });
   for (const f of S.formy) { overH(`sprava/formy.json ${f.id}`, f.hodnoty); overE(`sprava/formy.json ${f.id}`, f.efekty); }

@@ -273,5 +273,20 @@ function kresbaVybavy(hracId) {
   return k;
 }
 
-module.exports = { kresbaVybavy, zmenVzhlad, pribehPostavy, nacitaj, bonusy, statistiky, bonusHodu, hodNaSkill, pridajXp, trenujSkill, regeneruj, zmenZivoty, vytvor, over, vypocitaj,
+// Oddych (úkryt v tuneli, nocľah v bare): o = { zivoty (% max.), krvacanie (zastaví), radiacia (koľko ubrať) }. Vráti zoznam zmien.
+function oddychni(p, o) {
+  const st = statistiky(p), plus = Math.round(st.maxZivoty * o.zivoty / 100);
+  const pred = p.zivoty, po = Math.min(st.maxZivoty, p.zivoty + plus);
+  db.prepare('UPDATE postavy SET zivoty = ? WHERE hrac_id = ?').run(po, p.hrac_id);
+  const casti = [`+${po - pred} ❤`];
+  if (o.krvacanie && p.krvacanie) { db.prepare('UPDATE postavy SET krvacanie = 0 WHERE hrac_id = ?').run(p.hrac_id); casti.push('krvácanie zastavené'); }
+  if (o.radiacia && (p.radiacia || 0) > 0) {
+    const r = Math.min(p.radiacia, o.radiacia);
+    db.prepare('UPDATE postavy SET radiacia = radiacia - ? WHERE hrac_id = ?').run(r, p.hrac_id);
+    casti.push(`−${Math.round(r)} ☢`);
+  }
+  return casti;
+}
+
+module.exports = { oddychni, kresbaVybavy, zmenVzhlad, pribehPostavy, nacitaj, bonusy, statistiky, bonusHodu, hodNaSkill, pridajXp, trenujSkill, regeneruj, zmenZivoty, vytvor, over, vypocitaj,
   zlepsiAtribut, zlepsiSchopnost, zmenPovolanie, zapisDennik, prehlad, uroven, xpNaUroven, mod, stupen, bodySchopnosti, bodyAtributov };

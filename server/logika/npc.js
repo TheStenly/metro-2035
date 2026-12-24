@@ -230,7 +230,8 @@ function dopocitajPracu(hracId) {
           const spolu = (zv[id] || 0) + zaHod * Math.floor(hodin) * ucinnost;
           const cele = Math.floor(spolu);
           zv[id] = spolu - cele;
-          if (cele > 0) inventar.pridaj(hracId, id, cele, 'sklad', 'bezne', { nalez: { kde: `vyrobil ${n.meno}` } });
+          // Spoločník pracuje na domovskej stanici hráča – výrobky idú do skladu tam.
+          if (cele > 0) inventar.pridaj(hracId, id, cele, 'sklad', 'bezne', { nalez: { kde: `vyrobil ${n.meno}` }, stanica: postava.nacitaj(hracId).obcan });
         }
       }
       db.prepare('UPDATE npc_spolocnici SET produkcia_cas = ?, zvysok = ? WHERE npc = ?').run(t, JSON.stringify(zv), s.npc);
@@ -364,7 +365,7 @@ function aplikujEfekty(hracId, zdroj, e) {
     else db.prepare('UPDATE postavy SET naboje = MAX(0, naboje + ?) WHERE hrac_id = ?').run(e.naboje, hracId);
     casti.push(`${e.naboje > 0 ? '+' : ''}${e.naboje} 💰`);
   }
-  for (const [id, k] of Object.entries(e.predmety || {})) { inventar.pridaj(hracId, id, k, 'sklad', 'bezne', { nalez: { kde: `odmena: ${def(zdroj).meno}` } }); casti.push(`${k}× ${inventar.def(id).nazov} (sklad)`); }
+  for (const [id, k] of Object.entries(e.predmety || {})) { const kam = inventar.pridaj(hracId, id, k, 'sklad', 'bezne', { nalez: { kde: `odmena: ${def(zdroj).meno}` } }); casti.push(`${k}× ${inventar.def(id).nazov} (${kam === 'sklad' ? 'sklad' : 'batoh'})`); }
   for (const [id, k] of Object.entries(e.minPredmety || {})) minPredmet(hracId, id, k);
   if (e.xp) { postava.pridajXp(hracId, e.xp); casti.push(`+${e.xp} XP`); }
   for (const [f, o] of Object.entries(e.reputacia || {})) { require('./frakcie').zmenReputaciu(hracId, f, o); casti.push(`${data.frakciePodlaId[f].nazov}: reputácia ${o > 0 ? '+' : ''}${o}`); }

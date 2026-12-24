@@ -1,0 +1,79 @@
+{
+  "_poznamka": "Skrýše hráča na staniciach (veci v sklade ležia na konkrétnej stanici a používajú sa len tam). clen = sklad zadarmo pre občana stanice (kg). bar = bedňa za barom (krčma je na každej obývanej stanici). umyvaren = skrinka v šatni – len ak stanica postavila stavbu 'umyvarne', veľkosť (kg) dáva efekt skrinkyKg tej stavby (lepšie umyvárne = väčšia skrinka). predvolene = platba a cena, kým si ich stanica nenastaví sama (vodca, zástupca alebo správca ekonomiky): platba 'jednorazovo' (raz zaplatíš, je tvoja) alebo 'najom' (cena za 'najom.dni' herných dní; keď nájom vyprší, k veciam sa nedostaneš, kým nedoplatíš, a po 'najom.zhabanie' herných dňoch po vypršaní ich stanica zhabe). Peniaze idú do pokladnice stanice. ceny = rozsah, ktorý môže stanica nastaviť. nocleh = prenocovanie v bare (cena, koľko % životov vráti, zastaví krvácanie, cooldown v herných hodinách). bedna = na prázdnej (neobývanej) stanici si môžeš postaviť bedňu: úrovne (kg, ochrana = o koľko % menšia šanca na vykradnutie, cena v nábojoch a surovinách z batohu). lupez = šanca za herný deň, že ti niekto bedňu vykradne, a podiel vecí, ktoré zmiznú.",
+  "clen": {
+    "kg": 40
+  },
+  "bar": {
+    "nazov": "Bedňa za barom",
+    "ikona": "🍺",
+    "popis": "Barman ti za pultom odloží zamknutú bedňu.",
+    "kg": 25,
+    "predvolene": {
+      "platba": "najom",
+      "cena": 12
+    }
+  },
+  "umyvaren": {
+    "nazov": "Skrinka v šatni",
+    "ikona": "🚿",
+    "popis": "Plechová skrinka v umyvárňach stanice. Čím lepšie umyvárne stanica postaví, tým väčšia.",
+    "stavba": "umyvarne",
+    "predvolene": {
+      "platba": "jednorazovo",
+      "cena": 60
+    }
+  },
+  "najom": {
+    "dni": 7,
+    "zhabanie": 7
+  },
+  "ceny": {
+    "min": 0,
+    "max": 500
+  },
+  "nocleh": {
+    "nazov": "Nocľah v bare",
+    "predvolene": {
+      "cena": 8
+    },
+    "zivoty": 40,
+    "krvacanie": true,
+    "radiacia": 0,
+    "cooldownHodin": 8,
+    "minut": 1
+  },
+  "bedna": {
+    "urovne": [
+      {
+        "nazov": "Bedňa",
+        "ikona": "📦",
+        "kg": 30,
+        "ochrana": 0,
+        "cena": {
+          "naboje": 0,
+          "suroviny": {
+            "drevo": 6,
+            "srot": 3
+          }
+        }
+      },
+      {
+        "nazov": "Okovaná bedňa so zámkom",
+        "ikona": "🔒",
+        "kg": 55,
+        "ochrana": 60,
+        "cena": {
+          "naboje": 20,
+          "suroviny": {
+            "zelezo": 6,
+            "spojovaci": 3
+          }
+        }
+      }
+    ]
+  },
+  "lupez": {
+    "sancaZaDen": 0.12,
+    "podiel": 0.4
+  }
+}

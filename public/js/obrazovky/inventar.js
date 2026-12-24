@@ -15,6 +15,7 @@ const POVOD = { predvojnovy: 'Predvojnové', povojnovy: 'Povojnové' };
 let vybrany = null;
 const filter = { povod: '', rarita: '', stav: '' };   // ďalšie filtre (kategória je vľavo)
 let kat = 'vsetko', kontajner = 'batoh', hladaj = '', triedenie = 'kategoria', dalsieFiltre = false;
+let mozeSklad = true;   // dá sa na tejto stanici niečo odložiť do skladu (máš tu skrýšu)?
 let tahany = null;   // id predmetu, ktorý sa práve ťahá myšou (drag & drop)
 
 const farbaStavu = id => ({ novy: '#7fc06a', dobry: '#a8b88a', opotrebovany: '#c9a24a', poskodeny: '#d07a3a', kriticky: '#c84a3a', nefunkcny: '#7a5a5a' }[id] || 'var(--slabe)');
@@ -52,7 +53,7 @@ function karta(x) {
   if (x.miesto === 'vybava') tl.push(`<button class="maly vedlajsie" data-zloz="${x.vybavaSlot}">Zložiť</button>`);
   if (x.pouzitie && x.miesto !== 'vybava' && (x.pouzitie.zivoty || x.pouzitie.krvacanie || x.pouzitie.radiacia)) tl.push(`<button class="maly" data-pouzi="${x.id}">Použiť${x.pouzitie.zivoty ? ` (+${x.pouzitie.zivoty} ❤)` : ''}</button>`);
   if (x.plan && x.miesto !== 'vybava') tl.push(`<button class="maly" data-plan="${x.id}">📐 Naštudovať</button>`);
-  if (x.miesto === 'batoh') tl.push(`<button class="maly vedlajsie" data-presun="${x.id}" data-kam="sklad">Do skladu</button>`);
+  if (x.miesto === 'batoh' && mozeSklad) tl.push(`<button class="maly vedlajsie" data-presun="${x.id}" data-kam="sklad">Do skladu</button>`);
   if (x.miesto === 'sklad') tl.push(`<button class="maly vedlajsie" data-presun="${x.id}" data-kam="batoh">Do batohu</button>`);
   if (x.zivotnost !== null && x.zivotnost < x.maxZivotnost) tl.push(`<button class="maly vedlajsie" data-opravsam="${x.id}">🔧 Opraviť sám</button>`);
   if (x.recyklacia && x.miesto !== 'vybava' && !x.unikatny) tl.push(`<button class="maly vedlajsie" data-rozober="${x.id}">♻ Rozobrať</button>`);
@@ -174,7 +175,7 @@ function detail(s) {
       <div><small>Stav</small><b style="color:${x.stav ? farbaStavu(x.stav.id) : 'inherit'}">${stav}</b>${x.stav && x.zivotnost !== null ? `<i>${esc(x.stav.nazov)}</i>` : ''}</div>
     </div>
     ${karta(x)}
-    ${x.mnozstvo > 1 && x.miesto !== 'vybava' ? `<button class="maly vedlajsie presun-kus" data-presun="${x.id}" data-kam="${x.miesto === 'batoh' ? 'sklad' : 'batoh'}" data-n="1">Presunúť 1 ks ${x.miesto === 'batoh' ? 'do skladu' : 'do batohu'}</button>` : ''}
+    ${x.mnozstvo > 1 && x.miesto !== 'vybava' && (x.miesto === 'sklad' || mozeSklad) ? `<button class="maly vedlajsie presun-kus" data-presun="${x.id}" data-kam="${x.miesto === 'batoh' ? 'sklad' : 'batoh'}" data-n="1">Presunúť 1 ks ${x.miesto === 'batoh' ? 'do skladu' : 'do batohu'}</button>` : ''}
   </div>`;
 }
 
@@ -216,7 +217,8 @@ function posunTip(e) {
 const skryTip = () => { if (tip) tip.hidden = true; };
 
 export function zobrazInventar(s) {
-  const inv = s.inventar, p = s.postava;
+  const inv = s.inventar, p = s.postava, sk = inv.skrysa || {};
+  mozeSklad = !sk.naCeste && !sk.zamknute && sk.kg > 0;
   skryTip();
   const vsetky = [...inv.batoh, ...inv.sklad, ...Object.values(inv.vybava).filter(Boolean)];
   const podlaId = Object.fromEntries(vsetky.map(x => [x.id, x]));
@@ -239,15 +241,21 @@ export function zobrazInventar(s) {
           <button class="maly vedlajsie ${aktivneFiltre ? 'ma-filter' : ''}" id="invFiltre">Filtre${aktivneFiltre ? ` (${aktivneFiltre})` : ''}</button>
         </div>
         ${dalsieFiltre ? `<div class="dalsie-filtre">${filtre(inv)}${aktivneFiltre || hladaj || kat !== 'vsetko' ? '<button class="maly vedlajsie" id="zrusFilter">Zrušiť všetky filtre</button>' : ''}</div>` : ''}
-        ${pretazeny ? '<p class="varovanie">Si preťažený. Na prieskum nepôjdeš, kým niečo neodložíš do skladu.</p>' : ''}
+        ${pretazeny ? '<p class="varovanie">Si preťažený. Na prieskum nepôjdeš, kým niečo neodložíš do skladu alebo nepredáš.</p>' : ''}
       </header>
       <div class="kontajnery" role="tablist">${[['batoh', '🎒 Batoh', inv.batoh], ['sklad', '📦 Sklad<span class="pc-text"> na stanici</span>', inv.sklad]].map(([id, n, z]) => `<button role="tab" class="kontajner ${kontajner === id ? 'aktivny' : ''}" data-kontajner-prepni="${id}" data-ciel="${id}">${n} <small>${z.length}</small></button>`).join('')}</div>
+      ${kontajner === 'sklad' ? `<div class="batoh-pozn sklad-info">${sk.naCeste ? '<p class="slabe"><small>Si v tuneli. Sklady sú na staniciach – k veciam sa dostaneš, keď tam prídeš.</small></p>'
+        : `${sk.kg > 0 ? `<div class="kap-riadok"><span>📦 Sklad · ${esc(sk.stanica)}</span><b>${kg(sk.uzite)} / ${sk.kg} kg</b></div>${pruh(sk.uzite, sk.kg, sk.uzite > sk.kg ? 'pretazeny' : 'vaha')}<p class="slabe"><small>${esc(sk.zdroje.join(' + '))}. Veci zo skladu sa dajú použiť len na tejto stanici.</small></p>`
+          : sk.zamknute ? '<p class="varovanie"><small>Nájom skrýše vypršal – k veciam sa nedostaneš, kým nezaplatíš (Stanica → Skrýše).</small></p>'
+          : `<p class="slabe"><small>Na stanici ${esc(sk.stanica || '')} nemáš skrýšu. Prenajmi si bedňu v bare alebo skrinku v umyvárňach, na prázdnej stanici si postav bedňu (Stanica → Skrýše). Občania majú sklad na svojej stanici zadarmo.</small></p>`}`}
+        ${sk.ine?.length ? `<p class="slabe"><small>Veci máš uložené aj na: ${sk.ine.map(x => `${esc(x.stanica)} (${x.poloziek})`).join(', ')}.</small></p>` : ''}</div>`
+        : ''}
       <div class="batoh-telo">
         <nav class="kategorie" aria-label="Kategórie">${SKUPINY.map(([id, n, ik]) => `<button class="kategoria ${kat === id ? 'aktivna' : ''}" data-kat="${id}" ${pocty[id] || id === 'vsetko' || kat === id ? '' : 'data-prazdna'}>${svg(ik)}<span>${n}</span><small>${pocty[id]}</small></button>`).join('')}</nav>
         <div class="batoh-stred" id="invMriezka">${mriezka(s)}</div>
         <aside class="batoh-detail" id="invDetail">${detail(s)}</aside>
       </div>
-      ${kontajner === 'sklad' ? '<p class="slabe batoh-pozn"><small>Sklad je bez limitu a ostáva na stanici. Na prieskum sa z neho nič neberie.</small></p>' : '<p class="slabe batoh-pozn pc-len"><small>Tip: predmet môžeš myšou pretiahnuť na záložku Sklad / Batoh alebo do výbavy.</small></p>'}
+      ${kontajner === 'sklad' ? '' : '<p class="slabe batoh-pozn pc-len"><small>Tip: predmet môžeš myšou pretiahnuť na záložku Sklad / Batoh alebo do výbavy.</small></p>'}
     </section>
     <section class="karta vybava-karta" data-ciel="vybava">
       <h3>🧥 Výbava</h3>
@@ -292,7 +300,7 @@ function napoj(s, podlaId) {
   // Drag & drop (PC): pustenie na záložku Batoh/Sklad = presun, do Výbavy = nasadiť.
   q('[data-ciel]').forEach(ciel => {
     ciel.ondragover = e => { if (tahany === null) return; const x = podlaId[tahany], kam = ciel.dataset.ciel;
-      if (kam === 'vybava' ? x?.slot : x && x.miesto !== kam) { e.preventDefault(); ciel.classList.add('ciel-pustenia'); } };
+      if (kam === 'vybava' ? x?.slot : x && x.miesto !== kam && (kam !== 'sklad' || mozeSklad)) { e.preventDefault(); ciel.classList.add('ciel-pustenia'); } };
     ciel.ondragleave = () => ciel.classList.remove('ciel-pustenia');
     ciel.ondrop = e => { e.preventDefault(); ciel.classList.remove('ciel-pustenia'); const id = tahany; tahany = null; const kam = ciel.dataset.ciel;
       if (kam === 'vybava') akcia('/inventar/nasad', { predmet: id }, 'Nasadené.');
