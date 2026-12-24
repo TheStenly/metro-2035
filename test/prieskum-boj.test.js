@@ -8,11 +8,11 @@ const inventar = require('../server/logika/inventar');
 const aktivita = id => db.prepare("SELECT * FROM aktivity WHERE hrac_id = ? ORDER BY id DESC").get(id);
 const dobehni = id => db.prepare("UPDATE aktivity SET koniec = 0 WHERE hrac_id = ? AND stav = 'prebieha'").run(id);
 
-test('prieskum: nedá sa vyhodnotiť skôr, odmena len raz', () => {
+test('prieskum: starý časovaný sa dá dokončiť hneď (bez čakania), odmena len raz', () => {
   const p = novaPostava();
   assert.ok(prieskum.zacniCasovany(p, 'kratky').ok);
   assert.ok(prieskum.zacniCasovany(p, 'kratky').chyba, 'dva naraz nie');
-  assert.match(prieskum.vyhodnot(p).chyba, /hotový/);
+  // časovač už nie je – vyhodnotiť sa dá hneď
   dobehni(p.hrac_id);
   // bez udalosti a boja: vynútime čistý výsledok
   const a = aktivita(p.hrac_id);

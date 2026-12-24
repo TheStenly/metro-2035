@@ -154,3 +154,4 @@
 - Korisť zo schránok a z nepriateľov sa zbiera do výsledku a do batohu ide pri odchode cez vchod. Útek cez vchod je možný aj v boji. Porážka = rovnaké následky ako prehratý boj (polovica koristi, 1 život).
 - Rozbehnuté časované prieskumy sa dokončia po starom (`zacniCasovany` / `vyhodnot`), migrácia netreba.
 - Cestovanie: `data/pravidla/cesta.json → bezCakania: true` – medzi zastávkami sa nečaká, ďalšia zastávka je hneď.
+- Starý časovaný prieskum (rozbehnutý pred výpravami na mape) sa dá dokončiť hneď, bez odpočtu. Statické súbory sa posielajú s `Cache-Control: no-cache`, aby mobil po nasadení nebral starý kód.

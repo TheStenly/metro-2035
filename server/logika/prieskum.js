@@ -82,7 +82,7 @@ function vyhodnot(p) {
     const a = rozbal(aktivna(p.hrac_id));
     if (!a) return { chyba: 'Nie si na prieskume.' };
     if (a.stav !== 'prebieha') return { ok: true };            // už vyhodnotené (napr. druhé ťuknutie)
-    if (cas.teraz() < a.koniec) return { chyba: 'Prieskum ešte nie je hotový.' };
+    // Prieskum už nemá časovač: aj starý rozbehnutý (spred výprav na mape) sa dá dokončiť hneď.
     const d = P().dlzky.find(x => x.id === a.data.dlzka), z = zona(p), b = postava.bonusy(p);
     const st = data.stanicePodlaId[a.stanica];
     const v = { korist: {}, nalezy: [], naboje: 0, xp: d.xp, sprava: [] };
@@ -341,7 +341,7 @@ function prehlad(p) {
           sance: kocky.sance(postava.bonusHodu(p, m.pristup.skill).spolu, m.pristup.dc) } : null, skryte: !!m.skryte })),
       skrytych: z.miesta.filter(m => m.skryte).length - z.miesta.filter((m, i) => m.skryte && objavene(p.hrac_id, p.stanica).has(i)).length },
     dlzky: P().dlzky.map(d => ({ ...d, trvanieMs: cas.minut(d.minuty), mapa: P().vyprava.mapy[d.id] })),
-    aktivna: a ? { stav: a.stav, zaciatok: a.zaciatok, koniec: a.koniec, dlzka: a.data.dlzka } : null,
+    aktivna: a ? { stav: a.stav, zaciatok: a.zaciatok, koniec: Math.min(a.koniec, cas.teraz()), dlzka: a.data.dlzka } : null,
     vyprava: a && a.data.vyprava && ['taktika', 'udalost'].includes(a.stav) ? require('./vyprava').pohlad(p, a) : null,
     limit: require('./vyprava').limit(p.hrac_id),
     udalost,

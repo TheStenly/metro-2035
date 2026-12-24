@@ -9,7 +9,8 @@ require('./logika/migracie').spusti();
 const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(express.json({ limit: '50kb' }));
-app.use(express.static(path.join(__dirname, '..', 'public')));
+// no-cache: prehliadač (aj mobil / aplikácia z plochy) sa vždy opýta na novú verziu – po nasadení nezostane starý kód.
+app.use(express.static(path.join(__dirname, '..', 'public'), { setHeaders: res => res.setHeader('Cache-Control', 'no-cache') }));
 app.use('/api', require('./routes/api'));
 app.use((err, req, res, next) => {
   console.error(err);
